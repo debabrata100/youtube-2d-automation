@@ -194,6 +194,10 @@ export const kitSchema = z.discriminatedUnion('type', [
     text: z.string().min(1).max(160).optional(), tail: z.enum(['left', 'right', 'none']).default('none'), count: z.number().int().min(1).max(40).default(14),
     level: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).min(1).max(12).refine(increasing, 'Level frames must strictly increase').default([{frame: 0, value: 1}]),
     seed,
+    /** `blackhole`: mood 0 calm .. 1 excited (the disk tightens, brightens and spins faster); burst 0..1 runs one
+     * spit-out flare (a flash and a ring of sparks flying out). Both keyed, smoothstepped. */
+    mood: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(20).optional(),
+    burst: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(20).optional(),
     /** `chat`: messages appear at their frame; `progress` (0-1) shows the travel bar under a sent message. */
     title: z.string().min(1).max(40).optional(), subtitle: z.string().min(1).max(60).optional(),
     messages: z.array(z.object({

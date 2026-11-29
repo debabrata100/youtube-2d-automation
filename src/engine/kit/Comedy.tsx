@@ -10,6 +10,9 @@ type GagConfig = Extract<KitConfig, {type: 'gag'}>;
 const shade2 = (h: string, k: number) => { const n = parseInt(h.slice(1), 16), ch = (v: number) => Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k));
   return `#${[n >> 16, (n >> 8) & 255, n & 255].map(v => ch(v).toString(16).padStart(2, '0')).join('')}`; };
 
+/** Lighten an rgb(...) colour toward white by k (0-1). */
+const mix = (rgb: string, k: number) => { const m = rgb.match(/\d+/g)!.map(Number); return `rgb(${m.map(v => Math.round(v + (255 - v) * k)).join(',')})`; };
+
 const levelAt = (keys: GagConfig['level'], frame: number) => {
   if (frame <= keys[0].frame) return keys[0].value;
   for (let i = 1; i < keys.length; i++) if (frame < keys[i].frame) {
@@ -244,53 +247,84 @@ export const Gag: React.FC<{config: GagConfig; theme: Theme; width: number; heig
       </g>;
     }
     case 'blackhole': {
-      // Black hole: a dark shadow ringed by a thin photon ring, a tilted glowing accretion disk whose far side is lensed up
-      // over the top (the classic look), slow-turning hot streaks, and a soft halo. (x, y) = centre; size = disk width.
-      const R = s * .15, rx = s * .5, ry = rx * .2, id = `bh-${c.seed}`, spin = frame * 1.6, pulse = 1 + .03 * Math.sin(frame * .08);
-      const random = seededRandom(c.seed);
-      const streaks = Array.from({length: 18}, () => ({r: .45 + random() * .5, a0: random() * 360, len: 30 + random() * 70, w: 2 + random() * 5, sp: .7 + random() * .8}));
-      // Hot spots: three bright clumps orbiting at Kepler speeds (inner ones faster), passing behind and in front.
-      const spots = Array.from({length: 3}, () => ({r: .5 + random() * .4, a0: random() * 360, sz: .6 + random() * .6}));
+      // Black hole (redesigned): a deep shadow hugged by a thin photon ring; a layered accretion disk, white-hot inside to
+      // orange, red and magenta outside, whose rings turn at Kepler speeds (inner faster, so it visibly swirls); the far side
+      // of the disk lensed into a bright arch over the top and a thin arc under the bottom; a soft bloom; background stars
+      // smeared into arcs around it. `mood` (0-1) makes it inhale (tighter, brighter, faster); `burst` runs a spit-out flare.
+      // (x, y) = centre; size = disk width.
+      const key = (k: typeof c.mood) => { if (!k?.length) return 0; if (frame <= k[0].frame) return k[0].value;
+        for (let i = 1; i < k.length; i++) if (frame < k[i].frame) { const t = (frame - k[i - 1].frame) / (k[i].frame - k[i - 1].frame); return k[i - 1].value + (k[i].value - k[i - 1].value) * t * t * (3 - 2 * t); }
+        return k[k.length - 1].value; };
+      const mood = key(c.mood), burst = key(c.burst), tight = 1 - .05 * mood, glow = 1 + .5 * mood;
+      const R = s * .15, rx = s * .5 * tight, ry = rx * .2, id = `bh-${c.seed}`, random = seededRandom(c.seed);
+      // Colour by radius (fraction from the inner edge to the outer edge of the disk).
+      const heat = (u: number) => { const stops: Array<[number, number[]]> = [[0, [255, 252, 238]], [.18, [255, 222, 150]], [.42, [255, 150, 60]], [.7, [226, 70, 70]], [1, [150, 60, 170]]];
+        let i = 1; while (i < stops.length - 1 && u > stops[i][0]) i++; const [u0, a] = stops[i - 1], [u1, b] = stops[i], t = Math.min(1, Math.max(0, (u - u0) / (u1 - u0)));
+        return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * t)).join(',')})`; };
+      const rin = R * 1.35 / rx, N = 16;
+      const rings = Array.from({length: N}, (_, i) => { const u = i / (N - 1), rr = rin + (1 - rin) * Math.pow(u, 1.15);
+        const dash = Array.from({length: 6}, () => (6 + random() * 60) * s / 900);
+        return {u, rr, col: heat(u), w: ry * (.22 - .12 * u), op: (.95 - .55 * u) * Math.min(1.25, glow), dash: dash.join(' '), speed: 2.2 * (1 + .8 * mood) / Math.pow(rr, 1.5), ph: random() * 200};
+      });
+      // Half-ellipse ring path: back half goes over the top (y < 0), front half under (y > 0).
+      const half = (rr: number, front: boolean) => `M ${-rx * rr} 0 A ${rx * rr} ${ry * rr} 0 0 ${front ? 0 : 1} ${rx * rr} 0`;
+      // Each ring: a continuous glowing band (the gas) with thin, lighter streaks on top that slide at that ring's speed.
+      const band = (d: string, g: typeof rings[number], k: string, wk: number, ok: number, dir: number) => <g key={k}>
+        <path d={d} fill="none" stroke={g.col} strokeWidth={g.w * 1.25 * wk} opacity={Math.min(1, g.op * .55 * ok)}/>
+        <path d={d} fill="none" stroke={mix(g.col, .45)} strokeWidth={g.w * .38 * wk} strokeDasharray={g.dash} strokeDashoffset={dir * (g.ph + frame * g.speed * s / 300)} strokeLinecap="butt" opacity={Math.min(1, g.op * ok)}/>
+      </g>;
+      const disk = (front: boolean) => rings.map((g, i) => band(half(g.rr, front), g, `${front ? 'f' : 'b'}${i}`, 1, 1, front ? 1 : -1));
+      // Lensed image of the far disk: concentric circle arcs over the top (wide, bright) and under the bottom (thin, dim).
+      const arch = (top: boolean) => rings.map((g, i) => { const rr = R * (top ? 1.1 + .62 * g.u : 1.05 + .22 * g.u) * tight;
+        return band(`M ${-rr} 0 A ${rr} ${rr} 0 0 ${top ? 1 : 0} ${rr} 0`, g, `${top ? 't' : 'u'}${i}`, top ? .75 : .38, top ? .85 : .55, top ? -1 : 1); });
+      // Bent starlight: stars around the hole stretched into short arcs, more the closer they are, each with a faint
+      // second image on the opposite side just outside the photon ring. They drift slowly round as the view shifts.
+      const stars = Array.from({length: 18}, () => ({d: 1.5 + random() * 2.3, a: random() * 360, b: .4 + random() * .5}));
+      const starArcs = stars.map((st, i) => { const a = (st.a + frame * .04) * Math.PI / 180, rr = R * st.d, len = .3 / (st.d * st.d);
+        const img2 = R * (1.06 + .25 / st.d), a2 = a + Math.PI, len2 = len * .6;
+        const seg = (r: number, ang: number, l: number, w: number, o: number, k: string) => <path key={k} d={`M ${Math.cos(ang - l) * r} ${Math.sin(ang - l) * r} A ${r} ${r} 0 0 1 ${Math.cos(ang + l) * r} ${Math.sin(ang + l) * r}`}
+          stroke="#eef4ff" strokeWidth={w} fill="none" strokeLinecap="round" opacity={o}/>;
+        return <g key={`s${i}`}>{seg(rr, a, len, 1.2 + st.b * 1.4, .25 + .35 * st.b, 'a')}{seg(img2, a2, len2, 1.2, .25 * st.b, 'b')}</g>; });
+      // Hot spots and dust (kept from the first version), on the disk ellipse.
       const onDisk = (rr: number, deg: number) => ({x: Math.cos(deg * Math.PI / 180) * rx * rr, y: Math.sin(deg * Math.PI / 180) * ry * rr, front: Math.sin(deg * Math.PI / 180) > 0});
-      const spotsAt = (front: boolean) => spots.map((sp, i) => { const p = onDisk(sp.r, sp.a0 + frame * 2.4 / Math.pow(sp.r, 1.5));
+      const spots = Array.from({length: 3}, () => ({r: .5 + random() * .4, a0: random() * 360, sz: .6 + random() * .6}));
+      const spotsAt = (front: boolean) => spots.map((sp, i) => { const p = onDisk(sp.r, sp.a0 + frame * 2.4 * (1 + .8 * mood) / Math.pow(sp.r, 1.5));
         return p.front === front && <g key={`h${front ? 'f' : 'b'}${i}`} opacity={front ? .85 : .5}>
           <ellipse cx={p.x} cy={p.y} rx={ry * .38 * sp.sz} ry={ry * .13 * sp.sz} fill="#ffd49a" opacity=".55"/>
           <ellipse cx={p.x} cy={p.y} rx={ry * .2 * sp.sz} ry={ry * .07 * sp.sz} fill="#fffaf0"/></g>; });
-      // Dust spiralling in: specks drift inward along the disk, speeding up, then vanish at the shadow's edge.
       const dust = Array.from({length: c.count}, () => ({a0: random() * 360, per: 90 + random() * 120, off: random(), sz: .6 + random() * .9}));
       const dustAt = (front: boolean) => dust.map((d, i) => { const t = ((frame / d.per) + d.off) % 1, rr = 1.25 - 1.0 * Math.pow(t, .8), p = onDisk(rr, d.a0 + 360 * 1.6 * t * t);
         if (p.front !== front || (!front && Math.hypot(p.x, p.y) < R * 1.05)) return null;
         return <circle key={`d${front ? 'f' : 'b'}${i}`} cx={p.x} cy={p.y} r={ry * .07 * d.sz} fill="#ffe2b8" opacity={Math.min(1, (1 - t) * 3) * .8}/>; });
-      const lensArcs = Array.from({length: 14}, () => ({r: 1.3 + random() * .6, a0: random() * 360, len: 8 + random() * 22, w: 1 + random() * 2.2, sp: .15 + random() * .25, o: .25 + random() * .4}));
-      const arc = (rr: number, a0: number, len: number, front: boolean) => { const p = (a: number) => [Math.cos(a * Math.PI / 180) * rx * rr, Math.sin(a * Math.PI / 180) * ry * rr];
-        const [x1, y1] = p(a0), [x2, y2] = p(a0 + len); const vis = front ? Math.sin((a0 + len / 2) * Math.PI / 180) > 0 : Math.sin((a0 + len / 2) * Math.PI / 180) <= 0;
-        return vis ? `M ${x1} ${y1} A ${rx * rr} ${ry * rr} 0 0 1 ${x2} ${y2}` : ''; };
+      // Spit-out burst: a white flash on the shadow's rim and sparks flying outward, fading.
+      const sparks = burst > .01 && burst < .99 && Array.from({length: 18}, (_, i) => { const a = i / 18 * Math.PI * 2 + (i % 3) * .2, d = R * (1.15 + 2.4 * burst * (.7 + (i % 4) * .12));
+        return <line key={`k${i}`} x1={Math.cos(a) * d * .82} y1={Math.sin(a) * d * .82 * .7} x2={Math.cos(a) * d} y2={Math.sin(a) * d * .7} stroke="#fff6e0" strokeWidth={R * .05 * (1 - burst)} strokeLinecap="round" opacity={1 - burst}/>; });
+      const flash = burst > .01 && burst < .99 ? Math.sin(burst * Math.PI) : 0;
       return <g transform={at}>
         <defs>
-          <radialGradient id={`${id}-halo`}><stop offset="0" stopColor="#ffb35c" stopOpacity=".55"/><stop offset=".35" stopColor="#ff7a2e" stopOpacity=".18"/><stop offset="1" stopColor="#ff7a2e" stopOpacity="0"/></radialGradient>
-          <linearGradient id={`${id}-disk`} x1="0" x2="1"><stop offset="0" stopColor="#ff6a1f"/><stop offset=".35" stopColor="#ffd49a"/><stop offset=".5" stopColor="#fff6e6"/><stop offset=".65" stopColor="#ffd49a"/><stop offset="1" stopColor="#ff6a1f"/></linearGradient>
-          <radialGradient id={`${id}-lens`} cx=".5" cy="1" r=".9"><stop offset=".55" stopColor="#ffe2b8" stopOpacity="0"/><stop offset=".72" stopColor="#ffd49a" stopOpacity=".95"/><stop offset=".86" stopColor="#ff8a3a" stopOpacity=".6"/><stop offset="1" stopColor="#ff6a1f" stopOpacity="0"/></radialGradient>
+          <radialGradient id={`${id}-halo`}><stop offset="0" stopColor="#ffcf8a" stopOpacity=".5"/><stop offset=".3" stopColor="#ff7a3a" stopOpacity=".2"/><stop offset=".65" stopColor="#a83ea8" stopOpacity=".08"/><stop offset="1" stopColor="#a83ea8" stopOpacity="0"/></radialGradient>
+          <filter id={`${id}-bloom`} filterUnits="userSpaceOnUse" x={-rx * 2} y={-rx * 2} width={rx * 4} height={rx * 4}><feGaussianBlur stdDeviation={ry * .35}/></filter>
         </defs>
-        <circle r={rx * 1.25 * pulse} fill={`url(#${id}-halo)`}/>
-        {/* far half of the disk (behind the shadow) and its lensed image arching over the top */}
-        <ellipse rx={rx} ry={ry} fill="none" stroke={`url(#${id}-disk)`} strokeWidth={ry * .6} opacity=".8"/>
-        <ellipse rx={rx * .78} ry={ry * .78} fill="none" stroke="#fff1d6" strokeWidth={ry * .18} opacity=".5"/>
-        <path d={`M ${-R * 2.3} 0 A ${R * 2.3} ${R * 2.1} 0 0 1 ${R * 2.3} 0 L ${R * 1.15} 0 A ${R * 1.15} ${R * 1.05} 0 0 0 ${-R * 1.15} 0 Z`} fill={`url(#${id}-lens)`} opacity={.9}/>
-        {streaks.map((st, i) => <path key={`b${i}`} d={arc(st.r, st.a0 + spin * st.sp, st.len, false)} stroke="#fff1d6" strokeWidth={st.w} fill="none" strokeLinecap="round" opacity=".5"/>)}
+        <circle r={rx * 1.35} fill={`url(#${id}-halo)`} opacity={Math.min(1, .85 * glow)}/>
+        {starArcs}
+        {/* far half of the disk, its lensed arch over the top, then bloom */}
+        {disk(false)}
+        <g filter={`url(#${id}-bloom)`} opacity={.55 * glow}>{rings.slice(0, 6).map((g, i) => <path key={`gb${i}`} d={half(g.rr, false)} fill="none" stroke={g.col} strokeWidth={g.w * 2.4}/>)}
+          <circle r={R * 1.5} fill="none" stroke="#ffd9a0" strokeWidth={R * .35}/></g>
         {dustAt(false)}{spotsAt(false)}
-        {/* lensed starlight: background stars smeared into short arcs hugging the photon ring, slowly wheeling */}
-        {lensArcs.map((l, i) => { const a0 = (l.a0 + frame * l.sp) * Math.PI / 180, a1 = a0 + l.len * Math.PI / 180, rr = R * l.r;
-          return <path key={`l${i}`} d={`M ${Math.cos(a0) * rr} ${Math.sin(a0) * rr} A ${rr} ${rr} 0 0 1 ${Math.cos(a1) * rr} ${Math.sin(a1) * rr}`} stroke="#eaf4ff" strokeWidth={l.w} fill="none" strokeLinecap="round" opacity={l.o * (.75 + .25 * Math.sin(frame * .1 + i))}/>; })}
-        <circle r={R * 1.12} fill="none" stroke="#fff3dc" strokeWidth={R * .07} opacity=".95"/>
-        <circle r={R} fill="#000000"/>
-        {/* near half of the disk, drawn in front of the shadow */}
-        <path d={`M ${-rx} 0 A ${rx} ${ry} 0 0 0 ${rx} 0`} fill="none" stroke={`url(#${id}-disk)`} strokeWidth={ry * .6}/>
-        <path d={`M ${-rx * .78} 0 A ${rx * .78} ${ry * .78} 0 0 0 ${rx * .78} 0`} fill="none" stroke="#ffffff" strokeWidth={ry * .18} opacity=".7"/>
-        {streaks.map((st, i) => <path key={`f${i}`} d={arc(st.r, st.a0 + spin * st.sp, st.len, true)} stroke="#ffffff" strokeWidth={st.w} fill="none" strokeLinecap="round" opacity=".7"/>)}
-        {/* Doppler beaming: the side of the disk turning toward us is brighter */}
-        <path d={`M ${-rx} 0 A ${rx} ${ry} 0 0 0 ${-rx * .05} ${ry}`} fill="none" stroke="#ffffff" strokeWidth={ry * .5} opacity={.28 + .06 * Math.sin(frame * .07)} strokeLinecap="round"/>
+        {arch(true)}
+        {/* shadow, photon ring, thin lensed arc under the bottom */}
+        <circle r={R * 1.065 * tight} fill="none" stroke="#fff6e6" strokeWidth={R * .028} opacity=".75"/>
+        <circle r={R * tight} fill="#000000"/>
+        <circle r={R * 1.025 * tight} fill="none" stroke="#ffffff" strokeWidth={R * .035} opacity={.95}/>
+        {arch(false)}
+        {/* near half of the disk in front of the shadow, brighter on the side turning toward us (Doppler beaming) */}
+        <g filter={`url(#${id}-bloom)`} opacity={.28 * glow}>{rings.slice(0, 6).map((g, i) => <path key={`gf${i}`} d={half(g.rr, true)} fill="none" stroke={g.col} strokeWidth={g.w * 2.4}/>)}</g>
+        {disk(true)}
+        <path d={`M ${-rx * .98} 0 A ${rx * .98} ${ry * .98} 0 0 0 ${-rx * .1} ${ry * .98}`} fill="none" stroke="#ffffff" strokeWidth={ry * .3} opacity={.22 + .06 * Math.sin(frame * .07)} strokeLinecap="round" filter={`url(#${id}-bloom)`}/>
         {dustAt(true)}{spotsAt(true)}
-        <path d={`M ${-R * 1.12} ${R * .05} A ${R * 1.12} ${R * .3} 0 0 0 ${R * 1.12} ${R * .05}`} fill="none" stroke="#fff3dc" strokeWidth={R * .05} opacity=".8"/>
+        {sparks}
+        {flash > 0 && <circle r={R * 1.3} fill="none" stroke="#ffffff" strokeWidth={R * .5 * flash} opacity={.7 * flash} filter={`url(#${id}-bloom)`}/>}
       </g>;
     }
     case 'infall': {

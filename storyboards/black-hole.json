@@ -379,7 +379,59 @@
       "y": 0.26,
       "size": 0.9,
       "seed": 3,
-      "count": 26
+      "count": 26,
+      "mood": [
+       {
+        "frame": 0,
+        "value": 0.15
+       },
+       {
+        "frame": 133,
+        "value": 0.15
+       },
+       {
+        "frame": 169,
+        "value": 1
+       },
+       {
+        "frame": 199,
+        "value": 0.2
+       },
+       {
+        "frame": 422,
+        "value": 0.2
+       },
+       {
+        "frame": 468,
+        "value": 0.9
+       },
+       {
+        "frame": 480,
+        "value": 0.35
+       },
+       {
+        "frame": 485,
+        "value": 0.7
+       },
+       {
+        "frame": 516,
+        "value": 0.12
+       }
+      ],
+      "burst": [
+       {
+        "frame": 0,
+        "value": 0
+       },
+       {
+        "frame": 181,
+        "value": 0
+       },
+       {
+        "frame": 209,
+        "value": 1
+       }
+      ]
      },
      "scale": [
       {
@@ -5442,6 +5494,11 @@
      "sound": "swirl",
      "frame": 34,
      "gainDb": -12
+    },
+    {
+     "sound": "slide-up",
+     "frame": 181,
+     "gainDb": -9
     },
     {
      "sound": "thruster",

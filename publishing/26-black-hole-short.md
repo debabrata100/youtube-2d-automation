@@ -1,6 +1,6 @@
 # 26: Comedy Short, "Don't Mess With the Black Hole" (silent, recurring crew)
 
-- **Status:** draft 15 and cover A approved by Debabrata (29 Nov). Final render 29 Nov (`jobs/bh-final-1`, 28.9 s, 1080×1920, 30 fps, −15.1 LUFS, peak −1.7 dBFS, all automated checks passed). Ends with an in-story subscribe line over frozen Rook (last 2 s): "SUBSCRIBE SO THE CREW CAN GO BACK FOR ROOK".
+- **Status:** draft 15 and cover A approved by Debabrata (29 Nov); black hole redesigned the same day at his request. Final render 29 Nov (`jobs/bh-final-2`, 28.9 s, 1080×1920, 30 fps, −15.0 LUFS, all automated checks passed). Ends with an in-story subscribe line over frozen Rook (last 2 s): "SUBSCRIBE SO THE CREW CAN GO BACK FOR ROOK". Covers regenerated from this render.
 - **Not uploaded yet.** Not scheduled. One upload a day at most (26 Nov rule): pick a free evening.
 - **Upload folder (after the final render):** `~/Downloads/gahanarka-upload/26-black-hole-short/`: `dont-mess-with-the-black-hole.mp4`, `cover-a-still-waving.jpg`, `cover-b-dont-mess.jpg`.
 - **Narration:** none (silent film). No paid requests.
