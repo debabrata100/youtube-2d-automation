@@ -1,8 +1,8 @@
 # 26: Comedy Short, "Don't Mess With the Black Hole" (silent, recurring crew)
 
-- **Status:** draft 15 and cover A approved by Debabrata (29 Nov); same day at his request: black hole redesigned, ending reworked, closing NO JUMPING sign gag, two-line fact plus the debate question, and a funnier escape (double take, Arka and Nova bonk heads, Pip's thruster sputters three times before it fires). Cartoon screams from Pixabay cartoon recordings (cut dead by the head bonk, Pip whimpers after each failed puff, his scream falls away as he flies off). Final render `jobs/bh-final-10` (30.4 s, 1080×1920, 30 fps, −14.1 LUFS, all automated checks passed). Subscribe line over the sign at the end.
-- **Not uploaded yet.** Not scheduled. One upload a day at most (26 Nov rule): pick a free evening.
-- **Upload folder (after the final render):** `~/Downloads/gahanarka-upload/26-black-hole-short/`: `dont-mess-with-the-black-hole.mp4`, `cover-a-still-waving.jpg`, `cover-b-dont-mess.jpg`.
+- **Status:** approved by Debabrata 29 Nov: **version B** (escape voiced with YouTube Audio Library effects: dramatic crying, ringing cartoon hit, slide whistles, falling whistle; `storyboards/black-hole-lib.json`, render `jobs/bh-lib-1`, 30.4 s, 1080×1920, −14.3 LUFS, all checks passed) and cover A. Version A (Pixabay cartoon screams, `jobs/bh-final-10`) kept as a spare. Includes the redesigned black hole, NO JUMPING sign gag, two-line fact plus the debate question, and the subscribe line.
+- **Scheduled for:** Tue 1 Dec 2026, 9:30 PM IST (Debabrata's choice, 29 Nov). Not uploaded yet.
+- **Upload folder:** `~/Downloads/gahanarka-upload/26-black-hole-short/`: `dont-mess-with-the-black-hole.mp4` (version B, the one to upload), `cover-a-still-waving.jpg` (chosen), `cover-b-dont-mess.jpg`, `dont-mess-with-the-black-hole-A-pixabay-spare.mp4`.
 - **Narration:** none (silent film). No paid requests.
 - **Format test:** the first comedy Short with the recurring crew (Rook, Pip, Nova, Arka). Watch retention and shares against the science Shorts.
 
