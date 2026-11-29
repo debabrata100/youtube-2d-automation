@@ -18,7 +18,11 @@ from cast import dress  # noqa: E402
 import motion as M  # noqa: E402
 
 W, H = C.W, C.H
-SID = 'black-hole'
+import os
+# BH_VARIANT=lib builds the comparison cut (storyboards/black-hole-lib.json): the escape voiced with YouTube Audio Library
+# effects (dramatic crying, ringing cartoon hit, slide whistles, falling whistle) instead of the Pixabay cartoon screams.
+VARIANT = os.environ.get('BH_VARIANT', '')
+SID = 'black-hole-lib' if VARIANT == 'lib' else 'black-hole'
 BH = (.5, .26)
 BHX, BHY = BH[0] * W, BH[1] * H
 BH_SIZE = .9
@@ -332,12 +336,33 @@ def short():
     sounds = [('drone', 0, -4), ('swirl', 0, -6), ('swirl', 34, -12), ('slide-up', peri_frame + 8, -9), ('thruster', T['burn1'], -14), ('swirl', T['burn1'] + 40, -10), ('boing', T['back'] - 4, -8), ('thruster', T['burn2'], -15),
               ('drone', T['freeze'] + 8, -15),
               *[(k, T['freeze'] + 14 + b + d, -11 if k == 'thud' else -13) for b in range(0, 104, 26) for d, k in ((0, 'thud'), (7, 'thud'))],
-              ('bonk', T['flee'] + 8, 2), ('boing', T['flee'] + 10, -8), ('thruster', T['flee'] + 15, -15), ('thruster', T['flee'] + 17, -16), ('thruster', T['flee'] + 41, -14), ('crickets', T['push'] + 10, -12), ('drone', T['empty'] + 8, -14), ('crickets', T['empty'] + 80, -13), ('drone', T['empty'] + 120, -15), ('crickets', T['empty'] + 140, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 36, -6), ('meme-boom', D - 30, -12)]
+              *([] if VARIANT == 'lib' else [('bonk', T['flee'] + 8, 2), ('boing', T['flee'] + 10, -8)]), ('thruster', T['flee'] + 15, -15), ('thruster', T['flee'] + 17, -16), ('thruster', T['flee'] + 41, -14), ('crickets', T['push'] + 10, -12), ('drone', T['empty'] + 8, -14), ('crickets', T['empty'] + 80, -13), ('drone', T['empty'] + 120, -15), ('crickets', T['empty'] + 140, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 36, -6), ('meme-boom', D - 30, -12)]
     # Licensed YouTube Audio Library recordings (docs/MUSIC_SOURCES.md). One man's laugh, pitched up or down, voices each crewmate.
     LIB = 'assets/sfx/audio-library/'
     KNEE, MALE = LIB + 'man-laugh-and-knee-slap.mp3', LIB + 'male-laugh.mp3'
     PX = 'assets/sfx/pixabay/'
     clip = lambda f, a, b, frame, db=0, pitch=0: {'file': f, 'from': a, 'to': b, 'scene': 'short', 'frame': int(frame), 'gainDb': db, 'pitch': pitch}
+    F = T['flee']
+    PIXABAY_ESCAPE = [
+        # Cartoon screams (Pixabay cartoon recordings, Debabrata's picks 29 Nov): the group's cartoon "AAAA" opens on the
+        # double take and Arka's goofy scream joins; the head bonk chops both dead; half a beat of silence; then
+        # "flying" cartoon screams as they zip off (Nova pitched higher). Pip whimpers after each failed puff, and his
+        # launch scream (pitched up) falls away in three steps as he rockets off.
+        clip(PX + 'funny-cartoon-scream.mp3', .12, .787, T['flee'] - 12, 4), clip(PX + 'funny-male-scream.mp3', .22, .62, T['flee'] - 4, 2),
+        clip(PX + 'cartoon-scream.mp3', .05, .92, T['flee'] + 14, 4), clip(PX + 'cartoon-scream.mp3', .05, .92, T['flee'] + 17, 0, 5),
+        *[clip(PX + 'funny-cartoon-cry.mp3', .28, .64, T['flee'] + d, 7, 4) for d in (5, 21, 31)],
+        clip(PX + 'funny-cartoon-scream.mp3', .12, .8, T['flee'] + 41, 3, 5), clip(PX + 'funny-cartoon-scream.mp3', .8, 1.4, T['flee'] + 61, -2, 3),
+        clip(PX + 'funny-cartoon-scream.mp3', 1.4, 1.88, T['flee'] + 79, -8, 0)]
+    # Audio Library cut: they run away crying out loud. Arka wails and Nova (pitched up) joins on the double take; the
+    # ringing cartoon hit is the bonk; slide whistles zip them away still sobbing; Pip sobs after each failed puff and
+    # falls away on a falling whistle.
+    CRY, RING, SLIDE, FALL = LIB + 'male-dramatic-crying.mp3', LIB + 'cartoon-ringing-hit.mp3', LIB + 'slide-whistle-up.mp3', LIB + 'falling-whistle.mp3'
+    LIB_ESCAPE = [clip(CRY, 4.7, 5.37, F - 12, 10), clip(CRY, 1.8, 2.2, F - 4, 10, 5),
+                  clip(RING, 1.45, 2.9, F + 8, 8),
+                  clip(SLIDE, .5, 1.4, F + 14, 16), clip(SLIDE, .5, 1.4, F + 17, 14, 4),
+                  clip(CRY, 5.37, 6.3, F + 15, 8), clip(CRY, 5.8, 6.25, F + 18, 8, 5),
+                  *[clip(CRY, 1.95, 2.3, F + d, 8, 7) for d in (5, 21, 31)],
+                  clip(FALL, .9, 3.7, F + 41, 20), clip(CRY, 8.6, 9.6, F + 41, 6, 7)]
     CLIPS = [clip(LIB + 'swoosh.mp3', 0, 1.49, 2, 6),
              clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press1'] + 8, 18), clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['burn1'], 18),
              clip(LIB + 'swoosh.mp3', 0, 1.49, T['burn1'] + 26, -8),
@@ -349,15 +374,7 @@ def short():
              clip(PX + 'laughing-man.mp3', 6.98, 9.77, T['thumbs'] + 95, 13, 3),
              clip(MALE, 0, 2.1, T['laugh'] + 150, -3, 2), clip(PX + 'female-laughing.mp3', 0, 1.8, T['laugh'] + 160, -9), clip(PX + 'laughing-man.mp3', 10.52, 12.25, T['thumbs'] + 175, 9, 3),
              # Lead scream at the flee: Universfield "Shock Scream" (Debabrata's pick), unpitched; the other two sit under it.
-             # Cartoon screams (Pixabay cartoon recordings, Debabrata's picks 29 Nov): the group's cartoon "AAAA" opens on the
-             # double take and Arka's goofy scream joins; the head bonk chops both dead; half a beat of silence; then
-             # "flying" cartoon screams as they zip off (Nova pitched higher). Pip whimpers after each failed puff, and his
-             # launch scream (pitched up) falls away in three steps as he rockets off.
-             clip(PX + 'funny-cartoon-scream.mp3', .12, .787, T['flee'] - 12, 4), clip(PX + 'funny-male-scream.mp3', .22, .62, T['flee'] - 4, 2),
-             clip(PX + 'cartoon-scream.mp3', .05, .92, T['flee'] + 14, 4), clip(PX + 'cartoon-scream.mp3', .05, .92, T['flee'] + 17, 0, 5),
-             *[clip(PX + 'funny-cartoon-cry.mp3', .28, .64, T['flee'] + d, 7, 4) for d in (5, 21, 31)],
-             clip(PX + 'funny-cartoon-scream.mp3', .12, .8, T['flee'] + 41, 3, 5), clip(PX + 'funny-cartoon-scream.mp3', .8, 1.4, T['flee'] + 61, -2, 3),
-             clip(PX + 'funny-cartoon-scream.mp3', 1.4, 1.88, T['flee'] + 79, -8, 0),
+             *(LIB_ESCAPE if VARIANT == 'lib' else PIXABAY_ESCAPE),
              clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press2'] + 6, 18), clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['burn2'], 18),
              clip(LIB + 'swoosh.mp3', 0, 1.49, T['burn2'] + 10, -8),
              clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press3'] + 4, 16), clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press3'] + 9, 16),

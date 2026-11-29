@@ -37,6 +37,10 @@ YouTube Audio Library sound effects are free to use in YouTube videos, including
 | swoosh.mp3 | Swoosh | 0:01 | Black Hole Short: thruster launches |
 | trunk-window-open-hydraulic-hiss.mp3 | Trunk Window Open Hydraulic Hiss | 0:02 | Black Hole Short: thruster valve burst |
 | button-push.mp3 | Button Push | 0:26 | Black Hole Short: chest-panel button presses |
+| male-dramatic-crying.mp3 | Male Dramatic Crying | 0:09 | Black Hole Short, version B: the crew sobbing as they flee (downloaded 29 Nov) |
+| cartoon-ringing-hit.mp3 | Cartoon Ringing Hit | 0:11 | Black Hole Short, version B: the head bonk (downloaded 29 Nov) |
+| slide-whistle-up.mp3 | Slide Whistle Up | 0:12 | Black Hole Short, version B: zip-offs (downloaded 29 Nov) |
+| falling-whistle.mp3 | Falling whistle | 0:16 | Black Hole Short, version B: Pip falling away (downloaded 29 Nov) |
 
 ## Sound effects (Pixabay, downloaded by Debabrata 28 Nov 2026)
 
