@@ -189,7 +189,7 @@ export const kitSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('gag'), item: z.enum(['cereal-box', 'bowl', 'flakes', 'milk-ball', 'milk-pouch', 'straw', 'wrench', 'bubble', 'dizzy', 'splat', 'end-card',
       'flag', 'lander', 'solar-panel', 'rover', 'phone', 'tablet', 'rock', 'flash', 'dust', 'timecard', 'chat', 'blackhole', 'textcard',
-      'infall', 'glow', 'nebula', 'planet']),
+      'infall', 'glow', 'nebula', 'planet', 'sign']),
     x: n, y: n, size: size(.01, 1), rotation: z.number().min(-360).max(360).default(0), color: hex.optional(), ink: hex.optional(),
     text: z.string().min(1).max(160).optional(), tail: z.enum(['left', 'right', 'none']).default('none'), count: z.number().int().min(1).max(40).default(14),
     level: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).min(1).max(12).refine(increasing, 'Level frames must strictly increase').default([{frame: 0, value: 1}]),

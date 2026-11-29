@@ -88,7 +88,7 @@ def short():
     # The stare is short and tense (no text); the fact card is read at the end, after everyone has fled, over the slow
     # push-in on frozen Rook, then the subscribe line.
     T['press3'] = T['freeze'] + 115; T['flee'] = T['press3'] + 10
-    T['empty'] = T['flee'] + 60; T['push'] = T['empty'] + 10; D = T['empty'] + 210
+    T['empty'] = T['flee'] + 60; T['push'] = T['empty'] + 10; T['gag'] = T['empty'] + 150; D = T['gag'] + 100
 
     # --- Pip: presses the chest button, thrusters fire (4/5 s of constant acceleration), then the orbit carries him: a real
     # zoom-whirl swing in the Paczynski-Wiita potential, fastest at the closest point, ending back where he started.
@@ -191,6 +191,31 @@ def short():
     pip['rotate'] += [{'frame': T['flee'] - 1, 'value': last}, {'frame': T['flee'] + 4, 'value': last + 240 - 360, 'ease': 'smoothstep'}] + \
                      [{'frame': T['flee'] + i, 'value': round(last - 120 + 14 * math.sin(i / 3), 2), 'ease': 'linear'} for i in range(8, 80, 4)]
 
+    # --- Closing gag: after the fact card, Pip zips back in carrying a NO JUMPING sign, plants it beside the hole (bonk),
+    # gives a thumbs-up and zips off again. The sign stays for the subscribe line and the loop back to the opening warning.
+    G = T['gag']
+    SX, SY = BHX + R * 1.55, BHY + R * 2.05
+    tgt, start, exit_ = (SX - 175, SY + 40), (-170, SY + 430), (-220, SY + 760)
+    off = lambda p: (round(p[0] - fx, 2), round(p[1] - fy, 2))
+    for axis, k in (('x', 0), ('y', 1)):
+        pip[axis] += [{'frame': G + 1, 'value': off(start)[k]}, {'frame': G + 14, 'value': off(tgt)[k], 'ease': 'ease-out-cubic'},
+                      {'frame': G + 34, 'value': off(tgt)[k]}, {'frame': G + 46, 'value': off(exit_)[k], 'ease': 'ease-in-back'}]
+    pip['rotate'] += [{'frame': G + 1, 'value': 30}, {'frame': G + 12, 'value': 0, 'ease': 'ease-out-cubic'}, {'frame': G + 34, 'value': 0},
+                      {'frame': G + 40, 'value': -50, 'ease': 'smoothstep'}]
+    pk = pip['kit']
+    pk['poses'] += [{'frame': G + 1, 'pose': 'dive', 'blend': 1}, {'frame': G + 12, 'pose': 'land', 'blend': 4, 'ease': 'ease-out-cubic'},
+                    {'frame': G + 17, 'pose': 'present', 'blend': 6}, {'frame': G + 26, 'pose': 'thumbs-up', 'blend': 6, 'ease': 'ease-out-back'},
+                    {'frame': G + 35, 'pose': 'dive', 'blend': 4}]
+    pk['faces'] += [{'frame': G + 1, 'face': 'grin'}, {'frame': G + 24, 'face': 'smug'}]
+    pk['thrust'] += [{'frame': G, 'value': 0}, {'frame': G + 2, 'value': 1}, {'frame': G + 11, 'value': 1}, {'frame': G + 14, 'value': 0},
+                     {'frame': G + 34, 'value': 0}, {'frame': G + 36, 'value': 1}, {'frame': G + 60, 'value': 1}]
+    carry = lambda p: (round(p[0] + 175 - SX, 2), round(p[1] - 40 - SY, 2))
+    sign = gag('sign', 'sign', SX / W, SY / H, .24, text='NO|JUMPING', seed=5,
+               opacity=track((0, 0), (G + 1, 0), (G + 2, 1)),
+               tx=track((0, carry(start)[0]), (G + 1, carry(start)[0]), (G + 14, 0, 'ease-out-cubic')),
+               ty=track((0, carry(start)[1]), (G + 1, carry(start)[1]), (G + 14, 0, 'ease-out-cubic')),
+               scale=track((0, 1), (G + 20, 1), (G + 23, 1.18, 'ease-out-cubic'), (G + 30, 1, 'ease-out-back')), anchor={'x': SX, 'y': SY})
+
     # --- Gaze: everyone watches the action. Before the jump they stare up at the hole; during Pip's swing their eyes follow
     # him; during Rook's dive they follow him and keep staring at the spot where he froze and faded.
     def look(who, target):
@@ -233,11 +258,11 @@ def short():
              dict(gag('bh', 'blackhole', *BH, BH_SIZE, seed=3, count=26, scale=track((0, .96), (14, 1, 'ease-out-back')), anchor={'x': BHX, 'y': BHY})),
              gag('infall', 'infall', *BH, BH_SIZE, seed=8, count=9, level=[(0, 1), (70, 1), (110, .3)])]
     hook = [gag('hook', 'textcard', .46, .125, .064, color='#ffd25e', screen=True, text="DON'T MESS WITH|THE BLACK HOLE", opacity=track((0, 1), (66, 1), (80, 0)))]
-    fact = [gag('fact', 'textcard', .47, .62, .05, screen=True, opacity=track((0, 0), (T['empty'] + 26, 0), (T['empty'] + 34, 1), (D - 64, 1), (D - 56, 0)),
+    fact = [gag('fact', 'textcard', .47, .62, .05, screen=True, opacity=track((0, 0), (T['empty'] + 26, 0), (T['empty'] + 34, 1), (T['gag'] - 8, 1), (T['gag'], 0)),
                 text="REAL: past the event horizon,|nothing ever comes back.|From outside, you see him freeze,|turn red and fade. Forever.")]
     # Subscribe ask, in-story, over the final push-in on frozen Rook (last 2 s); text only, so the loop back to the hook stays intact.
-    cta = [gag('cta', 'textcard', .5, .2, .056, color='#ffd25e', screen=True, text="SUBSCRIBE SO THE CREW|CAN GO BACK FOR ROOK",
-               opacity=track((0, 0), (D - 58, 0), (D - 48, 1), (D - 1, 1)))]
+    cta = [gag('cta', 'textcard', .5, .62, .056, color='#ffd25e', screen=True, text="SUBSCRIBE SO THE CREW|CAN GO BACK FOR ROOK",
+               opacity=track((0, 0), (T['gag'] + 40, 0), (T['gag'] + 50, 1), (D - 1, 1)))]
     # The black hole as the straight man: it inhales (tightens, brightens, spins faster) as each jumper nears, spits Pip out
     # with a flare and a ring of sparks, and gives a small satisfied flicker when Rook freezes.
     bh = next(l for l in space if l['id'] == 'bh')
@@ -245,7 +270,7 @@ def short():
     bh['kit']['mood'] = kv((0, .15), (peri_frame - 40, .15), (peri_frame - 4, 1), (peri_frame + 26, .2), (T['burn2'] + 6, .2),
                            (T['freeze'] - 8, .9), (T['freeze'] + 4, .35), (T['freeze'] + 9, .7), (T['freeze'] + 40, .12))
     bh['kit']['burst'] = kv((0, 0), (peri_frame + 8, 0), (peri_frame + 36, 1))
-    layers = space + [pip, rook, arka, nova, dizzy] + hook + fact + cta
+    layers = space + [sign, pip, rook, arka, nova, dizzy] + hook + fact + cta
     crew_top = (C.FEET - C.FIG_H * 1.15) * H
     mid = (edge[1] + C.FEET * H) / 2
     # Opening: start tight on the black hole as debris spirals in, then pull back fast to reveal the crew (motion from frame 0).
@@ -263,13 +288,14 @@ def short():
              shot(T['stare'] - 1, 3.5, edge[0], edge[1] - C.FIG_H * H * 1.1 * .45 * .4, cut=False, ease='smoothstep'),
              shot(T['stare'], 1.6, (SLOTS['arka'] + SLOTS['nova']) / 2 * W, C.FEET * H - C.FIG_H * H * .7),
              shot(T['press3'] - 14, 1.0, W / 2, H / 2),
-             shot(T['empty'], 1.0, W / 2, H / 2), shot(T['push'], 1.0, W / 2, H / 2), shot(D - 1, 2.6, edge[0], edge[1] - 10, cut=False, ease='smoothstep')]
+             shot(T['empty'], 1.0, W / 2, H / 2), shot(T['push'], 1.0, W / 2, H / 2), shot(T['gag'] - 1, 2.2, edge[0], edge[1] - 10, cut=False, ease='smoothstep'),
+             shot(T['gag'], 1.0, W / 2, H / 2)]
     # Code-made effects only where no recording fits yet (screams, the thruster's sustained hiss, swirl, boing, crickets, boom).
     # Opening impact: a low rumble and a swirl under the pull-back from the hole, so the first second is never silent.
     sounds = [('drone', 0, -4), ('swirl', 0, -6), ('swirl', 34, -12), ('slide-up', peri_frame + 8, -9), ('thruster', T['burn1'], -14), ('swirl', T['burn1'] + 40, -10), ('boing', T['back'] - 4, -8), ('thruster', T['burn2'], -15),
               ('drone', T['freeze'] + 8, -15),
               *[(k, T['freeze'] + 14 + b + d, -11 if k == 'thud' else -13) for b in range(0, 104, 26) for d, k in ((0, 'thud'), (7, 'thud'))],
-              ('thruster', T['flee'] + 2, -15), ('thruster', T['flee'] + 9, -16), ('crickets', T['push'] + 10, -12), ('drone', T['empty'] + 20, -14), ('crickets', T['empty'] + 80, -13), ('drone', T['empty'] + 120, -15), ('crickets', T['empty'] + 140, -14), ('meme-boom', D - 30, -12)]
+              ('thruster', T['flee'] + 2, -15), ('thruster', T['flee'] + 9, -16), ('crickets', T['push'] + 10, -12), ('drone', T['empty'] + 20, -14), ('crickets', T['empty'] + 80, -13), ('drone', T['empty'] + 120, -15), ('crickets', T['empty'] + 140, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 36, -6), ('meme-boom', D - 30, -12)]
     # Licensed YouTube Audio Library recordings (docs/MUSIC_SOURCES.md). One man's laugh, pitched up or down, voices each crewmate.
     LIB = 'assets/sfx/audio-library/'
     KNEE, MALE = LIB + 'man-laugh-and-knee-slap.mp3', LIB + 'male-laugh.mp3'

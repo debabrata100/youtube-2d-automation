@@ -476,6 +476,86 @@
      }
     },
     {
+     "id": "sign",
+     "kit": {
+      "type": "gag",
+      "item": "sign",
+      "x": 0.70925,
+      "y": 0.415671875,
+      "size": 0.24,
+      "text": "NO|JUMPING",
+      "seed": 5
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 797,
+       "value": 0
+      },
+      {
+       "frame": 798,
+       "value": 1
+      }
+     ],
+     "x": [
+      {
+       "frame": 0,
+       "value": -760.99
+      },
+      {
+       "frame": 797,
+       "value": -760.99
+      },
+      {
+       "frame": 810,
+       "value": 0,
+       "ease": "ease-out-cubic"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": 390.0
+      },
+      {
+       "frame": 797,
+       "value": 390.0
+      },
+      {
+       "frame": 810,
+       "value": 0,
+       "ease": "ease-out-cubic"
+      }
+     ],
+     "scale": [
+      {
+       "frame": 0,
+       "value": 1
+      },
+      {
+       "frame": 816,
+       "value": 1
+      },
+      {
+       "frame": 819,
+       "value": 1.18,
+       "ease": "ease-out-cubic"
+      },
+      {
+       "frame": 826,
+       "value": 1,
+       "ease": "ease-out-back"
+      }
+     ],
+     "anchor": {
+      "x": 765.99,
+      "y": 798.09
+     }
+    },
+    {
      "id": "pip",
      "kit": {
       "type": "figure",
@@ -578,6 +658,33 @@
         "frame": 586,
         "pose": "windmill",
         "blend": 4
+       },
+       {
+        "frame": 797,
+        "pose": "dive",
+        "blend": 1
+       },
+       {
+        "frame": 808,
+        "pose": "land",
+        "blend": 4,
+        "ease": "ease-out-cubic"
+       },
+       {
+        "frame": 813,
+        "pose": "present",
+        "blend": 6
+       },
+       {
+        "frame": 822,
+        "pose": "thumbs-up",
+        "blend": 6,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 831,
+        "pose": "dive",
+        "blend": 4
        }
       ],
       "faces": [
@@ -628,6 +735,14 @@
        {
         "frame": 586,
         "face": "scream"
+       },
+       {
+        "frame": 797,
+        "face": "grin"
+       },
+       {
+        "frame": 820,
+        "face": "smug"
        }
       ],
       "outfit": "astronaut",
@@ -737,6 +852,34 @@
        },
        {
         "frame": 656,
+        "value": 1
+       },
+       {
+        "frame": 796,
+        "value": 0
+       },
+       {
+        "frame": 798,
+        "value": 1
+       },
+       {
+        "frame": 807,
+        "value": 1
+       },
+       {
+        "frame": 810,
+        "value": 0
+       },
+       {
+        "frame": 830,
+        "value": 0
+       },
+       {
+        "frame": 832,
+        "value": 1
+       },
+       {
+        "frame": 856,
         "value": 1
        }
       ],
@@ -1250,6 +1393,24 @@
        "frame": 662,
        "value": 242.79,
        "ease": "linear"
+      },
+      {
+       "frame": 797,
+       "value": 30
+      },
+      {
+       "frame": 808,
+       "value": 0,
+       "ease": "ease-out-cubic"
+      },
+      {
+       "frame": 830,
+       "value": 0
+      },
+      {
+       "frame": 836,
+       "value": -50,
+       "ease": "smoothstep"
       }
      ],
      "anchor": {
@@ -1785,6 +1946,24 @@
        "frame": 666,
        "value": -831.38,
        "ease": "linear"
+      },
+      {
+       "frame": 797,
+       "value": -321.2
+      },
+      {
+       "frame": 810,
+       "value": 439.79,
+       "ease": "ease-out-cubic"
+      },
+      {
+       "frame": 830,
+       "value": 439.79
+      },
+      {
+       "frame": 842,
+       "value": -371.2,
+       "ease": "ease-in-back"
       }
      ],
      "y": [
@@ -2316,6 +2495,24 @@
        "frame": 666,
        "value": 480.0,
        "ease": "linear"
+      },
+      {
+       "frame": 797,
+       "value": 42.49
+      },
+      {
+       "frame": 810,
+       "value": -347.51,
+       "ease": "ease-out-cubic"
+      },
+      {
+       "frame": 830,
+       "value": -347.51
+      },
+      {
+       "frame": 842,
+       "value": 372.49,
+       "ease": "ease-in-back"
       }
      ],
      "scale": [
@@ -5120,11 +5317,11 @@
        "value": 1
       },
       {
-       "frame": 792,
+       "frame": 788,
        "value": 1
       },
       {
-       "frame": 800,
+       "frame": 796,
        "value": 0
       }
      ]
@@ -5135,7 +5332,7 @@
       "type": "gag",
       "item": "textcard",
       "x": 0.5,
-      "y": 0.2,
+      "y": 0.62,
       "size": 0.056,
       "color": "#ffd25e",
       "text": "SUBSCRIBE SO THE CREW|CAN GO BACK FOR ROOK"
@@ -5147,15 +5344,15 @@
        "value": 0
       },
       {
-       "frame": 798,
+       "frame": 836,
        "value": 0
       },
       {
-       "frame": 808,
+       "frame": 846,
        "value": 1
       },
       {
-       "frame": 855,
+       "frame": 895,
        "value": 1
       }
      ]
@@ -5282,11 +5479,18 @@
      "cut": true
     },
     {
-     "frame": 855,
-     "zoom": 2.6,
+     "frame": 795,
+     "zoom": 2.2,
      "x": 501,
      "y": 654,
      "ease": "smoothstep"
+    },
+    {
+     "frame": 796,
+     "zoom": 1.0,
+     "x": 540,
+     "y": 960,
+     "cut": true
     }
    ]
   }
@@ -5295,8 +5499,8 @@
   {
    "id": "short",
    "template": "hero-reveal",
-   "durationFrames": 856,
-   "animationDurationFrames": 856,
+   "durationFrames": 896,
+   "animationDurationFrames": 896,
    "caption": {
     "text": "short",
     "preset": "body"
@@ -5441,8 +5645,23 @@
      "gainDb": -14
     },
     {
+     "sound": "zip",
+     "frame": 798,
+     "gainDb": -5
+    },
+    {
+     "sound": "bonk",
+     "frame": 817,
+     "gainDb": -4
+    },
+    {
+     "sound": "zip",
+     "frame": 832,
+     "gainDb": -6
+    },
+    {
      "sound": "meme-boom",
-     "frame": 826,
+     "frame": 866,
      "gainDb": -12
     }
    ]

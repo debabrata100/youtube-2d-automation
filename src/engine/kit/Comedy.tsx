@@ -386,6 +386,18 @@ export const Gag: React.FC<{config: GagConfig; theme: Theme; width: number; heig
         <g transform={`rotate(${rot})`}><path d={`M ${-r * 1.8} 0 A ${r * 1.8} ${r * .45} 0 0 0 ${r * 1.8} 0`} fill="none" stroke="#f0e2c4" strokeWidth={r * .16} opacity=".8"/></g>
       </g>;
     }
+    case 'sign': {
+      // A warning sign on a short post: rounded board with a dark rim, text lines split by "|" (first line red, larger).
+      // (x, y) = board centre; size = board width. It bobs gently, as if floating.
+      const bw = s, bh = s * .62, bob = Math.sin(frame * .09 + c.seed) * s * .02, col = c.color ?? '#ffd25e', lines = (c.text ?? 'NO|JUMPING').split('|');
+      return <g transform={`${at} translate(0 ${bob}) rotate(${Math.sin(frame * .07 + c.seed) * 2.5})`}>
+        <rect x={-s * .045} y={bh * .35} width={s * .09} height={bh * .9} rx={s * .03} fill="#8a5a33" stroke={ink} strokeWidth={w}/>
+        <rect x={-bw / 2} y={-bh / 2} width={bw} height={bh} rx={bh * .18} fill={col} stroke={ink} strokeWidth={w * 1.3}/>
+        <rect x={-bw / 2 + s * .05} y={-bh / 2 + s * .05} width={bw - s * .1} height={bh - s * .1} rx={bh * .12} fill="none" stroke="#d6453b" strokeWidth={w}/>
+        {lines.map((l, i) => <text key={i} x={0} y={(i - (lines.length - 1) / 2) * s * .2 + s * .07} textAnchor="middle" fontFamily={font} fontWeight={700}
+          fontSize={s * (i === 0 ? .2 : .16)} fill={i === 0 ? '#d6453b' : ink}>{l}</text>)}
+      </g>;
+    }
     case 'textcard': {
       // Centred lines of text ("|" breaks lines); size = font size as a fraction of the short side.
       const fs = s, lines = (c.text ?? '').split('|');
