@@ -5236,6 +5236,37 @@
        "value": 0
       }
      ]
+    },
+    {
+     "id": "cta",
+     "kit": {
+      "type": "gag",
+      "item": "textcard",
+      "x": 0.5,
+      "y": 0.2,
+      "size": 0.056,
+      "color": "#ffd25e",
+      "text": "SUBSCRIBE SO THE CREW|CAN GO BACK FOR ROOK"
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 806,
+       "value": 0
+      },
+      {
+       "frame": 816,
+       "value": 1
+      },
+      {
+       "frame": 867,
+       "value": 1
+      }
+     ]
     }
    ],
    "shots": [

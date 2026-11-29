@@ -233,7 +233,10 @@ def short():
     hook = [gag('hook', 'textcard', .46, .125, .064, color='#ffd25e', screen=True, text="DON'T MESS WITH|THE BLACK HOLE", opacity=track((0, 1), (66, 1), (80, 0)))]
     fact = [gag('fact', 'textcard', .47, .2, .05, screen=True, opacity=track((0, 0), (T['stare'] + 2, 0), (T['stare'] + 12, 1), (T['press3'] - 8, 1), (T['press3'], 0)),
                 text="REAL: past the event horizon,|nothing ever comes back.|From outside, you see him freeze,|turn red and fade. Forever.")]
-    layers = space + [pip, rook, arka, nova, dizzy] + hook + fact
+    # Subscribe ask, in-story, over the final push-in on frozen Rook (last 2 s); text only, so the loop back to the hook stays intact.
+    cta = [gag('cta', 'textcard', .5, .2, .056, color='#ffd25e', screen=True, text="SUBSCRIBE SO THE CREW|CAN GO BACK FOR ROOK",
+               opacity=track((0, 0), (D - 62, 0), (D - 52, 1), (D - 1, 1)))]
+    layers = space + [pip, rook, arka, nova, dizzy] + hook + fact + cta
     crew_top = (C.FEET - C.FIG_H * 1.15) * H
     mid = (edge[1] + C.FEET * H) / 2
     # Opening: start tight on the black hole as debris spirals in, then pull back fast to reveal the crew (motion from frame 0).

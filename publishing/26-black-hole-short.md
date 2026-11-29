@@ -1,6 +1,6 @@
 # 26: Comedy Short, "Don't Mess With the Black Hole" (silent, recurring crew)
 
-- **Status:** draft 15 (`jobs/bh-draft-17`, 28.9 s, 1080×1920, rendered at half scale for review). Waiting for Debabrata's approval, then the full-quality render on the Mac (`REMOTION_GL=swangle`, scale 1).
+- **Status:** draft 15 and cover A approved by Debabrata (29 Nov). Final render 29 Nov (`jobs/bh-final-1`, 28.9 s, 1080×1920, 30 fps, −15.1 LUFS, peak −1.7 dBFS, all automated checks passed). Ends with an in-story subscribe line over frozen Rook (last 2 s): "SUBSCRIBE SO THE CREW CAN GO BACK FOR ROOK".
 - **Not uploaded yet.** Not scheduled. One upload a day at most (26 Nov rule): pick a free evening.
 - **Upload folder (after the final render):** `~/Downloads/gahanarka-upload/26-black-hole-short/`: `dont-mess-with-the-black-hole.mp4`, `cover-a-still-waving.jpg`, `cover-b-dont-mess.jpg`.
 - **Narration:** none (silent film). No paid requests.
@@ -8,13 +8,13 @@
 
 ## Title (pick 1)
 
-1. **Don't Mess With the Black Hole 🕳️** (31 characters, recommended: matches the on-screen hook)
+1. **Don't Mess With the Black Hole 🕳️** (31 characters, chosen: matches the on-screen hook)
 2. One Came Back. One Didn't. 🕳️ (29)
 3. He's Still Waving... Forever (28)
 
 ## Cover (Shorts thumbnail)
 
-- **A:** `cover-a-still-waving.jpg`. Frozen Rook grinning and waving at the horizon; "HE'S STILL WAVING... FOREVER". Recommended: it raises the question the video answers.
+- **A (chosen, approved 29 Nov):** `cover-a-still-waving.jpg`. Frozen Rook grinning and waving at the horizon; "HE'S STILL WAVING... FOREVER". It raises the question the video answers.
 - **B:** `cover-b-dont-mess.jpg`. Pip mid-swing over the crew; "DON'T MESS WITH THE BLACK HOLE".
 
 ## Description (paste as is)
@@ -35,7 +35,7 @@ Sound effects: YouTube Audio Library; Pixabay (Universfield, martavalentinyi, fr
 ## Pinned comment
 
 ```
-Would you have jumped after Pip came back? 🕳️ Be honest 👇
+Should the crew go back for Rook? 🕳️ Subscribe for Part 2 👇
 ```
 
 ## Related video
@@ -54,5 +54,6 @@ Not made for kids, Comedy (or Science & Technology), Altered or synthetic conten
 - [x] Characters drawn by our renderer; no photos, no real people.
 - [x] Fact card checked: gravitational time dilation and redshift make an infalling object appear to freeze and fade at the horizon to a distant observer.
 - [x] First second has motion and sound (camera pull-back from the hole, debris, whoosh); hook text on screen from frame 0.
-- [ ] Full-quality render checked (resolution, loudness about −14 LUFS).
+- [x] Full-quality render checked (1080×1920, 28.9 s, −15.1 LUFS, automated checks passed).
+- [x] Subscribe ask is in-story text over the last 2 s, so the loop back to the hook stays intact. Compare subscribers per 1,000 views and end retention with the science Shorts.
 - [ ] Video link copied from Studio; pinned comment after it's live; REGISTER.md updated.
