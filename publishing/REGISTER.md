@@ -60,6 +60,7 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 | S1 Titan Short | survival hook | 17 Nov | ~6 | | | | 17.1% stayed | | | | weak opening: lost viewers in the first seconds |
 | S2 One Light-Day | real-world fact (Voyager) | 18 Nov | ~5 | | | | 46.7% stayed | | | | strong |
 | S3 15 Seconds | survival countdown | 21 Nov | ~2 | | | ~250 | 41.6% stayed | | | | good hold, stalled reach |
+| S26 | Don't Mess With the Black Hole 🕳️ (The Crew ep 1, silent comedy, version B) | [O58c1AJ09W0](https://youtube.com/shorts/O58c1AJ09W0) | Scheduled **Tue 1 Dec, 9:30 PM** (uploaded by Debabrata 29 Nov; title, description, tags, Comedy, not for kids, AI use: No, schedule set by Claude; checks: no issues). Thumbnail: auto frame (cover A needs a manual upload) | ⏳ none yet (next Crew episode) | ⏳ none (no dialogue) | ⏳ after launch: "Team GONE 💀 or Team STILL WAVING 👋? Pick a side and defend it 👇" | **The Crew: Space Comedy** (new, public, oldest first) | `26-black-hole-short.md` |
 | S7 NASA Lost Voyager | real news + real people | 20 Nov | ~3 | | | 1,082 (+31/day) | not entered yet | | | | best performer so far |
 
 **What the next uploads test** (fill their rows the same way):
@@ -97,6 +98,8 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 - **27 Nov ~2 AM (titles, Debabrata):** S23 retitled "The Moon Is Leaving Earth 🌕" → **"Your Moon Is Leaving 🌕 😭"**; S24 "The Last Solar Eclipse Ever 🌑" → **"Your Last Solar Eclipse 🌑"** (descriptions unchanged). Thumbnails also changed at the same time: S23 shows the molten Moon over Earth (caption word "ever since."), S24 shows the DSCOVR Earth (caption word "last."). Stayed-to-watch was below 40% late on 26 Nov; at 9:25 AM 27 Nov: S23 1.3K views, 50.4% stayed, 25 likes, +2 subs; S24 1.2K views, 53.2% stayed, 24 likes, +3 subs; a few views from YouTube search started. Cause not provable from Studio (no hourly stayed-to-watch); the audience also shifted from the first test pool overnight. Compare day 1 vs day 2 in Advanced mode on 29 Nov.
 
 - **27 Nov (Elevator Short, S25):** "Taking the Elevator to Space 🛗" rendered (`jobs/elevator-final-6`, 43 s, all checks pass, dropout check clean). Upload folder `25-elevator-short/`. Slot: **Mon 7 Dec 9:30 PM** (approved 27 Nov); S15 loop moved to Mon 14 Dec in Studio (verified in the content list); its launch check moved to 14 Dec 21:40. Uploaded 27 Nov, ID **hCODhU8YIE0**; scheduled Mon 7 Dec 9:30 PM (verified: "Video scheduled… December 7, 2026 at 9:30 PM"); Related video → S23; launch check-in 7 Dec 21:40.
+
+- **29 Nov (Black Hole Short):** S26 O58c1AJ09W0 scheduled Tue 1 Dec 9:30 PM IST (no clash: R1 30 Nov, G1 2 Dec). New playlist "The Crew: Space Comedy" created (public, oldest first) for the recurring crew episodes; channel default science tags replaced with comedy tags.
 
 ## Open items
 - **Trailer:** upload the English SRT (it only has auto-captions).
