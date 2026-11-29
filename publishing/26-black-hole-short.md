@@ -2,7 +2,7 @@
 
 - **Status:** approved by Debabrata 29 Nov: **version B** (escape voiced with YouTube Audio Library effects: dramatic crying, ringing cartoon hit, slide whistles, falling whistle; `storyboards/black-hole-lib.json`, render `jobs/bh-lib-1`, 30.4 s, 1080×1920, −14.3 LUFS, all checks passed) and cover A. Version A (Pixabay cartoon screams, `jobs/bh-final-10`) kept as a spare. Includes the redesigned black hole, NO JUMPING sign gag, two-line fact plus the debate question, and the subscribe line.
 - **Scheduled for:** Tue 1 Dec 2026, 9:30 PM IST (Debabrata's choice, 29 Nov). **Uploaded 29 Nov: [O58c1AJ09W0](https://youtube.com/shorts/O58c1AJ09W0), scheduled in Studio**, playlist "The Crew: Space Comedy" (new, public, oldest first), category Comedy, not made for kids, altered content No. Thumbnail is still the auto frame; cover A has to be uploaded by hand (Studio on phone or desktop).
-- **29 Nov, 22:40: cut to 24.3 s (Debabrata: viewers would swipe after ~22 s).** From 22.4 s Pip zips back with the NO JUMPING sign while "SO... IS ROOK GONE, OR STILL WAVING?" shows; the camera pushes back into the opening shot so the Short loops (script checklist: loop endings). Removed: the 5 s of crickets after the flee, the fact card, the subscribe line and the end boom. The fact and the subscribe ask move to the pinned comment. Render `jobs/bh-lib-24`, 730 frames, -14.3 LUFS, checks passed. The 30 s file is in `spares/`. **Must replace the scheduled upload O58c1AJ09W0** (a scheduled Short's file can't be swapped).
+- **29 Nov, 22:40: cut to 24.3 s (Debabrata: viewers would swipe after ~22 s).** From 22.4 s Pip zips back with the NO JUMPING sign while "SO... IS ROOK GONE, OR STILL WAVING?" shows; the camera pushes back into the opening shot so the Short loops (script checklist: loop endings). Removed: the 5 s of crickets after the flee, the fact card, the subscribe line and the end boom. The fact and the subscribe ask move to the pinned comment. Render `jobs/bh-lib-24`, 730 frames, -14.3 LUFS, checks passed. The 30 s file is in `spares/`. Replaced at 22:15: Debabrata uploaded the 24 s file and deleted O58c1AJ09W0; new upload **[V5LFfW_sXiE](https://youtube.com/shorts/V5LFfW_sXiE)** set by Claude (title, description incl. u_879x48oguz credit, playlist The Crew: Space Comedy, Comedy, not for kids, altered content No, comedy tags) and scheduled Tue 1 Dec 9:30 PM IST. Thumbnail: auto frame (cover A by hand).
 - **Upload folder:** `~/Downloads/gahanarka-upload/26-black-hole-short/`: `dont-mess-with-the-black-hole.mp4` (version B, the one to upload), `cover-a-still-waving.jpg` (chosen), `cover-b-dont-mess.jpg`, `dont-mess-with-the-black-hole-A-pixabay-spare.mp4`.
 - **Narration:** none (silent film). No paid requests.
 - **Format test:** the first comedy Short with the recurring crew (Rook, Pip, Nova, Arka). Watch retention and shares against the science Shorts.
@@ -35,10 +35,10 @@ Sound effects: YouTube Audio Library; Pixabay (Universfield, martavalentinyi, fr
 #BlackHole #Space #Shorts
 ```
 
-## Pinned comment
+## Pinned comment (24 s cut: carries the fact and the subscribe ask that left the video)
 
 ```
-Team GONE 💀 or Team STILL WAVING 👋? Pick a side and defend it 👇
+Team GONE 💀 or Team STILL WAVING 👋? Fact: from where we watch, Rook never falls in. He freezes at the edge, turns red and fades. Subscribe so the crew can go back for him 👇
 ```
 
 ## Replying to the debate
