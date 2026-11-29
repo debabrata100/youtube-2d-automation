@@ -1,6 +1,6 @@
 # 26: Comedy Short, "Don't Mess With the Black Hole" (silent, recurring crew)
 
-- **Status:** draft 15 and cover A approved by Debabrata (29 Nov); same day at his request: black hole redesigned, ending reworked, closing NO JUMPING sign gag, and the fact card cut to two lines plus a debate question ("SO... IS ROOK GONE, OR STILL WAVING?"). Final render `jobs/bh-final-6` (29.9 s, 1080×1920, 30 fps, −15.5 LUFS, all automated checks passed). Subscribe line over the sign at the end.
+- **Status:** draft 15 and cover A approved by Debabrata (29 Nov); same day at his request: black hole redesigned, ending reworked, closing NO JUMPING sign gag, two-line fact plus the debate question, and a funnier escape (double take, Arka and Nova bonk heads, Pip's thruster sputters three times before it fires). Final render `jobs/bh-final-7` (30.4 s, 1080×1920, 30 fps, −15.2 LUFS, all automated checks passed). Subscribe line over the sign at the end.
 - **Not uploaded yet.** Not scheduled. One upload a day at most (26 Nov rule): pick a free evening.
 - **Upload folder (after the final render):** `~/Downloads/gahanarka-upload/26-black-hole-short/`: `dont-mess-with-the-black-hole.mp4`, `cover-a-still-waving.jpg`, `cover-b-dont-mess.jpg`.
 - **Narration:** none (silent film). No paid requests.
