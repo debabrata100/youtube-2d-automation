@@ -258,8 +258,12 @@ def short():
              dict(gag('bh', 'blackhole', *BH, BH_SIZE, seed=3, count=26, scale=track((0, .96), (14, 1, 'ease-out-back')), anchor={'x': BHX, 'y': BHY})),
              gag('infall', 'infall', *BH, BH_SIZE, seed=8, count=9, level=[(0, 1), (70, 1), (110, .3)])]
     hook = [gag('hook', 'textcard', .46, .125, .064, color='#ffd25e', screen=True, text="DON'T MESS WITH|THE BLACK HOLE", opacity=track((0, 1), (66, 1), (80, 0)))]
-    fact = [gag('fact', 'textcard', .47, .62, .05, screen=True, opacity=track((0, 0), (T['empty'] + 26, 0), (T['empty'] + 34, 1), (T['gag'] - 8, 1), (T['gag'], 0)),
-                text="REAL: past the event horizon,|nothing ever comes back.|From outside, you see him freeze,|turn red and fade. Forever.")]
+    # Closing card, in two beats: a short fact in the story's own terms, then the question that splits viewers (both are true:
+    # from outside Rook freezes and fades; from his own view he fell straight through). Read after everyone has fled.
+    fact = [gag('fact', 'textcard', .47, .62, .052, screen=True, opacity=track((0, 0), (T['empty'] + 26, 0), (T['empty'] + 34, 1), (T['empty'] + 84, 1), (T['empty'] + 90, 0)),
+                text="REAL: to us, Rook never falls in.|He freezes at the edge, turns red, fades."),
+            gag('question', 'textcard', .47, .62, .066, color='#ffd25e', screen=True, opacity=track((0, 0), (T['empty'] + 88, 0), (T['empty'] + 94, 1), (T['gag'] - 6, 1), (T['gag'], 0)),
+                text="SO... IS ROOK GONE,|OR STILL WAVING?")]
     # Subscribe ask, in-story, over the final push-in on frozen Rook (last 2 s); text only, so the loop back to the hook stays intact.
     cta = [gag('cta', 'textcard', .5, .62, .056, color='#ffd25e', screen=True, text="SUBSCRIBE SO THE CREW|CAN GO BACK FOR ROOK",
                opacity=track((0, 0), (T['gag'] + 40, 0), (T['gag'] + 50, 1), (D - 1, 1)))]

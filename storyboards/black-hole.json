@@ -5299,8 +5299,8 @@
       "item": "textcard",
       "x": 0.47,
       "y": 0.62,
-      "size": 0.05,
-      "text": "REAL: past the event horizon,|nothing ever comes back.|From outside, you see him freeze,|turn red and fade. Forever."
+      "size": 0.052,
+      "text": "REAL: to us, Rook never falls in.|He freezes at the edge, turns red, fades."
      },
      "screen": true,
      "opacity": [
@@ -5317,7 +5317,42 @@
        "value": 1
       },
       {
-       "frame": 788,
+       "frame": 730,
+       "value": 1
+      },
+      {
+       "frame": 736,
+       "value": 0
+      }
+     ]
+    },
+    {
+     "id": "question",
+     "kit": {
+      "type": "gag",
+      "item": "textcard",
+      "x": 0.47,
+      "y": 0.62,
+      "size": 0.066,
+      "color": "#ffd25e",
+      "text": "SO... IS ROOK GONE,|OR STILL WAVING?"
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 734,
+       "value": 0
+      },
+      {
+       "frame": 740,
+       "value": 1
+      },
+      {
+       "frame": 790,
        "value": 1
       },
       {

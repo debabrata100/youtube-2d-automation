@@ -1,6 +1,6 @@
 # 26: Comedy Short, "Don't Mess With the Black Hole" (silent, recurring crew)
 
-- **Status:** draft 15 and cover A approved by Debabrata (29 Nov); black hole redesigned and the ending reworked the same day at his request (fact card read at the end after the crew flees; short tense stare with a heartbeat; faster escapes). Final render 29 Nov (`jobs/bh-final-4`, 28.5 s, 1080×1920, 30 fps, −15.4 LUFS, all automated checks passed, no silent gaps). Ends with an in-story subscribe line over frozen Rook (last 2 s): "SUBSCRIBE SO THE CREW CAN GO BACK FOR ROOK".
+- **Status:** draft 15 and cover A approved by Debabrata (29 Nov); same day at his request: black hole redesigned, ending reworked, closing NO JUMPING sign gag, and the fact card cut to two lines plus a debate question ("SO... IS ROOK GONE, OR STILL WAVING?"). Final render `jobs/bh-final-6` (29.9 s, 1080×1920, 30 fps, −15.5 LUFS, all automated checks passed). Subscribe line over the sign at the end.
 - **Not uploaded yet.** Not scheduled. One upload a day at most (26 Nov rule): pick a free evening.
 - **Upload folder (after the final render):** `~/Downloads/gahanarka-upload/26-black-hole-short/`: `dont-mess-with-the-black-hole.mp4`, `cover-a-still-waving.jpg`, `cover-b-dont-mess.jpg`.
 - **Narration:** none (silent film). No paid requests.
@@ -22,7 +22,9 @@
 ```
 Four astronauts find a black hole. One jumps in, swings around and gets thrown back out. Everyone laughs. Then Rook tries it.
 
-The real physics: past the event horizon nothing comes back. To anyone watching from outside, a falling astronaut seems to slow down, freeze at the edge, turn red and fade, while he himself falls straight through.
+The real physics: to anyone watching from outside, a falling astronaut never quite falls in. He seems to slow down, freeze at the edge, turn red and fade.
+
+So... is Rook gone, or still waving? Pick a side in the comments.
 
 Source: Astronomy magazine, "Ask Astro: Can an observer ever see something fall into a black hole?" (2022).
 
@@ -35,8 +37,14 @@ Sound effects: YouTube Audio Library; Pixabay (Universfield, martavalentinyi, fr
 ## Pinned comment
 
 ```
-Should the crew go back for Rook? 🕳️ Subscribe for Part 2 👇
+Team GONE 💀 or Team STILL WAVING 👋? Pick a side and defend it 👇
 ```
+
+## Replying to the debate
+Both camps are right, and that is the point. Reply to good comments from either side, for example:
+- To "gone": "From Rook's own point of view, yes: he falls straight through the edge and on inward."
+- To "still waving": "From the crew's point of view, yes: his light gets stretched redder and fainter, so he seems to stop at the edge and fade."
+Don't give the "both" answer in the pinned comment; let the argument run first.
 
 ## Related video
 Optional. No black-hole long video yet; link the latest episode (Ep 4, `ZbEeo3Xx0Iw`) or leave empty. Copy the ID from Studio, never retype it.
