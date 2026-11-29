@@ -155,7 +155,8 @@ export const ToonFigure: React.FC<{config: FigureConfig; theme: Theme; width: nu
   const sh = (side: number) => T(tw * .78 * side, tLen * .9), hp = (side: number) => T(tw * .48 * side, -tw * .05);
   const off = (p: Pt, d: Pt) => ({x: p.x + d.x - s.shoulder.x, y: p.y + d.y - s.shoulder.y});
   const offH = (p: Pt, d: Pt) => ({x: p.x + d.x - s.hip.x, y: p.y + d.y - s.hip.y});
-  const shF = sh(1), shB = sh(-1), hF = hp(1), hB = hp(-1);
+  // The far shoulder sits at the body's edge so the far arm hangs outside the torso (a round build like Pip's hid it).
+  const shF = sh(1), shB = T(-tw * .98, tLen * .88), hF = hp(1), hB = hp(-1);
   const armR = [shF, off(s.elbowR, shF), off(s.handR, shF)], armL = [shB, off(s.elbowL, shB), off(s.handL, shB)];
   const legR0 = [hF, offH(s.kneeR, hF), offH(s.footR, hF)], legL0 = [hB, offH(s.kneeL, hB), offH(s.footL, hB)];
   // The trouser leg stops inside the boot shaft (so no joint circle shows under the sole); boots still use the real foot.
@@ -230,13 +231,13 @@ export const ToonFigure: React.FC<{config: FigureConfig; theme: Theme; width: nu
   const hair = '#4a2c22';
   return <g transform={transform}>
     {shadowAmt > .01 && <ellipse cx={s.hip.x} cy={h * .012} rx={h * .2 * bulk} ry={h * .028} fill="#000000" opacity={.32 * shadowAmt}/>}
-    {/* far limbs, behind the body, a step darker */}
-    <Limb pts={armL} r={aR} color={far} ink={ink} lw={lw} light={light} rim={rim}/>
-    {gloves(armL, shade(glove, -.15), 'gl')}
-    <Limb pts={legL} r={lR} color={far} ink={ink} lw={lw} light={light} rim={rim}/>
-    {boots(legL0, shade(boot, -.15), 'bl')}
+    {/* the pack sits on the back; the far limbs hang in front of it, behind the body, a step darker */}
     {plume}
     {pack}
+    <Limb pts={legL} r={lR} color={far} ink={ink} lw={lw} light={light} rim={rim}/>
+    {boots(legL0, shade(boot, -.15), 'bl')}
+    <Limb pts={armL} r={aR} color={far} ink={ink} lw={lw} light={light} rim={rim}/>
+    {gloves(armL, shade(glove, -.15), 'gl')}
     {astro && pad(shB, shade(suit, -.15), 'pb')}
     {/* near leg: in front of the far one, its hip tucked under the torso's hem */}
     <Limb pts={legR} r={lR} color={suit} ink={ink} lw={lw} light={light} rim={rim}/>
@@ -280,6 +281,9 @@ export const ToonFigure: React.FC<{config: FigureConfig; theme: Theme; width: nu
       {feats.includes('lamp') && <g><rect x={s.head.x + HR * .72} y={s.head.y - HR * .62} width={HR * .3} height={HR * .2} rx={HR * .05} fill="#d7dde8" stroke={ink} strokeWidth={lw}/>
         <circle cx={s.head.x + HR * 1.0} cy={s.head.y - HR * .52} r={HR * .07} fill="#fff6c2"/></g>}
     </g>}
+    {/* a far hand that reaches across the front of the body (hands clasped, holding the belly) is drawn over the chest */}
+    {(() => { const tx = (p: Pt) => (p.x - s.hip.x) * px + (p.y - s.hip.y) * py, across = tx(armL[2]) - tx(shB) > tw * .7;
+      return across && <g><Limb pts={[armL[1], armL[2]]} r={[aR[1], aR[2]]} color={far} ink={ink} lw={lw} light={light} rim={rim} folds={0}/>{gloves(armL, shade(glove, -.15), 'gl2')}</g>; })()}
     {/* near arm last: over the torso and helmet collar, with its shoulder pad */}
     <Limb pts={armR} r={aR} color={suit} ink={ink} lw={lw} light={light} rim={rim}/>
     {gloves(armR, glove, 'gr')}
