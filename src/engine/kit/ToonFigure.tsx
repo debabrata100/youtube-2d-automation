@@ -60,7 +60,7 @@ const Limb: React.FC<{pts: Pt[]; r: number[]; color: string; ink: string; lw: nu
   </g>;
 };
 
-const Eyes: React.FC<{s: Skeleton; face: FaceId; blink: boolean; ink: string; look: number; gaze: Pt; ha?: number; tears?: number}> = ({s, face, blink, ink, look, gaze, ha = 0, tears = 0}) => {
+const Eyes: React.FC<{s: Skeleton; face: FaceId; blink: boolean; ink: string; look: number; gaze: Pt; ha?: number; tears?: number; tear?: number}> = ({s, face, blink, ink, look, gaze, ha = 0, tears = 0, tear = 0}) => {
   const R = s.headR, cx = s.head.x + R * (.16 * look + .22 * gaze.x), cy = s.head.y - R * (.05 - .2 * gaze.y), gap = R * .39, rx = R * .245, ry = R * .32;
   const wide = face === 'shocked' || face === 'scared' || face === 'scream', pupil = wide ? R * .09 : R * .145;
   const lid: Record<string, [number, number]> = {neutral: [.12, .12], sad: [.25, .55], angry: [.6, .25], smug: [.55, .55], pain: [.5, .5], puffed: [.35, .35], tongue: [.3, .3]};
@@ -97,7 +97,10 @@ const Eyes: React.FC<{s: Skeleton; face: FaceId; blink: boolean; ink: string; lo
   const browPath = (side: -1 | 1) => { const x = cx + side * gap, y = cy - ry * 1.45, outer = side * look > 0 ? 1 : -1;
     const yo = y - bt * R * .25 * (outer > 0 ? 1 : -1) * 0 - (side * look > 0 ? -bi : bt) * R * .3, yi = y - (side * look > 0 ? bt : -bi) * R * .3;
     return <path key={side} d={`M ${x - rx * 1.1} ${(side < 0 ? yo : yi) + R * .03} Q ${x} ${(yo + yi) / 2 - R * .07} ${x + rx * 1.1} ${(side < 0 ? yi : yo) + R * .03}`} stroke={ink} strokeWidth={R * .09} fill="none" strokeLinecap="round"/>; };
-  return <g>{eye(-1)}{eye(1)}{browPath(-1)}{browPath(1)}</g>;
+  // A single tear under the near eye: it wells at the lid, then runs a little way and hangs.
+  const drop = tear > .02 && (() => { const x = cx + gap + rx * .55, y = cy + ry * (.8 + 1.1 * tear), r = R * .085 * Math.min(1, tear * 2);
+    return <path d={`M ${x} ${y - r * 1.9} Q ${x + r * 1.05} ${y - r * .2} ${x} ${y + r} Q ${x - r * 1.05} ${y - r * .2} ${x} ${y - r * 1.9} Z`} fill="#8fd8ff" stroke="#3a8fc4" strokeWidth={R * .025}/>; })();
+  return <g>{eye(-1)}{eye(1)}{browPath(-1)}{browPath(1)}{drop}</g>;
 };
 
 const Mouth: React.FC<{s: Skeleton; face: FaceId; ink: string; look: number; viseme: string | null; gaze: Pt; ha?: number}> = ({s, face, ink, look, viseme, gaze, ha = 0}) => {
@@ -263,7 +266,7 @@ export const ToonFigure: React.FC<{config: FigureConfig; theme: Theme; width: nu
     <circle cx={s.head.x - light.x * R * .25} cy={s.head.y - light.y * R * .25} r={R * .8} fill={shade(skin, -.14)} opacity=".3"/>
     {feats.includes('ponytail') && <path d={`M ${s.head.x - R * .98} ${s.head.y + R * .05} Q ${s.head.x - R * 1.0} ${s.head.y - R * 1.05} ${s.head.x + R * .1} ${s.head.y - R * 1.0} Q ${s.head.x + R * .85} ${s.head.y - R * .9} ${s.head.x + R * .92} ${s.head.y - R * .35} Q ${s.head.x + R * .3} ${s.head.y - R * .62} ${s.head.x - R * .4} ${s.head.y - R * .5} Q ${s.head.x - R * .78} ${s.head.y - R * .3} ${s.head.x - R * .98} ${s.head.y + R * .05} Z`} fill={hair} stroke={ink} strokeWidth={lw}/>}
     <g transform={flip < 0 ? `translate(${2 * s.head.x} 0) scale(-1 1)` : undefined}>
-      <Eyes s={s} face={face} blink={blink} ink={ink} look={look} gaze={gaze} ha={ha} tears={Math.max(0, laughI - .6) / .4}/>
+      <Eyes s={s} face={face} blink={blink} ink={ink} look={look} gaze={gaze} ha={ha} tears={Math.max(0, laughI - .6) / .4} tear={keyed(c.tear, frame)}/>
       <Mouth s={s} face={face} ink={ink} look={look} viseme={visemeAt(c.talk, frame)} gaze={gaze} ha={ha}/>
       <g transform={`translate(${gaze.x * R * .22} ${gaze.y * R * .18})`}>
       {feats.includes('mustache') && <path d={`M ${s.head.x + R * .2 - R * .4} ${s.head.y + R * .38} Q ${s.head.x + R * .2} ${s.head.y + R * .18} ${s.head.x + R * .6} ${s.head.y + R * .38} Q ${s.head.x + R * .2} ${s.head.y + R * .31} ${s.head.x + R * .2 - R * .4} ${s.head.y + R * .38} Z`} fill="#3a2a22" stroke={ink} strokeWidth={lw * .6}/>}

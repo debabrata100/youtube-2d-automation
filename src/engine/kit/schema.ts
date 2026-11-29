@@ -67,6 +67,8 @@ export const kitSchema = z.discriminatedUnion('type', [
     /** Laughter intensity 0..1 (smoothstep between keys): shakes the body in a "ha-ha" rhythm, opens the laughing mouth
      * in time with it and, near 1, brings tears. */
     laugh: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(60).optional(),
+    /** Toon: a tear under the near eye, keyed 0..1 (it wells up, then hangs). */
+    tear: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(20).optional(),
     /** Where the character looks (toon): x, y in -1..1 in screen terms (x right, y down). Eyes, face and head turn toward it. */
     gaze: z.array(z.object({frame: keyFrame, x: z.number().min(-1).max(1), y: z.number().min(-1).max(1)}).strict()).max(200).optional(),
     poses: z.array(z.object({frame: keyFrame, pose: z.enum(POSE_IDS), blend: z.number().int().min(1).max(60).default(8), ease: easingNameSchema.default('smoothstep')}).strict())
@@ -186,7 +188,8 @@ export const kitSchema = z.discriminatedUnion('type', [
   /** Comedy props (M4.4). Motion comes from layer tracks; level (0-1) drives each item's own change. */
   z.object({
     type: z.literal('gag'), item: z.enum(['cereal-box', 'bowl', 'flakes', 'milk-ball', 'milk-pouch', 'straw', 'wrench', 'bubble', 'dizzy', 'splat', 'end-card',
-      'flag', 'lander', 'solar-panel', 'rover', 'phone', 'tablet', 'rock', 'flash', 'dust', 'timecard', 'chat', 'blackhole', 'textcard']),
+      'flag', 'lander', 'solar-panel', 'rover', 'phone', 'tablet', 'rock', 'flash', 'dust', 'timecard', 'chat', 'blackhole', 'textcard',
+      'infall', 'glow', 'nebula', 'planet']),
     x: n, y: n, size: size(.01, 1), rotation: z.number().min(-360).max(360).default(0), color: hex.optional(), ink: hex.optional(),
     text: z.string().min(1).max(160).optional(), tail: z.enum(['left', 'right', 'none']).default('none'), count: z.number().int().min(1).max(40).default(14),
     level: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).min(1).max(12).refine(increasing, 'Level frames must strictly increase').default([{frame: 0, value: 1}]),

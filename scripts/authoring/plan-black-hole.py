@@ -70,8 +70,11 @@ def tracks_from(points, who, extra=None):
 
 
 def short():
-    T = dict(amazed=0, shrug=72, press1=100, burn1=114, back=302, thumbs=340, laugh=337, knuckles=434, press2=470, burn2=482,
-             stop_pip=582, stop_arka=607, stop_nova=632)
+    # Retimed (improvement pass): a quicker start, a 4.7 s orbit (was 6.3 s), a shorter stare and ending: about 29 s in all.
+    T = dict(amazed=0, shrug=56, press1=82, burn1=96, back=236)
+    T.update(thumbs=T['back'] + 38, laugh=T['back'] + 35)
+    T.update(knuckles=T['laugh'] + 97); T.update(press2=T['knuckles'] + 36); T.update(burn2=T['press2'] + 12)
+    T.update(stop_pip=T['burn2'] + 100, stop_arka=T['burn2'] + 125, stop_nova=T['burn2'] + 150)
     # Rook's fall is computed first: its freeze time sets the rest of the timeline.
     rx_, ry_ = body('rook')
     rs_disp = R * 1.15
@@ -79,9 +82,11 @@ def short():
     fall = M.accel_warp([(x, y, r) for x, y, r in fall], 200, 18)
     freeze = next(i for i, (_, _, r) in enumerate(fall) if r < rs_disp * 1.01)
     T['freeze'] = T['burn2'] + freeze
-    T['gone'] = T['freeze'] + 160
-    T['press3'] = T['gone'] + 80; T['flee'] = T['press3'] + 10
-    T['empty'] = T['flee'] + 72; T['push'] = T['empty'] + 30; D = T['push'] + 105
+    # After the freeze: a close-up of frozen Rook (freeze+10..+70), then the crew's stare with the fact card, then the flee.
+    T['rookcu'] = T['freeze'] + 10; T['stare'] = T['freeze'] + 70
+    T['gone'] = T['freeze'] + 110
+    T['press3'] = T['freeze'] + 200; T['flee'] = T['press3'] + 10
+    T['empty'] = T['flee'] + 72; T['push'] = T['empty'] + 30; D = T['push'] + 80
 
     # --- Pip: presses the chest button, thrusters fire (4/5 s of constant acceleration), then the orbit carries him: a real
     # zoom-whirl swing in the Paczynski-Wiita potential, fastest at the closest point, ending back where he started.
@@ -97,8 +102,10 @@ def short():
         if best is None or miss < best[0]: best = (miss, raw[:ie + 1], eps, min(rr))
     _, raw, eps, peri = best
     span = T['back'] - T['burn1']
+    peri_frame = None
     fly = M.accel_warp(M.resample(raw, 400), span, 24)
     head = unwrap([h + 90 for _, _, h in fly])
+    dd = [math.hypot(x - BHX, y - BHY) for x, y, _ in fly]; peri_frame = T['burn1'] + dd.index(min(dd))
     pip_pts = [(0, bx, by), (T['burn1'], bx, by)] + \
               [(T['burn1'] + i, x, y, 'linear') for i, (x, y, _) in enumerate(fly) if i and (i % 2 == 0 or i == span)]
     pip_rot = [(0, 0), (T['burn1'] - 6, 0), (T['burn1'] + 4, head[4], 'smoothstep')] + [(T['burn1'] + i, head[i], 'linear') for i in range(6, span, 2)] + \
@@ -140,8 +147,9 @@ def short():
     rook.update(tracks_from(pts, 'rook', {
         'scale': [(0, 1), (T['burn2'], 1)] + [(T['burn2'] + i, .45 + .55 * (r - rs_disp) / (r0 - rs_disp), 'linear') for i, (_, _, r) in enumerate(fall[:freeze + 1]) if i and i % 4 == 0],
         'rotate': [(0, 0), (T['burn2'] - 2, 0), (T['burn2'] + 8, toward, 'smoothstep'), (T['freeze'] - 24, toward), (T['freeze'] - 4, 0, 'smoothstep')]}))
-    rook['tint'] = track((0, 0), (T['freeze'], 0), (T['freeze'] + 110, 1, 'smoothstep'))
-    rook['opacity'] = track((0, 1), (T['freeze'] + 70, 1), (T['freeze'] + 160, .3, 'smoothstep'))
+    rook['tint'] = track((0, 0), (T['freeze'], 0), (T['freeze'] + 70, 1, 'smoothstep'))
+    rook['opacity'] = track((0, 1), (T['freeze'] + 50, 1), (T['freeze'] + 150, .3, 'smoothstep'))
+    rook['kit']['tear'] = [{'frame': 0, 'value': 0}, {'frame': T['freeze'] + 12, 'value': 0}, {'frame': T['freeze'] + 40, 'value': 1}]
     edge = fall[freeze][:2]
 
     # --- Arka and Nova: amazed, laugh, laughter dies one by one, stare; then all three slap their buttons and burn away,
@@ -212,15 +220,25 @@ def short():
         layer['kit']['gaze'] = gaze_for(who)
 
     # --- Space, the black hole, the end card.
-    space = [{'id': 'stars', 'kit': {'type': 'sky', 'horizon': 1.0, 'stars': 160, 'seed': 9}},
-             gag('bh', 'blackhole', *BH, BH_SIZE, seed=3, scale=track((0, .96), (14, 1, 'ease-out-back')), anchor={'x': BHX, 'y': BHY})]
+    # Background depth: stars, a faint nebula and a distant ringed planet sit at depth < 1, so camera moves shift them less
+    # than the crew (parallax). The black hole gets a debris stream (busy in the opening, subtle later) and a warm glow that
+    # flares when Pip whips past it.
+    space = [dict({'id': 'stars', 'kit': {'type': 'sky', 'horizon': 1.0, 'stars': 160, 'seed': 9}}, depth=.25),
+             gag('nebula', 'nebula', .3, .62, .95, seed=12, count=9, color='#6a4fc4', depth=.35),
+             gag('planet', 'planet', .13, .41, .09, seed=4, color='#5f8fd6', rotation=-14, depth=.5),
+             gag('glow', 'glow', *BH, 1.0, seed=2, color='#ffb35c', depth=.9,
+                 level=[(0, .35), (peri_frame - 24, .35), (peri_frame, 1), (peri_frame + 30, .35)]),
+             gag('bh', 'blackhole', *BH, BH_SIZE, seed=3, count=26, scale=track((0, .96), (14, 1, 'ease-out-back')), anchor={'x': BHX, 'y': BHY}),
+             gag('infall', 'infall', *BH, BH_SIZE, seed=8, count=9, level=[(0, 1), (70, 1), (110, .3)])]
     hook = [gag('hook', 'textcard', .46, .125, .064, color='#ffd25e', screen=True, text="DON'T MESS WITH|THE BLACK HOLE", opacity=track((0, 1), (66, 1), (80, 0)))]
-    fact = [gag('fact', 'textcard', .47, .2, .05, screen=True, opacity=track((0, 0), (T['gone'] - 30, 0), (T['gone'] - 18, 1), (T['press3'] - 8, 1), (T['press3'], 0)),
+    fact = [gag('fact', 'textcard', .47, .2, .05, screen=True, opacity=track((0, 0), (T['stare'] + 2, 0), (T['stare'] + 12, 1), (T['press3'] - 8, 1), (T['press3'], 0)),
                 text="REAL: past the event horizon,|nothing ever comes back.|From outside, you see him freeze,|turn red and fade. Forever.")]
     layers = space + [pip, rook, arka, nova, dizzy] + hook + fact
     crew_top = (C.FEET - C.FIG_H * 1.15) * H
     mid = (edge[1] + C.FEET * H) / 2
-    shots = [shot(0, 1.0, W / 2, H / 2), shot(40, 1.05, W / 2, H * .45, cut=False, ease='smoothstep'),
+    # Opening: start tight on the black hole as debris spirals in, then pull back fast to reveal the crew (motion from frame 0).
+    shots = [shot(0, 1.9, BHX, BHY + H * .05), shot(30, 1.0, W / 2, H / 2, cut=False, ease='ease-out-cubic'),
+             shot(56, 1.05, W / 2, H * .45, cut=False, ease='smoothstep'),
              shot(T['burn1'] - 4, .92, W * .47, H * .45, cut=False, ease='smoothstep'), shot(T['back'] - 10, 1.0, W / 2, H / 2, cut=False, ease='smoothstep'),
              # M4.6 reaction close-ups: Pip back from the swing (dizzy, thumbs up), Rook laughing hardest, the crew's stare.
              shot(T['back'] + 8, 2.3, max(W / 4.6, SLOTS['pip'] * W), C.FEET * H - C.FIG_H * H * .84 * .6),
@@ -228,11 +246,15 @@ def short():
              shot(T['laugh'] + 58, 1.8, SLOTS['rook'] * W, C.FEET * H - C.FIG_H * H * 1.1 * .62),
              shot(T['knuckles'] - 6, 1.04, W * .48, crew_top + H * .1), shot(T['press2'] - 6, 1.0, W / 2, H / 2),
              shot(T['freeze'] + 6, 1.15, W / 2, mid, cut=False, ease='smoothstep'),
-             shot(T['gone'] - 40, 1.6, (SLOTS['arka'] + SLOTS['nova']) / 2 * W, C.FEET * H - C.FIG_H * H * .7),
+             # Frozen Rook: a slow push-in on his grin and wave as he reddens and a tear wells up.
+             shot(T['rookcu'], 3.0, edge[0], edge[1] - C.FIG_H * H * 1.1 * .45 * .35),
+             shot(T['stare'] - 1, 3.5, edge[0], edge[1] - C.FIG_H * H * 1.1 * .45 * .4, cut=False, ease='smoothstep'),
+             shot(T['stare'], 1.6, (SLOTS['arka'] + SLOTS['nova']) / 2 * W, C.FEET * H - C.FIG_H * H * .7),
              shot(T['press3'] - 14, 1.0, W / 2, H / 2),
              shot(T['empty'], 1.0, W / 2, H / 2), shot(T['push'], 1.0, W / 2, H / 2), shot(D - 1, 2.6, edge[0], edge[1] - 10, cut=False, ease='smoothstep')]
     # Code-made effects only where no recording fits yet (screams, the thruster's sustained hiss, swirl, boing, crickets, boom).
-    sounds = [('thruster', T['burn1'], -14), ('swirl', T['burn1'] + 40, -10), ('boing', T['back'] - 4, -8), ('thruster', T['burn2'], -15),
+    # Opening impact: a low rumble and a swirl under the pull-back from the hole, so the first second is never silent.
+    sounds = [('drone', 0, -4), ('swirl', 0, -6), ('swirl', 34, -12), ('thruster', T['burn1'], -14), ('swirl', T['burn1'] + 40, -10), ('boing', T['back'] - 4, -8), ('thruster', T['burn2'], -15),
               ('crickets', T['gone'] - 30, -12),
               ('thruster', T['flee'] + 2, -15), ('thruster', T['flee'] + 9, -16), ('crickets', T['push'] + 10, -12), ('meme-boom', D - 30, -12)]
     # Licensed YouTube Audio Library recordings (docs/MUSIC_SOURCES.md). One man's laugh, pitched up or down, voices each crewmate.
@@ -240,7 +262,8 @@ def short():
     KNEE, MALE = LIB + 'man-laugh-and-knee-slap.mp3', LIB + 'male-laugh.mp3'
     PX = 'assets/sfx/pixabay/'
     clip = lambda f, a, b, frame, db=0, pitch=0: {'file': f, 'from': a, 'to': b, 'scene': 'short', 'frame': int(frame), 'gainDb': db, 'pitch': pitch}
-    CLIPS = [clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press1'] + 8, 18), clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['burn1'], 18),
+    CLIPS = [clip(LIB + 'swoosh.mp3', 0, 1.49, 2, 6),
+             clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press1'] + 8, 18), clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['burn1'], 18),
              clip(LIB + 'swoosh.mp3', 0, 1.49, T['burn1'] + 26, -8),
              # Laughs and screams: Pixabay recordings (Pixabay Content License), one distinct voice per crewmate.
              clip(PX + 'group-of-friends-laughing.mp3', 0, 8.1, T['laugh'] + 2, 4),
@@ -259,8 +282,8 @@ def short():
     # Licensed YouTube Audio Library music (docs/MUSIC_SOURCES.md): a low, mysterious bed from the first frame that cuts
     # out as Rook freezes (silence through the shock), then a playful chase for the escape, stopping before the final shot.
     global MUSIC
-    MUSIC = {'music': 'cues', 'musicGainDb': -15, 'duckRatio': 4, 'targetLufs': -14, 'crossfadeSeconds': .3, 'musicCues': [
-        {'source': 'assets/music/6-space-event-horizon.mp3', 'scene': 'short', 'frame': 0, 'until': T['freeze'] + 6, 'offsetSeconds': 10.2, 'gainDb': 6, 'loop': False},
+    MUSIC = {'music': 'cues', 'musicGainDb': -12, 'duckRatio': 4, 'targetLufs': -14, 'crossfadeSeconds': .3, 'musicCues': [
+        {'source': 'assets/music/6-space-event-horizon.mp3', 'scene': 'short', 'frame': 0, 'until': T['freeze'] + 6, 'offsetSeconds': 10.2, 'gainDb': 12, 'loop': False},
         {'source': 'assets/music/2-playful-a-quirk-n-twerk.mp3', 'scene': 'short', 'frame': T['flee'] - 3, 'until': T['empty'] + 12, 'offsetSeconds': 11.6, 'gainDb': 2, 'loop': False}],
         'clips': CLIPS}
     print('periapsis', round(peri), 'px (shadow', round(R), ') freeze at', T['freeze'], 'gone', T['gone'])

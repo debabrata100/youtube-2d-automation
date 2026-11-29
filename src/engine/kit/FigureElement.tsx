@@ -10,7 +10,7 @@ export type FigureConfig = {
   talk?: Array<{from: number; to: number; text: string}>;
   build?: {head: number; torso: number; arms: number; legs: number}; suitStyle?: 'round' | 'boxy'; helmetStyle?: 'bubble' | 'visor'; skin?: string;
   features?: Array<'mustache' | 'brows' | 'glasses' | 'ponytail' | 'antenna' | 'lamp'>; stripe?: string; nod?: number;
-  render?: 'line' | 'toon'; rim?: string; glove?: string; boot?: string; ink?: string; thrust?: Array<{frame: number; value: number}>; laugh?: Array<{frame: number; value: number}>; bulk?: number; lightAngle?: number; patch?: {color: string; text: string}; shadow?: Array<{frame: number; value: number}>; visorTint?: string; gaze?: Array<{frame: number; x: number; y: number}>;
+  render?: 'line' | 'toon'; rim?: string; glove?: string; boot?: string; ink?: string; thrust?: Array<{frame: number; value: number}>; laugh?: Array<{frame: number; value: number}>; bulk?: number; tear?: Array<{frame: number; value: number}>; lightAngle?: number; patch?: {color: string; text: string}; shadow?: Array<{frame: number; value: number}>; visorTint?: string; gaze?: Array<{frame: number; x: number; y: number}>;
 };
 /** Helmet keys hold until the next key; with none the astronaut keeps the helmet on. */
 export const helmetOn = (keys: FigureConfig['helmet'], frame: number) => { let on = true; for (const k of keys ?? []) if (frame >= k.frame) on = k.on; return on; };
