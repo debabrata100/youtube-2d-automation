@@ -4,9 +4,11 @@ import type {Theme} from '../style/theme';
 import type {KitConfig} from './schema';
 import {blobPath, cloudLobes, gullyPaths, mountainSilhouette, ridgeLayer, wavePath} from './geometry';
 import {Figure, type FigureConfig} from './FigureElement';
+import {ToonFigure} from './ToonFigure';
 import {Planet, Prop, Terrain} from './Paint';
 import {Ascent, Readout} from './Ascent';
 import {Light, SetPiece} from './Cinema';
+import {Gag} from './Comedy';
 
 type Props = {config: KitConfig; theme: Theme; width: number; height: number; frame: number; id: string};
 const pick = (ramp: readonly string[], i: number, n: number) => ramp[Math.round((n <= 1 ? 1 : i / (n - 1)) * (ramp.length - 1))];
@@ -159,7 +161,7 @@ export const KitElement: React.FC<Props> = props => {
         })}
       </>;
     }
-    case 'figure': return <Figure config={c as FigureConfig} theme={theme} width={width} height={height} frame={frame}/>;
+    case 'figure': return (c as FigureConfig).render === 'toon' ? <ToonFigure config={c as FigureConfig} theme={theme} width={width} height={height} frame={frame} id={id}/> : <Figure config={c as FigureConfig} theme={theme} width={width} height={height} frame={frame}/>;
     case 'planet': return <Planet config={c} theme={theme} width={width} height={height} frame={frame} id={id}/>;
     case 'terrain': return <Terrain config={c} theme={theme} width={width} height={height} id={id}/>;
     case 'ascent': return <Ascent config={c} theme={theme} width={width} height={height} frame={frame} id={id}/>;
@@ -167,6 +169,7 @@ export const KitElement: React.FC<Props> = props => {
     case 'set': return <SetPiece config={c} theme={theme} width={width} height={height} frame={frame} id={id}/>;
     case 'readout': return <Readout config={c} theme={theme} width={width} height={height} frame={frame}/>;
     case 'prop': return <Prop config={c} theme={theme} width={width} height={height} frame={frame}/>;
+    case 'gag': return <Gag config={c} theme={theme} width={width} height={height} frame={frame}/>;
     case 'glow': {
       const [core, mid] = tones(theme, c.tone);
       return <>

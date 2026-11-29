@@ -24,3 +24,31 @@ The 5 space tracks were downloaded on 17 Nov 2026 and are byte-identical (md5) t
 
 ## Rule for new music
 Use only Audio Library tracks marked "YouTube Audio Library License", or a track with a documented paid licence. Avoid the "Creative Commons Attribution" tracks unless the credit line is added to the description. Add every new track to this table when it is downloaded.
+
+## Sound effects (YouTube Audio Library, downloaded 28 Nov 2026)
+
+Downloaded from YouTube Studio → Audio library → Sound effects into `assets/sfx/audio-library/` (git-ignored like the music).
+YouTube Audio Library sound effects are free to use in YouTube videos, including monetized ones; no attribution required.
+
+| File | Sound effect (library title) | Length | Used in |
+|---|---|---|---|
+| male-laugh.mp3 | Male Laugh | 0:04 | Black Hole Short: crew laughs (pitched per character) |
+| man-laugh-and-knee-slap.mp3 | Man Laugh And Knee Slap | 0:33 | Black Hole Short: crew laughs (pitched per character) |
+| swoosh.mp3 | Swoosh | 0:01 | Black Hole Short: thruster launches |
+| trunk-window-open-hydraulic-hiss.mp3 | Trunk Window Open Hydraulic Hiss | 0:02 | Black Hole Short: thruster valve burst |
+| button-push.mp3 | Button Push | 0:26 | Black Hole Short: chest-panel button presses |
+
+## Sound effects (Pixabay, downloaded by Debabrata 28 Nov 2026)
+
+Pixabay Content License: free for commercial use, no attribution required (pixabay.com/service/license-summary).
+Files in `assets/sfx/pixabay/` (git-ignored). Used in the Black Hole Short for the crew's laughs and screams.
+
+| File | Pixabay title | Creator | Pixabay ID |
+|---|---|---|---|
+| man-fear-scream.mp3 | Man Fear Scream | Universfield | 244948 |
+| shock-scream.mp3 | Shock Scream | Universfield | 277572 |
+| male-falling-scream.mp3 | Male Falling Scream | Universfield | 326183 |
+| group-of-friends-laughing.mp3 | Group of Friends Joking and Laughing | u_879x48oguz | 300997 |
+| funny-men-laughing.mp3 | Funny Men Laughing | Universfield | 567230 |
+| laughing-man.mp3 | Laughing Man | freesound_community | 27517 |
+| female-laughing.mp3 | Female Laughing | martavalentinyi | 156880 |

@@ -9,7 +9,8 @@ export type FigureConfig = {
   helmet?: Array<{frame: number; on: boolean}>; flush?: Array<{frame: number; value: number}>;
   talk?: Array<{from: number; to: number; text: string}>;
   build?: {head: number; torso: number; arms: number; legs: number}; suitStyle?: 'round' | 'boxy'; helmetStyle?: 'bubble' | 'visor'; skin?: string;
-  features?: Array<'mustache' | 'brows' | 'glasses'>; stripe?: string; nod?: number;
+  features?: Array<'mustache' | 'brows' | 'glasses' | 'ponytail' | 'antenna' | 'lamp'>; stripe?: string; nod?: number;
+  render?: 'line' | 'toon'; rim?: string; glove?: string; boot?: string; ink?: string; thrust?: Array<{frame: number; value: number}>; laugh?: Array<{frame: number; value: number}>; bulk?: number; lightAngle?: number; patch?: {color: string; text: string}; shadow?: Array<{frame: number; value: number}>; visorTint?: string; gaze?: Array<{frame: number; x: number; y: number}>;
 };
 /** Helmet keys hold until the next key; with none the astronaut keeps the helmet on. */
 export const helmetOn = (keys: FigureConfig['helmet'], frame: number) => { let on = true; for (const k of keys ?? []) if (frame >= k.frame) on = k.on; return on; };
@@ -94,7 +95,7 @@ export const nodAt = (talk: FigureConfig['talk'], frame: number, deg: number) =>
   return t > 8 ? 0 : deg * Math.sin(t / 8 * Math.PI) * (k === 0 ? 1 : k);
 };
 /** Face features drawn over the face: thick brows, a mustache, round glasses. */
-const Features: React.FC<{s: Skeleton; features: Array<'mustache' | 'brows' | 'glasses'>; ink: string; look: number}> = ({s, features, ink, look}) => {
+const Features: React.FC<{s: Skeleton; features: Array<string>; ink: string; look: number}> = ({s, features, ink, look}) => {
   const r = s.headR, cx = s.head.x + look * r * .12, cy = s.head.y, ex = r * .36, ey = cy - r * .12;
   return <g>
     {features.includes('brows') && [-1, 1].map(k => <path key={k} d={`M ${cx + k * ex - r * .2} ${ey - r * .24} Q ${cx + k * ex} ${ey - r * .34} ${cx + k * ex + r * .2} ${ey - r * .26}`} stroke={ink} strokeWidth={r * .12} strokeLinecap="round" fill="none"/>)}

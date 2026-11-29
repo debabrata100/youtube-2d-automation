@@ -26,5 +26,5 @@ const timings = await Promise.all(segments.map(async f => JSON.parse(await readF
 const elapsed = Number(timings.reduce((sum, t) => sum + t.elapsedSeconds, 0).toFixed(2));
 await writeFile(path.join(job, 'reports/render-report.json'), JSON.stringify({elapsedSeconds: elapsed, segments: timings, scope: 'Sum of segment render+encode times (each includes composition lookup); excludes bundling, concat, mux and verification', paidRequests: 0, offline: true}, null, 2) + '\n');
 await run(process.execPath, ['--import', 'tsx', 'scripts/verify-storyboard.ts', job, 'narrated-animation.mp4']);
-await run(process.execPath, ['--import', 'tsx', 'scripts/verify-cached-story.ts', job]);
+if (!prep.silent) await run(process.execPath, ['--import', 'tsx', 'scripts/verify-cached-story.ts', job]); // dialogue-free films have no narration or captions to verify
 console.log(JSON.stringify({output, elapsedSeconds: elapsed, paidRequests: 0}));

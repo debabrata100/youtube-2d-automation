@@ -2,7 +2,7 @@ import {z} from 'zod';
 import {easingNameSchema, motionEffectSchema, type EasingName} from '../motion/primitives/schema';
 import {kitSchema} from '../kit/schema';
 
-export const trackSchema = (min: number, max: number) => z.array(z.object({frame: z.number().int().min(0).max(18000), value: z.number().min(min).max(max), ease: easingNameSchema.optional()}).strict()).min(1).max(40).refine(keys => keys.every((key, i) => !i || key.frame > keys[i - 1].frame), 'Track frames must strictly increase');
+export const trackSchema = (min: number, max: number) => z.array(z.object({frame: z.number().int().min(0).max(18000), value: z.number().min(min).max(max), ease: easingNameSchema.optional()}).strict()).min(1).max(240).refine(keys => keys.every((key, i) => !i || key.frame > keys[i - 1].frame), 'Track frames must strictly increase');
 const point = z.object({x: z.number().finite(), y: z.number().finite()}).strict();
 const mask = z.object({asset: z.string().min(1), mode: z.enum(['alpha', 'inverse-alpha']).default('alpha')}).strict();
 const maskKeys = z.array(z.object({frame: z.number().int().nonnegative(), asset: z.string().min(1)}).strict()).min(2).max(40).refine(keys => keys.every((key, i) => !i || key.frame > keys[i - 1].frame), 'Mask frames must strictly increase');
@@ -20,6 +20,8 @@ export const layerSchema = z.object({
   rotate: trackSchema(-1440, 1440).optional(), brightness: trackSchema(.5, 1.5).optional(),
   /** Depth of field: blur in group pixels over time (rack focus). */
   blur: trackSchema(0, 60).optional(),
+  /** Red shift (M4.4): 0 = natural colour, 1 = deep red, like light stretched by strong gravity. */
+  tint: trackSchema(0, 1).optional(),
   /** How strongly the group's shots move this layer: 1 = with the camera, <1 = background (parallax), >1 = foreground. */
   depth: z.number().min(0).max(3).optional(),
   /** Screen-space layer (titles, readouts): ignores the group's shots. */

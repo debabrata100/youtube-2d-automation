@@ -55,7 +55,7 @@ export const StoryboardComposition: React.FC<{storyboard: Storyboard;narration?:
     <AbsoluteFill style={{background: `radial-gradient(ellipse at 35% 45%, ${storyboard.accent}13, transparent 70%)`}}/>
     <svg width={width} height={height} style={{position: 'absolute'}}>{particles.map(p => <circle key={p.id} cx={p.phase / (Math.PI * 2) * width} cy={p.radiusX / 500 * height} r={width / 1080 * (p.size * .14)} fill="#ffffff" opacity={p.opacity * .3}/>)}</svg>
     </>}
-    {storyboardTimeline(storyboard).map(({scene, startFrame}, i) => <Sequence key={scene.id} from={startFrame} durationInFrames={scene.durationFrames + (i < storyboard.scenes.length - 1 ? storyboard.crossfadeFrames ?? 0 : 0)}><StoryboardScene storyboard={storyboard} scene={scene} first={i === 0} last={i === storyboard.scenes.length - 1} hideCaptions={Boolean(narration)}/></Sequence>)}
+    {storyboardTimeline(storyboard).map(({scene, startFrame}, i) => <Sequence key={scene.id} from={startFrame} durationInFrames={scene.durationFrames + (i < storyboard.scenes.length - 1 ? storyboard.crossfadeFrames ?? 0 : 0)}><StoryboardScene storyboard={storyboard} scene={scene} first={i === 0} last={i === storyboard.scenes.length - 1} hideCaptions={Boolean(narration) || Boolean(storyboard.hideSceneCaptions)}/></Sequence>)}
     {storyboard.themeId && <GrainOverlay theme={getTheme(storyboard.themeId)} width={width} height={height}/>}
     {narration&&<NarrationOverlay config={narration}/>}
   </AbsoluteFill>;

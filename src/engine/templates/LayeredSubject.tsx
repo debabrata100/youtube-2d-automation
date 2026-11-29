@@ -15,8 +15,9 @@ import {NOISE_TILES, boilTile} from '../style/ink';
 
 /** A CSS filter isolates the layer (it becomes its own compositing group), which stops light layers below it from
  * blending into it and its own blend mode from reaching layers beneath; so set one only when it does something. */
-const layerFilter = (brightness: number, blur: number): React.CSSProperties | undefined => {
-  const parts = [brightness !== 1 && `brightness(${brightness})`, blur > .05 && `blur(${blur.toFixed(2)}px)`].filter(Boolean);
+const layerFilter = (brightness: number, blur: number, tint = 0): React.CSSProperties | undefined => {
+  const parts = [brightness !== 1 && `brightness(${brightness})`, blur > .05 && `blur(${blur.toFixed(2)}px)`,
+    tint > .01 && `sepia(${tint.toFixed(3)}) saturate(${(1 + 5 * tint).toFixed(2)}) hue-rotate(${(-40 * tint).toFixed(1)}deg) brightness(${(1 - .35 * tint).toFixed(3)})`].filter(Boolean);
   return parts.length ? {filter: parts.join(' ')} : undefined;
 };
 /** Shot at a frame: hold before the first key; a `cut` key jumps (holds the previous shot until its frame); other keys
@@ -47,7 +48,7 @@ const Layer: React.FC<{layer: IllustrationLayerConfig; frame: number; group: Ill
   const maskBounds={x:-pad,y:-pad,width:group.width+2*pad,height:group.height+2*pad};
   const flowPosition=flow?.type==='directional'?flowPositionAt(flow,frame):0;
   const flowSequence=flow?.type==='path'?maskSequenceAt(flow.maskKeys,frame):null;
-  const art = <g transform={`translate(${state.x} ${state.y}) translate(${anchor.x} ${anchor.y}) scale(${state.scale})${state.rotate ? ` rotate(${state.rotate})` : ''} translate(${-anchor.x} ${-anchor.y})`} style={layerFilter(state.brightness, layer.blur ? trackAt(frame, layer.blur, 0) : 0)}>
+  const art = <g transform={`translate(${state.x} ${state.y}) translate(${anchor.x} ${anchor.y}) scale(${state.scale})${state.rotate ? ` rotate(${state.rotate})` : ''} translate(${-anchor.x} ${-anchor.y})`} style={layerFilter(state.brightness, layer.blur ? trackAt(frame, layer.blur, 0) : 0, layer.tint ? trackAt(frame, layer.tint, 0) : 0)}>
     {image}
     {layer.kit && theme && <KitElement config={layer.kit} theme={theme} width={group.width} height={group.height} frame={frame} id={`${id}-kit`}/>}
     {texture && <g mask={`url(#${id}-self)`} opacity={texture.opacity}><g transform={`translate(${Math.sin(phase) * texture.x} ${Math.cos(phase) * texture.y})`}>{image}</g></g>}

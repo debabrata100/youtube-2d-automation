@@ -1,0 +1,1932 @@
+{
+ "schemaVersion": "2.1",
+ "projectId": "zero-g-breakfast",
+ "title": "Zero-G Breakfast",
+ "themeId": "clean-night",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "styleId": "cinematic-illustrated",
+ "hideSceneCaptions": true,
+ "background": "@sky.top",
+ "accent": "@text.accent",
+ "assets": [],
+ "backdrop": {
+  "group": "backdrop"
+ },
+ "audio": {
+  "music": "none",
+  "targetLufs": -14
+ },
+ "groups": [
+  {
+   "id": "backdrop",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "page",
+     "kit": {
+      "type": "sky",
+      "horizon": 0.9,
+      "stars": 0,
+      "seed": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-cold",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "set",
+     "kit": {
+      "type": "set",
+      "kind": "iss",
+      "seed": 3
+     },
+     "depth": 0.85
+    },
+    {
+     "id": "lamp",
+     "kit": {
+      "type": "light",
+      "kind": "pool",
+      "x": 0.5,
+      "y": 0.08,
+      "radius": 0.55,
+      "color": "#fff4dc",
+      "intensity": 0.25
+     }
+    },
+    {
+     "id": "rook",
+     "kit": {
+      "type": "figure",
+      "x": 0.31,
+      "y": 0.82,
+      "height": 0.42,
+      "outfit": "astronaut",
+      "seed": 7,
+      "suit": "#e6eaf1",
+      "visor": "#3b4a73",
+      "build": {
+       "head": 0.9,
+       "torso": 1.08,
+       "arms": 1.12,
+       "legs": 1.18
+      },
+      "suitStyle": "boxy",
+      "helmetStyle": "visor",
+      "features": [
+       "brows",
+       "mustache"
+      ],
+      "stripe": "#d6453b",
+      "skin": "#f1d3b8",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "stand"
+       },
+       {
+        "frame": 39,
+        "pose": "reach",
+        "blend": 5,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 63,
+        "pose": "stand",
+        "blend": 10
+       },
+       {
+        "frame": 93,
+        "pose": "chest-out",
+        "blend": 8,
+        "ease": "ease-out-back"
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "neutral"
+       },
+       {
+        "frame": 39,
+        "face": "grin"
+       },
+       {
+        "frame": 63,
+        "face": "shocked"
+       },
+       {
+        "frame": 93,
+        "face": "smug"
+       }
+      ],
+      "talk": [
+       {
+        "from": 102,
+        "to": 168,
+        "text": "watch a real astronaut eat breakfast"
+       }
+      ]
+     },
+     "y": [
+      {
+       "frame": 0,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 70,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 140,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 210,
+       "value": 0.0,
+       "ease": "smoothstep"
+      }
+     ],
+     "rotate": [
+      {
+       "frame": 0,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 95,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 190,
+       "value": -0.0,
+       "ease": "smoothstep"
+      }
+     ],
+     "anchor": {
+      "x": 595.2,
+      "y": 658.8
+     }
+    },
+    {
+     "id": "arka",
+     "kit": {
+      "type": "figure",
+      "x": 0.69,
+      "y": 0.82,
+      "height": 0.42,
+      "outfit": "astronaut",
+      "seed": 11,
+      "suit": "#e8b84a",
+      "visor": "#ffe6a3",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "stand"
+       },
+       {
+        "frame": 132,
+        "pose": "think",
+        "blend": 10
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "neutral"
+       },
+       {
+        "frame": 138,
+        "face": "smug"
+       }
+      ],
+      "facing": "left"
+     },
+     "y": [
+      {
+       "frame": 0,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 80,
+       "value": -12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 160,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 240,
+       "value": -12.526,
+       "ease": "smoothstep"
+      }
+     ],
+     "rotate": [
+      {
+       "frame": 0,
+       "value": 1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 95,
+       "value": -1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 190,
+       "value": 1.899,
+       "ease": "smoothstep"
+      }
+     ],
+     "anchor": {
+      "x": 1324.8,
+      "y": 658.8
+     }
+    },
+    {
+     "id": "ball",
+     "kit": {
+      "type": "gag",
+      "item": "milk-ball",
+      "x": 0.27,
+      "y": 0.52,
+      "size": 0.1,
+      "seed": 4
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 120,
+       "value": 520,
+       "ease": "linear"
+      },
+      {
+       "frame": 240,
+       "value": 1200,
+       "ease": "linear"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 60,
+       "value": -20,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 120,
+       "value": 10,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 240,
+       "value": -40
+      }
+     ]
+    },
+    {
+     "id": "bubble",
+     "kit": {
+      "type": "gag",
+      "item": "bubble",
+      "x": 0.45,
+      "y": 0.3,
+      "size": 0.044,
+      "text": "Watch a REAL astronaut eat breakfast.",
+      "tail": "left"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 101,
+       "value": 0
+      },
+      {
+       "frame": 104,
+       "value": 1
+      },
+      {
+       "frame": 220,
+       "value": 1
+      },
+      {
+       "frame": 222,
+       "value": 0
+      }
+     ],
+     "anchor": {
+      "x": 864.0,
+      "y": 324.0
+     },
+     "scale": [
+      {
+       "frame": 0,
+       "value": 0.4
+      },
+      {
+       "frame": 101,
+       "value": 0.4
+      },
+      {
+       "frame": 110,
+       "value": 1,
+       "ease": "ease-out-back"
+      }
+     ]
+    },
+    {
+     "id": "vignette",
+     "kit": {
+      "type": "light",
+      "kind": "vignette",
+      "radius": 0.55,
+      "color": "#05070f",
+      "intensity": 0.55
+     },
+     "screen": true
+    }
+   ],
+   "shots": [
+    {
+     "frame": 0,
+     "zoom": 2.3,
+     "x": 614,
+     "y": 475,
+     "cut": true
+    },
+    {
+     "frame": 30,
+     "zoom": 2.3,
+     "x": 768,
+     "y": 475,
+     "ease": "linear"
+    },
+    {
+     "frame": 78,
+     "zoom": 1.12,
+     "x": 960,
+     "y": 605,
+     "cut": true
+    }
+   ]
+  },
+  {
+   "id": "g-title",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "set",
+     "kit": {
+      "type": "set",
+      "kind": "iss",
+      "seed": 5
+     },
+     "depth": 0.85,
+     "blur": [
+      {
+       "frame": 0,
+       "value": 8
+      }
+     ]
+    },
+    {
+     "id": "lamp",
+     "kit": {
+      "type": "light",
+      "kind": "pool",
+      "x": 0.5,
+      "y": 0.08,
+      "radius": 0.55,
+      "color": "#fff4dc",
+      "intensity": 0.25
+     },
+     "blur": [
+      {
+       "frame": 0,
+       "value": 8
+      }
+     ]
+    },
+    {
+     "id": "dim",
+     "kit": {
+      "type": "light",
+      "kind": "vignette",
+      "radius": 0.2,
+      "color": "#05070f",
+      "intensity": 0.8
+     },
+     "screen": true
+    },
+    {
+     "id": "title",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.47,
+      "size": 0.17,
+      "text": "ZERO-G BREAKFAST",
+      "color": "#ffd25e"
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 3,
+       "value": 0
+      },
+      {
+       "frame": 6,
+       "value": 1
+      }
+     ],
+     "anchor": {
+      "x": 960.0,
+      "y": 507.59999999999997
+     },
+     "scale": [
+      {
+       "frame": 0,
+       "value": 0.4
+      },
+      {
+       "frame": 3,
+       "value": 0.4
+      },
+      {
+       "frame": 12,
+       "value": 1,
+       "ease": "ease-out-back"
+      }
+     ]
+    },
+    {
+     "id": "sub",
+     "kit": {
+      "type": "prop",
+      "item": "caption",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.2,
+      "text": "starring Arka and Captain Rook",
+      "color": "#ffffff"
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 26,
+       "value": 0
+      },
+      {
+       "frame": 31,
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g-gag1",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "set",
+     "kit": {
+      "type": "set",
+      "kind": "iss",
+      "seed": 3
+     },
+     "depth": 0.85
+    },
+    {
+     "id": "lamp",
+     "kit": {
+      "type": "light",
+      "kind": "pool",
+      "x": 0.5,
+      "y": 0.08,
+      "radius": 0.55,
+      "color": "#fff4dc",
+      "intensity": 0.25
+     }
+    },
+    {
+     "id": "flakes",
+     "kit": {
+      "type": "gag",
+      "item": "flakes",
+      "x": 0.42,
+      "y": 0.36,
+      "size": 0.5,
+      "count": 26,
+      "seed": 9,
+      "level": [
+       {
+        "frame": 0,
+        "value": 0
+       },
+       {
+        "frame": 126,
+        "value": 0
+       },
+       {
+        "frame": 255,
+        "value": 0.7
+       },
+       {
+        "frame": 1170,
+        "value": 1
+       }
+      ]
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 125,
+       "value": 0
+      },
+      {
+       "frame": 130,
+       "value": 1
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 120,
+       "value": 0
+      },
+      {
+       "frame": 1170,
+       "value": -200,
+       "ease": "linear"
+      }
+     ],
+     "x": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 120,
+       "value": 0
+      },
+      {
+       "frame": 1170,
+       "value": 120,
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "rook",
+     "kit": {
+      "type": "figure",
+      "x": 0.31,
+      "y": 0.82,
+      "height": 0.42,
+      "outfit": "astronaut",
+      "seed": 7,
+      "suit": "#e6eaf1",
+      "visor": "#3b4a73",
+      "build": {
+       "head": 0.9,
+       "torso": 1.08,
+       "arms": 1.12,
+       "legs": 1.18
+      },
+      "suitStyle": "boxy",
+      "helmetStyle": "visor",
+      "features": [
+       "brows",
+       "mustache"
+      ],
+      "stripe": "#d6453b",
+      "skin": "#f1d3b8",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "chest-out"
+       },
+       {
+        "frame": 9,
+        "pose": "present",
+        "blend": 8,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 120,
+        "pose": "pour",
+        "blend": 8,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 195,
+        "pose": "reach",
+        "blend": 7,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 209,
+        "pose": "point-right",
+        "blend": 7,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 223,
+        "pose": "reach",
+        "blend": 7,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 237,
+        "pose": "point-right",
+        "blend": 7,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 251,
+        "pose": "reach",
+        "blend": 7,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 265,
+        "pose": "point-right",
+        "blend": 7,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 279,
+        "pose": "reach",
+        "blend": 7,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 293,
+        "pose": "point-right",
+        "blend": 7,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 330,
+        "pose": "stand",
+        "blend": 10
+       },
+       {
+        "frame": 360,
+        "pose": "present",
+        "blend": 8,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 450,
+        "pose": "chest-out",
+        "blend": 12
+       },
+       {
+        "frame": 849,
+        "pose": "scared",
+        "blend": 4,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 930,
+        "pose": "hands-on-hips",
+        "blend": 10
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "smug"
+       },
+       {
+        "frame": 120,
+        "face": "grin"
+       },
+       {
+        "frame": 195,
+        "face": "puffed"
+       },
+       {
+        "frame": 330,
+        "face": "angry"
+       },
+       {
+        "frame": 360,
+        "face": "smug"
+       },
+       {
+        "frame": 849,
+        "face": "shocked"
+       },
+       {
+        "frame": 930,
+        "face": "angry"
+       }
+      ],
+      "talk": [
+       {
+        "from": 853,
+        "to": 879,
+        "text": "hmm"
+       },
+       {
+        "from": 950,
+        "to": 990,
+        "text": "grr grr"
+       }
+      ]
+     },
+     "y": [
+      {
+       "frame": 0,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 70,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 140,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 210,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 280,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 350,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 420,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 490,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 560,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 630,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 700,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 770,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 840,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 910,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 980,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 1050,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 1120,
+       "value": -0.0,
+       "ease": "smoothstep"
+      }
+     ],
+     "rotate": [
+      {
+       "frame": 0,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 95,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 190,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 285,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 380,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 475,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 570,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 665,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 760,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 855,
+       "value": 0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 950,
+       "value": -0.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 1045,
+       "value": 0.0,
+       "ease": "smoothstep"
+      }
+     ],
+     "anchor": {
+      "x": 595.2,
+      "y": 658.8
+     }
+    },
+    {
+     "id": "arka",
+     "kit": {
+      "type": "figure",
+      "x": 0.69,
+      "y": 0.82,
+      "height": 0.42,
+      "outfit": "astronaut",
+      "seed": 11,
+      "suit": "#e8b84a",
+      "visor": "#ffe6a3",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "stand"
+       },
+       {
+        "frame": 66,
+        "pose": "thumbs-up",
+        "blend": 8,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 116,
+        "pose": "stand",
+        "blend": 12
+       },
+       {
+        "frame": 735,
+        "pose": "sip",
+        "blend": 8,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 834,
+        "pose": "stand",
+        "blend": 12
+       },
+       {
+        "frame": 960,
+        "pose": "thumbs-up",
+        "blend": 8,
+        "ease": "ease-out-back"
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "neutral"
+       },
+       {
+        "frame": 66,
+        "face": "happy"
+       },
+       {
+        "frame": 685,
+        "face": "neutral"
+       },
+       {
+        "frame": 768,
+        "face": "puffed"
+       },
+       {
+        "frame": 828,
+        "face": "grin"
+       },
+       {
+        "frame": 930,
+        "face": "happy"
+       }
+      ],
+      "facing": "left",
+      "talk": [
+       {
+        "from": 832,
+        "to": 852,
+        "text": "ah"
+       }
+      ]
+     },
+     "y": [
+      {
+       "frame": 0,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 80,
+       "value": -12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 160,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 240,
+       "value": -12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 320,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 400,
+       "value": -12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 480,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 560,
+       "value": -12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 640,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 720,
+       "value": -12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 800,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 880,
+       "value": -12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 960,
+       "value": 12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 1040,
+       "value": -12.526,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 1120,
+       "value": 12.526,
+       "ease": "smoothstep"
+      }
+     ],
+     "rotate": [
+      {
+       "frame": 0,
+       "value": 1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 95,
+       "value": -1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 190,
+       "value": 1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 285,
+       "value": -1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 380,
+       "value": 1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 475,
+       "value": -1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 570,
+       "value": 1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 665,
+       "value": -1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 760,
+       "value": 1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 855,
+       "value": -1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 950,
+       "value": 1.899,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 1045,
+       "value": -1.899,
+       "ease": "smoothstep"
+      }
+     ],
+     "anchor": {
+      "x": 1324.8,
+      "y": 658.8
+     }
+    },
+    {
+     "id": "box",
+     "kit": {
+      "type": "gag",
+      "item": "cereal-box",
+      "x": 0.4,
+      "y": 0.55,
+      "size": 0.16,
+      "text": "ROOK-O's"
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": 1.0
+      },
+      {
+       "frame": 120,
+       "value": 1.0
+      },
+      {
+       "frame": 130,
+       "value": -56.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 330,
+       "value": -56.0
+      },
+      {
+       "frame": 1170,
+       "value": 104.0,
+       "ease": "linear"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": -119.4
+      },
+      {
+       "frame": 120,
+       "value": -119.4
+      },
+      {
+       "frame": 130,
+       "value": -190.1,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 330,
+       "value": -190.1
+      },
+      {
+       "frame": 1170,
+       "value": -390.1,
+       "ease": "linear"
+      }
+     ],
+     "rotate": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 120,
+       "value": 0
+      },
+      {
+       "frame": 130,
+       "value": 150,
+       "ease": "ease-out-back"
+      },
+      {
+       "frame": 195,
+       "value": 150
+      },
+      {
+       "frame": 330,
+       "value": 150
+      },
+      {
+       "frame": 1170,
+       "value": 290,
+       "ease": "linear"
+      }
+     ],
+     "anchor": {
+      "x": 768.0,
+      "y": 594.0
+     }
+    },
+    {
+     "id": "bowl",
+     "kit": {
+      "type": "gag",
+      "item": "bowl",
+      "x": 0.3,
+      "y": 0.6,
+      "size": 0.085
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": 16.6,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 120,
+       "value": -110.6,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 194,
+       "value": -110.6,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 195,
+       "value": 84.3,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 209,
+       "value": 166.2,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 223,
+       "value": 84.3,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 237,
+       "value": 166.2,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 251,
+       "value": 84.3,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 265,
+       "value": 166.2,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 279,
+       "value": 84.3,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 293,
+       "value": 166.2,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 330,
+       "value": 166.2,
+       "ease": "smoothstep"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": -2.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 120,
+       "value": -104.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 194,
+       "value": -104.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 195,
+       "value": -249.5,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 209,
+       "value": -115.1,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 223,
+       "value": -249.5,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 237,
+       "value": -115.1,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 251,
+       "value": -249.5,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 265,
+       "value": -115.1,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 279,
+       "value": -249.5,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 293,
+       "value": -115.1,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 330,
+       "value": -115.1,
+       "ease": "smoothstep"
+      }
+     ],
+     "rotate": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 195,
+       "value": -25,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 209,
+       "value": 20,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 223,
+       "value": -25,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 237,
+       "value": 20,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 251,
+       "value": -25,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 265,
+       "value": 20,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 279,
+       "value": -25,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 293,
+       "value": 20,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 330,
+       "value": 0
+      }
+     ],
+     "anchor": {
+      "x": 576.0,
+      "y": 648.0
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 115,
+       "value": 0
+      },
+      {
+       "frame": 120,
+       "value": 1
+      },
+      {
+       "frame": 356,
+       "value": 1
+      },
+      {
+       "frame": 360,
+       "value": 0
+      }
+     ]
+    },
+    {
+     "id": "pouch",
+     "kit": {
+      "type": "gag",
+      "item": "milk-pouch",
+      "x": 0.4,
+      "y": 0.6,
+      "size": 0.1
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": -19.0
+      },
+      {
+       "frame": 450,
+       "value": -19.0
+      },
+      {
+       "frame": 1170,
+       "value": -159.0,
+       "ease": "linear"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": -163.4
+      },
+      {
+       "frame": 450,
+       "value": -163.4
+      },
+      {
+       "frame": 1170,
+       "value": -493.4,
+       "ease": "linear"
+      }
+     ],
+     "rotate": [
+      {
+       "frame": 0,
+       "value": 70
+      },
+      {
+       "frame": 450,
+       "value": 70
+      },
+      {
+       "frame": 1170,
+       "value": -230,
+       "ease": "linear"
+      }
+     ],
+     "anchor": {
+      "x": 768.0,
+      "y": 648.0
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 359,
+       "value": 0
+      },
+      {
+       "frame": 364,
+       "value": 1
+      }
+     ],
+     "scale": [
+      {
+       "frame": 0,
+       "value": 1
+      },
+      {
+       "frame": 405,
+       "value": 1
+      },
+      {
+       "frame": 411,
+       "value": 0.82,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 435,
+       "value": 0.82
+      },
+      {
+       "frame": 445,
+       "value": 1,
+       "ease": "ease-out-back"
+      }
+     ]
+    },
+    {
+     "id": "milk",
+     "kit": {
+      "type": "gag",
+      "item": "milk-ball",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.11,
+      "seed": 5,
+      "level": [
+       {
+        "frame": 0,
+        "value": 0
+       },
+       {
+        "frame": 405,
+        "value": 0
+       },
+       {
+        "frame": 445,
+        "value": 1
+       },
+       {
+        "frame": 768,
+        "value": 1
+       },
+       {
+        "frame": 828,
+        "value": 0
+       }
+      ]
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": -141.0
+      },
+      {
+       "frame": 450,
+       "value": -101.0,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 705,
+       "value": 243.6,
+       "ease": "smoothstep"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": -55.4
+      },
+      {
+       "frame": 450,
+       "value": -75.4,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 570,
+       "value": -145.4,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 705,
+       "value": -11.5,
+       "ease": "smoothstep"
+      }
+     ]
+    },
+    {
+     "id": "straw",
+     "kit": {
+      "type": "gag",
+      "item": "straw",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.09,
+      "rotation": 180
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": 328.6
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": -11.5
+      }
+     ],
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 734,
+       "value": 0
+      },
+      {
+       "frame": 739,
+       "value": 1
+      },
+      {
+       "frame": 836,
+       "value": 1
+      },
+      {
+       "frame": 840,
+       "value": 0
+      }
+     ]
+    },
+    {
+     "id": "vignette",
+     "kit": {
+      "type": "light",
+      "kind": "vignette",
+      "radius": 0.55,
+      "color": "#05070f",
+      "intensity": 0.55
+     },
+     "screen": true
+    }
+   ],
+   "shots": [
+    {
+     "frame": 0,
+     "zoom": 1.12,
+     "x": 960,
+     "y": 605,
+     "cut": true
+    },
+    {
+     "frame": 112,
+     "zoom": 1.35,
+     "x": 730,
+     "y": 486,
+     "cut": true
+    },
+    {
+     "frame": 295,
+     "zoom": 1.12,
+     "x": 960,
+     "y": 605,
+     "cut": true
+    },
+    {
+     "frame": 395,
+     "zoom": 1.4,
+     "x": 864,
+     "y": 540,
+     "cut": true
+    },
+    {
+     "frame": 470,
+     "zoom": 1.15,
+     "x": 1056,
+     "y": 518,
+     "ease": "smoothstep"
+    },
+    {
+     "frame": 725,
+     "zoom": 2.2,
+     "x": 1259,
+     "y": 538,
+     "cut": true
+    },
+    {
+     "frame": 849,
+     "zoom": 2.3,
+     "x": 615,
+     "y": 540,
+     "cut": true
+    },
+    {
+     "frame": 930,
+     "zoom": 1.12,
+     "x": 960,
+     "y": 605,
+     "cut": true
+    }
+   ],
+   "annotations": [
+    {
+     "id": "cap1",
+     "text": "In space, liquids float as balls (surface tension).",
+     "x": 960.0,
+     "y": 972.0,
+     "size": 50,
+     "anchor": "middle",
+     "variant": "pill",
+     "pop": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 944,
+       "value": 0
+      },
+      {
+       "frame": 951,
+       "value": 1
+      },
+      {
+       "frame": 1154,
+       "value": 1
+      },
+      {
+       "frame": 1160,
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "cold",
+   "template": "hero-reveal",
+   "durationFrames": 240,
+   "animationDurationFrames": 240,
+   "caption": {
+    "text": "cold",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 7000,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-cold",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "sounds": [
+    {
+     "sound": "whoosh",
+     "frame": 39,
+     "gainDb": -14
+    },
+    {
+     "sound": "sting",
+     "frame": 78,
+     "gainDb": -8
+    },
+    {
+     "sound": "rook-talk",
+     "frame": 102,
+     "gainDb": -4
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "template": "hero-reveal",
+   "durationFrames": 90,
+   "animationDurationFrames": 90,
+   "caption": {
+    "text": "title",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 7001,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-title",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "sounds": [
+    {
+     "sound": "ding",
+     "frame": 4,
+     "gainDb": -8
+    }
+   ]
+  },
+  {
+   "id": "gag1",
+   "template": "hero-reveal",
+   "durationFrames": 1170,
+   "animationDurationFrames": 1170,
+   "caption": {
+    "text": "gag1",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 7002,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-gag1",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "sounds": [
+    {
+     "sound": "slide-up",
+     "frame": 126,
+     "gainDb": -10
+    },
+    {
+     "sound": "pop",
+     "frame": 413,
+     "gainDb": -10
+    },
+    {
+     "sound": "slurp",
+     "frame": 768,
+     "gainDb": -6
+    },
+    {
+     "sound": "meme-boom",
+     "frame": 830,
+     "gainDb": -6
+    },
+    {
+     "sound": "arka-ah",
+     "frame": 832,
+     "gainDb": -6
+    },
+    {
+     "sound": "rook-hmm",
+     "frame": 853,
+     "gainDb": -4
+    },
+    {
+     "sound": "rook-grr",
+     "frame": 950,
+     "gainDb": -6
+    },
+    {
+     "sound": "ding",
+     "frame": 945,
+     "gainDb": -16
+    }
+   ]
+  }
+ ]
+}

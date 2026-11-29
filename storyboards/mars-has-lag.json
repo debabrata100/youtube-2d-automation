@@ -1,0 +1,1047 @@
+{
+ "schemaVersion": "2.1",
+ "projectId": "mars-has-lag",
+ "title": "Mars Has Lag",
+ "themeId": "clean-night",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "styleId": "cinematic-illustrated",
+ "hideSceneCaptions": true,
+ "background": "@sky.top",
+ "accent": "@text.accent",
+ "assets": [],
+ "backdrop": {
+  "group": "backdrop"
+ },
+ "audio": {
+  "music": "none",
+  "targetLufs": -14
+ },
+ "groups": [
+  {
+   "id": "backdrop",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "page",
+     "kit": {
+      "type": "sky",
+      "horizon": 0.9,
+      "stars": 0,
+      "seed": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-cold",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "set",
+     "kit": {
+      "type": "set",
+      "kind": "mars",
+      "seed": 4
+     },
+     "depth": 0.8
+    },
+    {
+     "id": "lander",
+     "kit": {
+      "type": "gag",
+      "item": "lander",
+      "x": 0.13,
+      "y": 0.8,
+      "size": 0.62,
+      "ink": "#3a2a2a"
+     },
+     "depth": 0.9
+    },
+    {
+     "id": "sun",
+     "kit": {
+      "type": "light",
+      "kind": "pool",
+      "x": 0.25,
+      "y": 0.15,
+      "radius": 0.7,
+      "color": "#ffe0c0",
+      "intensity": 0.18
+     }
+    },
+    {
+     "id": "panel",
+     "kit": {
+      "type": "gag",
+      "item": "solar-panel",
+      "x": 0.355,
+      "y": 0.882,
+      "size": 0.34
+     }
+    },
+    {
+     "id": "flag",
+     "kit": {
+      "type": "gag",
+      "item": "flag",
+      "x": 0.45,
+      "y": 0.874,
+      "size": 0.3,
+      "text": "ROOK"
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": -107.7
+      },
+      {
+       "frame": 18,
+       "value": -107.7
+      },
+      {
+       "frame": 24,
+       "value": 0,
+       "ease": "ease-in-back"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": -331.42
+      },
+      {
+       "frame": 18,
+       "value": -351.42
+      },
+      {
+       "frame": 24,
+       "value": 0,
+       "ease": "ease-in-back"
+      }
+     ]
+    },
+    {
+     "id": "dust",
+     "kit": {
+      "type": "gag",
+      "item": "dust",
+      "x": 0.45,
+      "y": 0.874,
+      "size": 0.12,
+      "count": 10,
+      "seed": 3,
+      "level": [
+       {
+        "frame": 0,
+        "value": 0
+       },
+       {
+        "frame": 24,
+        "value": 0.02
+       },
+       {
+        "frame": 54,
+        "value": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "rock",
+     "kit": {
+      "type": "gag",
+      "item": "rock",
+      "x": 0.63,
+      "y": 0.874,
+      "size": 0.2,
+      "seed": 6
+     }
+    },
+    {
+     "id": "rook",
+     "kit": {
+      "type": "figure",
+      "x": 0.36,
+      "y": 0.87,
+      "height": 0.42,
+      "outfit": "astronaut",
+      "seed": 7,
+      "suit": "#e6eaf1",
+      "visor": "#3b4a73",
+      "build": {
+       "head": 0.9,
+       "torso": 1.08,
+       "arms": 1.12,
+       "legs": 1.18
+      },
+      "suitStyle": "boxy",
+      "helmetStyle": "visor",
+      "features": [
+       "brows",
+       "mustache"
+      ],
+      "stripe": "#d6453b",
+      "skin": "#f1d3b8",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "reach"
+       },
+       {
+        "frame": 18,
+        "pose": "throw",
+        "blend": 6,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 34,
+        "pose": "chest-out",
+        "blend": 10,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 62,
+        "pose": "selfie",
+        "blend": 10,
+        "ease": "ease-out-back"
+       },
+       {
+        "frame": 180,
+        "pose": "selfie-tired",
+        "blend": 1
+       },
+       {
+        "frame": 272,
+        "pose": "slump",
+        "blend": 1
+       },
+       {
+        "frame": 366,
+        "pose": "type",
+        "blend": 10,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 420,
+        "pose": "look-down",
+        "blend": 12,
+        "ease": "smoothstep"
+       },
+       {
+        "frame": 500,
+        "pose": "walk",
+        "blend": 8
+       },
+       {
+        "frame": 600,
+        "pose": "look-down",
+        "blend": 10
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "grin"
+       },
+       {
+        "frame": 34,
+        "face": "smug"
+       },
+       {
+        "frame": 62,
+        "face": "grin"
+       },
+       {
+        "frame": 150,
+        "face": "neutral"
+       },
+       {
+        "frame": 180,
+        "face": "pain"
+       },
+       {
+        "frame": 272,
+        "face": "sad"
+       },
+       {
+        "frame": 366,
+        "face": "neutral"
+       },
+       {
+        "frame": 428,
+        "face": "shocked"
+       },
+       {
+        "frame": 600,
+        "face": "neutral"
+       }
+      ]
+     },
+     "rotate": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 180,
+       "value": -1.4
+      },
+      {
+       "frame": 183,
+       "value": 1.4
+      },
+      {
+       "frame": 186,
+       "value": -1.4
+      },
+      {
+       "frame": 189,
+       "value": 1.4
+      },
+      {
+       "frame": 192,
+       "value": -1.4
+      },
+      {
+       "frame": 195,
+       "value": 1.4
+      },
+      {
+       "frame": 198,
+       "value": -1.4
+      },
+      {
+       "frame": 201,
+       "value": 1.4
+      },
+      {
+       "frame": 204,
+       "value": -1.4
+      },
+      {
+       "frame": 207,
+       "value": 1.4
+      },
+      {
+       "frame": 210,
+       "value": -1.4
+      },
+      {
+       "frame": 213,
+       "value": 1.4
+      },
+      {
+       "frame": 216,
+       "value": -1.4
+      },
+      {
+       "frame": 219,
+       "value": 1.4
+      },
+      {
+       "frame": 222,
+       "value": -1.4
+      },
+      {
+       "frame": 225,
+       "value": 1.4
+      },
+      {
+       "frame": 228,
+       "value": -1.4
+      },
+      {
+       "frame": 231,
+       "value": 1.4
+      },
+      {
+       "frame": 234,
+       "value": -1.4
+      },
+      {
+       "frame": 237,
+       "value": 1.4
+      },
+      {
+       "frame": 240,
+       "value": -1.4
+      },
+      {
+       "frame": 243,
+       "value": 1.4
+      },
+      {
+       "frame": 246,
+       "value": -1.4
+      },
+      {
+       "frame": 249,
+       "value": 1.4
+      },
+      {
+       "frame": 252,
+       "value": -1.4
+      },
+      {
+       "frame": 255,
+       "value": 1.4
+      },
+      {
+       "frame": 258,
+       "value": -1.4
+      },
+      {
+       "frame": 261,
+       "value": 1.4
+      },
+      {
+       "frame": 264,
+       "value": -1.4
+      },
+      {
+       "frame": 267,
+       "value": 1.4
+      },
+      {
+       "frame": 270,
+       "value": -1.4
+      },
+      {
+       "frame": 272,
+       "value": 0
+      }
+     ],
+     "anchor": {
+      "x": 691.1999999999999,
+      "y": 712.8000000000001
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 500,
+       "value": 0
+      },
+      {
+       "frame": 600,
+       "value": -190,
+       "ease": "smoothstep"
+      }
+     ]
+    },
+    {
+     "id": "arka",
+     "kit": {
+      "type": "figure",
+      "x": 0.63,
+      "y": 0.87,
+      "height": 0.42,
+      "outfit": "astronaut",
+      "seed": 11,
+      "suit": "#e8b84a",
+      "visor": "#ffe6a3",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "sit-read"
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "neutral"
+       },
+       {
+        "frame": 440,
+        "face": "neutral"
+       }
+      ],
+      "facing": "left"
+     }
+    },
+    {
+     "id": "tablet",
+     "kit": {
+      "type": "gag",
+      "item": "tablet",
+      "x": 0.585,
+      "y": 0.6699999999999999,
+      "size": 0.07,
+      "rotation": -25
+     }
+    },
+    {
+     "id": "phone",
+     "kit": {
+      "type": "gag",
+      "item": "phone",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.05
+     },
+     "x": [
+      {
+       "frame": 0,
+       "value": -226.7
+      },
+      {
+       "frame": 179,
+       "value": -226.7
+      },
+      {
+       "frame": 180,
+       "value": -177.5
+      },
+      {
+       "frame": 272,
+       "value": -177.5
+      },
+      {
+       "frame": 366,
+       "value": -157.8,
+       "ease": "smoothstep"
+      },
+      {
+       "frame": 500,
+       "value": -157.8
+      },
+      {
+       "frame": 600,
+       "value": -347.8,
+       "ease": "smoothstep"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": -89.1
+      },
+      {
+       "frame": 179,
+       "value": -89.1
+      },
+      {
+       "frame": 180,
+       "value": -62.4
+      },
+      {
+       "frame": 272,
+       "value": -62.4
+      },
+      {
+       "frame": 366,
+       "value": 32.8,
+       "ease": "smoothstep"
+      }
+     ],
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 61,
+       "value": 0
+      },
+      {
+       "frame": 66,
+       "value": 1
+      },
+      {
+       "frame": 271,
+       "value": 1
+      },
+      {
+       "frame": 272,
+       "value": 0
+      },
+      {
+       "frame": 360,
+       "value": 0
+      },
+      {
+       "frame": 366,
+       "value": 1
+      }
+     ]
+    },
+    {
+     "id": "grade",
+     "kit": {
+      "type": "light",
+      "kind": "vignette",
+      "radius": 0.6,
+      "color": "#2a0e05",
+      "intensity": 0.45
+     },
+     "screen": true
+    },
+    {
+     "id": "flash",
+     "kit": {
+      "type": "gag",
+      "item": "flash",
+      "x": 0,
+      "y": 0,
+      "size": 0.1
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 84,
+       "value": 0
+      },
+      {
+       "frame": 86,
+       "value": 0.85
+      },
+      {
+       "frame": 92,
+       "value": 0
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "kit": {
+      "type": "gag",
+      "item": "chat",
+      "x": 0.685,
+      "y": 0.07,
+      "size": 0.3,
+      "messages": [
+       {
+        "frame": 100,
+        "from": "rook",
+        "photo": true,
+        "text": "First selfie on Mars 😎 History.",
+        "progress": [
+         {
+          "frame": 100,
+          "value": 0
+         },
+         {
+          "frame": 176,
+          "value": 0.04
+         },
+         {
+          "frame": 180,
+          "value": 0.9
+         },
+         {
+          "frame": 204,
+          "value": 1
+         }
+        ]
+       },
+       {
+        "frame": 280,
+        "from": "system",
+        "text": "40 minutes since sent"
+       },
+       {
+        "frame": 336,
+        "from": "houston",
+        "note": "sent 20 min ago",
+        "text": "Looks great! Small thing: you're standing on the solar panel 🙂"
+       }
+      ]
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 93,
+       "value": 0
+      },
+      {
+       "frame": 98,
+       "value": 1
+      }
+     ]
+    },
+    {
+     "id": "t1",
+     "kit": {
+      "type": "gag",
+      "item": "timecard",
+      "x": 0.4,
+      "y": 0.12,
+      "size": 0.04,
+      "text": "20 minutes later"
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 179,
+       "value": 0
+      },
+      {
+       "frame": 183,
+       "value": 1
+      },
+      {
+       "frame": 247,
+       "value": 1
+      },
+      {
+       "frame": 250,
+       "value": 0
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "kit": {
+      "type": "gag",
+      "item": "timecard",
+      "x": 0.4,
+      "y": 0.12,
+      "size": 0.04,
+      "text": "20 more minutes later"
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 271,
+       "value": 0
+      },
+      {
+       "frame": 275,
+       "value": 1
+      },
+      {
+       "frame": 339,
+       "value": 1
+      },
+      {
+       "frame": 342,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "frame": 0,
+     "zoom": 1.0,
+     "x": 960,
+     "y": 540,
+     "cut": true
+    },
+    {
+     "frame": 58,
+     "zoom": 1.35,
+     "x": 751,
+     "y": 626,
+     "cut": true
+    },
+    {
+     "frame": 180,
+     "zoom": 1.0,
+     "x": 960,
+     "y": 540,
+     "cut": true
+    },
+    {
+     "frame": 356,
+     "zoom": 1.25,
+     "x": 731,
+     "y": 648,
+     "cut": true
+    },
+    {
+     "frame": 432,
+     "zoom": 3.0,
+     "x": 691,
+     "y": 920,
+     "cut": true
+    },
+    {
+     "frame": 486,
+     "zoom": 1.0,
+     "x": 960,
+     "y": 540,
+     "cut": true
+    }
+   ]
+  },
+  {
+   "id": "g-title",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "set",
+     "kit": {
+      "type": "set",
+      "kind": "mars",
+      "seed": 4
+     },
+     "depth": 0.8,
+     "blur": [
+      {
+       "frame": 0,
+       "value": 8
+      }
+     ]
+    },
+    {
+     "id": "lander",
+     "kit": {
+      "type": "gag",
+      "item": "lander",
+      "x": 0.13,
+      "y": 0.8,
+      "size": 0.62,
+      "ink": "#3a2a2a"
+     },
+     "depth": 0.9,
+     "blur": [
+      {
+       "frame": 0,
+       "value": 8
+      }
+     ]
+    },
+    {
+     "id": "sun",
+     "kit": {
+      "type": "light",
+      "kind": "pool",
+      "x": 0.25,
+      "y": 0.15,
+      "radius": 0.7,
+      "color": "#ffe0c0",
+      "intensity": 0.18
+     },
+     "blur": [
+      {
+       "frame": 0,
+       "value": 8
+      }
+     ]
+    },
+    {
+     "id": "dim",
+     "kit": {
+      "type": "light",
+      "kind": "vignette",
+      "radius": 0.2,
+      "color": "#1a0802",
+      "intensity": 0.8
+     },
+     "screen": true
+    },
+    {
+     "id": "title",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.47,
+      "size": 0.17,
+      "text": "MARS HAS LAG",
+      "color": "#ffd25e"
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 3,
+       "value": 0
+      },
+      {
+       "frame": 6,
+       "value": 1
+      }
+     ],
+     "anchor": {
+      "x": 960.0,
+      "y": 507.59999999999997
+     },
+     "scale": [
+      {
+       "frame": 0,
+       "value": 0.4
+      },
+      {
+       "frame": 3,
+       "value": 0.4
+      },
+      {
+       "frame": 12,
+       "value": 1,
+       "ease": "ease-out-back"
+      }
+     ]
+    },
+    {
+     "id": "sub",
+     "kit": {
+      "type": "prop",
+      "item": "caption",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.2,
+      "text": "starring Arka and Captain Rook",
+      "color": "#ffffff"
+     },
+     "screen": true,
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 26,
+       "value": 0
+      },
+      {
+       "frame": 31,
+       "value": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "cold",
+   "template": "hero-reveal",
+   "durationFrames": 660,
+   "animationDurationFrames": 660,
+   "caption": {
+    "text": "cold",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 7000,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-cold",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "sounds": [
+    {
+     "sound": "thud",
+     "frame": 24,
+     "gainDb": -6
+    },
+    {
+     "sound": "rook-heh",
+     "frame": 38,
+     "gainDb": -6
+    },
+    {
+     "sound": "shutter",
+     "frame": 84,
+     "gainDb": -8
+    },
+    {
+     "sound": "send",
+     "frame": 100,
+     "gainDb": -10
+    },
+    {
+     "sound": "wind",
+     "frame": 136,
+     "gainDb": -20
+    },
+    {
+     "sound": "ding",
+     "frame": 204,
+     "gainDb": -12
+    },
+    {
+     "sound": "ping",
+     "frame": 336,
+     "gainDb": -8
+    },
+    {
+     "sound": "rook-hmm",
+     "frame": 430,
+     "gainDb": -6
+    },
+    {
+     "sound": "crickets",
+     "frame": 506,
+     "gainDb": -12
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "template": "hero-reveal",
+   "durationFrames": 90,
+   "animationDurationFrames": 90,
+   "caption": {
+    "text": "title",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 7001,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-title",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "sounds": [
+    {
+     "sound": "meme-boom",
+     "frame": 4,
+     "gainDb": -10
+    }
+   ]
+  }
+ ]
+}

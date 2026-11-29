@@ -19,7 +19,7 @@ const base = {
   transitionFrames: z.number().int().min(0).max(30).default(6),
   environmentDim: z.number().min(0).max(.65).optional(),
   /** Procedural sound effects at scene-local output frames (resolved after narration scheduling). */
-  sounds: z.array(z.object({sound: z.enum(SFX_IDS), frame: z.number().int().min(0).max(18000), gainDb: z.number().min(-30).max(6).default(0)}).strict()).max(12).optional(),
+  sounds: z.array(z.object({sound: z.enum(SFX_IDS), frame: z.number().int().min(0).max(18000), gainDb: z.number().min(-30).max(6).default(0)}).strict()).max(40).optional(),
 };
 const orbitalConfig = z.object({primary: subject, secondary: subject.optional(), count: z.number().int().min(0).max(100).default(24), radiusX: z.number().min(.05).max(.4).default(.3), radiusY: z.number().min(.02).max(.2).default(.08), cycles: z.number().int().min(1).max(4).default(1), particleMotion: z.enum(['orbit', 'rise']).optional(), particleColor: color.optional(), particleOrigin: z.object({x: z.number().min(0).max(1), y: z.number().min(0).max(1)}).strict().optional(), particleStartFrame: z.number().int().nonnegative().optional()}).strict();
 export const genericSceneSchema = z.discriminatedUnion('template', [
@@ -53,15 +53,21 @@ export const storyboardSchema = z.object({
     /** Optional narrator treatment in the mix: high-pass, cut the low-mid boom, lift presence, a little room. Off when absent. */
     voice: z.object({highpassHz: z.number().min(20).max(200).default(90), lowMidDb: z.number().min(-12).max(0).default(-4), presenceDb: z.number().min(0).max(6).default(2), room: z.number().min(0).max(.3).default(.08)}).strict().optional(),
     /** music 'cues': one licensed track per section, starting with a scene and cross-fading into the next cue (paths relative to the project root). */
-    musicCues: z.array(z.object({source: z.string().min(1), scene: z.string().min(1), offsetSeconds: z.number().min(0).default(0), gainDb: z.number().min(-12).max(12).default(0), loop: z.boolean().default(true)}).strict()).max(20).optional(),
+    musicCues: z.array(z.object({source: z.string().min(1), scene: z.string().min(1), frame: z.number().int().min(0).optional(), until: z.number().int().min(1).optional(), offsetSeconds: z.number().min(0).default(0), gainDb: z.number().min(-12).max(12).default(0), loop: z.boolean().default(true)}).strict()).max(20).optional(),
     /** Short music drop-outs (before punchlines and reveals), anchored to a scene frame. */
     /** How far the music dips in a drop-out (default -24 dB); -60 is silence, e.g. under a no-narration Short's only line. */
     dropoutFloorDb: z.number().min(-60).max(-3).optional(),
     musicDropouts: z.array(z.object({scene: z.string().min(1), frame: z.number().int().min(0), seconds: z.number().min(.2).max(4)}).strict()).max(100).optional(),
-    crossfadeSeconds: z.number().min(0).max(6).default(1.5)}).strict().optional(),
+    crossfadeSeconds: z.number().min(0).max(6).default(1.5),
+    /** Licensed recorded clips (dialogue-free films, M4.4): a span of an audio file placed at a scene frame, mixed on the voice
+     * bus so music ducks under it. Files are relative to the project root and listed in docs/MUSIC_SOURCES.md. */
+    clips: z.array(z.object({file: z.string().min(1), from: z.number().min(0).default(0), to: z.number().positive(), scene: z.string().min(1), frame: z.number().int().min(0),
+      gainDb: z.number().min(-30).max(24).default(0), fade: z.number().min(0).max(1).default(.03), pitch: z.number().min(-12).max(12).default(0)}).strict()).max(80).optional()}).strict().optional(),
   backdrop: z.object({asset: z.string().min(1).optional(), group: z.string().min(1).optional(), decoration: z.boolean().default(false), dim: z.number().min(0).max(.8).default(0), motion:z.object({scale:trackSchema(1,1.2),x:trackSchema(-100,100),y:trackSchema(-100,100)}).strict().optional()}).strict().optional(),
   narrationTiming:z.object({minimumSceneFrames:z.number().int().min(12).max(900).default(45),maximumDeviationSeconds:z.number().min(0).max(2).default(.2)}).strict().optional(),
   crossfadeFrames: z.number().int().min(2).max(20).optional(),
+  /** Dialogue-free films (M4.4): never draw the scene caption text, even without narration. */
+  hideSceneCaptions: z.boolean().optional(),
 }).strict().superRefine((storyboard, ctx) => {
   const assets = new Set<string>(); const scenes = new Set<string>();
   storyboard.assets.forEach((asset, i) => {
@@ -93,7 +99,7 @@ export const storyboardSchema = z.object({
   const order = storyboard.scenes.map(s => s.id), cueIndex = (audio?.musicCues ?? []).map(c => order.indexOf(c.scene));
   audio?.musicCues?.forEach((cue, i) => {
     if (cueIndex[i] < 0) ctx.addIssue({code: 'custom', path: ['audio', 'musicCues', i, 'scene'], message: `Unknown scene: ${cue.scene}`});
-    else if (i > 0 && cueIndex[i] <= cueIndex[i - 1]) ctx.addIssue({code: 'custom', path: ['audio', 'musicCues', i, 'scene'], message: 'Music cues must follow scene order'});
+    else if (i > 0 && (cueIndex[i] < cueIndex[i - 1] || (cueIndex[i] === cueIndex[i - 1] && (cue.frame ?? 0) <= (audio.musicCues![i - 1].frame ?? 0)))) ctx.addIssue({code: 'custom', path: ['audio', 'musicCues', i, 'scene'], message: 'Music cues must follow scene order'});
   });
   audio?.musicDropouts?.forEach((d, i) => { if (!scenes.has(d.scene)) ctx.addIssue({code: 'custom', path: ['audio', 'musicDropouts', i, 'scene'], message: `Unknown scene: ${d.scene}`}); });
 });

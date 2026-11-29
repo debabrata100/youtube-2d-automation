@@ -1,0 +1,486 @@
+{
+ "schemaVersion": "2.1",
+ "projectId": "toon-test",
+ "title": "Toon test",
+ "themeId": "clean-night",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "styleId": "cinematic-illustrated",
+ "hideSceneCaptions": true,
+ "background": "@sky.top",
+ "accent": "@text.accent",
+ "assets": [],
+ "backdrop": {
+  "group": "backdrop"
+ },
+ "audio": {
+  "music": "none",
+  "targetLufs": -14
+ },
+ "groups": [
+  {
+   "id": "backdrop",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "page",
+     "kit": {
+      "type": "sky",
+      "horizon": 0.9,
+      "stars": 0,
+      "seed": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-toon",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "stars",
+     "kit": {
+      "type": "sky",
+      "horizon": 1.0,
+      "stars": 160,
+      "seed": 9
+     }
+    },
+    {
+     "id": "pip",
+     "kit": {
+      "type": "figure",
+      "x": 0.14,
+      "y": 0.86,
+      "height": 0.5,
+      "outfit": "astronaut",
+      "seed": 21,
+      "suit": "#7fcf8a",
+      "visor": "#d9f7df",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "stand"
+       },
+       {
+        "frame": 30,
+        "pose": "laugh",
+        "blend": 1
+       },
+       {
+        "frame": 60,
+        "pose": "wave",
+        "blend": 1
+       },
+       {
+        "frame": 90,
+        "pose": "dive",
+        "blend": 1
+       },
+       {
+        "frame": 120,
+        "pose": "scared",
+        "blend": 1
+       },
+       {
+        "frame": 150,
+        "pose": "chest-out",
+        "blend": 1
+       },
+       {
+        "frame": 180,
+        "pose": "sit-read",
+        "blend": 1
+       },
+       {
+        "frame": 210,
+        "pose": "panic",
+        "blend": 1
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "neutral"
+       },
+       {
+        "frame": 30,
+        "face": "grin"
+       },
+       {
+        "frame": 60,
+        "face": "happy"
+       },
+       {
+        "frame": 90,
+        "face": "shocked"
+       },
+       {
+        "frame": 120,
+        "face": "scared"
+       },
+       {
+        "frame": 150,
+        "face": "smug"
+       },
+       {
+        "frame": 180,
+        "face": "sad"
+       },
+       {
+        "frame": 210,
+        "face": "scream"
+       }
+      ],
+      "facing": "left",
+      "build": {
+       "head": 1.12,
+       "torso": 0.92,
+       "arms": 0.95,
+       "legs": 0.85
+      },
+      "features": [
+       "glasses"
+      ],
+      "stripe": "#2f8f4a",
+      "render": "toon",
+      "rim": "#ffb35c"
+     }
+    },
+    {
+     "id": "rook",
+     "kit": {
+      "type": "figure",
+      "x": 0.38,
+      "y": 0.86,
+      "height": 0.5,
+      "outfit": "astronaut",
+      "seed": 7,
+      "suit": "#e6eaf1",
+      "visor": "#3b4a73",
+      "build": {
+       "head": 0.9,
+       "torso": 1.08,
+       "arms": 1.12,
+       "legs": 1.18
+      },
+      "suitStyle": "boxy",
+      "helmetStyle": "visor",
+      "features": [
+       "brows",
+       "mustache"
+      ],
+      "stripe": "#d6453b",
+      "skin": "#f1d3b8",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "laugh"
+       },
+       {
+        "frame": 30,
+        "pose": "wave",
+        "blend": 1
+       },
+       {
+        "frame": 60,
+        "pose": "dive",
+        "blend": 1
+       },
+       {
+        "frame": 90,
+        "pose": "scared",
+        "blend": 1
+       },
+       {
+        "frame": 120,
+        "pose": "chest-out",
+        "blend": 1
+       },
+       {
+        "frame": 150,
+        "pose": "sit-read",
+        "blend": 1
+       },
+       {
+        "frame": 180,
+        "pose": "panic",
+        "blend": 1
+       },
+       {
+        "frame": 210,
+        "pose": "stand",
+        "blend": 1
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "grin"
+       },
+       {
+        "frame": 30,
+        "face": "happy"
+       },
+       {
+        "frame": 60,
+        "face": "shocked"
+       },
+       {
+        "frame": 90,
+        "face": "scared"
+       },
+       {
+        "frame": 120,
+        "face": "smug"
+       },
+       {
+        "frame": 150,
+        "face": "sad"
+       },
+       {
+        "frame": 180,
+        "face": "scream"
+       },
+       {
+        "frame": 210,
+        "face": "neutral"
+       }
+      ],
+      "render": "toon",
+      "rim": "#ffb35c"
+     }
+    },
+    {
+     "id": "arka",
+     "kit": {
+      "type": "figure",
+      "x": 0.62,
+      "y": 0.86,
+      "height": 0.5,
+      "outfit": "astronaut",
+      "seed": 11,
+      "suit": "#e8b84a",
+      "visor": "#ffe6a3",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "wave"
+       },
+       {
+        "frame": 30,
+        "pose": "dive",
+        "blend": 1
+       },
+       {
+        "frame": 60,
+        "pose": "scared",
+        "blend": 1
+       },
+       {
+        "frame": 90,
+        "pose": "chest-out",
+        "blend": 1
+       },
+       {
+        "frame": 120,
+        "pose": "sit-read",
+        "blend": 1
+       },
+       {
+        "frame": 150,
+        "pose": "panic",
+        "blend": 1
+       },
+       {
+        "frame": 180,
+        "pose": "stand",
+        "blend": 1
+       },
+       {
+        "frame": 210,
+        "pose": "laugh",
+        "blend": 1
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "happy"
+       },
+       {
+        "frame": 30,
+        "face": "shocked"
+       },
+       {
+        "frame": 60,
+        "face": "scared"
+       },
+       {
+        "frame": 90,
+        "face": "smug"
+       },
+       {
+        "frame": 120,
+        "face": "sad"
+       },
+       {
+        "frame": 150,
+        "face": "scream"
+       },
+       {
+        "frame": 180,
+        "face": "neutral"
+       },
+       {
+        "frame": 210,
+        "face": "grin"
+       }
+      ],
+      "facing": "left",
+      "render": "toon",
+      "rim": "#ffb35c"
+     }
+    },
+    {
+     "id": "nova",
+     "kit": {
+      "type": "figure",
+      "x": 0.86,
+      "y": 0.86,
+      "height": 0.5,
+      "outfit": "astronaut",
+      "seed": 31,
+      "suit": "#b48cf2",
+      "visor": "#efe4ff",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "dive"
+       },
+       {
+        "frame": 30,
+        "pose": "scared",
+        "blend": 1
+       },
+       {
+        "frame": 60,
+        "pose": "chest-out",
+        "blend": 1
+       },
+       {
+        "frame": 90,
+        "pose": "sit-read",
+        "blend": 1
+       },
+       {
+        "frame": 120,
+        "pose": "panic",
+        "blend": 1
+       },
+       {
+        "frame": 150,
+        "pose": "stand",
+        "blend": 1
+       },
+       {
+        "frame": 180,
+        "pose": "laugh",
+        "blend": 1
+       },
+       {
+        "frame": 210,
+        "pose": "wave",
+        "blend": 1
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "shocked"
+       },
+       {
+        "frame": 30,
+        "face": "scared"
+       },
+       {
+        "frame": 60,
+        "face": "smug"
+       },
+       {
+        "frame": 90,
+        "face": "sad"
+       },
+       {
+        "frame": 120,
+        "face": "scream"
+       },
+       {
+        "frame": 150,
+        "face": "neutral"
+       },
+       {
+        "frame": 180,
+        "face": "grin"
+       },
+       {
+        "frame": 210,
+        "face": "happy"
+       }
+      ],
+      "facing": "left",
+      "build": {
+       "head": 1,
+       "torso": 0.96,
+       "arms": 1,
+       "legs": 1.05
+      },
+      "features": [
+       "brows"
+      ],
+      "stripe": "#6d3fc4",
+      "skin": "#f6dcc8",
+      "render": "toon",
+      "rim": "#ffb35c"
+     }
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "toon",
+   "template": "hero-reveal",
+   "durationFrames": 240,
+   "animationDurationFrames": 240,
+   "caption": {
+    "text": "toon",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 7000,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-toon",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "sounds": []
+  }
+ ]
+}

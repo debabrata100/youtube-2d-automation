@@ -64,8 +64,10 @@ export const dropoutExpression = (dropouts: [number, number][], floorDb: number,
 export const cueGraph = (music: Extract<MixPlan['music'], {kind: 'cues'}>, dir: string, seconds: number, firstIndex: number) => {
   const inputs: string[] = [], graph: string[] = [], labels: string[] = [], xf = music.crossfadeSeconds;
   music.cues.forEach((cue, i) => {
-    const start = cue.startSeconds, end = Math.min(seconds, i < music.cues.length - 1 ? Math.max(cue.endSeconds, music.cues[i + 1].startSeconds + xf) : seconds);
-    const length = Math.max(.1, end - start), fadeIn = i === 0 ? Math.min(.5, length / 4) : Math.min(xf, length / 2), fadeOut = i === music.cues.length - 1 ? 0 : Math.min(xf, length / 2);
+    // A cue that ends before the next one starts leaves a silence (a deliberate gap, e.g. a shocked pause): it fades out at its own end.
+    const next = music.cues[i + 1], gap = next ? cue.endSeconds < next.startSeconds - .01 : cue.endSeconds < seconds - .01;
+    const start = cue.startSeconds, end = Math.min(seconds, gap ? cue.endSeconds : next ? Math.max(cue.endSeconds, next.startSeconds + xf) : seconds);
+    const length = Math.max(.1, end - start), fadeIn = i === 0 ? Math.min(.5, length / 4) : Math.min(xf, length / 2), fadeOut = gap ? Math.min(1.2, length / 3) : !next ? 0 : Math.min(xf, length / 2);
     inputs.push(...(cue.loop ? ['-stream_loop', '-1'] : []), '-ss', String(cue.offsetSeconds), '-i', path.join(dir, `music-cue-${i}${path.extname(cue.source)}`));
     graph.push(`[${firstIndex + i}:a]aresample=48000,aformat=channel_layouts=mono,atrim=0:${length.toFixed(3)},asetpts=N/SR/TB,afade=t=in:d=${fadeIn.toFixed(3)}` +
       (fadeOut ? `,afade=t=out:st=${(length - fadeOut).toFixed(3)}:d=${fadeOut.toFixed(3)}` : '') + `,volume=${(cue.levelDb + cue.gainDb).toFixed(2)}dB,adelay=${Math.round(start * 1000)}:all=1,apad[cue${i}]`);
@@ -97,7 +99,7 @@ export const muxAudio = async (job: string, video: string, output: string, secon
   const dir = path.join(job, 'audio'), stems = path.join(dir, 'stems');
   await mkdir(stems, {recursive: true});
   const voiceChain = plan.voice ? voiceFilter(plan.voice) + ',' : '';
-  const inputs = ['-i', narration], graph: string[] = [`[0:a]aresample=48000,aformat=channel_layouts=mono,${voiceChain}apad,asplit=2[nar][sc]`];
+  const inputs = ['-i', narration], graph: string[] = [`[0:a]aresample=48000,aformat=channel_layouts=mono,${voiceChain}apad,atrim=0:${seconds},asplit=2[nar][sc]`]; // trimmed: with no music the side-chain sink would otherwise wait forever
   const mixLabels = ['[nar]'];
   let index = 1;
   if (plan.music.kind === 'cues') {

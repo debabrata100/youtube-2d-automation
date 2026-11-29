@@ -60,8 +60,17 @@ export const kitSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('figure'), x: n, y: n, height: size(.05, 1.2), facing: z.enum(['left', 'right']).default('right'),
     outfit: z.enum(['stick', 'astronaut']).default('stick'),
+    /** `line`: the original stick/line figure. `toon` (M4.5): solid cel-shaded body, big expressive eyes. */
+    render: z.enum(['line', 'toon']).default('line'), rim: hex.optional(), glove: hex.optional(), boot: hex.optional(), ink: hex.optional(),
+    /** Backpack thrusters (toon astronauts): 0 = off, 1 = full burn. Gas jets leave the pack toward the feet, so they push head first. */
+    thrust: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(60).optional(),
+    /** Laughter intensity 0..1 (smoothstep between keys): shakes the body in a "ha-ha" rhythm, opens the laughing mouth
+     * in time with it and, near 1, brings tears. */
+    laugh: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(60).optional(),
+    /** Where the character looks (toon): x, y in -1..1 in screen terms (x right, y down). Eyes, face and head turn toward it. */
+    gaze: z.array(z.object({frame: keyFrame, x: z.number().min(-1).max(1), y: z.number().min(-1).max(1)}).strict()).max(200).optional(),
     poses: z.array(z.object({frame: keyFrame, pose: z.enum(POSE_IDS), blend: z.number().int().min(1).max(60).default(8), ease: easingNameSchema.default('smoothstep')}).strict())
-      .min(1).max(24).refine(increasing, 'Pose frames must strictly increase'),
+      .min(1).max(48).refine(increasing, 'Pose frames must strictly increase'),
     faces: z.array(z.object({frame: keyFrame, face: z.enum(FACE_IDS)}).strict()).max(24).default([]).refine(increasing, 'Face frames must strictly increase'),
     blink: z.boolean().default(true), shiver: z.number().min(0).max(12).default(0), seed, suit: hex.optional(), visor: hex.optional(),
     /** Worn items (mask, coat, wings); each appears at `from` and optionally disappears at `until` (frames may be word anchors). */
@@ -77,7 +86,17 @@ export const kitSchema = z.discriminatedUnion('type', [
     /** Character design (M4.3): body proportions, suit and helmet style, face features, suit stripe colour. */
     build: z.object({head: z.number().min(.6).max(1.6).default(1), torso: z.number().min(.6).max(1.6).default(1), arms: z.number().min(.6).max(1.6).default(1), legs: z.number().min(.6).max(1.6).default(1)}).strict().optional(),
     suitStyle: z.enum(['round', 'boxy']).default('round'), helmetStyle: z.enum(['bubble', 'visor']).default('bubble'), skin: hex.optional(),
-    features: z.array(z.enum(['mustache', 'brows', 'glasses'])).max(3).default([]), stripe: hex.optional(),
+    features: z.array(z.enum(['mustache', 'brows', 'glasses', 'ponytail', 'antenna', 'lamp'])).max(4).default([]), stripe: hex.optional(),
+    /** Toon suit: body width (1 = medium; Pip ~1.25 round, Nova ~.85 slim). */
+    bulk: z.number().min(.6).max(1.6).optional(),
+    /** Toon: the direction light comes from, in degrees (0 = straight above, -45 = upper left, 45 = upper right). */
+    lightAngle: z.number().min(-180).max(180).optional(),
+    /** Toon: a shoulder patch for telling the crew apart at a glance. */
+    patch: z.object({color: hex, text: z.string().max(2)}).strict().optional(),
+    /** Toon: soft contact shadow under the feet, keyed 0..1 (set to 0 while the figure flies). */
+    shadow: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(60).optional(),
+    /** Toon visor tint for the helmet glass. */
+    visorTint: hex.optional(),
     /** Small head nods on word starts while talking (degrees). */
     nod: z.number().min(0).max(12).default(4),
   }).strict(),
@@ -163,6 +182,21 @@ export const kitSchema = z.discriminatedUnion('type', [
       scale: z.number().default(1), curve: z.array(z.tuple([z.number(), z.number()])).min(2).max(24).optional(),
       /** Above this source value the row shows a dash (e.g. temperature where the fact sheet stops). */
       max: z.number().optional(), big: z.boolean().default(false)}).strict()).min(1).max(6),
+  }).strict(),
+  /** Comedy props (M4.4). Motion comes from layer tracks; level (0-1) drives each item's own change. */
+  z.object({
+    type: z.literal('gag'), item: z.enum(['cereal-box', 'bowl', 'flakes', 'milk-ball', 'milk-pouch', 'straw', 'wrench', 'bubble', 'dizzy', 'splat', 'end-card',
+      'flag', 'lander', 'solar-panel', 'rover', 'phone', 'tablet', 'rock', 'flash', 'dust', 'timecard', 'chat', 'blackhole', 'textcard']),
+    x: n, y: n, size: size(.01, 1), rotation: z.number().min(-360).max(360).default(0), color: hex.optional(), ink: hex.optional(),
+    text: z.string().min(1).max(160).optional(), tail: z.enum(['left', 'right', 'none']).default('none'), count: z.number().int().min(1).max(40).default(14),
+    level: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).min(1).max(12).refine(increasing, 'Level frames must strictly increase').default([{frame: 0, value: 1}]),
+    seed,
+    /** `chat`: messages appear at their frame; `progress` (0-1) shows the travel bar under a sent message. */
+    title: z.string().min(1).max(40).optional(), subtitle: z.string().min(1).max(60).optional(),
+    messages: z.array(z.object({
+      frame: keyFrame, from: z.enum(['rook', 'arka', 'houston', 'system']), text: z.string().min(1).max(200), photo: z.boolean().optional(), note: z.string().max(40).optional(),
+      progress: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(12).optional(),
+    }).strict()).max(30).optional(),
   }).strict(),
   /** Hand-drawn ground: outlined horizon with bumps, optional planet curvature, speckles and horizon rocks. */
   z.object({

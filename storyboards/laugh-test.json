@@ -1,0 +1,397 @@
+{
+ "schemaVersion": "2.1",
+ "projectId": "laugh-test",
+ "title": "Laugh test",
+ "themeId": "clean-night",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "styleId": "cinematic-illustrated",
+ "hideSceneCaptions": true,
+ "background": "@sky.top",
+ "accent": "@text.accent",
+ "assets": [],
+ "backdrop": {
+  "group": "backdrop"
+ },
+ "audio": {
+  "music": "none",
+  "targetLufs": -14
+ },
+ "groups": [
+  {
+   "id": "backdrop",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "page",
+     "kit": {
+      "type": "sky",
+      "horizon": 0.9,
+      "stars": 0,
+      "seed": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-laugh",
+   "width": 1920,
+   "height": 1080,
+   "layers": [
+    {
+     "id": "stars",
+     "kit": {
+      "type": "sky",
+      "horizon": 1.0,
+      "stars": 160,
+      "seed": 9
+     }
+    },
+    {
+     "id": "pip",
+     "kit": {
+      "type": "figure",
+      "x": 0.14,
+      "y": 0.86,
+      "height": 0.5,
+      "outfit": "astronaut",
+      "seed": 21,
+      "suit": "#7fcf8a",
+      "visor": "#d9f7df",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "laugh-belly"
+       },
+       {
+        "frame": 20,
+        "pose": "laugh-double",
+        "blend": 1
+       },
+       {
+        "frame": 40,
+        "pose": "laugh-back",
+        "blend": 1
+       },
+       {
+        "frame": 60,
+        "pose": "laugh-slap",
+        "blend": 1
+       },
+       {
+        "frame": 80,
+        "pose": "laugh-slap-up",
+        "blend": 1
+       },
+       {
+        "frame": 100,
+        "pose": "laugh-point-back",
+        "blend": 1
+       },
+       {
+        "frame": 120,
+        "pose": "laugh-point-fwd",
+        "blend": 1
+       },
+       {
+        "frame": 140,
+        "pose": "laugh-lean",
+        "blend": 1
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "laugh"
+       }
+      ],
+      "build": {
+       "head": 1.12,
+       "torso": 0.92,
+       "arms": 0.95,
+       "legs": 0.85
+      },
+      "features": [
+       "glasses"
+      ],
+      "stripe": "#2f8f4a",
+      "render": "toon",
+      "rim": "#ffb35c",
+      "laugh": [
+       {
+        "frame": 0,
+        "value": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "rook",
+     "kit": {
+      "type": "figure",
+      "x": 0.38,
+      "y": 0.86,
+      "height": 0.5,
+      "outfit": "astronaut",
+      "seed": 7,
+      "suit": "#e6eaf1",
+      "visor": "#3b4a73",
+      "build": {
+       "head": 0.9,
+       "torso": 1.08,
+       "arms": 1.12,
+       "legs": 1.18
+      },
+      "suitStyle": "boxy",
+      "helmetStyle": "visor",
+      "features": [
+       "brows",
+       "mustache"
+      ],
+      "stripe": "#d6453b",
+      "skin": "#f1d3b8",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "laugh-belly"
+       },
+       {
+        "frame": 20,
+        "pose": "laugh-double",
+        "blend": 1
+       },
+       {
+        "frame": 40,
+        "pose": "laugh-back",
+        "blend": 1
+       },
+       {
+        "frame": 60,
+        "pose": "laugh-slap",
+        "blend": 1
+       },
+       {
+        "frame": 80,
+        "pose": "laugh-slap-up",
+        "blend": 1
+       },
+       {
+        "frame": 100,
+        "pose": "laugh-point-back",
+        "blend": 1
+       },
+       {
+        "frame": 120,
+        "pose": "laugh-point-fwd",
+        "blend": 1
+       },
+       {
+        "frame": 140,
+        "pose": "laugh-lean",
+        "blend": 1
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "laugh"
+       }
+      ],
+      "render": "toon",
+      "rim": "#ffb35c",
+      "laugh": [
+       {
+        "frame": 0,
+        "value": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "arka",
+     "kit": {
+      "type": "figure",
+      "x": 0.62,
+      "y": 0.86,
+      "height": 0.5,
+      "outfit": "astronaut",
+      "seed": 11,
+      "suit": "#e8b84a",
+      "visor": "#ffe6a3",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "laugh-belly"
+       },
+       {
+        "frame": 20,
+        "pose": "laugh-double",
+        "blend": 1
+       },
+       {
+        "frame": 40,
+        "pose": "laugh-back",
+        "blend": 1
+       },
+       {
+        "frame": 60,
+        "pose": "laugh-slap",
+        "blend": 1
+       },
+       {
+        "frame": 80,
+        "pose": "laugh-slap-up",
+        "blend": 1
+       },
+       {
+        "frame": 100,
+        "pose": "laugh-point-back",
+        "blend": 1
+       },
+       {
+        "frame": 120,
+        "pose": "laugh-point-fwd",
+        "blend": 1
+       },
+       {
+        "frame": 140,
+        "pose": "laugh-lean",
+        "blend": 1
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "laugh"
+       }
+      ],
+      "facing": "left",
+      "render": "toon",
+      "rim": "#ffb35c",
+      "laugh": [
+       {
+        "frame": 0,
+        "value": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "nova",
+     "kit": {
+      "type": "figure",
+      "x": 0.86,
+      "y": 0.86,
+      "height": 0.5,
+      "outfit": "astronaut",
+      "seed": 31,
+      "suit": "#b48cf2",
+      "visor": "#efe4ff",
+      "poses": [
+       {
+        "frame": 0,
+        "pose": "laugh-belly"
+       },
+       {
+        "frame": 20,
+        "pose": "laugh-double",
+        "blend": 1
+       },
+       {
+        "frame": 40,
+        "pose": "laugh-back",
+        "blend": 1
+       },
+       {
+        "frame": 60,
+        "pose": "laugh-slap",
+        "blend": 1
+       },
+       {
+        "frame": 80,
+        "pose": "laugh-slap-up",
+        "blend": 1
+       },
+       {
+        "frame": 100,
+        "pose": "laugh-point-back",
+        "blend": 1
+       },
+       {
+        "frame": 120,
+        "pose": "laugh-point-fwd",
+        "blend": 1
+       },
+       {
+        "frame": 140,
+        "pose": "laugh-lean",
+        "blend": 1
+       }
+      ],
+      "faces": [
+       {
+        "frame": 0,
+        "face": "laugh"
+       }
+      ],
+      "facing": "left",
+      "build": {
+       "head": 1,
+       "torso": 0.96,
+       "arms": 1,
+       "legs": 1.05
+      },
+      "features": [
+       "brows"
+      ],
+      "stripe": "#6d3fc4",
+      "skin": "#f6dcc8",
+      "render": "toon",
+      "rim": "#ffb35c",
+      "laugh": [
+       {
+        "frame": 0,
+        "value": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "laugh",
+   "template": "hero-reveal",
+   "durationFrames": 140,
+   "animationDurationFrames": 140,
+   "caption": {
+    "text": "laugh",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 7000,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-laugh",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "sounds": []
+  }
+ ]
+}
