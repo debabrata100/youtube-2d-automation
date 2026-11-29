@@ -214,7 +214,7 @@ def short():
     # --- Space, the black hole, the end card.
     space = [{'id': 'stars', 'kit': {'type': 'sky', 'horizon': 1.0, 'stars': 160, 'seed': 9}},
              gag('bh', 'blackhole', *BH, BH_SIZE, seed=3, scale=track((0, .96), (14, 1, 'ease-out-back')), anchor={'x': BHX, 'y': BHY})]
-    hook = [gag('hook', 'textcard', .46, .125, .064, color='#ffd25e', screen=True, text="DON'T TOUCH|THE BLACK HOLE", opacity=track((0, 1), (66, 1), (80, 0)))]
+    hook = [gag('hook', 'textcard', .46, .125, .064, color='#ffd25e', screen=True, text="DON'T MESS WITH|THE BLACK HOLE", opacity=track((0, 1), (66, 1), (80, 0)))]
     fact = [gag('fact', 'textcard', .47, .2, .05, screen=True, opacity=track((0, 0), (T['gone'] - 30, 0), (T['gone'] - 18, 1), (T['press3'] - 8, 1), (T['press3'], 0)),
                 text="REAL: past the event horizon,|nothing ever comes back.|From outside, you see him freeze,|turn red and fade. Forever.")]
     layers = space + [pip, rook, arka, nova, dizzy] + hook + fact
