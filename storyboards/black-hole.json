@@ -36,7 +36,7 @@
     "source": "assets/music/2-playful-a-quirk-n-twerk.mp3",
     "scene": "short",
     "frame": 583,
-    "until": 682,
+    "until": 730,
     "offsetSeconds": 11.6,
     "gainDb": 2,
     "loop": false
@@ -672,11 +672,11 @@
        "value": 0
       },
       {
-       "frame": 821,
+       "frame": 677,
        "value": 0
       },
       {
-       "frame": 822,
+       "frame": 678,
        "value": 1
       }
      ],
@@ -686,11 +686,11 @@
        "value": -760.99
       },
       {
-       "frame": 821,
+       "frame": 677,
        "value": -760.99
       },
       {
-       "frame": 834,
+       "frame": 690,
        "value": 0,
        "ease": "ease-out-cubic"
       }
@@ -701,11 +701,11 @@
        "value": 390.0
       },
       {
-       "frame": 821,
+       "frame": 677,
        "value": 390.0
       },
       {
-       "frame": 834,
+       "frame": 690,
        "value": 0,
        "ease": "ease-out-cubic"
       }
@@ -716,16 +716,16 @@
        "value": 1
       },
       {
-       "frame": 840,
+       "frame": 696,
        "value": 1
       },
       {
-       "frame": 843,
+       "frame": 699,
        "value": 1.18,
        "ease": "ease-out-cubic"
       },
       {
-       "frame": 850,
+       "frame": 706,
        "value": 1,
        "ease": "ease-out-back"
       }
@@ -840,29 +840,29 @@
         "blend": 4
        },
        {
-        "frame": 821,
+        "frame": 677,
         "pose": "dive",
         "blend": 1
        },
        {
-        "frame": 832,
+        "frame": 688,
         "pose": "land",
         "blend": 4,
         "ease": "ease-out-cubic"
        },
        {
-        "frame": 837,
+        "frame": 693,
         "pose": "present",
         "blend": 6
        },
        {
-        "frame": 846,
+        "frame": 702,
         "pose": "thumbs-up",
         "blend": 6,
         "ease": "ease-out-back"
        },
        {
-        "frame": 855,
+        "frame": 711,
         "pose": "dive",
         "blend": 4
        }
@@ -925,11 +925,11 @@
         "face": "scream"
        },
        {
-        "frame": 821,
+        "frame": 677,
         "face": "grin"
        },
        {
-        "frame": 844,
+        "frame": 700,
         "face": "smug"
        }
       ],
@@ -1067,35 +1067,31 @@
         "value": 1
        },
        {
-        "frame": 691,
-        "value": 1
-       },
-       {
-        "frame": 820,
+        "frame": 676,
         "value": 0
        },
        {
-        "frame": 822,
+        "frame": 678,
         "value": 1
        },
        {
-        "frame": 831,
+        "frame": 687,
         "value": 1
        },
        {
-        "frame": 834,
+        "frame": 690,
         "value": 0
        },
        {
-        "frame": 854,
+        "frame": 710,
         "value": 0
        },
        {
-        "frame": 856,
+        "frame": 712,
         "value": 1
        },
        {
-        "frame": 880,
+        "frame": 736,
         "value": 1
        }
       ],
@@ -1605,55 +1601,20 @@
        "ease": "linear"
       },
       {
-       "frame": 678,
-       "value": 226.02,
-       "ease": "linear"
-      },
-      {
-       "frame": 682,
-       "value": 237.45,
-       "ease": "linear"
-      },
-      {
-       "frame": 686,
-       "value": 252.78,
-       "ease": "linear"
-      },
-      {
-       "frame": 690,
-       "value": 248.56,
-       "ease": "linear"
-      },
-      {
-       "frame": 694,
-       "value": 231.25,
-       "ease": "linear"
-      },
-      {
-       "frame": 698,
-       "value": 227.32,
-       "ease": "linear"
-      },
-      {
-       "frame": 702,
-       "value": 242.79,
-       "ease": "linear"
-      },
-      {
-       "frame": 821,
+       "frame": 677,
        "value": 30
       },
       {
-       "frame": 832,
+       "frame": 688,
        "value": 0,
        "ease": "ease-out-cubic"
       },
       {
-       "frame": 854,
+       "frame": 710,
        "value": 0
       },
       {
-       "frame": 860,
+       "frame": 716,
        "value": -50,
        "ease": "smoothstep"
       }
@@ -2122,95 +2083,20 @@
        "ease": "linear"
       },
       {
-       "frame": 678,
-       "value": -374.68,
-       "ease": "linear"
-      },
-      {
-       "frame": 680,
-       "value": -404.05,
-       "ease": "linear"
-      },
-      {
-       "frame": 682,
-       "value": -434.54,
-       "ease": "linear"
-      },
-      {
-       "frame": 684,
-       "value": -466.13,
-       "ease": "linear"
-      },
-      {
-       "frame": 686,
-       "value": -498.83,
-       "ease": "linear"
-      },
-      {
-       "frame": 688,
-       "value": -532.09,
-       "ease": "linear"
-      },
-      {
-       "frame": 690,
-       "value": -565.34,
-       "ease": "linear"
-      },
-      {
-       "frame": 692,
-       "value": -598.6,
-       "ease": "linear"
-      },
-      {
-       "frame": 694,
-       "value": -631.85,
-       "ease": "linear"
-      },
-      {
-       "frame": 696,
-       "value": -665.11,
-       "ease": "linear"
-      },
-      {
-       "frame": 698,
-       "value": -698.36,
-       "ease": "linear"
-      },
-      {
-       "frame": 700,
-       "value": -731.62,
-       "ease": "linear"
-      },
-      {
-       "frame": 702,
-       "value": -764.87,
-       "ease": "linear"
-      },
-      {
-       "frame": 704,
-       "value": -798.13,
-       "ease": "linear"
-      },
-      {
-       "frame": 706,
-       "value": -831.38,
-       "ease": "linear"
-      },
-      {
-       "frame": 821,
+       "frame": 677,
        "value": -321.2
       },
       {
-       "frame": 834,
+       "frame": 690,
        "value": 439.79,
        "ease": "ease-out-cubic"
       },
       {
-       "frame": 854,
+       "frame": 710,
        "value": 439.79
       },
       {
-       "frame": 866,
+       "frame": 722,
        "value": -371.2,
        "ease": "ease-in-back"
       }
@@ -2705,95 +2591,20 @@
        "ease": "linear"
       },
       {
-       "frame": 678,
-       "value": 216.32,
-       "ease": "linear"
-      },
-      {
-       "frame": 680,
-       "value": 233.28,
-       "ease": "linear"
-      },
-      {
-       "frame": 682,
-       "value": 250.88,
-       "ease": "linear"
-      },
-      {
-       "frame": 684,
-       "value": 269.12,
-       "ease": "linear"
-      },
-      {
-       "frame": 686,
-       "value": 288.0,
-       "ease": "linear"
-      },
-      {
-       "frame": 688,
-       "value": 307.2,
-       "ease": "linear"
-      },
-      {
-       "frame": 690,
-       "value": 326.4,
-       "ease": "linear"
-      },
-      {
-       "frame": 692,
-       "value": 345.6,
-       "ease": "linear"
-      },
-      {
-       "frame": 694,
-       "value": 364.8,
-       "ease": "linear"
-      },
-      {
-       "frame": 696,
-       "value": 384.0,
-       "ease": "linear"
-      },
-      {
-       "frame": 698,
-       "value": 403.2,
-       "ease": "linear"
-      },
-      {
-       "frame": 700,
-       "value": 422.4,
-       "ease": "linear"
-      },
-      {
-       "frame": 702,
-       "value": 441.6,
-       "ease": "linear"
-      },
-      {
-       "frame": 704,
-       "value": 460.8,
-       "ease": "linear"
-      },
-      {
-       "frame": 706,
-       "value": 480.0,
-       "ease": "linear"
-      },
-      {
-       "frame": 821,
+       "frame": 677,
        "value": 42.49
       },
       {
-       "frame": 834,
+       "frame": 690,
        "value": -347.51,
        "ease": "ease-out-cubic"
       },
       {
-       "frame": 854,
+       "frame": 710,
        "value": -347.51
       },
       {
-       "frame": 866,
+       "frame": 722,
        "value": 372.49,
        "ease": "ease-in-back"
       }
@@ -5116,46 +4927,12 @@
      ]
     },
     {
-     "id": "fact",
-     "kit": {
-      "type": "gag",
-      "item": "textcard",
-      "x": 0.47,
-      "y": 0.62,
-      "size": 0.052,
-      "text": "REAL: to us, Rook never falls in.|He freezes at the edge, turns red, fades."
-     },
-     "screen": true,
-     "opacity": [
-      {
-       "frame": 0,
-       "value": 0
-      },
-      {
-       "frame": 696,
-       "value": 0
-      },
-      {
-       "frame": 704,
-       "value": 1
-      },
-      {
-       "frame": 754,
-       "value": 1
-      },
-      {
-       "frame": 760,
-       "value": 0
-      }
-     ]
-    },
-    {
      "id": "question",
      "kit": {
       "type": "gag",
       "item": "textcard",
       "x": 0.47,
-      "y": 0.62,
+      "y": 0.7,
       "size": 0.066,
       "color": "#ffd25e",
       "text": "SO... IS ROOK GONE,|OR STILL WAVING?"
@@ -5167,51 +4944,20 @@
        "value": 0
       },
       {
-       "frame": 758,
+       "frame": 664,
        "value": 0
       },
       {
-       "frame": 764,
+       "frame": 672,
        "value": 1
       },
       {
-       "frame": 814,
+       "frame": 723,
        "value": 1
       },
       {
-       "frame": 820,
+       "frame": 729,
        "value": 0
-      }
-     ]
-    },
-    {
-     "id": "cta",
-     "kit": {
-      "type": "gag",
-      "item": "textcard",
-      "x": 0.5,
-      "y": 0.62,
-      "size": 0.056,
-      "color": "#ffd25e",
-      "text": "SUBSCRIBE SO THE CREW|CAN GO BACK FOR ROOK"
-     },
-     "screen": true,
-     "opacity": [
-      {
-       "frame": 0,
-       "value": 0
-      },
-      {
-       "frame": 860,
-       "value": 0
-      },
-      {
-       "frame": 870,
-       "value": 1
-      },
-      {
-       "frame": 911,
-       "value": 1
       }
      ]
     }
@@ -5330,25 +5076,18 @@
      "cut": true
     },
     {
-     "frame": 680,
+     "frame": 714,
      "zoom": 1.0,
      "x": 540,
      "y": 960,
      "cut": true
     },
     {
-     "frame": 819,
-     "zoom": 2.2,
-     "x": 501,
-     "y": 654,
+     "frame": 729,
+     "zoom": 1.9,
+     "x": 540,
+     "y": 595,
      "ease": "smoothstep"
-    },
-    {
-     "frame": 820,
-     "zoom": 1.0,
-     "x": 540,
-     "y": 960,
-     "cut": true
     }
    ]
   }
@@ -5357,8 +5096,8 @@
   {
    "id": "short",
    "template": "hero-reveal",
-   "durationFrames": 912,
-   "animationDurationFrames": 912,
+   "durationFrames": 730,
+   "animationDurationFrames": 730,
    "caption": {
     "text": "short",
     "preset": "body"
@@ -5493,49 +5232,24 @@
      "gainDb": -14
     },
     {
-     "sound": "crickets",
-     "frame": 690,
-     "gainDb": -12
-    },
-    {
-     "sound": "drone",
-     "frame": 678,
-     "gainDb": -14
-    },
-    {
-     "sound": "crickets",
-     "frame": 750,
-     "gainDb": -13
-    },
-    {
-     "sound": "drone",
-     "frame": 790,
-     "gainDb": -15
-    },
-    {
-     "sound": "crickets",
-     "frame": 810,
-     "gainDb": -14
-    },
-    {
      "sound": "zip",
-     "frame": 822,
+     "frame": 678,
      "gainDb": -5
     },
     {
      "sound": "bonk",
-     "frame": 841,
+     "frame": 697,
      "gainDb": -4
     },
     {
      "sound": "zip",
-     "frame": 856,
+     "frame": 712,
      "gainDb": -6
     },
     {
-     "sound": "meme-boom",
-     "frame": 882,
-     "gainDb": -12
+     "sound": "swirl",
+     "frame": 714,
+     "gainDb": -8
     }
    ]
   }
