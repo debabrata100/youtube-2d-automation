@@ -332,7 +332,7 @@ def short():
     sounds = [('drone', 0, -4), ('swirl', 0, -6), ('swirl', 34, -12), ('slide-up', peri_frame + 8, -9), ('thruster', T['burn1'], -14), ('swirl', T['burn1'] + 40, -10), ('boing', T['back'] - 4, -8), ('thruster', T['burn2'], -15),
               ('drone', T['freeze'] + 8, -15),
               *[(k, T['freeze'] + 14 + b + d, -11 if k == 'thud' else -13) for b in range(0, 104, 26) for d, k in ((0, 'thud'), (7, 'thud'))],
-              ('bonk', T['flee'] + 8, -2), ('thruster', T['flee'] + 15, -15), ('thruster', T['flee'] + 17, -16), ('thruster', T['flee'] + 41, -14), ('crickets', T['push'] + 10, -12), ('drone', T['empty'] + 20, -14), ('crickets', T['empty'] + 80, -13), ('drone', T['empty'] + 120, -15), ('crickets', T['empty'] + 140, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 36, -6), ('meme-boom', D - 30, -12)]
+              ('bonk', T['flee'] + 8, 2), ('boing', T['flee'] + 10, -8), ('thruster', T['flee'] + 15, -15), ('thruster', T['flee'] + 17, -16), ('thruster', T['flee'] + 41, -14), ('crickets', T['push'] + 10, -12), ('drone', T['empty'] + 20, -14), ('crickets', T['empty'] + 80, -13), ('drone', T['empty'] + 120, -15), ('crickets', T['empty'] + 140, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 36, -6), ('meme-boom', D - 30, -12)]
     # Licensed YouTube Audio Library recordings (docs/MUSIC_SOURCES.md). One man's laugh, pitched up or down, voices each crewmate.
     LIB = 'assets/sfx/audio-library/'
     KNEE, MALE = LIB + 'man-laugh-and-knee-slap.mp3', LIB + 'male-laugh.mp3'
@@ -349,7 +349,16 @@ def short():
              clip(PX + 'laughing-man.mp3', 6.98, 9.77, T['thumbs'] + 95, 13, 3),
              clip(MALE, 0, 2.1, T['laugh'] + 150, -3, 2), clip(PX + 'female-laughing.mp3', 0, 1.8, T['laugh'] + 160, -9), clip(PX + 'laughing-man.mp3', 10.52, 12.25, T['thumbs'] + 175, 9, 3),
              # Lead scream at the flee: Universfield "Shock Scream" (Debabrata's pick), unpitched; the other two sit under it.
-             clip(PX + 'shock-scream.mp3', 0, 1.37, T['flee'], 9), clip(PX + 'man-fear-scream.mp3', 0, 2.18, T['flee'] + 8, -4), clip(PX + 'male-falling-scream.mp3', 0, 3.08, T['flee'] + 41, -6, 5),
+             # Cartoon screams (same licensed recordings, pitched up into cartoon range; each crewmate has a voice):
+             # the group "AAAA" opens on the double take (Debabrata's shock scream), Nova's higher scream joins, the head
+             # bonk chops both dead, half a beat of silence, then they scream again as they zip off, dropping in pitch.
+             clip(PX + 'shock-scream.mp3', 0, .667, T['flee'] - 12, 9, 3), clip(PX + 'man-fear-scream.mp3', 0, .4, T['flee'] - 4, 2, 7),
+             clip(PX + 'shock-scream.mp3', .667, 1.0, T['flee'] + 14, 6, 3), clip(PX + 'shock-scream.mp3', 1.0, 1.37, T['flee'] + 24, 0, 0),
+             clip(PX + 'man-fear-scream.mp3', .4, 1.0, T['flee'] + 16, 2, 7), clip(PX + 'man-fear-scream.mp3', 1.0, 1.6, T['flee'] + 34, -5, 4),
+             # Pip: a tiny terrified "eep!" after each failed puff, then a full scream that falls away as he rockets off.
+             *[clip(PX + 'man-fear-scream.mp3', .05, .25, T['flee'] + d, -1, 12) for d in (4, 20, 30)],
+             clip(PX + 'male-falling-scream.mp3', 0, .8, T['flee'] + 41, 2, 7), clip(PX + 'male-falling-scream.mp3', .8, 1.6, T['flee'] + 65, -4, 4),
+             clip(PX + 'male-falling-scream.mp3', 1.6, 2.6, T['flee'] + 89, -10, 1),
              clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press2'] + 6, 18), clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['burn2'], 18),
              clip(LIB + 'swoosh.mp3', 0, 1.49, T['burn2'] + 10, -8),
              clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press3'] + 4, 16), clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press3'] + 9, 16),

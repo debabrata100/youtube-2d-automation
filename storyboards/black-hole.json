@@ -190,29 +190,110 @@
    {
     "file": "assets/sfx/pixabay/shock-scream.mp3",
     "from": 0,
-    "to": 1.37,
+    "to": 0.667,
     "scene": "short",
-    "frame": 586,
+    "frame": 574,
     "gainDb": 9,
-    "pitch": 0
+    "pitch": 3
    },
    {
     "file": "assets/sfx/pixabay/man-fear-scream.mp3",
     "from": 0,
-    "to": 2.18,
+    "to": 0.4,
     "scene": "short",
-    "frame": 594,
-    "gainDb": -4,
+    "frame": 582,
+    "gainDb": 2,
+    "pitch": 7
+   },
+   {
+    "file": "assets/sfx/pixabay/shock-scream.mp3",
+    "from": 0.667,
+    "to": 1.0,
+    "scene": "short",
+    "frame": 600,
+    "gainDb": 6,
+    "pitch": 3
+   },
+   {
+    "file": "assets/sfx/pixabay/shock-scream.mp3",
+    "from": 1.0,
+    "to": 1.37,
+    "scene": "short",
+    "frame": 610,
+    "gainDb": 0,
     "pitch": 0
+   },
+   {
+    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
+    "from": 0.4,
+    "to": 1.0,
+    "scene": "short",
+    "frame": 602,
+    "gainDb": 2,
+    "pitch": 7
+   },
+   {
+    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
+    "from": 1.0,
+    "to": 1.6,
+    "scene": "short",
+    "frame": 620,
+    "gainDb": -5,
+    "pitch": 4
+   },
+   {
+    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
+    "from": 0.05,
+    "to": 0.25,
+    "scene": "short",
+    "frame": 590,
+    "gainDb": -1,
+    "pitch": 12
+   },
+   {
+    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
+    "from": 0.05,
+    "to": 0.25,
+    "scene": "short",
+    "frame": 606,
+    "gainDb": -1,
+    "pitch": 12
+   },
+   {
+    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
+    "from": 0.05,
+    "to": 0.25,
+    "scene": "short",
+    "frame": 616,
+    "gainDb": -1,
+    "pitch": 12
    },
    {
     "file": "assets/sfx/pixabay/male-falling-scream.mp3",
     "from": 0,
-    "to": 3.08,
+    "to": 0.8,
     "scene": "short",
     "frame": 627,
-    "gainDb": -6,
-    "pitch": 5
+    "gainDb": 2,
+    "pitch": 7
+   },
+   {
+    "file": "assets/sfx/pixabay/male-falling-scream.mp3",
+    "from": 0.8,
+    "to": 1.6,
+    "scene": "short",
+    "frame": 651,
+    "gainDb": -4,
+    "pitch": 4
+   },
+   {
+    "file": "assets/sfx/pixabay/male-falling-scream.mp3",
+    "from": 1.6,
+    "to": 2.6,
+    "scene": "short",
+    "frame": 675,
+    "gainDb": -10,
+    "pitch": 1
    },
    {
     "file": "assets/sfx/audio-library/button-push.mp3",
@@ -5407,7 +5488,12 @@
     {
      "sound": "bonk",
      "frame": 594,
-     "gainDb": -2
+     "gainDb": 2
+    },
+    {
+     "sound": "boing",
+     "frame": 596,
+     "gainDb": -8
     },
     {
      "sound": "thruster",
