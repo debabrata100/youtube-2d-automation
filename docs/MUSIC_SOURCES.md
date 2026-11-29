@@ -52,3 +52,9 @@ Files in `assets/sfx/pixabay/` (git-ignored). Used in the Black Hole Short for t
 | funny-men-laughing.mp3 | Funny Men Laughing | Universfield | 567230 |
 | laughing-man.mp3 | Laughing Man | freesound_community | 27517 |
 | female-laughing.mp3 | Female Laughing | martavalentinyi | 156880 |
+| funny-cartoon-scream.mp3 | Funny Cartoon Scream | Universfield | 229172 |
+| funny-male-scream.mp3 | Funny Male Scream | Universfield | 122084 |
+| cartoon-scream.mp3 | Cartoon Scream | Universfield | 323779 |
+| funny-cartoon-cry.mp3 | Funny Cartoon Cry | Universfield | 144756 |
+
+The last four (downloaded by Debabrata 29 Nov 2026) replaced the realistic screams in the Black Hole Short's escape; the three realistic scream files above are no longer used there.

@@ -188,112 +188,94 @@
     "pitch": 3
    },
    {
-    "file": "assets/sfx/pixabay/shock-scream.mp3",
-    "from": 0,
-    "to": 0.667,
+    "file": "assets/sfx/pixabay/funny-cartoon-scream.mp3",
+    "from": 0.12,
+    "to": 0.787,
     "scene": "short",
     "frame": 574,
-    "gainDb": 9,
-    "pitch": 3
-   },
-   {
-    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
-    "from": 0,
-    "to": 0.4,
-    "scene": "short",
-    "frame": 582,
-    "gainDb": 2,
-    "pitch": 7
-   },
-   {
-    "file": "assets/sfx/pixabay/shock-scream.mp3",
-    "from": 0.667,
-    "to": 1.0,
-    "scene": "short",
-    "frame": 600,
-    "gainDb": 6,
-    "pitch": 3
-   },
-   {
-    "file": "assets/sfx/pixabay/shock-scream.mp3",
-    "from": 1.0,
-    "to": 1.37,
-    "scene": "short",
-    "frame": 610,
-    "gainDb": 0,
+    "gainDb": 4,
     "pitch": 0
    },
    {
-    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
-    "from": 0.4,
-    "to": 1.0,
+    "file": "assets/sfx/pixabay/funny-male-scream.mp3",
+    "from": 0.22,
+    "to": 0.62,
     "scene": "short",
-    "frame": 602,
+    "frame": 582,
     "gainDb": 2,
-    "pitch": 7
+    "pitch": 0
    },
    {
-    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
-    "from": 1.0,
-    "to": 1.6,
+    "file": "assets/sfx/pixabay/cartoon-scream.mp3",
+    "from": 0.05,
+    "to": 0.92,
     "scene": "short",
-    "frame": 620,
-    "gainDb": -5,
+    "frame": 600,
+    "gainDb": 4,
+    "pitch": 0
+   },
+   {
+    "file": "assets/sfx/pixabay/cartoon-scream.mp3",
+    "from": 0.05,
+    "to": 0.92,
+    "scene": "short",
+    "frame": 603,
+    "gainDb": 0,
+    "pitch": 5
+   },
+   {
+    "file": "assets/sfx/pixabay/funny-cartoon-cry.mp3",
+    "from": 0.28,
+    "to": 0.64,
+    "scene": "short",
+    "frame": 591,
+    "gainDb": 7,
     "pitch": 4
    },
    {
-    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
-    "from": 0.05,
-    "to": 0.25,
+    "file": "assets/sfx/pixabay/funny-cartoon-cry.mp3",
+    "from": 0.28,
+    "to": 0.64,
     "scene": "short",
-    "frame": 590,
-    "gainDb": -1,
-    "pitch": 12
+    "frame": 607,
+    "gainDb": 7,
+    "pitch": 4
    },
    {
-    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
-    "from": 0.05,
-    "to": 0.25,
+    "file": "assets/sfx/pixabay/funny-cartoon-cry.mp3",
+    "from": 0.28,
+    "to": 0.64,
     "scene": "short",
-    "frame": 606,
-    "gainDb": -1,
-    "pitch": 12
+    "frame": 617,
+    "gainDb": 7,
+    "pitch": 4
    },
    {
-    "file": "assets/sfx/pixabay/man-fear-scream.mp3",
-    "from": 0.05,
-    "to": 0.25,
-    "scene": "short",
-    "frame": 616,
-    "gainDb": -1,
-    "pitch": 12
-   },
-   {
-    "file": "assets/sfx/pixabay/male-falling-scream.mp3",
-    "from": 0,
+    "file": "assets/sfx/pixabay/funny-cartoon-scream.mp3",
+    "from": 0.12,
     "to": 0.8,
     "scene": "short",
     "frame": 627,
-    "gainDb": 2,
-    "pitch": 7
+    "gainDb": 3,
+    "pitch": 5
    },
    {
-    "file": "assets/sfx/pixabay/male-falling-scream.mp3",
+    "file": "assets/sfx/pixabay/funny-cartoon-scream.mp3",
     "from": 0.8,
-    "to": 1.6,
+    "to": 1.4,
     "scene": "short",
-    "frame": 651,
-    "gainDb": -4,
-    "pitch": 4
+    "frame": 647,
+    "gainDb": -2,
+    "pitch": 3
    },
    {
-    "file": "assets/sfx/pixabay/male-falling-scream.mp3",
-    "from": 1.6,
-    "to": 2.6,
+    "file": "assets/sfx/pixabay/funny-cartoon-scream.mp3",
+    "from": 1.4,
+    "to": 1.88,
     "scene": "short",
-    "frame": 675,
-    "gainDb": -10,
-    "pitch": 1
+    "frame": 665,
+    "gainDb": -8,
+    "pitch": 0
    },
    {
     "file": "assets/sfx/audio-library/button-push.mp3",
@@ -5517,7 +5499,7 @@
     },
     {
      "sound": "drone",
-     "frame": 690,
+     "frame": 678,
      "gainDb": -14
     },
     {
