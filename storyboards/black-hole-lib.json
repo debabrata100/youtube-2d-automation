@@ -80,6 +80,15 @@
     "pitch": 0
    },
    {
+    "file": "assets/sfx/pixabay/small-crowd-reactions.mp3",
+    "from": 0.05,
+    "to": 1.9,
+    "scene": "short",
+    "frame": 228,
+    "gainDb": 3,
+    "pitch": 0
+   },
+   {
     "file": "assets/sfx/pixabay/group-of-friends-laughing.mp3",
     "from": 0,
     "to": 2.9,

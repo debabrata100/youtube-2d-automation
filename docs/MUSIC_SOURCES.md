@@ -55,6 +55,7 @@ Files in `assets/sfx/pixabay/` (git-ignored). Used in the Black Hole Short for t
 | group-of-friends-laughing.mp3 | Group of Friends Joking and Laughing | u_879x48oguz | 300997 |
 | funny-men-laughing.mp3 | Funny Men Laughing | Universfield | 567230 |
 | laughing-man.mp3 | Laughing Man | freesound_community | 27517 |
+| small-crowd-reactions.mp3 | Small Crowd Reactions | freesound_community | 6977 |
 | female-laughing.mp3 | Female Laughing | martavalentinyi | 156880 |
 | funny-cartoon-scream.mp3 | Funny Cartoon Scream | Universfield | 229172 |
 | funny-male-scream.mp3 | Funny Male Scream | Universfield | 122084 |

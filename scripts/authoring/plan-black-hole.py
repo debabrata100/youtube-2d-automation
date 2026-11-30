@@ -356,10 +356,11 @@ def short():
     clip = lambda f, a, b, frame, db=0, pitch=0: {'file': f, 'from': a, 'to': b, 'scene': 'short', 'frame': int(frame), 'gainDb': db, 'pitch': pitch}
     # Laughs end exactly when Rook turns red (pitch shifts speed a clip up, so leave a little room).
     lclip = lambda f, a, b, frame, db=0, pitch=0: clip(f, a, round(min(b, a + (T['red'] - frame) / 30 / (2 ** (max(0, pitch) / 12)) - .03), 2), frame, db, pitch)
-    # The crew's amazed "oooh!" when Pip lands (Pixabay crowd recording, downloaded by Debabrata; skipped until it's there).
-    OOH = PX + 'crowd-ooh.mp3'
-    OOH_CLIP = [clip(OOH, 0, 1.9, T['ooh'] + 2, 4)] if (pathlib.Path(__file__).resolve().parents[2] / OOH).exists() else []
-    if not OOH_CLIP: print('NOTE: assets/sfx/pixabay/crowd-ooh.mp3 missing: the "oooh!" is silent in this build')
+    # The crew's amazed "oooh!" as Pip lands: the first reaction (0-1.9 s) of freesound_community "Small Crowd Reactions"
+    # (Pixabay 6977, Debabrata's pick 30 Nov), as their arms go up.
+    OOH = PX + 'small-crowd-reactions.mp3'
+    OOH_CLIP = [clip(OOH, .05, 1.9, T['ooh'] + 1, 3)] if (pathlib.Path(__file__).resolve().parents[2] / OOH).exists() else []
+    if not OOH_CLIP: print('NOTE: ' + OOH + ' missing: the "oooh!" is silent in this build')
     F = T['flee']
     PIXABAY_ESCAPE = [
         # Cartoon screams (Pixabay cartoon recordings, Debabrata's picks 29 Nov): the group's cartoon "AAAA" opens on the
