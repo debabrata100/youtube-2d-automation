@@ -36,7 +36,7 @@
     "source": "assets/music/2-playful-a-quirk-n-twerk.mp3",
     "scene": "short",
     "frame": 542,
-    "until": 689,
+    "until": 709,
     "offsetSeconds": 11.6,
     "gainDb": 2,
     "loop": false
@@ -629,86 +629,6 @@
      }
     },
     {
-     "id": "sign",
-     "kit": {
-      "type": "gag",
-      "item": "sign",
-      "x": 0.70925,
-      "y": 0.415671875,
-      "size": 0.24,
-      "text": "NO|JUMPING",
-      "seed": 5
-     },
-     "opacity": [
-      {
-       "frame": 0,
-       "value": 0
-      },
-      {
-       "frame": 636,
-       "value": 0
-      },
-      {
-       "frame": 637,
-       "value": 1
-      }
-     ],
-     "x": [
-      {
-       "frame": 0,
-       "value": -760.99
-      },
-      {
-       "frame": 636,
-       "value": -760.99
-      },
-      {
-       "frame": 649,
-       "value": 0,
-       "ease": "ease-out-cubic"
-      }
-     ],
-     "y": [
-      {
-       "frame": 0,
-       "value": 390.0
-      },
-      {
-       "frame": 636,
-       "value": 390.0
-      },
-      {
-       "frame": 649,
-       "value": 0,
-       "ease": "ease-out-cubic"
-      }
-     ],
-     "scale": [
-      {
-       "frame": 0,
-       "value": 1
-      },
-      {
-       "frame": 655,
-       "value": 1
-      },
-      {
-       "frame": 658,
-       "value": 1.18,
-       "ease": "ease-out-cubic"
-      },
-      {
-       "frame": 665,
-       "value": 1,
-       "ease": "ease-out-back"
-      }
-     ],
-     "anchor": {
-      "x": 765.99,
-      "y": 798.09
-     }
-    },
-    {
      "id": "pip",
      "kit": {
       "type": "figure",
@@ -835,7 +755,7 @@
         "ease": "ease-out-back"
        },
        {
-        "frame": 670,
+        "frame": 676,
         "pose": "dive",
         "blend": 4
        }
@@ -1048,15 +968,15 @@
         "value": 0
        },
        {
-        "frame": 669,
+        "frame": 675,
         "value": 0
        },
        {
-        "frame": 671,
+        "frame": 677,
         "value": 1
        },
        {
-        "frame": 695,
+        "frame": 701,
         "value": 1
        }
       ],
@@ -1575,11 +1495,11 @@
        "ease": "ease-out-cubic"
       },
       {
-       "frame": 669,
+       "frame": 675,
        "value": 0
       },
       {
-       "frame": 675,
+       "frame": 681,
        "value": -50,
        "ease": "smoothstep"
       }
@@ -2053,17 +1973,17 @@
       },
       {
        "frame": 649,
-       "value": 439.79,
+       "value": 399.79,
        "ease": "ease-out-cubic"
       },
       {
-       "frame": 669,
-       "value": 439.79
+       "frame": 675,
+       "value": 399.79
       },
       {
-       "frame": 681,
+       "frame": 689,
        "value": -371.2,
-       "ease": "ease-in-back"
+       "ease": "smoothstep"
       }
      ],
      "y": [
@@ -2565,13 +2485,13 @@
        "ease": "ease-out-cubic"
       },
       {
-       "frame": 669,
+       "frame": 675,
        "value": -347.51
       },
       {
-       "frame": 681,
+       "frame": 689,
        "value": 372.49,
-       "ease": "ease-in-back"
+       "ease": "smoothstep"
       }
      ],
      "scale": [
@@ -2689,6 +2609,86 @@
        "ease": "smoothstep"
       }
      ]
+    },
+    {
+     "id": "sign",
+     "kit": {
+      "type": "gag",
+      "item": "sign",
+      "x": 0.70925,
+      "y": 0.415671875,
+      "size": 0.28,
+      "text": "GONE?|or waving?",
+      "seed": 5
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      },
+      {
+       "frame": 636,
+       "value": 0
+      },
+      {
+       "frame": 637,
+       "value": 1
+      }
+     ],
+     "x": [
+      {
+       "frame": 0,
+       "value": -720.99
+      },
+      {
+       "frame": 636,
+       "value": -720.99
+      },
+      {
+       "frame": 649,
+       "value": 0,
+       "ease": "ease-out-cubic"
+      }
+     ],
+     "y": [
+      {
+       "frame": 0,
+       "value": 390.0
+      },
+      {
+       "frame": 636,
+       "value": 390.0
+      },
+      {
+       "frame": 649,
+       "value": 0,
+       "ease": "ease-out-cubic"
+      }
+     ],
+     "scale": [
+      {
+       "frame": 0,
+       "value": 1
+      },
+      {
+       "frame": 655,
+       "value": 1
+      },
+      {
+       "frame": 658,
+       "value": 1.18,
+       "ease": "ease-out-cubic"
+      },
+      {
+       "frame": 665,
+       "value": 1,
+       "ease": "ease-out-back"
+      }
+     ],
+     "anchor": {
+      "x": 765.99,
+      "y": 798.09
+     }
     },
     {
      "id": "rook",
@@ -5244,14 +5244,14 @@
      "cut": true
     },
     {
-     "frame": 673,
+     "frame": 695,
      "zoom": 1.0,
      "x": 540,
      "y": 960,
      "cut": true
     },
     {
-     "frame": 688,
+     "frame": 708,
      "zoom": 1.9,
      "x": 540,
      "y": 595,
@@ -5264,8 +5264,8 @@
   {
    "id": "short",
    "template": "hero-reveal",
-   "durationFrames": 689,
-   "animationDurationFrames": 689,
+   "durationFrames": 709,
+   "animationDurationFrames": 709,
    "caption": {
     "text": "short",
     "preset": "body"
@@ -5381,12 +5381,12 @@
     },
     {
      "sound": "zip",
-     "frame": 671,
+     "frame": 677,
      "gainDb": -6
     },
     {
      "sound": "swirl",
-     "frame": 673,
+     "frame": 693,
      "gainDb": -8
     }
    ]
