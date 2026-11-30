@@ -101,7 +101,7 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 
 - **29 Nov (Black Hole Short):** S26 scheduled Tue 1 Dec 9:30 PM IST (first upload O58c1AJ09W0; replaced at 22:15 by the 24 s loop cut V5LFfW_sXiE) (no clash: R1 30 Nov, G1 2 Dec). New playlist "The Crew: Space Comedy" created (public, oldest first) for the recurring crew episodes; channel default science tags replaced with comedy tags.
 
-- **30 Nov 21:45 (R1 launch check-in):** R1 qGsA3lQ5rFA public since 9:30 PM; first 12 min: 7 views, 75% stayed (4 views, too few to judge), 0 likes. Related video set by Claude: G1 w5xyYsgfbXg → R1 and S16 rust loop 4HVACauurCo → R1 (both saved). R1 pinned comment waiting for Debabrata's OK. Black Hole Short V5LFfW_sXiE taken off the 1 Dec slot (Private, no date) for the v3 rework.
+- **30 Nov 21:45 (R1 launch check-in):** R1 qGsA3lQ5rFA public since 9:30 PM; first 12 min: 7 views, 75% stayed (4 views, too few to judge), 0 likes. Related video set by Claude: G1 w5xyYsgfbXg → R1 and S16 rust loop 4HVACauurCo → R1 (both saved). R1 pinned comment posted and pinned at 21:58 on Debabrata's OK, confirmed after reload ("Pinned by @Gahanarka"); its "Part 1 👇" works once R1's Related video → G1 on 2 Dec (scheduled check-in). Black Hole Short V5LFfW_sXiE taken off the 1 Dec slot (Private, no date) for the v3 rework.
 
 ## Open items
 - **Trailer:** upload the English SRT (it only has auto-captions).
