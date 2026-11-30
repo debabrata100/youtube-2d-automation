@@ -226,7 +226,7 @@ def short():
     for key in ('x', 'y', 'rotate'):
         pip[key] = [k for k in pip[key] if k['frame'] <= G]
     pip['kit']['thrust'] = [k for k in pip['kit']['thrust'] if k['frame'] < G]
-    SX, SY = BHX + R * 1.55, BHY + R * 2.05
+    SX, SY = BHX + R * 1.25, BHY + R * 2.05   # board's right edge inside the Shorts safe area (~82 %)
     tgt, start, exit_ = (SX - 215, SY + 40), (-170, SY + 430), (-220, SY + 760)
     off = lambda p: (round(p[0] - fx, 2), round(p[1] - fy, 2))
     for axis, k in (('x', 0), ('y', 1)):
@@ -243,7 +243,8 @@ def short():
                      {'frame': G + 40, 'value': 0}, {'frame': G + 42, 'value': 1}, {'frame': G + 66, 'value': 1}]
     carry = lambda p: (round(p[0] + 215 - SX, 2), round(p[1] - 40 - SY, 2))
     sign = gag('sign', 'sign', SX / W, SY / H, .28, text='GONE?|or waving?', seed=5,
-               opacity=track((0, 0), (G + 1, 0), (G + 2, 1)),
+               # fades out as the camera pushes back into the opening shot (frame 0 has no sign; nothing half off screen)
+               opacity=track((0, 0), (G + 1, 0), (G + 2, 1), (D - 14, 1), (D - 6, 0)),
                tx=track((0, carry(start)[0]), (G + 1, carry(start)[0]), (G + 14, 0, 'ease-out-cubic')),
                ty=track((0, carry(start)[1]), (G + 1, carry(start)[1]), (G + 14, 0, 'ease-out-cubic')),
                scale=track((0, 1), (G + 20, 1), (G + 23, 1.18, 'ease-out-cubic'), (G + 30, 1, 'ease-out-back')), anchor={'x': SX, 'y': SY})
