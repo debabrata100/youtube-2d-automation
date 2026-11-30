@@ -95,7 +95,7 @@ def short():
     T['press3'] = T['stare'] + 34; T['flee'] = T['press3'] + 10
     # 24 s cut (29 Nov, Debabrata): no dead air after the flee. Pip zips back with the sign as soon as he is off screen,
     # the question reads over the gag, and the camera pushes back into the opening shot so the Short loops.
-    T['empty'] = T['flee'] + 84; T['gag'] = T['empty'] + 6; D = T['gag'] + 74   # the sign's question stays readable ~1.5 s
+    T['empty'] = T['flee'] + 73; T['gag'] = T['empty'] + 5; D = T['gag'] + 74   # the sign's question stays readable ~1.5 s
 
     # --- Pip: presses the chest button, thrusters fire (4/5 s of constant acceleration), then the orbit carries him: a real
     # zoom-whirl swing in the Paczynski-Wiita potential, fastest at the closest point, ending back where he started.
@@ -121,14 +121,14 @@ def short():
               [(T['back'], head[-1], 'linear'), (T['back'] + 16, round(head[-1] / 360) * 360, 'ease-out-back')]
     pip_scale = [(0, 1), (T['burn1'], 1)] + [(T['burn1'] + i, .72 + .28 * min(1, max(0, (math.hypot(x - BHX, y - BHY) - peri) / (R * 3))), 'linear')
                                              for i, (x, y, _) in enumerate(fly) if i and i % 6 == 0 and i < span - 3] + [(T['back'], 1, 'smoothstep')]
-    pip = crew('pip', [(0, 'scared'), (T['shrug'], 'shrug', 8, 'ease-out-back'),
+    pip = crew('pip', [(0, 'hands-on-hips'), (18, 'point-right', 8, 'ease-out-back'), (T['shrug'], 'shrug', 8, 'ease-out-back'),
                        (T['press1'], 'press', 8, 'ease-out-back'), (T['burn1'], 'dive', 6, 'ease-out-back'), (T['burn1'] + 60, 'windmill', 6),
                        (T['back'], 'land', 4, 'ease-out-cubic'), (T['back'] + 16, 'stand', 10),
                        (T['thumbs'], 'thumbs-up', 8, 'ease-out-back'), (T['thumbs'] + 30, 'hands-on-hips', 10),
                        # Laughs at Rook: hand on the helmet, belly, two thigh slaps, belly; frozen mid-laugh when Rook turns red.
                        (T['laugh'], 'laugh-back', 8)] + [(T['laugh'] + 30, 'laugh-belly', 10)] + SLAP(T['laugh'] + 50) + SLAP(T['laugh'] + 66) +
                [(T['stop_pip'], 'stand', 10), (T['press3'], 'press', 4), (T['flee'], 'windmill', 4)],
-               [(0, 'shocked'), (T['shrug'], 'smug'), (T['burn1'], 'grin'), (T['burn1'] + 60, 'scream'), (T['back'], 'dizzy'), (T['thumbs'], 'grin'),
+               [(0, 'smug'), (18, 'grin'), (T['shrug'], 'smug'), (T['burn1'], 'grin'), (T['burn1'] + 60, 'scream'), (T['back'], 'dizzy'), (T['thumbs'], 'grin'),
                 (T['thumbs'] + 30, 'smug'), (T['laugh'], 'laugh'), (T['stop_pip'], 'neutral'), (T['stop_pip'] + 12, 'shocked'), (T['flee'], 'scream')],
                laugh=[(T['laugh'], 0), (T['laugh'] + 5, .85), (T['stop_pip'] - 2, .85), (T['stop_pip'], 0)],
                shadow=[(0, .7), (T['burn1'], .7), (T['burn1'] + 8, 0), (T['back'] - 6, 0), (T['back'] + 2, .7), (T['flee'] + 38, .7), (T['flee'] + 44, 0)],
@@ -202,7 +202,7 @@ def short():
     # Pip flees down-left: append his burn after the orbit tracks.
     fx, fy = body('pip')
     PB = T['flee'] + 40   # Pip's real launch, after the sputter (the others are long gone)
-    burn = M.thrust_burn((fx, fy), (math.sin(math.radians(240)), -math.cos(math.radians(240))), PB, 60, 20, .32)
+    burn = M.thrust_burn((fx, fy), (math.sin(math.radians(240)), -math.cos(math.radians(240))), PB, 60, 20, .6)
     hops = [(T['flee'] + 3, -16), (T['flee'] + 7, 0), (T['flee'] + 19, -13), (T['flee'] + 23, 0), (T['flee'] + 29, -9), (T['flee'] + 33, 0)]
     pip['x'] += [{'frame': T['flee'], 'value': 0}, {'frame': PB, 'value': 0}] + [{'frame': f, 'value': round(x - fx, 2), 'ease': 'linear'} for f, x, _ in burn[2::2]]
     pip['y'] += [{'frame': T['flee'], 'value': 0}] + [{'frame': f, 'value': v, 'ease': 'ease-out-cubic' if v else 'smoothstep'} for f, v in hops] + \
@@ -306,13 +306,17 @@ def short():
     # v3: no text at the end (the fact and the question live in the pinned comment). Early on, a speech bubble and a
     # dotted flight plan tell the viewer Pip is doing a SLINGSHOT; Rook calls the same move before he misses it.
     plan = [{'x': round(x / W, 4), 'y': round(y / H, 4)} for i, (x, y, _) in enumerate(fly) if i % 4 == 0][:300]
-    route = gag('route', 'route', .5, .5, .011, points=plan, level=[(0, 0), (T['shrug'] - 14, 0), (T['press1'] + 6, 1)],
+    route = gag('route', 'route', .5, .5, .011, points=plan, level=[(0, 0), (22, 0), (T['press1'] + 2, 1)],
                 opacity=track((0, 1), (T['back'] - 30, 1), (T['back'] + 4, 0)))
-    bub = lambda gid, who, a, b: gag(gid, 'bubble', min(.6, SLOTS[who] + .13), C.FEET - C.FIG_H * 1.28, .042, text='SLINGSHOT!', tail='left',
-                                     opacity=track((0, 0), (a - 1, 0), (a + 4, 1), (b - 4, 1), (b, 0)),
-                                     scale=track((0, .5), (a - 1, .5), (a + 8, 1, 'ease-out-back')),
-                                     anchor={'x': (SLOTS[who] + .05) * W, 'y': (C.FEET - C.FIG_H * 1.1) * H})
-    fact = [route, bub('say-pip', 'pip', T['shrug'] - 6, T['burn1'] + 2), bub('say-rook', 'rook', T['knuckles'] + 12, T['burn2'] + 2)]
+    # When Rook launches, Pip's route flashes back faintly: he flies straight across it, so the miss is visible.
+    ghost = gag('route-ghost', 'route', .5, .5, .011, points=plan, color='#ffffff', level=[(0, 1)],
+                opacity=track((0, 0), (T['press2'] - 4, 0), (T['burn2'] + 4, .6), (T['freeze'] + 6, .6), (T['laugh'] + 24, 0)))
+    # Speech bubbles sit over the speaker's own helmet, tail pointing down at them; big enough to read on a phone.
+    bub = lambda gid, who, a, b, dx, fs=.058: gag(gid, 'bubble', SLOTS[who] + dx, C.FEET - C.FIG_H * 1.3, fs, text='SLINGSHOT!', tail='left',
+                                         opacity=track((0, 0), (a - 1, 0), (a + 4, 1), (b - 4, 1), (b, 0)),
+                                         scale=track((0, .5), (a - 1, .5), (a + 8, 1, 'ease-out-back')),
+                                         anchor={'x': SLOTS[who] * W, 'y': (C.FEET - C.FIG_H * 1.1) * H})
+    fact = [route, ghost, bub('say-pip', 'pip', 18, T['burn1'] + 2, .105), bub('say-rook', 'rook', T['knuckles'] + 12, T['burn2'] + 2, 0, .05)]   # Rook's bubble centred: his close-up is zoomed 1.8x
     # The black hole as the straight man: it inhales (tightens, brightens, spins faster) as each jumper nears, spits Pip out
     # with a flare and a ring of sparks, and gives a small satisfied flicker when Rook freezes.
     bh = next(l for l in space if l['id'] == 'bh')
