@@ -2695,15 +2695,15 @@
         "ease": "smoothstep"
        },
        {
-        "frame": 684,
+        "frame": 677,
         "pose": "wave",
         "blend": 4,
         "ease": "ease-out-back"
        },
        {
-        "frame": 692,
+        "frame": 693,
         "pose": "thumbs-up",
-        "blend": 4
+        "blend": 3
        }
       ],
       "faces": [
@@ -2732,11 +2732,11 @@
         "face": "smug"
        },
        {
-        "frame": 684,
+        "frame": 677,
         "face": "grin"
        },
        {
-        "frame": 692,
+        "frame": 693,
         "face": "smug"
        }
       ],
@@ -3432,20 +3432,20 @@
        "ease": "smoothstep"
       },
       {
-       "frame": 683,
+       "frame": 675,
        "value": 0.3
       },
       {
-       "frame": 687,
-       "value": 0.6
+       "frame": 679,
+       "value": 1
       },
       {
-       "frame": 694,
-       "value": 0.6
+       "frame": 692,
+       "value": 1
       },
       {
        "frame": 696,
-       "value": 0.35
+       "value": 0.4
       }
      ]
     },
@@ -5579,8 +5579,8 @@
     },
     {
      "sound": "rook-heh",
-     "frame": 685,
-     "gainDb": -12
+     "frame": 679,
+     "gainDb": -6
     }
    ]
   }

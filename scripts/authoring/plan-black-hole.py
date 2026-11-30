@@ -147,8 +147,8 @@ def short():
                 [(T['knuckles'], 'knuckles', 8, 'ease-out-back'), (T['knuckles'] + 22, 'chest-out', 8), (T['press2'], 'press', 6, 'ease-out-back'),
                  (T['burn2'], 'dive', 6, 'ease-out-back'), (T['freeze'] - 22, 'thumbs-up', 12, 'smoothstep')] +
                 # The button: as the camera loops back, frozen Rook gives one tiny wave ("still waving"), then freezes again.
-                [(D - 13, 'wave', 4, 'ease-out-back'), (D - 5, 'thumbs-up', 4)],
-                [(0, 'shocked'), (T['ooh'] + 30, 'happy'), (T['knuckles'] - 6, 'grin'), (T['knuckles'], 'smug'), (T['burn2'], 'grin'), (T['freeze'] - 22, 'smug'), (D - 13, 'grin'), (D - 5, 'smug')],
+                [(D - 20, 'wave', 4, 'ease-out-back'), (D - 4, 'thumbs-up', 3)],
+                [(0, 'shocked'), (T['ooh'] + 30, 'happy'), (T['knuckles'] - 6, 'grin'), (T['knuckles'], 'smug'), (T['burn2'], 'grin'), (T['freeze'] - 22, 'smug'), (D - 20, 'grin'), (D - 4, 'smug')],
                 shadow=[(0, .7), (T['burn2'], .7), (T['burn2'] + 8, 0)],
                 thrust=[(0, 0), (T['burn2'] - 1, 0), (T['burn2'] + 3, 1), (T['burn2'] + 18, 1), (T['burn2'] + 24, 0)])
     r0 = fall[0][2]
@@ -159,7 +159,7 @@ def short():
         'rotate': [(0, 0), (T['burn2'] - 2, 0), (T['burn2'] + 8, toward, 'smoothstep'), (T['freeze'] - 24, toward), (T['freeze'] - 4, 0, 'smoothstep')]}))
     # Frozen and still grinning while they laugh; then he reddens (the laugh dies as it lands) and slowly fades.
     rook['tint'] = track((0, 0), (T['red'] - 40, 0), (T['red'] + 4, 1, 'smoothstep'))
-    rook['opacity'] = track((0, 1), (T['red'] + 20, 1), (T['red'] + 110, .3, 'smoothstep'), (D - 14, .3), (D - 10, .6), (D - 3, .6), (D - 1, .35))
+    rook['opacity'] = track((0, 1), (T['red'] + 20, 1), (T['red'] + 110, .3, 'smoothstep'), (D - 22, .3), (D - 18, 1), (D - 5, 1), (D - 1, .4))
     rook['kit']['tear'] = [{'frame': 0, 'value': 0}, {'frame': T['red'] - 6, 'value': 0}, {'frame': T['red'] + 22, 'value': 1}]
     edge = fall[freeze][:2]
 
@@ -355,7 +355,7 @@ def short():
               # The laughter stops dead at the red moment: a low drone and a slow heartbeat under the silent stare.
               ('drone', T['red'] + 2, -15),
               *[(k, T['red'] + 10 + b + d, -11 if k == 'thud' else -13) for b in range(0, T['flee'] - T['red'] - 10, 26) for d, k in ((0, 'thud'), (7, 'thud'))],
-              *([] if VARIANT == 'lib' else [('bonk', T['flee'] + 8, 2), ('boing', T['flee'] + 10, -8)]), ('thruster', T['flee'] + 24, -15), ('thruster', T['flee'] + 26, -16), ('thruster', T['flee'] + 41, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 42, -6), ('swirl', D - 16, -8), ('rook-heh', D - 12, -12)]
+              *([] if VARIANT == 'lib' else [('bonk', T['flee'] + 8, 2), ('boing', T['flee'] + 10, -8)]), ('thruster', T['flee'] + 24, -15), ('thruster', T['flee'] + 26, -16), ('thruster', T['flee'] + 41, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 42, -6), ('swirl', D - 16, -8), ('rook-heh', D - 18, -6)]
     # Licensed YouTube Audio Library recordings (docs/MUSIC_SOURCES.md). One man's laugh, pitched up or down, voices each crewmate.
     LIB = 'assets/sfx/audio-library/'
     KNEE, MALE = LIB + 'man-laugh-and-knee-slap.mp3', LIB + 'male-laugh.mp3'
