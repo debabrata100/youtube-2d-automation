@@ -145,8 +145,10 @@ def short():
     # "Oooh!" with the others (arms up), then his turn: cracks his knuckles, calls his own SLINGSHOT, dives straight in.
     rook = crew('rook', [(0, 'scared'), (T['ooh'], 'cheer', 8, 'ease-out-back'), (T['ooh'] + 34, 'stand', 10)] +
                 [(T['knuckles'], 'knuckles', 8, 'ease-out-back'), (T['knuckles'] + 22, 'chest-out', 8), (T['press2'], 'press', 6, 'ease-out-back'),
-                 (T['burn2'], 'dive', 6, 'ease-out-back'), (T['freeze'] - 22, 'wave', 12, 'smoothstep')],
-                [(0, 'shocked'), (T['ooh'] + 30, 'happy'), (T['knuckles'] - 6, 'grin'), (T['knuckles'], 'smug'), (T['burn2'], 'grin'), (T['freeze'] - 22, 'happy')],
+                 (T['burn2'], 'dive', 6, 'ease-out-back'), (T['freeze'] - 22, 'thumbs-up', 12, 'smoothstep')] +
+                # The button: as the camera loops back, frozen Rook gives one tiny wave ("still waving"), then freezes again.
+                [(D - 13, 'wave', 4, 'ease-out-back'), (D - 5, 'thumbs-up', 4)],
+                [(0, 'shocked'), (T['ooh'] + 30, 'happy'), (T['knuckles'] - 6, 'grin'), (T['knuckles'], 'smug'), (T['burn2'], 'grin'), (T['freeze'] - 22, 'smug'), (D - 13, 'grin'), (D - 5, 'smug')],
                 shadow=[(0, .7), (T['burn2'], .7), (T['burn2'] + 8, 0)],
                 thrust=[(0, 0), (T['burn2'] - 1, 0), (T['burn2'] + 3, 1), (T['burn2'] + 18, 1), (T['burn2'] + 24, 0)])
     r0 = fall[0][2]
@@ -157,7 +159,7 @@ def short():
         'rotate': [(0, 0), (T['burn2'] - 2, 0), (T['burn2'] + 8, toward, 'smoothstep'), (T['freeze'] - 24, toward), (T['freeze'] - 4, 0, 'smoothstep')]}))
     # Frozen and still grinning while they laugh; then he reddens (the laugh dies as it lands) and slowly fades.
     rook['tint'] = track((0, 0), (T['red'] - 40, 0), (T['red'] + 4, 1, 'smoothstep'))
-    rook['opacity'] = track((0, 1), (T['red'] + 20, 1), (T['red'] + 110, .3, 'smoothstep'))
+    rook['opacity'] = track((0, 1), (T['red'] + 20, 1), (T['red'] + 110, .3, 'smoothstep'), (D - 14, .3), (D - 10, .6), (D - 3, .6), (D - 1, .35))
     rook['kit']['tear'] = [{'frame': 0, 'value': 0}, {'frame': T['red'] - 6, 'value': 0}, {'frame': T['red'] + 22, 'value': 1}]
     edge = fall[freeze][:2]
 
@@ -179,25 +181,25 @@ def short():
                          (T['laugh'] + 2, 'laugh-belly', 8)] + SLAP(T['laugh'] + 30) + SLAP(T['laugh'] + 46) +
                 [(T['laugh'] + 62, 'laugh-lean', 10), (T['stop_arka'], 'stand', 8), (T['press3'] + 2, 'press', 4), (T['flee'] + 2, 'windmill', 4)],
                 [(0, 'shocked'), (T['ooh'] + 36, 'happy'), (T['laugh'] + 2, 'laugh'),
-                 (T['stop_arka'], 'neutral'), (T['stop_arka'] + 14, 'shocked'), (T['flee'], 'scream')],
+                 (T['stop_arka'], 'neutral'), (T['stop_arka'] + 14, 'shocked'), (T['flee'], 'scream'), (T['flee'] + 9, 'dizzy'), (T['flee'] + 21, 'scream')],
                 laugh=[(T['laugh'] + 2, 0), (T['laugh'] + 7, .9), (T['stop_arka'] - 2, .85), (T['stop_arka'], 0)],
                 shadow=[(0, .7), (T['flee'] + 2, .7), (T['flee'] + 8, 0)],
-                thrust=[(0, 0), (T['flee'] + 1, 0), (T['flee'] + 3, .5), (T['flee'] + 8, 0), (T['flee'] + 14, 0), (T['flee'] + 16, 1), (T['flee'] + 90, 1)])
+                thrust=[(0, 0), (T['flee'] + 1, 0), (T['flee'] + 3, .5), (T['flee'] + 8, 0), (T['flee'] + 23, 0), (T['flee'] + 25, 1), (T['flee'] + 90, 1)])
     # The pile-up: Arka and Nova panic straight into each other, bonk heads, bounce apart, then blast off.
-    trk, arka_launch = flee_tracks('arka', 200, T['flee'] + 15, 2.6, pre=[(T['flee'] + 2, 0, 0), (T['flee'] + 8, 44, -62, 'ease-out-cubic'),
-                                                                        (T['flee'] + 14, -16, -42, 'ease-out-back')], tilt=-18, k=22, coast=8)
+    trk, arka_launch = flee_tracks('arka', 200, T['flee'] + 24, 2.6, pre=[(T['flee'] + 2, 0, 0), (T['flee'] + 8, 44, -62, 'ease-out-cubic'),
+                                                                        (T['flee'] + 17, 44, -62), (T['flee'] + 23, -16, -42, 'ease-out-back')], tilt=-18, k=22, coast=8)
     arka.update(trk)
     # Nova: points at Pip, folds over, rocks back with a hand on her helmet, then holds her belly as it fades.
     nova = crew('nova', [(0, 'scared'), (T['ooh'] + 4, 'cheer', 8, 'ease-out-back'), (T['ooh'] + 44, 'stand', 12),
                          (T['laugh'], 'laugh-point-fwd', 8, 'ease-out-back'), (T['laugh'] + 34, 'laugh-double', 10),
                          (T['laugh'] + 62, 'laugh-back', 10), (T['stop_nova'], 'stand', 8), (T['press3'] + 6, 'press', 4), (T['flee'] + 8, 'windmill', 4)],
                 [(0, 'shocked'), (T['ooh'] + 40, 'happy'), (T['laugh'], 'laugh'),
-                 (T['stop_nova'], 'neutral'), (T['stop_nova'] + 12, 'shocked'), (T['flee'], 'scream')],
+                 (T['stop_nova'], 'neutral'), (T['stop_nova'] + 12, 'shocked'), (T['flee'], 'scream'), (T['flee'] + 9, 'dizzy'), (T['flee'] + 21, 'scream')],
                 laugh=[(T['laugh'], 0), (T['laugh'] + 5, 1), (T['stop_nova'] - 2, .9), (T['stop_nova'], 0)],
                 shadow=[(0, .7), (T['flee'] + 2, .7), (T['flee'] + 8, 0)],
-                thrust=[(0, 0), (T['flee'] + 1, 0), (T['flee'] + 3, .5), (T['flee'] + 8, 0), (T['flee'] + 16, 0), (T['flee'] + 18, 1), (T['flee'] + 90, 1)])
-    trk, nova_launch = flee_tracks('nova', 120, T['flee'] + 17, 2.6, pre=[(T['flee'] + 2, 0, 0), (T['flee'] + 8, -44, -62, 'ease-out-cubic'),
-                                                                        (T['flee'] + 14, 20, -42, 'ease-out-back')], tilt=18, k=22, coast=8)
+                thrust=[(0, 0), (T['flee'] + 1, 0), (T['flee'] + 3, .5), (T['flee'] + 8, 0), (T['flee'] + 25, 0), (T['flee'] + 27, 1), (T['flee'] + 90, 1)])
+    trk, nova_launch = flee_tracks('nova', 120, T['flee'] + 26, 2.6, pre=[(T['flee'] + 2, 0, 0), (T['flee'] + 8, -44, -62, 'ease-out-cubic'),
+                                                                        (T['flee'] + 17, -44, -62), (T['flee'] + 25, 20, -42, 'ease-out-back')], tilt=18, k=22, coast=8)
     nova.update(trk)
     # Pip flees down-left: append his burn after the orbit tracks.
     fx, fy = body('pip')
@@ -213,9 +215,9 @@ def short():
                      [{'frame': PB + i, 'value': round(last - 120 + 14 * math.sin(i / 3), 2), 'ease': 'linear'} for i in range(8, 80, 4)]
     # Exit puffs where each one stood, and stars where Arka and Nova bonked heads.
     puffs = [gag(f'puff-{w}', 'dust', p[0] / W, (p[1] + C.FIG_H * H * .3) / H, .22, color='#cfe2ff', count=12, seed=k + 20,
-                 level=[(0, 0), (t, 0), (t + 30, 1)]) for k, (w, p, t) in enumerate([('arka', arka_launch, T['flee'] + 17), ('nova', nova_launch, T['flee'] + 19), ('pip', (fx, fy), PB + 1)])]
+                 level=[(0, 0), (t, 0), (t + 30, 1)]) for k, (w, p, t) in enumerate([('arka', arka_launch, T['flee'] + 26), ('nova', nova_launch, T['flee'] + 28), ('pip', (fx, fy), PB + 1)])]
     bonk_x = (SLOTS['arka'] + SLOTS['nova']) / 2
-    bonk = [gag('bonk-stars', 'dizzy', bonk_x, (body('arka')[1] - 70 - C.FIG_H * H * .38) / H, .14, level=[(0, 0), (T['flee'] + 7, 0), (T['flee'] + 9, 1), (T['flee'] + 24, 1), (T['flee'] + 30, 0)])]
+    bonk = [gag('bonk-stars', 'dizzy', bonk_x, (body('arka')[1] - 70 - C.FIG_H * H * .38) / H, .14, level=[(0, 0), (T['flee'] + 7, 0), (T['flee'] + 9, 1), (T['flee'] + 33, 1), (T['flee'] + 39, 0)])]
     # Pip's face: the first puff fails (shocked), then the scream when it finally fires.
     pip['kit']['faces'] = sorted(pip['kit']['faces'] + [{'frame': T['flee'] + 8, 'face': 'shocked'}, {'frame': PB, 'face': 'scream'}], key=lambda k: k['frame'])
 
@@ -353,7 +355,7 @@ def short():
               # The laughter stops dead at the red moment: a low drone and a slow heartbeat under the silent stare.
               ('drone', T['red'] + 2, -15),
               *[(k, T['red'] + 10 + b + d, -11 if k == 'thud' else -13) for b in range(0, T['flee'] - T['red'] - 10, 26) for d, k in ((0, 'thud'), (7, 'thud'))],
-              *([] if VARIANT == 'lib' else [('bonk', T['flee'] + 8, 2), ('boing', T['flee'] + 10, -8)]), ('thruster', T['flee'] + 15, -15), ('thruster', T['flee'] + 17, -16), ('thruster', T['flee'] + 41, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 42, -6), ('swirl', D - 16, -8)]
+              *([] if VARIANT == 'lib' else [('bonk', T['flee'] + 8, 2), ('boing', T['flee'] + 10, -8)]), ('thruster', T['flee'] + 24, -15), ('thruster', T['flee'] + 26, -16), ('thruster', T['flee'] + 41, -14), ('zip', T['gag'] + 2, -5), ('bonk', T['gag'] + 21, -4), ('zip', T['gag'] + 42, -6), ('swirl', D - 16, -8), ('rook-heh', D - 12, -12)]
     # Licensed YouTube Audio Library recordings (docs/MUSIC_SOURCES.md). One man's laugh, pitched up or down, voices each crewmate.
     LIB = 'assets/sfx/audio-library/'
     KNEE, MALE = LIB + 'man-laugh-and-knee-slap.mp3', LIB + 'male-laugh.mp3'
@@ -373,7 +375,7 @@ def short():
         # "flying" cartoon screams as they zip off (Nova pitched higher). Pip whimpers after each failed puff, and his
         # launch scream (pitched up) falls away in three steps as he rockets off.
         clip(PX + 'funny-cartoon-scream.mp3', .12, .787, T['flee'] - 12, 4), clip(PX + 'funny-male-scream.mp3', .22, .62, T['flee'] - 4, 2),
-        clip(PX + 'cartoon-scream.mp3', .05, .92, T['flee'] + 14, 4), clip(PX + 'cartoon-scream.mp3', .05, .92, T['flee'] + 17, 0, 5),
+        clip(PX + 'cartoon-scream.mp3', .05, .92, T['flee'] + 23, 4), clip(PX + 'cartoon-scream.mp3', .05, .92, T['flee'] + 26, 0, 5),
         *[clip(PX + 'funny-cartoon-cry.mp3', .28, .64, T['flee'] + d, 7, 4) for d in (5, 21, 31)],
         clip(PX + 'funny-cartoon-scream.mp3', .12, .8, T['flee'] + 41, 3, 5), clip(PX + 'funny-cartoon-scream.mp3', .8, 1.4, T['flee'] + 61, -2, 3),
         clip(PX + 'funny-cartoon-scream.mp3', 1.4, 1.88, T['flee'] + 79, -8, 0)]
@@ -383,8 +385,8 @@ def short():
     CRY, RING, SLIDE, FALL = LIB + 'male-dramatic-crying.mp3', LIB + 'cartoon-ringing-hit.mp3', LIB + 'slide-whistle-up.mp3', LIB + 'falling-whistle.mp3'
     LIB_ESCAPE = [clip(CRY, 4.7, 5.37, F - 12, 10), clip(CRY, 1.8, 2.2, F - 4, 10, 5),
                   clip(RING, 1.45, 2.9, F + 8, 8),
-                  clip(SLIDE, .5, 1.4, F + 14, 16), clip(SLIDE, .5, 1.4, F + 17, 14, 4),
-                  clip(CRY, 5.37, 6.3, F + 15, 8), clip(CRY, 5.8, 6.25, F + 18, 8, 5),
+                  clip(SLIDE, .5, 1.4, F + 23, 16), clip(SLIDE, .5, 1.4, F + 26, 14, 4),
+                  clip(CRY, 5.37, 6.3, F + 24, 8), clip(CRY, 5.8, 6.25, F + 27, 8, 5),
                   *[clip(CRY, 1.95, 2.3, F + d, 8, 7) for d in (5, 21, 31)],
                   clip(FALL, .9, 3.7, F + 41, 20), clip(CRY, 8.6, 9.6, F + 41, 6, 7)]
     CLIPS = [clip(LIB + 'swoosh.mp3', 0, 1.49, 2, 6),
@@ -402,7 +404,7 @@ def short():
              clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press2'] + 6, 18), clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['burn2'], 18),
              clip(LIB + 'swoosh.mp3', 0, 1.49, T['burn2'] + 10, -8),
              clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press3'] + 4, 16), clip(LIB + 'button-push.mp3', 20.3, 20.7, T['press3'] + 9, 16),
-             clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['flee'] + 15, 16), clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['flee'] + 17, 15),
+             clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['flee'] + 24, 16), clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['flee'] + 26, 15),
              # Pip's sputter: three short, high, weak puffs, then the real burst.
              *[clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .58, T['flee'] + d, 4, 7) for d in (2, 18, 28)],
              clip(LIB + 'trunk-window-open-hydraulic-hiss.mp3', .38, .85, T['flee'] + 41, 16)]
