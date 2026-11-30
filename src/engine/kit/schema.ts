@@ -189,13 +189,15 @@ export const kitSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('gag'), item: z.enum(['cereal-box', 'bowl', 'flakes', 'milk-ball', 'milk-pouch', 'straw', 'wrench', 'bubble', 'dizzy', 'splat', 'end-card',
       'flag', 'lander', 'solar-panel', 'rover', 'phone', 'tablet', 'rock', 'flash', 'dust', 'timecard', 'chat', 'blackhole', 'textcard',
-      'infall', 'glow', 'nebula', 'planet', 'sign']),
+      'infall', 'glow', 'nebula', 'planet', 'sign', 'route']),
     x: n, y: n, size: size(.01, 1), rotation: z.number().min(-360).max(360).default(0), color: hex.optional(), ink: hex.optional(),
     text: z.string().min(1).max(160).optional(), tail: z.enum(['left', 'right', 'none']).default('none'), count: z.number().int().min(1).max(40).default(14),
     level: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).min(1).max(12).refine(increasing, 'Level frames must strictly increase').default([{frame: 0, value: 1}]),
     seed,
     /** `blackhole`: mood 0 calm .. 1 excited (the disk tightens, brightens and spins faster); burst 0..1 runs one
      * spit-out flare (a flash and a ring of sparks flying out). Both keyed, smoothstepped. */
+    /** `route`: a planned path drawn as a dotted line (points in frame fractions); level = how much of it is drawn. */
+    points: z.array(z.object({x: n, y: n}).strict()).min(2).max(300).optional(),
     mood: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(20).optional(),
     burst: z.array(z.object({frame: keyFrame, value: z.number().min(0).max(1)}).strict()).max(20).optional(),
     /** `chat`: messages appear at their frame; `progress` (0-1) shows the travel bar under a sent message. */

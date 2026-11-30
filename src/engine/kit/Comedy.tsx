@@ -328,27 +328,49 @@ export const Gag: React.FC<{config: GagConfig; theme: Theme; width: number; heig
       </g>;
     }
     case 'infall': {
-      // Debris falling into a black hole at (x, y), size = the hole's disk width (same as the blackhole item). Rocks and one
-      // spanner spiral in from off frame, faster as they near it, stretching along the fall (spaghettification), reddening,
-      // and vanishing at the edge. `level` scales the whole effect's opacity (busy opening, subtle later).
-      const rx = s * .5, R = s * .15, random = seededRandom(c.seed);
-      const bits = Array.from({length: c.count}, (_, i) => ({kind: i === 0 ? 'wrench' : random() < .25 ? 'bolt' : 'rock', a0: random() * 360, per: 100 + random() * 90, off: i === 0 ? .08 : random(),
-        r0: 2.4 + random() * 1.1, tilt: .3 + random() * .35, sz: .7 + random() * .7, spin: (random() - .5) * 14}));
+      // Gas falling into a black hole at (x, y), size = the hole's disk width (same as the blackhole item). No solid objects:
+      // glowing plasma clumps spiral in the disk plane, faster as they near the hole, stretched along their motion and
+      // heating from deep red to white before they vanish at the edge, each with a faint trail. `level` scales the opacity.
+      const rx = s * .5, R = s * .15, random = seededRandom(c.seed), id = `infall-${c.seed}`;
+      const bits = Array.from({length: c.count}, () => ({a0: random() * 360, per: 120 + random() * 100, off: random(),
+        r0: 1.35 + random() * .9, tilt: .17 + random() * .07, sz: .6 + random() * .8}));
       if (lv <= .01) return null;
-      return <g transform={at} opacity={lv}>{bits.map((b, i) => {
-        const t = ((frame / b.per) + b.off) % 1, rn = (R / rx) * 1.05 + (b.r0 - (R / rx) * 1.05) * Math.pow(1 - t, .7), th = (b.a0 + 360 * 1.3 * t * t) * Math.PI / 180;
-        const x = Math.cos(th) * rx * rn, y = Math.sin(th) * rx * rn * b.tilt, far = Math.sin(th) < 0, d = Math.hypot(x, y);
-        if (far && d < R * 1.1) return null;
-        const near = Math.min(1, Math.pow((R * 1.6) / Math.max(d, 1), 2)), stretch = 1 + 2.2 * near, op = Math.min(1, (d - R * 1.05) / (R * .4)), heat = near;
-        const ang = Math.atan2(y, x) * 180 / Math.PI, base = s * .045 * b.sz;
-        const fill = heat > .5 ? '#ff9a5c' : b.kind === 'rock' ? '#8b8fa3' : '#c7ccd8';
-        const shape = b.kind === 'wrench'
-          ? <g><rect x={-base * 1.6} y={-base * .22} width={base * 3.2} height={base * .44} rx={base * .2} fill={fill} stroke="#1b1f2e" strokeWidth={base * .12}/>
-              <circle cx={base * 1.6} cy={0} r={base * .5} fill={fill} stroke="#1b1f2e" strokeWidth={base * .12}/><rect x={base * 1.45} y={-base * .16} width={base * .7} height={base * .32} fill="#0b1430"/></g>
-          : b.kind === 'bolt' ? <rect x={-base * .35} y={-base * .2} width={base * .7} height={base * .4} rx={base * .08} fill={fill} stroke="#1b1f2e" strokeWidth={base * .1}/>
-          : <path d={`M ${-base} ${-base * .2} L ${-base * .4} ${-base * .8} L ${base * .6} ${-base * .6} L ${base} ${base * .1} L ${base * .3} ${base * .8} L ${-base * .7} ${base * .6} Z`} fill={fill} stroke="#1b1f2e" strokeWidth={base * .12} strokeLinejoin="round"/>;
-        return <g key={i} transform={`translate(${x} ${y}) rotate(${ang}) scale(${stretch} ${1 / Math.sqrt(stretch)}) rotate(${frame * b.spin * (1 - near)})`} opacity={op}>{shape}</g>;
-      })}</g>;
+      const heat = (u: number) => { const a = [[200, 40, 40], [255, 140, 60], [255, 214, 150], [255, 250, 236]]; const x = Math.min(2.999, Math.max(0, u * 3)), k = Math.floor(x), t = x - k;
+        return `rgb(${a[k].map((v, q) => Math.round(v + (a[k + 1][q] - v) * t)).join(',')})`; };
+      const pos = (b: typeof bits[number], t: number) => { const rn = (R / rx) * 1.05 + (b.r0 - (R / rx) * 1.05) * Math.pow(1 - t, .7), th = (b.a0 + 360 * 1.3 * t * t) * Math.PI / 180;
+        return {x: Math.cos(th) * rx * rn, y: Math.sin(th) * rx * rn * b.tilt, far: Math.sin(th) < 0}; };
+      return <g transform={at} opacity={lv} style={{mixBlendMode: 'screen'}}>
+        <defs><filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={s * .004}/></filter></defs>
+        {bits.map((b, i) => {
+          const t = ((frame / b.per) + b.off) % 1, p = pos(b, t), d = Math.hypot(p.x, p.y);
+          if (p.far && d < R * 1.15) return null;
+          const near = Math.min(1, Math.pow((R * 1.6) / Math.max(d, 1), 2)), op = Math.min(1, t * 5) * Math.min(1, (d - R * 1.05) / (R * .4));
+          if (op <= .01) return null;
+          const col = heat(near), base = s * .016 * b.sz;
+          const trail = Array.from({length: 6}, (_, k) => pos(b, Math.max(0, t - .012 * (k + 1)))).map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ');
+          return <g key={i} opacity={op} filter={`url(#${id})`}>
+            <polyline points={`${p.x.toFixed(1)},${p.y.toFixed(1)} ${trail}`} fill="none" stroke={col} strokeWidth={base * 1.1} strokeLinecap="round" opacity={.45}/>
+            <circle cx={p.x} cy={p.y} r={base * (1 + near)} fill={col} opacity={.35}/>
+            <circle cx={p.x} cy={p.y} r={base * .55 * (1 + .6 * near)} fill={col}/>
+          </g>;
+        })}
+      </g>;
+    }
+    case 'route': {
+      // A planned path as a hand-drawn dotted line with an arrowhead at the drawn tip (a flight plan). points are frame
+      // fractions; level (0-1) = how much of the path is drawn; size = dot size as a fraction of the short side.
+      const pts = (c.points ?? []).map(q => [q.x * width, q.y * height]);
+      if (lv <= .01 || pts.length < 2) return null;
+      const n = Math.max(2, Math.round(pts.length * lv)), d = s, col = c.color ?? '#ffe7a8', shown = pts.slice(0, n);
+      const [ax, ay] = shown[shown.length - 1], [bx, by] = shown[Math.max(0, shown.length - 3)], ang = Math.atan2(ay - by, ax - bx) * 180 / Math.PI;
+      const poly = shown.map(q => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
+      return <g>
+        <polyline points={poly} fill="none" stroke="#0b1430" strokeWidth={d * 1.9} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`0 ${d * 2.6}`} opacity={.55}/>
+        <polyline points={poly} fill="none" stroke={col} strokeWidth={d} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`0 ${d * 2.6}`}/>
+        <g transform={`translate(${ax} ${ay}) rotate(${ang})`}>
+          <path d={`M ${d * 2.2} 0 L ${-d * 1.6} ${-d * 1.9} L ${-d * .8} 0 L ${-d * 1.6} ${d * 1.9} Z`} fill={col} stroke="#0b1430" strokeWidth={d * .35} strokeLinejoin="round"/>
+        </g>
+      </g>;
     }
     case 'glow': {
       // A warm light spilling from a source at (x, y); size = radius as a fraction of the short side; level = brightness.
