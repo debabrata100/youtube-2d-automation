@@ -45,3 +45,5 @@ moon rusting, rust on the moon, chandrayaan 1, isro, hematite, earth magnetotail
 ## Settings
 Not made for kids · Science & Technology · AI use: No (same as the other Shorts) · no paid promotion · captions are also burned into the picture; upload the SRT anyway (search and accessibility).
 Playlist: same as G1.
+
+- **1 Dec 2026:** retitled to "Our Moon Has Rust. But No Air? 🌕" (Debabrata's pick; was "The Moon's Rust Faces Earth. Why? 🌕").

@@ -103,6 +103,8 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 
 - **30 Nov 21:45 (R1 launch check-in):** R1 qGsA3lQ5rFA public since 9:30 PM; first 12 min: 7 views, 75% stayed (4 views, too few to judge), 0 likes. Related video set by Claude: G1 w5xyYsgfbXg → R1 and S16 rust loop 4HVACauurCo → R1 (both saved). R1 pinned comment posted and pinned at 21:58 on Debabrata's OK, confirmed after reload ("Pinned by @Gahanarka"); its "Part 1 👇" works once R1's Related video → G1 on 2 Dec (scheduled check-in). Black Hole Short V5LFfW_sXiE taken off the 1 Dec slot (Private, no date) for the v3 rework.
 
+- **1 Dec 08:10 (R1 retitle, Debabrata's pick):** R1 qGsA3lQ5rFA at ~10.5 h: 51 views, 62.2% stayed (86% on the first ~20 viewers), 2 likes, 0 subscribers, 0 views in the last hour (the feed stopped testing). Title changed from "The Moon's Rust Faces Earth. Why? 🌕" to **"Our Moon Has Rust. But No Air? 🌕"** (contradiction first, answer not revealed; shortened from a Studio suggestion). Rejected suggestions: "…Turning Into Rust?" (overstated) and "How Earth's Air Is Rusting the Moon" (gives the answer; clashes with S16 "Earth Is Rusting the Moon"). A title helps search and the channel page, not the feed.
+
 ## Open items
 - **Trailer:** upload the English SRT (it only has auto-captions).
 - **Ep 1 Titan:** pinned comment and end screen were never recorded; check in Studio and fill in.
