@@ -107,6 +107,8 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 
 - **2 Dec 09:20 (all scheduled Shorts held, Debabrata):** "fix what is existing and scheduled before experimenting more" (theory: average % viewed decides the push; Moon-leaving held ~98%). Set to **Private** by Claude and verified in the content list (no Short scheduled now): G1 geocorona w5xyYsgfbXg (53 s; was tonight), S5 tilt Fc0FfkVvZJE, S25 elevator hCODhU8YIE0, S6 lions 1imI95ToPoI, S16 rust loop 4HVACauurCo, S15 atmosphere loop Sn-Dw1uxoy0. Their six launch-night check-ins paused. Black Hole V5LFfW_sXiE was already private (v3 rework). R1's pinned comment still points to "Part 1 👇" (G1), now private. 4 Dec review reminder updated to include fixing each held Short.
 
+- **2 Dec 10:30 (geocorona v2 scheduled, Debabrata):** "The Moon Is Inside Our Atmosphere 🌍" **QG78D1SI4EA** (26 s loop recut, NASA Apollo 16 photo opening) uploaded by Debabrata, details set by Claude, **scheduled today 9:30 PM IST**; Related video → R1. New public playlist **"Real Space, Explained"** (newest first) holding QG78D1SI4EA, R1 qGsA3lQ5rFA, Moon leaving tXCK_8LrDGA and Last Solar Eclipse wMXfmWKnpH8 (the last two also stay in What If…?). R1 → QG78D1SI4EA and the pinned comment at launch (reminder 21:38). Old private v1 w5xyYsgfbXg to delete after Debabrata's OK. SRT not uploaded yet (captions are burned in).
+
 ## Open items
 - **Trailer:** upload the English SRT (it only has auto-captions).
 - **Ep 1 Titan:** pinned comment and end screen were never recorded; check in Studio and fill in.
