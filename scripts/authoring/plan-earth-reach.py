@@ -22,8 +22,8 @@ LIGHT = '#eef1f8'
 recipes.INK = LIGHT
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('geo', 'rust', 'geo2') else sys.exit(__doc__)
-SID = {'geo': 'earth-atmosphere-moon', 'rust': 'moon-rusting', 'geo2': 'moon-inside-atmosphere'}[NAME]
+NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('geo', 'rust', 'geo2', 'rust2') else sys.exit(__doc__)
+SID = {'geo': 'earth-atmosphere-moon', 'rust': 'moon-rusting', 'geo2': 'moon-inside-atmosphere', 'rust2': 'moon-rust-loop'}[NAME]
 STORY = ROOT / f'stories/{SID}.json'
 N, K = 'narrator', 'arka'
 SHOTS = []
@@ -57,6 +57,23 @@ elif NAME == 'geo2':
     line('g4', (N, 'Almost twice as far as the Moon.'), intent='payoff')
     line('g5', (N, "So the Moon flies through Earth's atmosphere."), intent='payoff')
     line('g6', (N, 'In April, Artemis 2 flew humans farther than ever. Still inside.'), intent='closing')
+elif NAME == 'rust2':
+    # 2 Dec 2026 (Debabrata): the ~25 s loop recut of R1 from the approved R1 take (jobs/rust-narration-1, no paid audio).
+    # Dropped: the 7 s Chandrayaan-1 sentence (credit moves on screen + description) and the 5 s solar-wind sentence;
+    # r5 keeps "...long tail" + "and oxygen from our air drifts along to the Moon."
+    TITLE = 'The Moon Is Rusting'
+    TOPIC = ("Hematite (rust) near the Moon's poles in Chandrayaan-1 M3 data (Li et al., Science Advances 2020); oxygen from Earth's upper "
+             "atmosphere reaches the Moon along Earth's magnetotail; more hematite on the near side")
+    line('r1', (N, "The Moon is rusting. And it's Earth's fault."), intent='hook')
+    line('r2', (K, "Rust? There's no air up there!"), intent='hook')
+    line('r4', (N, 'Rust needs oxygen. So where does the Moon get it? From us.'), intent='payoff')
+    line('r5', (N, "Earth's magnetic field trails a long tail and oxygen from our air drifts along to the Moon."), intent='payoff')
+    line('r7', (N, "The clue? There's more rust on the side that faces Earth."), intent='payoff')
+    line('r9', (N, "A little of Earth's sky, turning to rust on the Moon."), intent='closing')
+    CUT = ["The Moon is rusting.", "And it's Earth's fault.", "Rust?", "There's no air up there!", "Rust needs oxygen.",
+           "So where does the Moon get it?", "From us.", "Earth's magnetic field trails a long tail", "and oxygen from our air drifts along to the Moon.",
+           "The clue?", "There's more rust on the side that faces Earth.", "A little of Earth's sky, turning to rust on the Moon."]
+    CUT_GAPS = {1: .35, 3: .35, 6: .35, 7: .2, 8: .35, 10: .35}
 else:
     TITLE = 'Why the Moon Is Rusting'
     TOPIC = ("Hematite (rust) near the Moon's poles in Chandrayaan-1 M3 data (Li et al., Science Advances 2020); oxygen from Earth's upper "
@@ -92,6 +109,10 @@ def write_story(duration):
              'language': 'en-US', 'targetAudience': 'English-speaking science-curious viewers aged 16-35', 'durationSeconds': duration,
              'storyboard': f'storyboards/{SID}.json', 'candidatesReport': 'stories/earth-reach-shorts-script.md', 'beats': beats}
     STORY.write_text(json.dumps(story, indent=1, ensure_ascii=False) + '\n')
+    if NAME == 'rust2':
+        segs = [{'source': 'jobs/rust-narration-1', 'text': t, 'gapAfter': CUT_GAPS.get(i, .25)} for i, t in enumerate(CUT)]
+        segs[-1]['gapAfter'] = .0
+        (ROOT / f'stories/{SID}-cut.json').write_text(json.dumps({'id': SID, 'segments': segs}, indent=1, ensure_ascii=False) + '\n')
     if NAME == 'geo2':   # cut spec: every sentence from the approved G1 take, short pauses between lines
         segs = []
         for bid, intent, parts in SHOTS:
@@ -111,7 +132,7 @@ if __name__ == '__main__' and '--script-only' in sys.argv:
 
 
 # ------------------------------------------------------------------ storyboard (9:16)
-DURATION = int(sys.argv[2]) if len(sys.argv) > 2 else {'geo': 54, 'rust': 42, 'geo2': 26}[NAME]
+DURATION = int(sys.argv[2]) if len(sys.argv) > 2 else {'geo': 54, 'rust': 42, 'geo2': 26, 'rust2': 26}[NAME]
 write_story(DURATION)
 ep = Episode(str(STORY), 'tall'); F = ep.F; W, H = F['W'], F['H']; MS = min(W, H)
 ep.pop_db, ep.deviation_tolerance = -24, .3
@@ -366,6 +387,85 @@ elif NAME == 'geo':
     ep.scene('g8', explain([], world(v8, corona_opacity=track((0, 1), (A('thin,'), .45), (A('But'), .45), (A('touches'), 1)), rust=mark),
                            [Note('≈ vacuum', A('thin,'), 'note', pos=(540, 1250), until=A('touches'), color=SKY), Note('Part 2 →', A('mark.'), 'title', pos=(540, 1395))],
                            camera_preset=None, sounds=[('chime', A('mark.'), -26)]))
+elif NAME == 'rust2':
+    from PIL import Image
+    ep.backdrop(stars=34)
+    ep.music([('r1', 'assets/music/6-space-event-horizon.mp3', 0)], target_lufs=-14)
+    rust_all = [{'frame': 0, 'value': 1}]
+    FW = (540, 1060)
+    MPH = ROOT / 'assets/nasa/moon-photos/moon.png'      # real NASA full-Moon photo, already 9:16 (the Moon-leaving Shorts use it)
+    w, h = Image.open(MPH).size
+    ep.asset('moon-photo', 'nasa/moon-photos/moon.png', w, h)
+
+    def moon_photo(pid, opacity, scale):
+        return Prop({'id': pid, 'asset': 'moon-photo', 'anchor': {'x': C[0], 'y': C[1]}, 'scale': scale, 'opacity': opacity}, None)
+
+    def photo_rust(pid, level, opacity):
+        """Drawn rust marks near the poles of the real photo's Moon (labelled 'rust marked'), not photographed colour."""
+        return [item(pid + '-n', 'rust-spots', .5, .225, .34, level=level, count=7, opacity=opacity),
+                item(pid + '-s', 'rust-spots', .5, .575, .3, level=level, count=4, opacity=opacity)]
+
+    def rust_word(pid, at=None):
+        if at is None:   # fully on from frame 0, so the loop's last frame matches the first
+            return Prop(prop(pid, 'bigword', .5, .78, .16, text='RUST', color=RUST, opacity=track((0, 1))), None)
+        return big(pid, 'RUST', at, y=.78, size=.16, color=RUST)
+
+    PH0, PH1 = 1.0, 1.08
+    # r1 hook: the real Moon, rust marked near its poles. RUST. "And it's Earth's fault."
+    ph1 = moon_photo('moon1', track((0, 1)), track((0, PH0), (A('fault.', edge='end'), PH1, 'smoothstep')))
+    ep.scene('r1', explain([], [ph1] + photo_rust('rust1', [{'frame': 0, 'value': 1}], track((0, 1))) + [rust_word('rust0')],
+                           [Note('REAL PHOTO · NASA · rust marked', 0, 'small', pos=(540, 215))],
+                           camera_preset=None, sounds=[('crack', A('rusting.', edge='end'), -22)]))
+    # r2 Arka on the Moon: there's no air up here!
+    arka = Char('arka', 'arka', x=.5, fy=.74, h=.26, idle=None, poses=[(0, 'shrug')], faces=[(0, 'shocked')])
+    ground = Prop({'id': 'moon-ground', 'kit': {'type': 'terrain', 'top': .74, 'curve': .05, 'fill': '#a9a59c', 'detail': '#8d897f', 'rocks': 4, 'bumps': 7, 'seed': 6}}, Box(0, .74 * H, W, H, 'ground'))
+    spots = item('ground-rust', 'rust-spots', .3, .83, .26, level=rust_all, count=6)
+    ep.scene('r2', explain([arka], [ground, spots], [Note('air: 0', A('air'), 'title', pos=(680, 760)), Note('found by Chandrayaan-1 · ISRO', 0, 'small', pos=(540, 470))],
+                           camera_preset='settle'))
+    # r4 (real photos) rust needs oxygen: the real Moon with rust marked; on "So..." the real Earth rises in; FROM US + arrow.
+    for aid in ('r4-moon', 'r4-earth', 'r7-near', 'r7-far'): ep.asset(aid, f'nasa/rust/{aid}.png', 1080, 1920)
+    def photo(pid, aid, cx, cy, **tr):
+        return Prop({'id': pid, 'asset': aid, 'anchor': {'x': cx, 'y': cy}, 'scale': tr.pop('scale', track((0, 1))), **tr}, None)
+    def spots(pid, cx, cy, d, level, **tr):   # drawn rust marks near the poles of a photo disc
+        return [item(pid + '-n', 'rust-spots', cx / W, (cy - .34 * d) / H, .3 * d / W, level=level, count=7, **tr),
+                item(pid + '-s', 'rust-spots', cx / W, (cy + .36 * d) / H, .25 * d / W, level=level, count=4, **tr)]
+    earth_in = track((0, 1000), (A('So'), 1000), (plus(A('So'), 18), 0, 'ease-out-back'))
+    arrow = item('from-us', 'arrow', 500 / W, 1060 / H, .16, rotation=-50, color=GOLD, opacity=show_from(A('us.')))
+    ep.scene('r4', explain([], [photo('moon4', 'r4-moon', 680, 820), *spots('rust4', 680, 820, 500, rust_all), photo('earth4', 'r4-earth', 320, 1300, y=earth_in, opacity=track((0, 0), (plus(A('So'), -1), 0), (A('So'), 1))), arrow,
+                                big('formula', 'IRON + OXYGEN = RUST', A('oxygen.'), y=.2, size=.065, color=SKY, until=A('us.')), big('fromus', 'FROM US', A('us.'), y=.2)],
+                           [label('Earth', A('us.'), (620, 1330)), Note('REAL PHOTOS · NASA', 0, 'small', pos=(700, 1480))],
+                           camera_preset=None, sounds=[('whoosh', A('So'), -24), ('ding', A('us.'), -20)]))
+    # r5 side view: Sun, Earth, its magnetic tail; the full Moon slides into the tail and oxygen dots drift to it.
+    D = {'anchor': {'x': C[0], 'y': C[1]}}
+    def dl(layer, z0, z1, a0, a1):
+        layer = dict(layer); layer.update(D); layer['scale'] = track((a0, z0), (a1, z1, 'smoothstep')); return Prop(layer, None)
+    end5 = A('Moon.', beat='r5', edge='end')
+    diag = [dl(prop('tail', 'magnetotail', .22, .5, .5, level=[{'frame': 0, 'value': .15}, {'frame': A('tail', edge='end'), 'value': 1}], level2=[{'frame': 0, 'value': 0}], count=9), 1.3, 1.45, 0, end5),
+            dl(planet('sun', .07, .5, .13, '#ffd25e', ('#ffb347', '#ffd25e'), shade=0, seed=2), 1.3, 1.45, 0, end5),
+            dl(prop('earth-d', 'globe', .22, .5, .11, center=[78, 18]), 1.3, 1.45, 0, end5),
+            dl(planet('moon-d', .64, .5, .035, MOONC, (), craters=4, shade=.3, seed=4, y=track((0, -330), (A('tail'), -330), (A('oxygen'), 0, 'smoothstep'))), 1.3, 1.45, 0, end5)]
+    ep.scene('r5', explain([], diag,
+                           [label('Sun', 0, (120, 730)), label('Earth', 0, (330, 1180)), label('full Moon', A('oxygen'), (740, 850)),
+                            Note('magnetic tail', A('magnetic'), 'note', pos=(600, 760), until=A('oxygen'), color=SKY), Note('oxygen →', A('oxygen'), 'title', pos=(620, 1280), color='#ff9e6a'), NOT_TO_SCALE()],
+                           camera_preset=None, sounds=[('whoosh', A('oxygen'), -22)]))
+    # r7 (real photos) the clue: the near side (faces Earth) vs the real far side (LRO); more rust marked on the near side.
+    lv = lambda: [{'frame': 0, 'value': 0}, {'frame': A('more'), 'value': 0}, {'frame': A('faces'), 'value': 1}]
+    nr = item('near-rust', 'rust-spots', 302 / W, 1018 / H, .25, level=lv(), count=9)
+    fr = item('far-rust', 'rust-spots', 778 / W, 1018 / H, .2, level=lv(), count=2)
+    ep.scene('r7', explain([], [photo('near7', 'r7-near', 302, 1018), photo('far7', 'r7-far', 778, 1018), nr, fr,
+                                big('clue', 'THE CLUE?', A('clue?'), y=.3, color=SKY, size=.1, until=A('more')), big('more', 'MORE RUST', A('more'), y=.3, color=RUST, size=.1)],
+                           [label('faces Earth', A('faces'), (302, 1340)), label('far side', A('faces'), (778, 1340)), Note('REAL PHOTOS · NASA LRO · rust marked', 0, 'small', pos=(540, 1450))],
+                           camera_preset=None, sounds=[('tick', A('more'), -22)]))
+    # r9 a little of Earth's sky turning to rust: back to the real Moon photo with its rust and RUST (loops into r1's first frame).
+    v9 = cam([(0, 1.45, FW), (A('turning'), 3.0, M)])
+    ph9 = moon_photo('moon9', track((0, 0), (plus(A('turning'), -1), 0), (plus(A('turning'), 8), 1)), track((0, PH1), (A('turning'), PH1), (A('Moon.', edge='end'), PH0, 'smoothstep')))
+    show9 = track((0, 0), (plus(A('turning'), -1), 0), (plus(A('turning'), 8), 1))
+    w9 = world(v9, corona=1.0, orbit=False, rust=rust_all, corona_opacity=track((0, 0), (A("sky,"), 1), (A('turning'), 1), (plus(A('turning'), 8), 0)))
+    for pr in w9[1:]:   # the drawn Earth/Moon hand over to the photo, so the last frame matches r1's first
+        pr.layer['opacity'] = track((0, 1), (A('turning'), 1), (plus(A('turning'), 8), 0))
+    ep.scene('r9', explain([], w9 + [ph9] + photo_rust('rust9', [{'frame': 0, 'value': 1}], show9) + [rust_word('rust9w', A('rust'))],
+                           [],
+                           camera_preset=None, sounds=[('chime', A('Moon.'), -26)]))
 else:
     ep.backdrop(stars=34)
     ep.music([('r1', 'assets/music/6-space-event-horizon.mp3', 0)], target_lufs=-14)

@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "1.0",
+ "id": "moon-rust-loop",
+ "title": "The Moon Is Rusting",
+ "topic": "Hematite (rust) near the Moon's poles in Chandrayaan-1 M3 data (Li et al., Science Advances 2020); oxygen from Earth's upper atmosphere reaches the Moon along Earth's magnetotail; more hematite on the near side",
+ "language": "en-US",
+ "targetAudience": "English-speaking science-curious viewers aged 16-35",
+ "durationSeconds": 26,
+ "storyboard": "storyboards/moon-rust-loop.json",
+ "candidatesReport": "stories/earth-reach-shorts-script.md",
+ "beats": [
+  {
+   "id": "r1",
+   "sceneId": "rr-r1",
+   "intent": "hook",
+   "narration": "The Moon is rusting. And it's Earth's fault.",
+   "phrases": [
+    "The Moon is rusting.",
+    "And it's Earth's fault."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "r2",
+   "sceneId": "rr-r2",
+   "intent": "hook",
+   "narration": "Rust? There's no air up there!",
+   "phrases": [
+    "Rust?",
+    "There's no air up there!"
+   ],
+   "phraseSpeakers": [
+    "arka",
+    "arka"
+   ]
+  },
+  {
+   "id": "r4",
+   "sceneId": "rr-r4",
+   "intent": "payoff",
+   "narration": "Rust needs oxygen. So where does the Moon get it? From us.",
+   "phrases": [
+    "Rust needs oxygen.",
+    "So where does the Moon get",
+    "it?",
+    "From us."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "r5",
+   "sceneId": "rr-r5",
+   "intent": "payoff",
+   "narration": "Earth's magnetic field trails a long tail and oxygen from our air drifts along to the Moon.",
+   "phrases": [
+    "Earth's magnetic field",
+    "trails a long tail and",
+    "oxygen from our air drifts",
+    "along to the Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "r7",
+   "sceneId": "rr-r7",
+   "intent": "payoff",
+   "narration": "The clue? There's more rust on the side that faces Earth.",
+   "phrases": [
+    "The clue?",
+    "There's more rust on the",
+    "side that faces Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "r9",
+   "sceneId": "rr-r9",
+   "intent": "closing",
+   "narration": "A little of Earth's sky, turning to rust on the Moon.",
+   "phrases": [
+    "A little of Earth's sky,",
+    "turning to rust on the",
+    "Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "moon-rust-loop",
+ "segments": [
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "The Moon is rusting.",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "And it's Earth's fault.",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "Rust?",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "There's no air up there!",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "Rust needs oxygen.",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "So where does the Moon get it?",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "From us.",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "Earth's magnetic field trails a long tail",
+   "gapAfter": 0.2
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "and oxygen from our air drifts along to the Moon.",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "The clue?",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "There's more rust on the side that faces Earth.",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/rust-narration-1",
+   "text": "A little of Earth's sky, turning to rust on the Moon.",
+   "gapAfter": 0.0
+  }
+ ]
+}

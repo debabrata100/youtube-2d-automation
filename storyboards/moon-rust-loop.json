@@ -1,0 +1,2204 @@
+{
+  "schemaVersion": "2.1",
+  "projectId": "moon-rust-loop",
+  "title": "The Moon Is Rusting",
+  "themeId": "paint-night",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "styleId": "cinematic-illustrated",
+  "background": "@sky.top",
+  "accent": "@text.accent",
+  "assets": [
+    {
+      "id": "moon-photo",
+      "path": "nasa/moon-photos/moon.png",
+      "type": "png",
+      "width": 2160,
+      "height": 3840,
+      "transparent": true
+    },
+    {
+      "id": "r4-moon",
+      "path": "nasa/rust/r4-moon.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    },
+    {
+      "id": "r4-earth",
+      "path": "nasa/rust/r4-earth.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    },
+    {
+      "id": "r7-near",
+      "path": "nasa/rust/r7-near.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    },
+    {
+      "id": "r7-far",
+      "path": "nasa/rust/r7-far.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    }
+  ],
+  "backdrop": {
+    "group": "backdrop"
+  },
+  "narrationTiming": {
+    "minimumSceneFrames": 30,
+    "maximumDeviationSeconds": 0.3
+  },
+  "audio": {
+    "music": "cues",
+    "musicGainDb": -22,
+    "duckRatio": 8,
+    "targetLufs": -14,
+    "crossfadeSeconds": 1.5,
+    "musicCues": [
+      {
+        "source": "assets/music/6-space-event-horizon.mp3",
+        "scene": "rr-r1",
+        "offsetSeconds": 0
+      }
+    ],
+    "musicDropouts": []
+  },
+  "groups": [
+    {
+      "id": "backdrop",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "page",
+          "kit": {
+            "type": "sky",
+            "horizon": 0.9,
+            "stars": 0,
+            "seed": 1
+          }
+        },
+        {
+          "id": "stars",
+          "kit": {
+            "type": "prop",
+            "item": "doodle-stars",
+            "x": 0.37,
+            "y": 0.61,
+            "size": 0.5,
+            "count": 34,
+            "ink": "#eef1f8"
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "id": "brand-tag",
+          "text": "GAHANARKA",
+          "x": 200,
+          "y": 1475,
+          "size": 40,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#ffd25e",
+          "pop": false,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-r1",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "moon1",
+          "asset": "moon-photo",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.0
+            },
+            {
+              "frame": {
+                "at": "fault.",
+                "edge": "end"
+              },
+              "value": 1.08,
+              "ease": "smoothstep"
+            }
+          ],
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "rust1-n",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.5,
+            "y": 0.225,
+            "size": 0.34,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1
+              }
+            ],
+            "count": 7
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "rust1-s",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.5,
+            "y": 0.575,
+            "size": 0.3,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1
+              }
+            ],
+            "count": 4
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "rust0",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.78,
+            "size": 0.16,
+            "text": "RUST",
+            "color": "#c2683a"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "n0",
+          "text": "REAL PHOTO · NASA · rust marked",
+          "x": 540,
+          "y": 215,
+          "size": 56,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": -1,
+              "value": 0
+            },
+            {
+              "frame": 5,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-r2",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "moon-ground",
+          "kit": {
+            "type": "terrain",
+            "top": 0.74,
+            "curve": 0.05,
+            "fill": "#a9a59c",
+            "detail": "#8d897f",
+            "rocks": 4,
+            "bumps": 7,
+            "seed": 6
+          }
+        },
+        {
+          "id": "ground-rust",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.3,
+            "y": 0.83,
+            "size": 0.26,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1
+              }
+            ],
+            "count": 6
+          }
+        },
+        {
+          "id": "arka",
+          "kit": {
+            "type": "figure",
+            "x": 0.5,
+            "y": 0.74,
+            "height": 0.26,
+            "outfit": "astronaut",
+            "shiver": 0,
+            "seed": 11,
+            "poses": [
+              {
+                "frame": 0,
+                "pose": "shrug"
+              }
+            ],
+            "faces": [
+              {
+                "frame": 0,
+                "face": "shocked"
+              }
+            ],
+            "suit": "#e8b84a",
+            "visor": "#ffe6a3"
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "id": "n0",
+          "text": "air: 0",
+          "x": 680,
+          "y": 760,
+          "size": 78,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#ffd25e",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "air",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "air",
+                "offset": 5
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "n1",
+          "text": "found by Chandrayaan-1 · ISRO",
+          "x": 540,
+          "y": 470,
+          "size": 56,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": -1,
+              "value": 0
+            },
+            {
+              "frame": 5,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-r4",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "moon4",
+          "asset": "r4-moon",
+          "anchor": {
+            "x": 680,
+            "y": 820
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "rust4-n",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.6296296296296297,
+            "y": 0.3385416666666667,
+            "size": 0.1388888888888889,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1
+              }
+            ],
+            "count": 7
+          }
+        },
+        {
+          "id": "rust4-s",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.6296296296296297,
+            "y": 0.5208333333333334,
+            "size": 0.11574074074074074,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1
+              }
+            ],
+            "count": 4
+          }
+        },
+        {
+          "id": "earth4",
+          "asset": "r4-earth",
+          "anchor": {
+            "x": 320,
+            "y": 1300
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": 1000
+            },
+            {
+              "frame": {
+                "at": "So"
+              },
+              "value": 1000
+            },
+            {
+              "frame": {
+                "at": "So",
+                "offset": 18
+              },
+              "value": 0,
+              "ease": "ease-out-back"
+            }
+          ],
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "So",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "So"
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "from-us",
+          "kit": {
+            "type": "prop",
+            "item": "arrow",
+            "x": 0.46296296296296297,
+            "y": 0.5520833333333334,
+            "size": 0.16,
+            "rotation": -50,
+            "color": "#ffd25e",
+            "ink": "#eef1f8"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "us.",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "us."
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "formula",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.2,
+            "size": 0.065,
+            "text": "IRON + OXYGEN = RUST",
+            "color": "#a9d8ff"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "oxygen.",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "oxygen."
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "us.",
+                "offset": -1
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "us."
+              },
+              "value": 0
+            }
+          ],
+          "scale": [
+            {
+              "frame": 0,
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "oxygen.",
+                "offset": -1
+              },
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "oxygen.",
+                "offset": 8
+              },
+              "value": 1,
+              "ease": "ease-out-back"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 384.0
+          }
+        },
+        {
+          "id": "fromus",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.2,
+            "size": 0.12,
+            "text": "FROM US",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "us.",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "us."
+              },
+              "value": 1
+            }
+          ],
+          "scale": [
+            {
+              "frame": 0,
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "us.",
+                "offset": -1
+              },
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "us.",
+                "offset": 8
+              },
+              "value": 1,
+              "ease": "ease-out-back"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 384.0
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "id": "n0",
+          "text": "Earth",
+          "x": 620,
+          "y": 1330,
+          "size": 53,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "us.",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "us.",
+                "offset": 5
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "n1",
+          "text": "REAL PHOTOS · NASA",
+          "x": 700,
+          "y": 1480,
+          "size": 56,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": -1,
+              "value": 0
+            },
+            {
+              "frame": 5,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-r5",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "tail",
+          "kit": {
+            "type": "prop",
+            "item": "magnetotail",
+            "x": 0.22,
+            "y": 0.5,
+            "size": 0.5,
+            "level": [
+              {
+                "frame": 0,
+                "value": 0.15
+              },
+              {
+                "frame": {
+                  "at": "tail",
+                  "edge": "end"
+                },
+                "value": 1
+              }
+            ],
+            "level2": [
+              {
+                "frame": 0,
+                "value": 0
+              }
+            ],
+            "count": 9
+          },
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.3
+            },
+            {
+              "frame": {
+                "at": "Moon.",
+                "edge": "end",
+                "beat": "r5"
+              },
+              "value": 1.45,
+              "ease": "smoothstep"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "kit": {
+            "type": "planet",
+            "x": 0.07,
+            "y": 0.5,
+            "radius": 0.13,
+            "base": "#ffd25e",
+            "bands": [
+              "#ffb347",
+              "#ffd25e"
+            ],
+            "craters": 0,
+            "ring": false,
+            "shade": 0,
+            "seed": 2
+          },
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.3
+            },
+            {
+              "frame": {
+                "at": "Moon.",
+                "edge": "end",
+                "beat": "r5"
+              },
+              "value": 1.45,
+              "ease": "smoothstep"
+            }
+          ]
+        },
+        {
+          "id": "earth-d",
+          "kit": {
+            "type": "prop",
+            "item": "globe",
+            "x": 0.22,
+            "y": 0.5,
+            "size": 0.11,
+            "center": [
+              78,
+              18
+            ]
+          },
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.3
+            },
+            {
+              "frame": {
+                "at": "Moon.",
+                "edge": "end",
+                "beat": "r5"
+              },
+              "value": 1.45,
+              "ease": "smoothstep"
+            }
+          ]
+        },
+        {
+          "id": "moon-d",
+          "kit": {
+            "type": "planet",
+            "x": 0.64,
+            "y": 0.5,
+            "radius": 0.035,
+            "base": "#bdb8ad",
+            "bands": [],
+            "craters": 4,
+            "ring": false,
+            "shade": 0.3,
+            "seed": 4
+          },
+          "y": [
+            {
+              "frame": 0,
+              "value": -330
+            },
+            {
+              "frame": {
+                "at": "tail"
+              },
+              "value": -330
+            },
+            {
+              "frame": {
+                "at": "oxygen"
+              },
+              "value": 0,
+              "ease": "smoothstep"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.3
+            },
+            {
+              "frame": {
+                "at": "Moon.",
+                "edge": "end",
+                "beat": "r5"
+              },
+              "value": 1.45,
+              "ease": "smoothstep"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "n0",
+          "text": "Sun",
+          "x": 120,
+          "y": 730,
+          "size": 53,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": -1,
+              "value": 0
+            },
+            {
+              "frame": 5,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "n1",
+          "text": "Earth",
+          "x": 330,
+          "y": 1180,
+          "size": 53,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": -1,
+              "value": 0
+            },
+            {
+              "frame": 5,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "full Moon",
+          "x": 740,
+          "y": 850,
+          "size": 53,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "oxygen",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "oxygen",
+                "offset": 5
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "magnetic tail",
+          "x": 600,
+          "y": 760,
+          "size": 61,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#a9d8ff",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "magnetic",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "magnetic",
+                "offset": 5
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "oxygen",
+                "offset": -1
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "oxygen"
+              },
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "text": "oxygen →",
+          "x": 620,
+          "y": 1280,
+          "size": 78,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#ff9e6a",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "oxygen",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "oxygen",
+                "offset": 5
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "n5",
+          "text": "NOT TO SCALE",
+          "x": 220,
+          "y": 1395,
+          "size": 34,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": -1,
+              "value": 0
+            },
+            {
+              "frame": 5,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-r7",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "near7",
+          "asset": "r7-near",
+          "anchor": {
+            "x": 302,
+            "y": 1018
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "far7",
+          "asset": "r7-far",
+          "anchor": {
+            "x": 778,
+            "y": 1018
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "near-rust",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.2796296296296296,
+            "y": 0.5302083333333333,
+            "size": 0.25,
+            "level": [
+              {
+                "frame": 0,
+                "value": 0
+              },
+              {
+                "frame": {
+                  "at": "more"
+                },
+                "value": 0
+              },
+              {
+                "frame": {
+                  "at": "faces"
+                },
+                "value": 1
+              }
+            ],
+            "count": 9
+          }
+        },
+        {
+          "id": "far-rust",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.7203703703703703,
+            "y": 0.5302083333333333,
+            "size": 0.2,
+            "level": [
+              {
+                "frame": 0,
+                "value": 0
+              },
+              {
+                "frame": {
+                  "at": "more"
+                },
+                "value": 0
+              },
+              {
+                "frame": {
+                  "at": "faces"
+                },
+                "value": 1
+              }
+            ],
+            "count": 2
+          }
+        },
+        {
+          "id": "clue",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.3,
+            "size": 0.1,
+            "text": "THE CLUE?",
+            "color": "#a9d8ff"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "clue?",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "clue?"
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "more",
+                "offset": -1
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "more"
+              },
+              "value": 0
+            }
+          ],
+          "scale": [
+            {
+              "frame": 0,
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "clue?",
+                "offset": -1
+              },
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "clue?",
+                "offset": 8
+              },
+              "value": 1,
+              "ease": "ease-out-back"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 576.0
+          }
+        },
+        {
+          "id": "more",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.3,
+            "size": 0.1,
+            "text": "MORE RUST",
+            "color": "#c2683a"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "more",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "more"
+              },
+              "value": 1
+            }
+          ],
+          "scale": [
+            {
+              "frame": 0,
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "more",
+                "offset": -1
+              },
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "more",
+                "offset": 8
+              },
+              "value": 1,
+              "ease": "ease-out-back"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 576.0
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "id": "n0",
+          "text": "faces Earth",
+          "x": 302,
+          "y": 1340,
+          "size": 53,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "faces",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "faces",
+                "offset": 5
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "n1",
+          "text": "far side",
+          "x": 778,
+          "y": 1340,
+          "size": 53,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "faces",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "faces",
+                "offset": 5
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "REAL PHOTOS · NASA LRO · rust marked",
+          "x": 540,
+          "y": 1450,
+          "size": 56,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#eef1f8",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": -1,
+              "value": 0
+            },
+            {
+              "frame": 5,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-r9",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "corona",
+          "kit": {
+            "type": "prop",
+            "item": "geocorona",
+            "x": 0.5,
+            "y": 0.6145833333333334,
+            "size": 0.9259259259259259,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1.0
+              }
+            ],
+            "color": "#9fc8ff"
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.45,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 3.0,
+              "ease": "smoothstep"
+            }
+          ],
+          "x": [
+            {
+              "frame": 0,
+              "value": -0.0,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": -457.6,
+              "ease": "smoothstep"
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": -145.0,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 132.6,
+              "ease": "smoothstep"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "sky,"
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": 8
+              },
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "earth",
+          "kit": {
+            "type": "prop",
+            "item": "globe",
+            "x": 0.5,
+            "y": 0.6145833333333334,
+            "size": 0.12,
+            "center": [
+              78,
+              18
+            ]
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.45,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 3.0,
+              "ease": "smoothstep"
+            }
+          ],
+          "x": [
+            {
+              "frame": 0,
+              "value": -0.0,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": -457.6,
+              "ease": "smoothstep"
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": -145.0,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 132.6,
+              "ease": "smoothstep"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": 8
+              },
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "kit": {
+            "type": "planet",
+            "x": 0.6412404467960023,
+            "y": 0.4769798280423281,
+            "radius": 0.075,
+            "base": "#bdb8ad",
+            "bands": [],
+            "craters": 5,
+            "ring": false,
+            "shade": 0.3,
+            "seed": 4
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.45,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 3.0,
+              "ease": "smoothstep"
+            }
+          ],
+          "x": [
+            {
+              "frame": 0,
+              "value": -0.0,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": -457.6,
+              "ease": "smoothstep"
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": -145.0,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 132.6,
+              "ease": "smoothstep"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": 8
+              },
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "moon-rust",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.6262404467960023,
+            "y": 0.4622142030423281,
+            "size": 0.11249999999999999,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1
+              }
+            ],
+            "count": 6
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.45,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 3.0,
+              "ease": "smoothstep"
+            }
+          ],
+          "x": [
+            {
+              "frame": 0,
+              "value": -0.0,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": -457.6,
+              "ease": "smoothstep"
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": -145.0,
+              "ease": "smoothstep"
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 132.6,
+              "ease": "smoothstep"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": 8
+              },
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "moon9",
+          "asset": "moon-photo",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.08
+            },
+            {
+              "frame": {
+                "at": "turning"
+              },
+              "value": 1.08
+            },
+            {
+              "frame": {
+                "at": "Moon.",
+                "edge": "end"
+              },
+              "value": 1.0,
+              "ease": "smoothstep"
+            }
+          ],
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": 8
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "rust9-n",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.5,
+            "y": 0.225,
+            "size": 0.34,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1
+              }
+            ],
+            "count": 7
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": 8
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "rust9-s",
+          "kit": {
+            "type": "prop",
+            "item": "rust-spots",
+            "x": 0.5,
+            "y": 0.575,
+            "size": 0.3,
+            "level": [
+              {
+                "frame": 0,
+                "value": 1
+              }
+            ],
+            "count": 4
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "turning",
+                "offset": 8
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "rust9w",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.78,
+            "size": 0.16,
+            "text": "RUST",
+            "color": "#c2683a"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "rust",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "rust"
+              },
+              "value": 1
+            }
+          ],
+          "scale": [
+            {
+              "frame": 0,
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "rust",
+                "offset": -1
+              },
+              "value": 0.5
+            },
+            {
+              "frame": {
+                "at": "rust",
+                "offset": 8
+              },
+              "value": 1,
+              "ease": "ease-out-back"
+            }
+          ],
+          "anchor": {
+            "x": 540.0,
+            "y": 1497.6000000000001
+          }
+        }
+      ],
+      "annotations": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "rr-r1",
+      "template": "hero-reveal",
+      "durationFrames": 96,
+      "animationDurationFrames": 96,
+      "caption": {
+        "text": "rr-r1",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-r1",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "r1",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "pop",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "crack",
+          "frame": {
+            "at": "rusting.",
+            "edge": "end"
+          },
+          "gainDb": -22
+        }
+      ]
+    },
+    {
+      "id": "rr-r2",
+      "template": "hero-reveal",
+      "durationFrames": 72,
+      "animationDurationFrames": 72,
+      "caption": {
+        "text": "rr-r2",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop",
+        "keyframes": [
+          {
+            "frame": 0,
+            "focus": {
+              "x": 0.5,
+              "y": 0.504
+            },
+            "zoom": 1.05,
+            "easing": "smoothstep"
+          },
+          {
+            "frame": 24,
+            "focus": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "zoom": 1.0,
+            "easing": "smoothstep"
+          }
+        ]
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-r2",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "r2",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "rr-r4",
+      "template": "hero-reveal",
+      "durationFrames": 144,
+      "animationDurationFrames": 144,
+      "caption": {
+        "text": "rr-r4",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-r4",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "r4",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "pop",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "whoosh",
+          "frame": {
+            "at": "So"
+          },
+          "gainDb": -24
+        },
+        {
+          "sound": "ding",
+          "frame": {
+            "at": "us."
+          },
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "rr-r5",
+      "template": "hero-reveal",
+      "durationFrames": 204,
+      "animationDurationFrames": 204,
+      "caption": {
+        "text": "rr-r5",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-r5",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "r5",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "pop",
+          "frame": {
+            "at": "magnetic"
+          },
+          "gainDb": -24
+        },
+        {
+          "sound": "pop",
+          "frame": {
+            "at": "oxygen"
+          },
+          "gainDb": -24
+        },
+        {
+          "sound": "whoosh",
+          "frame": {
+            "at": "oxygen"
+          },
+          "gainDb": -22
+        }
+      ]
+    },
+    {
+      "id": "rr-r7",
+      "template": "hero-reveal",
+      "durationFrames": 132,
+      "animationDurationFrames": 132,
+      "caption": {
+        "text": "rr-r7",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-r7",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "r7",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "pop",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "tick",
+          "frame": {
+            "at": "more"
+          },
+          "gainDb": -22
+        }
+      ]
+    },
+    {
+      "id": "rr-r9",
+      "template": "hero-reveal",
+      "durationFrames": 132,
+      "animationDurationFrames": 132,
+      "caption": {
+        "text": "rr-r9",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-r9",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "r9",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "chime",
+          "frame": {
+            "at": "Moon."
+          },
+          "gainDb": -26
+        }
+      ]
+    }
+  ]
+}
