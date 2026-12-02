@@ -1,0 +1,55 @@
+{
+ "id": "moon-inside-atmosphere",
+ "segments": [
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "No human has ever left Earth's atmosphere.",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "Wait.",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "The Moon is in space!",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "We say space starts a hundred kilometers up.",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "But Earth's air doesn't just stop.",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "It fades into a thin cloud of hydrogen.",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "Almost twice as far as the Moon.",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "So the Moon flies through Earth's atmosphere.",
+   "gapAfter": 0.35
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "In April, Artemis 2 flew humans farther than ever.",
+   "gapAfter": 0.25
+  },
+  {
+   "source": "jobs/geo-narration-1",
+   "text": "Still inside.",
+   "gapAfter": 0.0
+  }
+ ]
+}

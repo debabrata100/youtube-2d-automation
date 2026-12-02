@@ -46,3 +46,11 @@ moon inside earth atmosphere, geocorona, earth atmosphere moon, artemis 2, artem
 ## Settings
 Not made for kids · Science & Technology · AI use: No (same as the other Shorts) · no paid promotion · captions are also burned into the picture; upload the SRT anyway (search and accessibility).
 Playlist: a new "Real Space, Explained" playlist is suggested for the real-world "why" Shorts (or "What If…?" if you'd rather not add one).
+
+## v2: 26 s loop recut with a real-photo opening (2 Dec 2026, Debabrata)
+- **Why:** v1 was 53 s with two 6 s lines (SOHO, Apollo 16) and no loop; its "this year" line expires 31 Dec. Set to Private 2 Dec with the other scheduled Shorts.
+- **File:** `v2-the-moon-is-inside-our-atmosphere.mp4` in this folder (26.0 s, 1080×1920, -14.2 LUFS, -2.1 dBTP after the same audio-only limiter fix as v1; picture identical to `jobs/geo2-final-2`). Captions: `v2-captions-english.srt` (17 cues; also burned in).
+- **Narration:** cut from the approved G1 take (`jobs/geo-narration-1` → `jobs/geo2-narration-1`, 24.9 s), no paid requests. Kept: g1 first sentence, Arka, g3, "Almost twice as far as the Moon.", "So the Moon flies through Earth's atmosphere.", "In April, Artemis 2 flew humans farther than ever." + "Still inside." Dropped: the "this year" line (no expiry now), SOHO, Apollo 16, vacuum and Part 2 lines.
+- **Real photo:** NASA S72-36972, "Earth in Far-Ultraviolet" (Apollo 16, John Young, 21 Apr 1972; public domain), downloaded by Debabrata; `assets/nasa/apollo16-far-uv-earth.png`. Opens the Short (STILL INSIDE from frame 0, "REAL PHOTO · Apollo 16, 1972 · NASA") and returns on "Still inside." so the last frame matches the first (loop).
+- **Title (proposed):** The Moon Is Inside Our Atmosphere 🌍 (34 characters; avoids the loop Short's "No Human Has Ever Left…").
+- **Upload:** as a new video, then delete the private v1 (w5xyYsgfbXg) after Debabrata's OK. Description: v1's, plus a photo credit line ("Opening photo: NASA, Apollo 16 far-ultraviolet camera, 1972"). Pinned comment idea: "Apollo 16 astronauts photographed this glow in 1972 without knowing they were standing inside it 🌍 Did you know the Moon flies through our atmosphere?"

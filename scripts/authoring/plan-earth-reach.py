@@ -5,8 +5,14 @@ Look borrowed from the GeoGlobeTales frame study: one continuous world per Short
 through; the world layers share one zoom), big words on the reveals, small place labels, a NOT TO SCALE tag on diagrams,
 burned-in captions (render with --caption-style config/caption-styles/shorts-night.json).
 
-Usage: python3 scripts/authoring/plan-earth-reach.py geo|rust [duration_seconds] [output_storyboard]
-       python3 scripts/authoring/plan-earth-reach.py geo|rust --script-only
+Usage: python3 scripts/authoring/plan-earth-reach.py geo|rust|geo2 [duration_seconds] [output_storyboard]
+       python3 scripts/authoring/plan-earth-reach.py geo|rust|geo2 --script-only
+
+geo2 (2 Dec 2026, Debabrata): the ~25 s loop recut of G1, cut from the approved G1 narration (jobs/geo-narration-1, no
+paid audio): --script-only writes the story + stories/moon-inside-atmosphere-cut.json, then
+       python3 scripts/cut-narration.py stories/moon-inside-atmosphere-cut.json jobs/geo2-narration-1
+It opens and ends on NASA's real Apollo 16 far-UV photo of the geocorona (assets/nasa/apollo16-far-uv-earth.png), so the
+last frame loops into the first.
 """
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -16,8 +22,8 @@ LIGHT = '#eef1f8'
 recipes.INK = LIGHT
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('geo', 'rust') else sys.exit(__doc__)
-SID = {'geo': 'earth-atmosphere-moon', 'rust': 'moon-rusting'}[NAME]
+NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('geo', 'rust', 'geo2') else sys.exit(__doc__)
+SID = {'geo': 'earth-atmosphere-moon', 'rust': 'moon-rusting', 'geo2': 'moon-inside-atmosphere'}[NAME]
 STORY = ROOT / f'stories/{SID}.json'
 N, K = 'narrator', 'arka'
 SHOTS = []
@@ -39,6 +45,18 @@ if NAME == 'geo':
     line('g5', (N, "So the Moon flies through Earth's atmosphere. Apollo 16 astronauts photographed its glow from the Moon, never knowing they were inside it."), intent='payoff')
     line('g6', (N, 'In April, Artemis 2 flew humans farther than ever. Over four hundred thousand kilometers. Still inside.'), intent='payoff')
     line('g8', (N, "Out there it's so thin, we'd call it a vacuum. But where it touches the Moon, it's leaving a mark."), intent='closing')
+elif NAME == 'geo2':
+    # Every sentence copied exactly from the approved G1 narration; dropped: "Not even… this year" (expired 31 Dec), the
+    # SOHO line, the Apollo 16 line, the vacuum line and the Part 2 teaser (all moved to the description / pinned comment).
+    TITLE = 'The Moon Is Inside Our Atmosphere'
+    TOPIC = ("Earth's geocorona, a thin hydrogen cloud, reaches about 630,000 km (ESA/NASA SOHO, 2019), almost twice the Moon's distance, "
+             'so the Moon moves inside it; Artemis II (April 2026, 406,771 km) stayed inside it')
+    line('g1', (N, "No human has ever left Earth's atmosphere."), intent='hook')
+    line('g2', (K, 'Wait. The Moon is in space!'), intent='hook')
+    line('g3', (N, "We say space starts a hundred kilometers up. But Earth's air doesn't just stop. It fades into a thin cloud of hydrogen."))
+    line('g4', (N, 'Almost twice as far as the Moon.'), intent='payoff')
+    line('g5', (N, "So the Moon flies through Earth's atmosphere."), intent='payoff')
+    line('g6', (N, 'In April, Artemis 2 flew humans farther than ever. Still inside.'), intent='closing')
 else:
     TITLE = 'Why the Moon Is Rusting'
     TOPIC = ("Hematite (rust) near the Moon's poles in Chandrayaan-1 M3 data (Li et al., Science Advances 2020); oxygen from Earth's upper "
@@ -74,6 +92,15 @@ def write_story(duration):
              'language': 'en-US', 'targetAudience': 'English-speaking science-curious viewers aged 16-35', 'durationSeconds': duration,
              'storyboard': f'storyboards/{SID}.json', 'candidatesReport': 'stories/earth-reach-shorts-script.md', 'beats': beats}
     STORY.write_text(json.dumps(story, indent=1, ensure_ascii=False) + '\n')
+    if NAME == 'geo2':   # cut spec: every sentence from the approved G1 take, short pauses between lines
+        segs = []
+        for bid, intent, parts in SHOTS:
+            for speaker, text in parts:
+                sents = re.findall(r'[^.!?]+[.!?]', text)
+                for i, t in enumerate(sents):
+                    segs.append({'source': 'jobs/geo-narration-1', 'text': t.strip(), 'gapAfter': .25 if i < len(sents) - 1 else .35})
+        segs[-1]['gapAfter'] = .0
+        (ROOT / f'stories/{SID}-cut.json').write_text(json.dumps({'id': SID, 'segments': segs}, indent=1, ensure_ascii=False) + '\n')
     return story
 
 
@@ -84,7 +111,7 @@ if __name__ == '__main__' and '--script-only' in sys.argv:
 
 
 # ------------------------------------------------------------------ storyboard (9:16)
-DURATION = int(sys.argv[2]) if len(sys.argv) > 2 else (54 if NAME == 'geo' else 42)
+DURATION = int(sys.argv[2]) if len(sys.argv) > 2 else {'geo': 54, 'rust': 42, 'geo2': 26}[NAME]
 write_story(DURATION)
 ep = Episode(str(STORY), 'tall'); F = ep.F; W, H = F['W'], F['H']; MS = min(W, H)
 ep.pop_db, ep.deviation_tolerance = -24, .3
@@ -92,8 +119,8 @@ ep.theme = 'paint-night'
 GOLD, SKY, RUST, HAZE = '#ffd25e', '#a9d8ff', '#c2683a', '#9fc8ff'
 MOONC = '#bdb8ad'
 C = (W / 2, H / 2)
-MOON_R = .05 if NAME == 'geo' else .075   # drawn far bigger than scale (NOT TO SCALE); R1 is about the Moon's surface
-EARTH_SIZE = .16 if NAME == 'geo' else .12
+MOON_R = .05 if NAME in ('geo', 'geo2') else .075   # drawn far bigger than scale (NOT TO SCALE); R1 is about the Moon's surface
+EARTH_SIZE = .16 if NAME in ('geo', 'geo2') else .12
 WIDE = 1.15                                # wide shots: the 630,000 km cloud overfills the width, so the frame is full
 
 # ---- the world: one Earth-Moon space in group pixels, drawn at zoom 1 so the 630,000 km geocorona just fits.
@@ -183,7 +210,89 @@ def free_return_points(n):
         out.append((x * ca - y * sa, x * sa + y * ca))
     return out
 
-if NAME == 'geo':
+if NAME == 'geo2':
+    import math
+    from PIL import Image
+    ep.backdrop(stars=34)
+    ep.music([('g1', 'assets/music/6-space-event-horizon.mp3', 0)], target_lufs=-14)
+    FW = (540, 1040)
+    PHOTO = ROOT / 'assets/nasa/apollo16-far-uv-earth.png'
+    PH_S0, PH_S1 = 1.86, 1.98        # the real photo fills the tall frame (square photo, 1.78x); opening drifts in, ending comes back (loop)
+
+    def uv_photo(pid, opacity, scale):
+        """NASA's Apollo 16 far-UV photo of Earth's geocorona (public domain), fitted to the frame width; a drawn stand-in
+        until the file is in assets/nasa/."""
+        if PHOTO.exists():
+            w, h = Image.open(PHOTO).size
+            ep.asset('uv-photo', 'nasa/apollo16-far-uv-earth.png', w, h)
+            return Prop({'id': pid, 'asset': 'uv-photo', 'anchor': {'x': C[0], 'y': C[1]}, 'scale': scale, 'opacity': opacity}, None)
+        print('NOTE: assets/nasa/apollo16-far-uv-earth.png missing: drawn stand-in for the real photo')
+        return Prop(prop(pid, 'geocorona', .5, .5, .9, level=[{'frame': 0, 'value': 1}], color='#7fd6ff', opacity=opacity, scale=scale, anchor={'x': C[0], 'y': C[1]}), None)
+
+    def still_word(pid, at=None, until=None):
+        """STILL INSIDE, fully on from frame 0 in the opening (so the loop's last frame matches), or popping in at `at`."""
+        if at is None:
+            return Prop(prop(pid, 'bigword', .5, .26, .12, text='STILL INSIDE', color=GOLD, opacity=track((0, 1)) if until is None else track((0, 1), (plus(until, -1), 1), (until, 0))), None)
+        return big(pid, 'STILL INSIDE', at, y=.26)
+
+    # g1 hook: the real photo, taken from the Moon in 1972: Earth wrapped in its glowing hydrogen air. STILL INSIDE.
+    ph1 = uv_photo('uv1', track((0, 1)), track((0, PH_S0), (A('atmosphere.', edge='end'), PH_S1, 'smoothstep')))
+    ep.scene('g1', explain([], [ph1, still_word('still0')],
+                           [Note('REAL PHOTO · Apollo 16, 1972 · NASA', 0, 'small', pos=(540, 1460)),
+                            Note("this glow is Earth's air", A("Earth's"), 'note', pos=(540, 1330), color=SKY)],
+                           camera_preset=None, sounds=[('ding', A('atmosphere.'), -22)]))
+    # g2 Arka on the Moon points at the black sky: "the Moon is in space!"
+    arka = Char('arka', 'arka', x=.5, fy=.74, h=.26, idle=None, poses=[(0, 'shrug')], faces=[(0, 'shocked')])
+    ground = Prop({'id': 'moon-ground', 'kit': {'type': 'terrain', 'top': .74, 'curve': .05, 'fill': '#a9a59c', 'detail': '#8d897f', 'rocks': 4, 'bumps': 7, 'seed': 6}}, Box(0, .74 * H, W, H, 'ground'))
+    sky_earth = item('sky-earth', 'globe', .27, .4, .2, center=[78, 18])
+    sky_corona = item('sky-corona', 'geocorona', .27, .4, 1, level=[{'frame': 0, 'value': 1}], color=HAZE)
+    ep.scene('g2', explain([arka], [sky_corona, sky_earth, ground], [Note('in space?', A('space!'), 'title', pos=(680, 760)), label('Earth', 0, (290, 620))], camera_preset='settle'))
+    # g3 (unchanged from G1): big Earth, a rocket crosses the 100 km line (SPACE STARTS?), then the glow keeps spreading.
+    BIG_C = (540, 1700); PULL = .4
+    def g3l(layer, extra_scale=1.0):
+        layer = dict(layer); layer['anchor'] = {'x': C[0], 'y': C[1]}
+        layer['scale'] = track((0, extra_scale), (A('But'), extra_scale), (A('stop.', edge='end'), extra_scale * PULL, 'smoothstep'))
+        return Prop(layer, None)
+    big_earth = g3l(prop('big-earth', 'globe', BIG_C[0] / W, BIG_C[1] / H, 1.0, center=[78, 18]))
+    ring100 = g3l(prop('ring100', 'orbit-ring', BIG_C[0] / W, BIG_C[1] / H, 1.0, opacity=track((0, 0), (plus(A('hundred'), -1), 0), (A('hundred'), 1), (A('stop.'), 1), (A('fades'), .35))))
+    rocket = Prop(prop('rocket3', 'rocket', .5, 1130 / H, .13, y=track((0, 0), (A('space'), 0), (A('up.', edge='end'), -330, 'smoothstep'), (A('But'), -420, 'smoothstep'), (A('stop.', edge='end'), -1200, 'smoothstep'))), None)
+    earth_y = C[1] + PULL * (BIG_C[1] - C[1])
+    glow = Prop(prop('glow3', 'geocorona', BIG_C[0] / W, BIG_C[1] / H, 1.0, color=HAZE,
+                     level=[{'frame': 0, 'value': .55}, {'frame': A('But'), 'value': .55}, {'frame': A('stop.', edge='end'), 'value': .7}, {'frame': A('hydrogen.', edge='end'), 'value': 1}],
+                     y=track((0, 0), (A('But'), 0), (A('stop.', edge='end'), round(earth_y - BIG_C[1]), 'smoothstep')),
+                     scale=track((0, .9), (A('But'), .9), (A('stop.', edge='end'), 1.3, 'smoothstep'), (A('hydrogen.', edge='end'), 2.4, 'smoothstep')),
+                     anchor={'x': BIG_C[0], 'y': BIG_C[1]}, opacity=track((0, 0), (A("Earth's"), 0), (A("doesn't"), 1))), None)
+    ep.scene('g3', explain([], [glow, big_earth, ring100, rocket, big('starts', 'SPACE STARTS?', A('space'), size=.1, until=A('But')), big('keeps', 'IT KEEPS GOING', A("doesn't"), size=.09, color=SKY, until=A('fades'))],
+                           [label('100 km', A('hundred'), (860, 1060), until=A('But')), Note('GEOCORONA', A('hydrogen.'), 'title', pos=(540, 600), color=SKY), NOT_TO_SCALE(A('cloud'))],
+                           camera_preset=None, sounds=[('whoosh', A('space'), -22), ('whoosh', A('fades'), -22)]))
+    # g4 pull back past the Moon's orbit to the cloud's edge: 630,000 km, almost twice as far as the Moon.
+    z4 = 1080 * PULL / 2 / (EARTH_SIZE * MS / 2)
+    v4 = cam([(0, round(z4, 2), (E[0], E[1] - (1252 - C[1]) / z4)), (A('twice'), 1.4, FW), (A('Moon.', edge='end'), WIDE, FW)])
+    ruler = Prop(prop('reach', 'arrow', .5, (E[1] - R_GC / 2) / H, R_GC / MS, rotation=-90, opacity=show_from(A('Almost')), color=GOLD), None)
+    ep.scene('g4', explain([], world(v4) + [wl(ruler.layer, v4), big('630', '630,000 km', A('Almost'), y=.29, size=.11)],
+                           [Note('≈ 2× the Moon', A('twice'), 'note', pos=(540, 1395), color=SKY), NOT_TO_SCALE()],
+                           camera_preset=None, sounds=[('whoosh', A('Almost'), -22)]))
+    # g5 the Moon flies through the glow along its orbit.
+    arc = lambda deg: (E[0] + R_MOON * math.cos(math.radians(deg)) - M[0], E[1] + R_MOON * math.sin(math.radians(deg)) - M[1])
+    v5 = cam([(0, WIDE, FW)])
+    moon5 = moving(planet('moon', M[0] / W, M[1] / H, MOON_R, MOONC, (), craters=5, shade=.3, seed=4), WIDE, FW,
+                   [(0, arc(-60)), (A('flies'), arc(-50)), (A('atmosphere.', edge='end'), arc(-30))])
+    ep.scene('g5', explain([], world(v5, moon=False) + [moon5],
+                           [label('Moon', 0, (860, 700)), Note('flies through it', A('flies'), 'title', pos=(540, 1395), color=SKY)],
+                           camera_preset=None, sounds=[('tick', A('flies'), -22)]))
+    # g6 Artemis II rides its free-return path out past the Moon: farther than ever. Still inside: back to the real photo (loop).
+    v6 = cam([(0, WIDE, FW)])
+    path = wl(prop('artemis-path', 'free-return', E[0] / W, E[1] / H, (R_MOON + 30) / MS, rotation=-60, color=GOLD,
+                   level=[{'frame': 0, 'value': 0}, {'frame': A('flew'), 'value': 0}, {'frame': A('ever.', edge='end'), 'value': 1}]), v6)
+    words = ['flew', 'humans', 'farther', 'than', 'ever.']
+    pts = free_return_points(len(words))
+    orion6 = moving(prop('orion6', 'orion', E[0] / W, E[1] / H, .16, rotation=30), WIDE, FW, [(0, (0, 0))] + [(A(wd), p) for wd, p in zip(words, pts)])
+    ph6 = uv_photo('uv6', track((0, 0), (plus(A('Still'), -1), 0), (plus(A('Still'), 6), 1)), track((0, PH_S1), (A('Still'), PH_S1), (A('inside.', edge='end'), PH_S0, 'smoothstep')))
+    ep.scene('g6', explain([], world(v6) + [path, orion6, ph6, still_word('still6', A('Still'))],
+                           [Note('Artemis II · April 2026', A('April,'), 'small', pos=(540, 760), until=A('Still')), Note('406,771 km', A('flew'), 'title', pos=(540, 1395), until=A('Still')),
+                            Note('NOT TO SCALE', 0, 'label', pos=(220, 1395), size=40, until=A('Still'))],
+                           camera_preset=None, sounds=[('ding', A('Still'), -20)]))
+elif NAME == 'geo':
     ep.backdrop(stars=34)
     ep.music([('g1', 'assets/music/6-space-event-horizon.mp3', 0)], target_lufs=-14)
     FW = (540, 1040)                                  # wide-shot centre (world)
