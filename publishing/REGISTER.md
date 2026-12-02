@@ -105,6 +105,8 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 
 - **1 Dec 08:10 (R1 retitle, Debabrata's pick):** R1 qGsA3lQ5rFA at ~10.5 h: 51 views, 62.2% stayed (86% on the first ~20 viewers), 2 likes, 0 subscribers, 0 views in the last hour (the feed stopped testing). Title changed from "The Moon's Rust Faces Earth. Why? 🌕" to **"Our Moon Has Rust. But No Air? 🌕"** (contradiction first, answer not revealed; shortened from a Studio suggestion). Rejected suggestions: "…Turning Into Rust?" (overstated) and "How Earth's Air Is Rusting the Moon" (gives the answer; clashes with S16 "Earth Is Rusting the Moon"). A title helps search and the channel page, not the feed.
 
+- **2 Dec 09:20 (all scheduled Shorts held, Debabrata):** "fix what is existing and scheduled before experimenting more" (theory: average % viewed decides the push; Moon-leaving held ~98%). Set to **Private** by Claude and verified in the content list (no Short scheduled now): G1 geocorona w5xyYsgfbXg (53 s; was tonight), S5 tilt Fc0FfkVvZJE, S25 elevator hCODhU8YIE0, S6 lions 1imI95ToPoI, S16 rust loop 4HVACauurCo, S15 atmosphere loop Sn-Dw1uxoy0. Their six launch-night check-ins paused. Black Hole V5LFfW_sXiE was already private (v3 rework). R1's pinned comment still points to "Part 1 👇" (G1), now private. 4 Dec review reminder updated to include fixing each held Short.
+
 ## Open items
 - **Trailer:** upload the English SRT (it only has auto-captions).
 - **Ep 1 Titan:** pinned comment and end screen were never recorded; check in Studio and fill in.
