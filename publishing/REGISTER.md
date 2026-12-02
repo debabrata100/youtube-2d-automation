@@ -115,3 +115,9 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 - **S1 Titan and S2 Voyager:** confirm the Related video and pinned comment in Studio and record them here.
 - Launch-day jobs are covered by the scheduled checks (Ep 3 + Miranda/Voyager Related videos, including S7 → Ep 3, on 22 Nov, Ep 4 + Moon Shorts on 26 Nov, and so on); each one should update this file.
 - **28 Nov, 22:10 (Ep 4 launch, approved by Debabrata):** Ep 4 public; first 32 min: 3 impressions, 0 views. Claude in Studio: pinned the launch comment on Ep 4; Ep 4 end screen video element was the old private Ep 3 (MnfXbn6mD8I, same title), switched to reworked Ep 3 M9o6HqK5zSs; Ep 3 end screen video → Ep 4; Related video of S5 tilt and S6 lions → Ep 4. Ep 5 Ghost Sun untouched.
+
+### 2 Dec 2026, 22:45 IST: geocorona v2 live check
+- QG78D1SI4EA "The Moon Is Inside Our Atmosphere 🌍" public 21:30, in "Real Space, Explained", Related video = R1 qGsA3lQ5rFA.
+- R1 qGsA3lQ5rFA Related video → QG78D1SI4EA (set tonight). Rust v2 AuvmWkVoy-o (scheduled Fri 4 Dec 21:30) Related video → QG78D1SI4EA.
+- First 74 min: QG78D1SI4EA 323 views (148 Shorts feed in 60 min), stayed to watch 20.1%, 0.4 h watch time. Compare R1 (2 days): 51 views, 63.8% stayed. Moon-leaving tXCK_8LrDGA (6 days): 8.9K views, 65.6% stayed, +5 subs.
+- Rust v2 still has only automatic captions; v2-captions-english.srt not uploaded yet.

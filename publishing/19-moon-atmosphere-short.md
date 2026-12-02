@@ -55,3 +55,6 @@ Playlist: a new "Real Space, Explained" playlist is suggested for the real-world
 - **Title (proposed):** The Moon Is Inside Our Atmosphere 🌍 (34 characters; avoids the loop Short's "No Human Has Ever Left…").
 - **Upload:** as a new video, then delete the private v1 (w5xyYsgfbXg) after Debabrata's OK. Description: v1's, plus a photo credit line ("Opening photo: NASA, Apollo 16 far-ultraviolet camera, 1972"). Pinned comment idea: "Apollo 16 astronauts photographed this glow in 1972 without knowing they were standing inside it 🌍 Did you know the Moon flies through our atmosphere?"
 - **2 Dec 10:30:** uploaded as **QG78D1SI4EA**, scheduled 2 Dec 9:30 PM IST, playlist "Real Space, Explained", Related video R1, tags: moon inside earth atmosphere, geocorona, earth atmosphere moon, artemis 2, artemis ii, apollo 16, space facts, Gahanarka, shorts.
+
+### v2 live check (2 Dec, 22:45 IST)
+323 views in the first 74 min (Shorts feed), stayed to watch 20.1% (R1 63.8%, Moon-leaving 65.6%). Too early to judge; re-check at 24 h. If stayed % stays under ~40%, suspect the opening frame (the far-UV Apollo 16 photo of Earth may not read instantly as Earth).
