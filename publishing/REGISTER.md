@@ -121,3 +121,4 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 - R1 qGsA3lQ5rFA Related video → QG78D1SI4EA (set tonight). Rust v2 AuvmWkVoy-o (scheduled Fri 4 Dec 21:30) Related video → QG78D1SI4EA.
 - First 74 min: QG78D1SI4EA 323 views (148 Shorts feed in 60 min), stayed to watch 20.1%, 0.4 h watch time. Compare R1 (2 days): 51 views, 63.8% stayed. Moon-leaving tXCK_8LrDGA (6 days): 8.9K views, 65.6% stayed, +5 subs.
 - Rust v2 still has only automatic captions; v2-captions-english.srt not uploaded yet.
+- 22:55 IST (Debabrata OK'd): pinned comment posted on QG78D1SI4EA ("Apollo 16 astronauts photographed this glow in 1972…"); old private geocorona w5xyYsgfbXg (0:53, 3 views) deleted forever. Captions page for AuvmWkVoy-o opened for Debabrata to upload v2-captions-english.srt.
