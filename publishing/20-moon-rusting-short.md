@@ -95,3 +95,6 @@ Same as R1: Not made for kids · Science & Technology · AI use: No · no paid p
 
 ### Swap on release day (Fri 4 Dec)
 v2 public → geocorona QG78D1SI4EA Related video → v2 → old R1 (qGsA3lQ5rFA) to Private → playlist: remove R1. Ask Debabrata before each public change.
+
+### Swap done (5 Dec, 21:50 IST)
+v2 public 21:30 → geocorona Related video → v2 ✅ · R1 already Private ✅ · R1 removed from playlist ✅ · pinned comment posted and pinned ✅.
