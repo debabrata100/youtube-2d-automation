@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "2.1",
+  "projectId": "saptarishi-fix",
+  "title": "Saptarishi pronunciation patch",
+  "themeId": "photo-night",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "styleId": "cinematic-illustrated",
+  "background": "#000000",
+  "accent": "@text.accent",
+  "assets": [],
+  "narrationTiming": {
+    "minimumSceneFrames": 30,
+    "maximumDeviationSeconds": 0.2
+  },
+  "audio": {
+    "music": "generated-pad",
+    "musicGainDb": -24,
+    "duckRatio": 8,
+    "targetLufs": -14
+  },
+  "groups": [
+    {
+      "id": "g-v1",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-v1",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-v2",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-v2",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-v3",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-v3",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fix-v1",
+      "template": "hero-reveal",
+      "durationFrames": 123,
+      "animationDurationFrames": 123,
+      "caption": {
+        "text": "fix-v1",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-v1",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "v1",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "fix-v2",
+      "template": "hero-reveal",
+      "durationFrames": 123,
+      "animationDurationFrames": 123,
+      "caption": {
+        "text": "fix-v2",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-v2",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "v2",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        }
+      ]
+    },
+    {
+      "id": "fix-v3",
+      "template": "hero-reveal",
+      "durationFrames": 123,
+      "animationDurationFrames": 123,
+      "caption": {
+        "text": "fix-v3",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-v3",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.9
+        }
+      },
+      "narrationCue": {
+        "beatId": "v3",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        }
+      ]
+    }
+  ]
+}

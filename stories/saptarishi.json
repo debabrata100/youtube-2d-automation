@@ -1,0 +1,139 @@
+{
+ "schemaVersion": "1.0",
+ "id": "saptarishi",
+ "title": "Our Saptarishi Is Falling Apart",
+ "topic": "The Saptarishi (Big Dipper) changes shape over tens of thousands of years: Dubhe (Kratu) and Alkaid (Marichi) are not members of the Ursa Major Moving Group, while the other five travel together. Mizar (Vashishtha) and Alcor (Arundhati), the pair shown to newlyweds at Hindu weddings, stay side by side. Star motions: Hipparcos (van Leeuwen 2007).",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+ "durationSeconds": 37.3,
+ "padToSeconds": 37.0,
+ "storyboard": "storyboards/saptarishi.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "sap-b1",
+   "intent": "hook",
+   "narration": "Our Saptarishi is falling apart. Two stars stay side by side. Guess which.",
+   "phrases": [
+    "Our Saptarishi is",
+    "falling apart.",
+    "Two stars stay side by",
+    "side.",
+    "Guess which."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "sap-b2",
+   "intent": "payoff",
+   "narration": "First, two outsiders: Kratu and Marichi are farther away, on their own path.",
+   "phrases": [
+    "First,",
+    "two outsiders:",
+    "Kratu and Marichi are",
+    "farther away,",
+    "on their own path."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 6.3
+  },
+  {
+   "id": "b3",
+   "sceneId": "sap-b3",
+   "intent": "payoff",
+   "narration": "The other five were born together, before the dinosaurs.",
+   "phrases": [
+    "The other five were",
+    "born together,",
+    "before the dinosaurs."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 12.31
+  },
+  {
+   "id": "b4",
+   "sceneId": "sap-b4",
+   "intent": "payoff",
+   "narration": "Run time back: our ancestors saw a different shape. Run it forward: the outsiders pull it apart.",
+   "phrases": [
+    "Run time back:",
+    "our ancestors saw a",
+    "different shape.",
+    "Run it forward:",
+    "the outsiders pull it",
+    "apart."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 15.84
+  },
+  {
+   "id": "b5",
+   "sceneId": "sap-b5",
+   "intent": "payoff",
+   "narration": "But look at Vashishtha. The faint star beside him is shown to newlyweds at Hindu weddings.",
+   "phrases": [
+    "But look at",
+    "Vashishtha.",
+    "The faint star beside",
+    "him is shown to",
+    "newlyweds at Hindu",
+    "weddings."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 22.95
+  },
+  {
+   "id": "b6",
+   "sceneId": "sap-b6",
+   "intent": "closing",
+   "narration": "A hundred thousand years on, still side by side: Vashishtha and Arundhati.",
+   "phrases": [
+    "A hundred thousand",
+    "years on,",
+    "still side by side:",
+    "Vashishtha and",
+    "Arundhati."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 29.43
+  }
+ ]
+}

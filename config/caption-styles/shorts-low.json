@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "variant": "outline",
+  "fontFamily": "Patrick Hand, Comic Sans MS, sans-serif",
+  "fontSize": 68,
+  "top": 0.755,
+  "left": 0.08,
+  "right": 0.14,
+  "maxCharactersPerLine": 24,
+  "fadeInFrames": 0,
+  "textColor": "#ffffff",
+  "outlineColor": "#0b1530",
+  "highlight": "word",
+  "highlightColor": "#ffd25e"
+}

@@ -1,0 +1,1735 @@
+{
+  "schemaVersion": "2.1",
+  "projectId": "saptarishi",
+  "title": "Our Saptarishi Is Falling Apart",
+  "themeId": "photo-night",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "styleId": "cinematic-illustrated",
+  "background": "#000000",
+  "accent": "@text.accent",
+  "assets": [],
+  "backdrop": {
+    "group": "backdrop"
+  },
+  "narrationTiming": {
+    "minimumSceneFrames": 30,
+    "maximumDeviationSeconds": 0.3
+  },
+  "audio": {
+    "music": "cues",
+    "musicGainDb": -8.0,
+    "duckRatio": 3.0,
+    "targetLufs": -14,
+    "crossfadeSeconds": 1.5,
+    "musicCues": [
+      {
+        "source": "assets/music/6-space-event-horizon.mp3",
+        "scene": "sap-b1",
+        "offsetSeconds": 0.0,
+        "loop": false
+      }
+    ],
+    "musicDropouts": [
+      {
+        "scene": "sap-b6",
+        "frame": 0,
+        "seconds": 4.0
+      }
+    ],
+    "dropoutFloorDb": -26
+  },
+  "groups": [
+    {
+      "id": "backdrop",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "sky",
+          "footage": {
+            "dir": "footage/saptarishi-comp",
+            "prefix": "f_",
+            "digits": 5,
+            "ext": "jpg",
+            "count": 1110,
+            "start": 0
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "name",
+          "text": "SAPTARISHI · BIG DIPPER",
+          "x": 540.0,
+          "y": 205,
+          "size": 56,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#ffffff",
+          "pop": false,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": 38,
+              "value": 1
+            },
+            {
+              "frame": 45,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "myth",
+          "text": "FIXED FOREVER?",
+          "x": 540.0,
+          "y": 205,
+          "size": 60,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#ffd25e",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 45,
+              "value": 0
+            },
+            {
+              "frame": 51,
+              "value": 1
+            },
+            {
+              "frame": 80,
+              "value": 1
+            },
+            {
+              "frame": 88,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "which",
+          "text": "WHICH TWO?",
+          "x": 540.0,
+          "y": 205,
+          "size": 64,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#ffd25e",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 88,
+              "value": 0
+            },
+            {
+              "frame": 94,
+              "value": 1
+            },
+            {
+              "frame": 199,
+              "value": 1
+            },
+            {
+              "frame": 207,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "out",
+          "text": "TWO OUTSIDERS",
+          "x": 540.0,
+          "y": 205,
+          "size": 58,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#ffd25e",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 244,
+              "value": 0
+            },
+            {
+              "frame": 250,
+              "value": 1
+            },
+            {
+              "frame": 362,
+              "value": 1
+            },
+            {
+              "frame": 369,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "born",
+          "text": "BORN TOGETHER",
+          "x": 540.0,
+          "y": 205,
+          "size": 58,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#ffd25e",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 375,
+              "value": 0
+            },
+            {
+              "frame": 381,
+              "value": 1
+            },
+            {
+              "frame": 468,
+              "value": 1
+            },
+            {
+              "frame": 475,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ances",
+          "text": "OUR ANCESTORS SAW THIS",
+          "x": 540.0,
+          "y": 205,
+          "size": 54,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#ffd25e",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 547,
+              "value": 0
+            },
+            {
+              "frame": 553,
+              "value": 1
+            },
+            {
+              "frame": 584,
+              "value": 1
+            },
+            {
+              "frame": 592,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "apart",
+          "text": "TORN APART",
+          "x": 540.0,
+          "y": 205,
+          "size": 60,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#ffd25e",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 598,
+              "value": 0
+            },
+            {
+              "frame": 604,
+              "value": 1
+            },
+            {
+              "frame": 681,
+              "value": 1
+            },
+            {
+              "frame": 688,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "pair",
+          "text": "STILL SIDE BY SIDE",
+          "x": 540.0,
+          "y": 205,
+          "size": 58,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#ffd25e",
+          "pop": true,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 892,
+              "value": 0
+            },
+            {
+              "frame": 898,
+              "value": 1
+            },
+            {
+              "frame": 1076,
+              "value": 1
+            },
+            {
+              "frame": 1083,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "year",
+          "text": "TODAY",
+          "texts": [
+            {
+              "frame": 0,
+              "text": "TODAY"
+            },
+            {
+              "frame": 2,
+              "text": "800 YEARS FROM NOW"
+            },
+            {
+              "frame": 4,
+              "text": "2,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 6,
+              "text": "3,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 10,
+              "text": "4,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 12,
+              "text": "5,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 14,
+              "text": "6,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 16,
+              "text": "7,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 18,
+              "text": "8,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 22,
+              "text": "9,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 24,
+              "text": "10,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 26,
+              "text": "11,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 28,
+              "text": "12,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 30,
+              "text": "13,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 34,
+              "text": "14,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 36,
+              "text": "15,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 38,
+              "text": "16,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 40,
+              "text": "17,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 42,
+              "text": "18,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 44,
+              "text": "19,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 48,
+              "text": "20,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 50,
+              "text": "21,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 52,
+              "text": "22,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 54,
+              "text": "23,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 56,
+              "text": "24,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 60,
+              "text": "25,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 62,
+              "text": "26,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 64,
+              "text": "27,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 66,
+              "text": "28,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 68,
+              "text": "29,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 72,
+              "text": "TODAY"
+            },
+            {
+              "frame": 478,
+              "text": "300 YEARS AGO"
+            },
+            {
+              "frame": 480,
+              "text": "900 YEARS AGO"
+            },
+            {
+              "frame": 482,
+              "text": "2,000 YEARS AGO"
+            },
+            {
+              "frame": 484,
+              "text": "3,000 YEARS AGO"
+            },
+            {
+              "frame": 486,
+              "text": "5,000 YEARS AGO"
+            },
+            {
+              "frame": 488,
+              "text": "7,000 YEARS AGO"
+            },
+            {
+              "frame": 490,
+              "text": "9,000 YEARS AGO"
+            },
+            {
+              "frame": 492,
+              "text": "12,000 YEARS AGO"
+            },
+            {
+              "frame": 494,
+              "text": "14,000 YEARS AGO"
+            },
+            {
+              "frame": 496,
+              "text": "16,000 YEARS AGO"
+            },
+            {
+              "frame": 498,
+              "text": "20,000 YEARS AGO"
+            },
+            {
+              "frame": 500,
+              "text": "23,000 YEARS AGO"
+            },
+            {
+              "frame": 502,
+              "text": "26,000 YEARS AGO"
+            },
+            {
+              "frame": 504,
+              "text": "29,000 YEARS AGO"
+            },
+            {
+              "frame": 506,
+              "text": "34,000 YEARS AGO"
+            },
+            {
+              "frame": 508,
+              "text": "37,000 YEARS AGO"
+            },
+            {
+              "frame": 510,
+              "text": "40,000 YEARS AGO"
+            },
+            {
+              "frame": 512,
+              "text": "44,000 YEARS AGO"
+            },
+            {
+              "frame": 514,
+              "text": "47,000 YEARS AGO"
+            },
+            {
+              "frame": 516,
+              "text": "52,000 YEARS AGO"
+            },
+            {
+              "frame": 518,
+              "text": "55,000 YEARS AGO"
+            },
+            {
+              "frame": 520,
+              "text": "59,000 YEARS AGO"
+            },
+            {
+              "frame": 522,
+              "text": "62,000 YEARS AGO"
+            },
+            {
+              "frame": 524,
+              "text": "67,000 YEARS AGO"
+            },
+            {
+              "frame": 526,
+              "text": "70,000 YEARS AGO"
+            },
+            {
+              "frame": 528,
+              "text": "73,000 YEARS AGO"
+            },
+            {
+              "frame": 530,
+              "text": "76,000 YEARS AGO"
+            },
+            {
+              "frame": 532,
+              "text": "80,000 YEARS AGO"
+            },
+            {
+              "frame": 534,
+              "text": "83,000 YEARS AGO"
+            },
+            {
+              "frame": 536,
+              "text": "85,000 YEARS AGO"
+            },
+            {
+              "frame": 538,
+              "text": "88,000 YEARS AGO"
+            },
+            {
+              "frame": 540,
+              "text": "91,000 YEARS AGO"
+            },
+            {
+              "frame": 542,
+              "text": "93,000 YEARS AGO"
+            },
+            {
+              "frame": 544,
+              "text": "95,000 YEARS AGO"
+            },
+            {
+              "frame": 546,
+              "text": "96,000 YEARS AGO"
+            },
+            {
+              "frame": 548,
+              "text": "98,000 YEARS AGO"
+            },
+            {
+              "frame": 550,
+              "text": "99,000 YEARS AGO"
+            },
+            {
+              "frame": 552,
+              "text": "100,000 YEARS AGO"
+            },
+            {
+              "frame": 574,
+              "text": "99,000 YEARS AGO"
+            },
+            {
+              "frame": 576,
+              "text": "98,000 YEARS AGO"
+            },
+            {
+              "frame": 578,
+              "text": "97,000 YEARS AGO"
+            },
+            {
+              "frame": 580,
+              "text": "95,000 YEARS AGO"
+            },
+            {
+              "frame": 582,
+              "text": "93,000 YEARS AGO"
+            },
+            {
+              "frame": 584,
+              "text": "91,000 YEARS AGO"
+            },
+            {
+              "frame": 586,
+              "text": "89,000 YEARS AGO"
+            },
+            {
+              "frame": 588,
+              "text": "86,000 YEARS AGO"
+            },
+            {
+              "frame": 590,
+              "text": "83,000 YEARS AGO"
+            },
+            {
+              "frame": 592,
+              "text": "80,000 YEARS AGO"
+            },
+            {
+              "frame": 594,
+              "text": "77,000 YEARS AGO"
+            },
+            {
+              "frame": 596,
+              "text": "74,000 YEARS AGO"
+            },
+            {
+              "frame": 598,
+              "text": "69,000 YEARS AGO"
+            },
+            {
+              "frame": 600,
+              "text": "66,000 YEARS AGO"
+            },
+            {
+              "frame": 602,
+              "text": "62,000 YEARS AGO"
+            },
+            {
+              "frame": 604,
+              "text": "58,000 YEARS AGO"
+            },
+            {
+              "frame": 606,
+              "text": "53,000 YEARS AGO"
+            },
+            {
+              "frame": 608,
+              "text": "49,000 YEARS AGO"
+            },
+            {
+              "frame": 610,
+              "text": "45,000 YEARS AGO"
+            },
+            {
+              "frame": 612,
+              "text": "41,000 YEARS AGO"
+            },
+            {
+              "frame": 614,
+              "text": "35,000 YEARS AGO"
+            },
+            {
+              "frame": 616,
+              "text": "30,000 YEARS AGO"
+            },
+            {
+              "frame": 618,
+              "text": "26,000 YEARS AGO"
+            },
+            {
+              "frame": 620,
+              "text": "22,000 YEARS AGO"
+            },
+            {
+              "frame": 622,
+              "text": "17,000 YEARS AGO"
+            },
+            {
+              "frame": 624,
+              "text": "11,000 YEARS AGO"
+            },
+            {
+              "frame": 626,
+              "text": "6,000 YEARS AGO"
+            },
+            {
+              "frame": 628,
+              "text": "2,000 YEARS AGO"
+            },
+            {
+              "frame": 630,
+              "text": "3,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 632,
+              "text": "9,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 634,
+              "text": "14,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 636,
+              "text": "18,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 638,
+              "text": "23,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 640,
+              "text": "29,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 642,
+              "text": "33,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 644,
+              "text": "38,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 646,
+              "text": "42,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 648,
+              "text": "48,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 650,
+              "text": "52,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 652,
+              "text": "56,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 654,
+              "text": "59,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 656,
+              "text": "65,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 658,
+              "text": "68,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 660,
+              "text": "71,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 662,
+              "text": "75,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 664,
+              "text": "79,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 666,
+              "text": "82,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 668,
+              "text": "84,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 670,
+              "text": "87,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 672,
+              "text": "90,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 674,
+              "text": "92,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 676,
+              "text": "94,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 678,
+              "text": "96,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 680,
+              "text": "97,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 682,
+              "text": "98,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 684,
+              "text": "99,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 686,
+              "text": "100,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 694,
+              "text": "99,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 698,
+              "text": "98,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 700,
+              "text": "97,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 704,
+              "text": "95,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 706,
+              "text": "94,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 708,
+              "text": "92,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 712,
+              "text": "89,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 714,
+              "text": "87,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 716,
+              "text": "86,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 718,
+              "text": "84,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 720,
+              "text": "82,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 722,
+              "text": "80,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 724,
+              "text": "78,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 726,
+              "text": "75,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 728,
+              "text": "74,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 730,
+              "text": "71,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 732,
+              "text": "69,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 734,
+              "text": "66,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 736,
+              "text": "64,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 738,
+              "text": "61,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 740,
+              "text": "60,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 742,
+              "text": "56,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 744,
+              "text": "53,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 746,
+              "text": "51,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 748,
+              "text": "48,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 750,
+              "text": "46,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 752,
+              "text": "43,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 754,
+              "text": "41,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 756,
+              "text": "38,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 758,
+              "text": "36,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 760,
+              "text": "33,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 762,
+              "text": "31,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 764,
+              "text": "28,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 766,
+              "text": "27,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 768,
+              "text": "24,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 770,
+              "text": "22,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 772,
+              "text": "20,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 774,
+              "text": "17,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 776,
+              "text": "16,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 778,
+              "text": "13,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 780,
+              "text": "12,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 782,
+              "text": "10,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 784,
+              "text": "9,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 786,
+              "text": "7,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 788,
+              "text": "6,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 790,
+              "text": "4,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 794,
+              "text": "2,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 798,
+              "text": "1,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 800,
+              "text": "700 YEARS FROM NOW"
+            },
+            {
+              "frame": 802,
+              "text": "200 YEARS FROM NOW"
+            },
+            {
+              "frame": 804,
+              "text": "TODAY"
+            },
+            {
+              "frame": 888,
+              "text": "400 YEARS FROM NOW"
+            },
+            {
+              "frame": 890,
+              "text": "700 YEARS FROM NOW"
+            },
+            {
+              "frame": 892,
+              "text": "1,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 894,
+              "text": "2,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 896,
+              "text": "3,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 900,
+              "text": "4,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 902,
+              "text": "5,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 904,
+              "text": "6,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 906,
+              "text": "7,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 908,
+              "text": "9,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 910,
+              "text": "11,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 912,
+              "text": "12,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 914,
+              "text": "13,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 916,
+              "text": "15,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 918,
+              "text": "17,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 920,
+              "text": "18,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 922,
+              "text": "20,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 924,
+              "text": "22,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 926,
+              "text": "23,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 928,
+              "text": "25,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 930,
+              "text": "28,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 932,
+              "text": "30,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 934,
+              "text": "32,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 936,
+              "text": "34,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 938,
+              "text": "36,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 940,
+              "text": "38,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 942,
+              "text": "40,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 944,
+              "text": "42,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 946,
+              "text": "44,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 948,
+              "text": "47,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 950,
+              "text": "49,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 952,
+              "text": "51,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 954,
+              "text": "53,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 956,
+              "text": "56,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 958,
+              "text": "58,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 960,
+              "text": "60,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 962,
+              "text": "62,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 964,
+              "text": "64,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 966,
+              "text": "66,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 968,
+              "text": "69,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 970,
+              "text": "71,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 972,
+              "text": "73,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 974,
+              "text": "74,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 976,
+              "text": "76,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 978,
+              "text": "78,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 980,
+              "text": "80,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 982,
+              "text": "82,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 984,
+              "text": "83,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 986,
+              "text": "85,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 988,
+              "text": "87,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 990,
+              "text": "88,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 992,
+              "text": "90,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 994,
+              "text": "91,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 996,
+              "text": "92,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 998,
+              "text": "93,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1000,
+              "text": "95,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1004,
+              "text": "96,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1006,
+              "text": "98,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1010,
+              "text": "99,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1014,
+              "text": "100,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1094,
+              "text": "99,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1096,
+              "text": "93,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1098,
+              "text": "82,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1100,
+              "text": "67,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1102,
+              "text": "42,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1104,
+              "text": "26,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1106,
+              "text": "13,000 YEARS FROM NOW"
+            },
+            {
+              "frame": 1108,
+              "text": "3,000 YEARS FROM NOW"
+            }
+          ],
+          "x": 540.0,
+          "y": 282,
+          "size": 36,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#eef1f8",
+          "pop": false,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0.85
+            }
+          ]
+        },
+        {
+          "id": "credit",
+          "text": "Star motions: ESA Hipparcos · sky: Gaia Sky",
+          "x": 540.0,
+          "y": 1700,
+          "size": 24,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#eef1f8",
+          "pop": false,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 219,
+              "value": 0
+            },
+            {
+              "frame": 231,
+              "value": 0.55
+            },
+            {
+              "frame": 457,
+              "value": 0.55
+            },
+            {
+              "frame": 469,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-b1",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b1",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b2",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b2",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b3",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b3",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b4",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b4",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b5",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b5",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b6",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b6",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sap-b1",
+      "template": "hero-reveal",
+      "durationFrames": 181,
+      "animationDurationFrames": 181,
+      "caption": {
+        "text": "sap-b1",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b1",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b1",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "sap-b2",
+      "template": "hero-reveal",
+      "durationFrames": 181,
+      "animationDurationFrames": 181,
+      "caption": {
+        "text": "sap-b2",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b2",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b2",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 3,
+          "gainDb": -22
+        }
+      ]
+    },
+    {
+      "id": "sap-b3",
+      "template": "hero-reveal",
+      "durationFrames": 125,
+      "animationDurationFrames": 125,
+      "caption": {
+        "text": "sap-b3",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b3",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b3",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "sap-b4",
+      "template": "hero-reveal",
+      "durationFrames": 237,
+      "animationDurationFrames": 237,
+      "caption": {
+        "text": "sap-b4",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b4",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b4",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 3,
+          "gainDb": -24
+        }
+      ]
+    },
+    {
+      "id": "sap-b5",
+      "template": "hero-reveal",
+      "durationFrames": 223,
+      "animationDurationFrames": 223,
+      "caption": {
+        "text": "sap-b5",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b5",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b5",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "sap-b6",
+      "template": "hero-reveal",
+      "durationFrames": 172,
+      "animationDurationFrames": 172,
+      "caption": {
+        "text": "sap-b6",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7006,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b6",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b6",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    }
+  ]
+}

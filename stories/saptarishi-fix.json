@@ -1,0 +1,52 @@
+{
+ "schemaVersion": "1.0",
+ "id": "saptarishi-fix",
+ "title": "Saptarishi pronunciation patch",
+ "topic": "Pronunciation patch for Short 29",
+ "language": "en-US",
+ "targetAudience": "internal",
+ "durationSeconds": 12.3,
+ "padToSeconds": 12.0,
+ "storyboard": "storyboards/saptarishi-fix.json",
+ "beats": [
+  {
+   "id": "v1",
+   "sceneId": "fix-v1",
+   "intent": "hook",
+   "narration": "Still side by side: Vashishtha and Aroondhuti.",
+   "phrases": [
+    "Still side by side: Vashishtha and Aroondhuti."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "v2",
+   "sceneId": "fix-v2",
+   "intent": "payoff",
+   "narration": "Still side by side: Vashishtha and Uh-roon-dhuh-tee.",
+   "phrases": [
+    "Still side by side: Vashishtha and Uh-roon-dhuh-tee."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 4.0
+  },
+  {
+   "id": "v3",
+   "sceneId": "fix-v3",
+   "intent": "closing",
+   "narration": "Still side by side: Vashishtha and अरुंधती.",
+   "phrases": [
+    "Still side by side: Vashishtha and अरुंधती."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 8.0
+  }
+ ]
+}
