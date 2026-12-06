@@ -1,0 +1,157 @@
+{
+ "schemaVersion": "1.0",
+ "id": "how-we-move",
+ "title": "How We REALLY Move Through Space",
+ "topic": "The vortex picture of the solar system is half right: Earth does not trail behind the Sun; it circles it in a plane about 60 degrees from the direction of travel. Earth's speed through the galaxy peaks near June 2 (~247 km/s) and is lowest near December 2 (~217 km/s). One lap of the galaxy takes ~225 million years.",
+ "language": "en-US",
+ "targetAudience": "English-speaking science-curious viewers aged 16-35",
+ "durationSeconds": 35.4,
+ "padToSeconds": 35.1,
+ "storyboard": "storyboards/how-we-move.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "hwm-b1",
+   "intent": "hook",
+   "narration": "You've seen this. It gets Earth wrong.",
+   "phrases": [
+    "You've seen this.",
+    "It gets Earth wrong."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "hwm-b2",
+   "intent": "payoff",
+   "narration": "Earth doesn't trail the Sun. It laps it. Guess when it's slowest.",
+   "phrases": [
+    "Earth doesn't trail",
+    "the Sun.",
+    "It laps it.",
+    "Guess when it's",
+    "slowest."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 2.63
+  },
+  {
+   "id": "b3",
+   "sceneId": "hwm-b3",
+   "intent": "payoff",
+   "narration": "In June, it's fastest: 247 kilometres a second.",
+   "phrases": [
+    "In June,",
+    "it's fastest:",
+    "247 kilometres a",
+    "second."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 7.22
+  },
+  {
+   "id": "b4",
+   "sceneId": "hwm-b4",
+   "intent": "payoff",
+   "narration": "And this week? Its slowest of the year.",
+   "phrases": [
+    "And this week?",
+    "Its slowest of the",
+    "year."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 12.39
+  },
+  {
+   "id": "b5",
+   "sceneId": "hwm-b5",
+   "intent": "payoff",
+   "narration": "Even at its slowest, you've moved thousands of kilometres since pressing play.",
+   "phrases": [
+    "Even at its slowest,",
+    "you've moved thousands",
+    "of kilometres since",
+    "pressing play."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 15.46
+  },
+  {
+   "id": "b6",
+   "sceneId": "hwm-b6",
+   "intent": "payoff",
+   "narration": "But zoom out: one lap of the galaxy takes 225 million years.",
+   "phrases": [
+    "But zoom out:",
+    "one lap of the galaxy",
+    "takes 225 million",
+    "years."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 20.58
+  },
+  {
+   "id": "b7",
+   "sceneId": "hwm-b7",
+   "intent": "payoff",
+   "narration": "Last time we were here, dinosaurs had only just appeared.",
+   "phrases": [
+    "Last time we were",
+    "here,",
+    "dinosaurs had only",
+    "just appeared."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 27.43
+  },
+  {
+   "id": "b8",
+   "sceneId": "hwm-b8",
+   "intent": "closing",
+   "narration": "You have never been in the same place twice.",
+   "phrases": [
+    "You have never been in",
+    "the same place twice."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 31.54
+  }
+ ]
+}

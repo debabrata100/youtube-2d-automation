@@ -89,7 +89,7 @@ export const groupSchema = z.object({
     /** Ring variant: circle radius around the point; the text sits beside it (offset dx, dy from the point). */
     ring: z.object({radius: z.number().min(4).max(400).default(38), dx: z.number().optional(), dy: z.number().optional(), width: z.number().min(1).max(20).default(4)}).strict().optional(),
     /** A row of `count` touching circles from the point to `to` (e.g. 30 Earths between Earth and the Moon); `progress` draws them in. */
-    chain: z.object({to: pathSchema, count: z.number().int().min(2).max(80), progress: trackSchema(0, 1).optional(), fillOpacity: z.number().min(0).max(1).default(.18), labelOffset: z.number().default(60)}).strict().optional()}).strict()).max(12).optional(),
+    chain: z.object({to: pathSchema, count: z.number().int().min(2).max(80), progress: trackSchema(0, 1).optional(), fillOpacity: z.number().min(0).max(1).default(.18), labelOffset: z.number().default(60)}).strict().optional()}).strict()).max(24).optional(),
 }).strict().refine(group => new Set(group.layers.map(layer => layer.id)).size === group.layers.length, 'Duplicate illustration layer ID').superRefine((group,ctx)=>{
  const effects=group.layers.flatMap(l=>l.effects??[]);
  if(new Set(effects.map(e=>e.id)).size!==effects.length)ctx.addIssue({code:'custom',message:'Motion effect IDs must be unique within a group'});

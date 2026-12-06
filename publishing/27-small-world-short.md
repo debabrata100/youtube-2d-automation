@@ -19,8 +19,11 @@ The Moon is about 384,400 km away, roughly 30 Earths side by side. The Milky Way
 Credits
 Visualisation: Gaia Sky (Toni Sagristà, ARI/ZAH, Heidelberg University)
 Star data: ESA/Gaia/DPAC (Gaia DR4)
-Milky Way illustration: NASA/JPL-Caltech (PIA10748); no one has photographed our galaxy from outside
+Milky Way illustration: Courtesy NASA/JPL-Caltech (PIA10748); no one has photographed our galaxy from outside
 Music: "Event Horizon" by The Grey Room / Density & Time (YouTube Audio Library)
+Earth surface textures (via Gaia Sky's data packs): NASA Visible Earth / Reto Stöckli (NASA Earth Observatory); Solar System Scope (CC BY 4.0)
+
+How this video was made: research and script by Debabrata with AI assistance, every fact sourced; visuals are computer visualisations made with our own code and Gaia Sky (not camera footage); narration voiced with AI (ElevenLabs).
 
 #space #milkyway #universe #shorts
 

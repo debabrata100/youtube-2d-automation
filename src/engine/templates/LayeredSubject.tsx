@@ -159,7 +159,7 @@ const Annotation: React.FC<{label: Label; frame: number; opacity: number; theme?
   if (label.variant === 'ring') return <RingMarker label={label} opacity={opacity} theme={theme}/>;
   if (label.variant === 'ink') return <InkNote label={label} opacity={opacity} theme={theme}/>;
   const pill = label.variant === 'pill';
-  const fg = pill ? theme?.palette.label.fg ?? '#fff6e8' : '#fff1dc', bg = theme?.palette.label.bg ?? '#1a1226', line = pill ? theme?.palette.label.line ?? '#ffd6a0' : '#ffd6a0';
+  const fg = label.color ?? (pill ? theme?.palette.label.fg ?? '#fff6e8' : '#fff1dc'), bg = theme?.palette.label.bg ?? '#1a1226', line = pill ? theme?.palette.label.line ?? '#ffd6a0' : '#ffd6a0';
   const font = theme?.label.fontFamily ?? 'Arial, sans-serif', weight = pill ? theme?.label.fontWeight ?? 800 : 700;
   const w = label.text.length * label.size * .58 + label.size * 1.1, h = label.size * 1.5;
   const x0 = label.anchor === 'start' ? label.x - label.size * .55 : label.anchor === 'end' ? label.x - w + label.size * .55 : label.x - w / 2;
