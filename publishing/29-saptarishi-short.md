@@ -1,6 +1,6 @@
 # 29 · Short: "Our Saptarishi Is Falling Apart" (Big Dipper star motions, Vashishtha and Arundhati)
 
-Status: **ready to upload** (final cut 6 Dec 2026). Proposed publish: Sat 12 Dec 2026, 19:30 IST (three days after Short 27).
+Status: **scheduled** for Sat 12 Dec 2026, 19:30 IST, https://youtube.com/shorts/8aQx_U_XRR0. Uploaded 6 Dec (checks: no issues), English SRT uploaded, related video = Short 28, playlist Real Space, Explained. YouTube is generating AI dubs (20 languages, Hindi included): review the Hindi dub before 12 Dec, it may say the Sanskrit names better than the English take. Final cut 6 Dec 2026.
 - Script: V5 (91/100 with the multi-version method), trimmed to 471 characters to fit the voice; Claude Doc
   "Short 29 · Our Saptarishi Is Falling Apart - Script V5" (script, fact check, risk plan).
 - Voice: ElevenLabs, 1 request, 471 characters, request aexAoEcWypK7gTWldXeE; natural take 35.57 s, beats at its own line starts.

@@ -1,6 +1,6 @@
 # 28 · Short: "How We REALLY Move Through Space" (the solar-system vortex myth, corrected)
 
-Status: **public** since 6 Dec 2026, 19:30 IST, https://youtube.com/shorts/xrh7tEQ7xCQ (56 views after 26 min, no notices). Pinned comment posted 6 Dec, 19:58. YouTube auto-created AI dubs in 20 languages (Hindi included); all left as drafts, not published, because the captions are burned in English. 48-hour check due Tue 8 Dec ~19:30. Final cut 6 Dec 2026.
+Status: **public** since 6 Dec 2026, 19:30 IST, https://youtube.com/shorts/xrh7tEQ7xCQ (56 views after 26 min, no notices). Pinned comment posted 6 Dec, 19:58. YouTube auto-created AI dubs in 20 languages (Hindi included); Debabrata reviewed the Hindi dub ("perfect") and it was published 6 Dec ~20:05 as a test; the other 19 stay drafts. At 48 h, check views by audio track. 48-hour check due Tue 8 Dec ~19:30. Final cut 6 Dec 2026.
 - Voice: ElevenLabs, 1 request, 435 characters, request IJW6L7aQsJUAbURppzhQ. The natural take is 34.83 s; beats are placed at the take's own line starts with `scripts/fit-narration-to-beats.py`, and nothing was sped up.
 - Length 35.4 s.
 - All checks passed: −14.3 LUFS, −2.1 dBTP, phrase clarity ≥ 0.963, 16.9 dB ducking, silent ending for the loop.
