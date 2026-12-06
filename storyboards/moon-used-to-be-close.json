@@ -1,0 +1,1884 @@
+{
+  "schemaVersion": "2.1",
+  "projectId": "moon-used-to-be-close",
+  "title": "Our Moon Used to Be This Close",
+  "themeId": "photo-night",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "styleId": "cinematic-illustrated",
+  "background": "@sky.top",
+  "accent": "@text.accent",
+  "assets": [
+    {
+      "id": "sky",
+      "path": "nasa/moon-close/sky-clean.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    },
+    {
+      "id": "moon",
+      "path": "nasa/moon-close/moon-haze.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    },
+    {
+      "id": "land",
+      "path": "nasa/moon-close/land-fg.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    },
+    {
+      "id": "tide",
+      "path": "nasa/moon-close/tide.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    },
+    {
+      "id": "mirror",
+      "path": "nasa/moon-close/apollo-mirror.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    },
+    {
+      "id": "real",
+      "path": "nasa/moon-close/sky-real.png",
+      "type": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": true
+    }
+  ],
+  "backdrop": {
+    "group": "backdrop"
+  },
+  "narrationTiming": {
+    "minimumSceneFrames": 30,
+    "maximumDeviationSeconds": 0.3
+  },
+  "audio": {
+    "music": "cues",
+    "musicGainDb": -17,
+    "duckRatio": 8,
+    "targetLufs": -14,
+    "crossfadeSeconds": 1.5,
+    "musicCues": [
+      {
+        "source": "assets/music/6-space-singularity.mp3",
+        "scene": "mc-c1",
+        "offsetSeconds": 10
+      }
+    ],
+    "musicDropouts": [
+      {
+        "scene": "mc-c7",
+        "frame": 0,
+        "seconds": 0.5
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "backdrop",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "page",
+          "kit": {
+            "type": "sky",
+            "horizon": 0.9,
+            "stars": 0,
+            "seed": 1
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "id": "brand-tag",
+          "text": "GAHANARKA",
+          "x": 200,
+          "y": 250,
+          "size": 40,
+          "anchor": "middle",
+          "variant": "ink",
+          "color": "#ffd25e",
+          "pop": false,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 60,
+              "value": 0
+            },
+            {
+              "frame": 72,
+              "value": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-c1",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "sky",
+          "asset": "sky",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "anchor": {
+            "x": 540,
+            "y": 700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.45
+            },
+            {
+              "frame": {
+                "at": "Moon.",
+                "edge": "end",
+                "beat": "c1"
+              },
+              "value": 1.4789999999999999
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": 420
+            },
+            {
+              "frame": {
+                "at": "Moon.",
+                "edge": "end",
+                "beat": "c1"
+              },
+              "value": 380
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "asset": "land",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "year-4.5 BI",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "4.5 BILLION YEARS AGO",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-c2",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "sky",
+          "asset": "sky",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "anchor": {
+            "x": 540,
+            "y": 700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.4789999999999999
+            },
+            {
+              "frame": {
+                "at": "bigger.",
+                "edge": "end"
+              },
+              "value": 1.566,
+              "ease": "smoothstep"
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": 380
+            },
+            {
+              "frame": {
+                "at": "bigger.",
+                "edge": "end"
+              },
+              "value": 320,
+              "ease": "smoothstep"
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "asset": "land",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "year-4.5 BI",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "4.5 BILLION YEARS AGO",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "illus",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.2,
+            "size": 0.026,
+            "text": "ILLUSTRATION · REAL PHOTOS: NASA",
+            "color": "#eef1f8"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 10,
+              "value": 0
+            },
+            {
+              "frame": 16,
+              "value": 0.8
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-c3",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "sky",
+          "asset": "sky",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "anchor": {
+            "x": 540,
+            "y": 700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.566
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": 320
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "asset": "land",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "tide",
+          "asset": "tide",
+          "anchor": {
+            "x": 540.0,
+            "y": 1700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "tides.",
+                "offset": -12
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "tides.",
+                "offset": 10
+              },
+              "value": 2.3,
+              "ease": "ease-out-cubic"
+            }
+          ],
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "tides.",
+                "offset": -12
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "tides.",
+                "offset": -4
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "year-4.5 BI",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "4.5 BILLION YEARS AGO",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-c4",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "sky",
+          "asset": "sky",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ],
+          "brightness": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": 6,
+              "value": 1
+            },
+            {
+              "frame": 10,
+              "value": 0.5
+            },
+            {
+              "frame": 14,
+              "value": 1
+            },
+            {
+              "frame": 15,
+              "value": 1
+            },
+            {
+              "frame": 19,
+              "value": 0.5
+            },
+            {
+              "frame": 23,
+              "value": 1
+            },
+            {
+              "frame": 24,
+              "value": 1
+            },
+            {
+              "frame": 28,
+              "value": 0.5
+            },
+            {
+              "frame": 32,
+              "value": 1
+            },
+            {
+              "frame": 33,
+              "value": 1
+            },
+            {
+              "frame": 37,
+              "value": 0.5
+            },
+            {
+              "frame": 41,
+              "value": 1
+            },
+            {
+              "frame": 42,
+              "value": 1
+            },
+            {
+              "frame": 46,
+              "value": 0.5
+            },
+            {
+              "frame": 50,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "anchor": {
+            "x": 540,
+            "y": 700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.566
+            },
+            {
+              "frame": 60,
+              "value": 1.45
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": 320
+            },
+            {
+              "frame": 60,
+              "value": 260
+            }
+          ],
+          "brightness": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": 6,
+              "value": 1
+            },
+            {
+              "frame": 10,
+              "value": 0.5
+            },
+            {
+              "frame": 14,
+              "value": 1
+            },
+            {
+              "frame": 15,
+              "value": 1
+            },
+            {
+              "frame": 19,
+              "value": 0.5
+            },
+            {
+              "frame": 23,
+              "value": 1
+            },
+            {
+              "frame": 24,
+              "value": 1
+            },
+            {
+              "frame": 28,
+              "value": 0.5
+            },
+            {
+              "frame": 32,
+              "value": 1
+            },
+            {
+              "frame": 33,
+              "value": 1
+            },
+            {
+              "frame": 37,
+              "value": 0.5
+            },
+            {
+              "frame": 41,
+              "value": 1
+            },
+            {
+              "frame": 42,
+              "value": 1
+            },
+            {
+              "frame": 46,
+              "value": 0.5
+            },
+            {
+              "frame": 50,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "asset": "land",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ],
+          "brightness": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": 6,
+              "value": 1
+            },
+            {
+              "frame": 10,
+              "value": 0.5
+            },
+            {
+              "frame": 14,
+              "value": 1
+            },
+            {
+              "frame": 15,
+              "value": 1
+            },
+            {
+              "frame": 19,
+              "value": 0.5
+            },
+            {
+              "frame": 23,
+              "value": 1
+            },
+            {
+              "frame": 24,
+              "value": 1
+            },
+            {
+              "frame": 28,
+              "value": 0.5
+            },
+            {
+              "frame": 32,
+              "value": 1
+            },
+            {
+              "frame": 33,
+              "value": 1
+            },
+            {
+              "frame": 37,
+              "value": 0.5
+            },
+            {
+              "frame": 41,
+              "value": 1
+            },
+            {
+              "frame": 42,
+              "value": 1
+            },
+            {
+              "frame": 46,
+              "value": 0.5
+            },
+            {
+              "frame": 50,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "year-4.4 BI",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "4.4 BILLION YEARS AGO",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "day-A DAY:",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.77,
+            "size": 0.045,
+            "text": "A DAY: A FEW HOURS",
+            "color": "#a9d8ff"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "day",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "day"
+              },
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-c5",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "sky",
+          "asset": "sky",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "anchor": {
+            "x": 540,
+            "y": 700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.45
+            },
+            {
+              "frame": {
+                "at": "One",
+                "offset": 18
+              },
+              "value": 0.85,
+              "ease": "smoothstep"
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": 260
+            },
+            {
+              "frame": {
+                "at": "One",
+                "offset": 18
+              },
+              "value": -40,
+              "ease": "smoothstep"
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "asset": "land",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "year-1.4 BI",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "1.4 BILLION YEARS AGO",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "day-A DAY:",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.77,
+            "size": 0.045,
+            "text": "A DAY: ~19 HOURS",
+            "color": "#a9d8ff"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "nineteen",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "nineteen"
+              },
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-c6",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "sky",
+          "asset": "sky",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "anchor": {
+            "x": 540,
+            "y": 700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 0.85
+            },
+            {
+              "frame": {
+                "at": "dinosaurs",
+                "offset": 18
+              },
+              "value": 0.55,
+              "ease": "smoothstep"
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": -40
+            },
+            {
+              "frame": {
+                "at": "dinosaurs",
+                "offset": 18
+              },
+              "value": -220,
+              "ease": "smoothstep"
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "asset": "land",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "id": "year-70 MIL",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "70 MILLION YEARS AGO",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "day-A DAY:",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.77,
+            "size": 0.045,
+            "text": "A DAY: 23½ HOURS",
+            "color": "#a9d8ff"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "half",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "half"
+              },
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-c7",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "mirror",
+          "asset": "mirror",
+          "anchor": {
+            "x": 540,
+            "y": 700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.05
+            },
+            {
+              "frame": 90,
+              "value": 1.15
+            }
+          ]
+        },
+        {
+          "id": "year-1969",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "1969",
+            "color": "#eef1f8"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "a11",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.2,
+            "size": 0.026,
+            "text": "APOLLO 11 · REAL PHOTO",
+            "color": "#eef1f8"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0.8
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-c8",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "real",
+          "asset": "real",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            },
+            {
+              "frame": 90,
+              "value": 1.06
+            }
+          ]
+        },
+        {
+          "id": "year-TODAY",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "TODAY",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "day-A DAY:",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.77,
+            "size": 0.045,
+            "text": "A DAY: 24 HOURS",
+            "color": "#a9d8ff"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "cm",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.25,
+            "size": 0.05,
+            "text": "+3.8 CM EVERY YEAR",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "four",
+                "offset": -1
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "four"
+              },
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-c9",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "real",
+          "asset": "real",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.06
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9"
+              },
+              "value": 1.1
+            }
+          ]
+        },
+        {
+          "id": "sky",
+          "asset": "sky",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ],
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 2
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 9
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "anchor": {
+            "x": 540,
+            "y": 700
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 0.22
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 2
+              },
+              "value": 0.22
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 12
+              },
+              "value": 1.45,
+              "ease": "smoothstep"
+            }
+          ],
+          "y": [
+            {
+              "frame": 0,
+              "value": -509
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 2
+              },
+              "value": -509
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 12
+              },
+              "value": 420,
+              "ease": "smoothstep"
+            }
+          ],
+          "x": [
+            {
+              "frame": 0,
+              "value": 108
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 2
+              },
+              "value": 108
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 12
+              },
+              "value": 0,
+              "ease": "smoothstep"
+            }
+          ],
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 2
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 9
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "asset": "land",
+          "anchor": {
+            "x": 540.0,
+            "y": 960.0
+          },
+          "scale": [
+            {
+              "frame": 0,
+              "value": 1.02
+            }
+          ],
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 2
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 9
+              },
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "year-TODAY",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "TODAY",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 5
+              },
+              "value": 1
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 6
+              },
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "year-4.5 BI",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.725,
+            "size": 0.06,
+            "text": "4.5 BILLION YEARS AGO",
+            "color": "#ffd25e"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 5
+              },
+              "value": 0
+            },
+            {
+              "frame": {
+                "at": "leaving.",
+                "edge": "end",
+                "beat": "c9",
+                "offset": 6
+              },
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "mc-c1",
+      "template": "hero-reveal",
+      "durationFrames": 44,
+      "animationDurationFrames": 44,
+      "caption": {
+        "text": "mc-c1",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c1",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c1",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "boom",
+          "frame": 0,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "mc-c2",
+      "template": "hero-reveal",
+      "durationFrames": 126,
+      "animationDurationFrames": 126,
+      "caption": {
+        "text": "mc-c2",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c2",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c2",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        }
+      ]
+    },
+    {
+      "id": "mc-c3",
+      "template": "hero-reveal",
+      "durationFrames": 52,
+      "animationDurationFrames": 52,
+      "caption": {
+        "text": "mc-c3",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop",
+        "shake": [
+          {
+            "frame": {
+              "at": "tides.",
+              "offset": -6
+            },
+            "frames": 18,
+            "amount": 0.02
+          }
+        ]
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c3",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c3",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "rumble",
+          "frame": {
+            "at": "tides.",
+            "offset": -10
+          },
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "mc-c4",
+      "template": "hero-reveal",
+      "durationFrames": 84,
+      "animationDurationFrames": 84,
+      "caption": {
+        "text": "mc-c4",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c4",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c4",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "tick",
+          "frame": {
+            "at": "few"
+          },
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "mc-c5",
+      "template": "hero-reveal",
+      "durationFrames": 126,
+      "animationDurationFrames": 126,
+      "caption": {
+        "text": "mc-c5",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c5",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c5",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "whoosh",
+          "frame": {
+            "at": "One"
+          },
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "mc-c6",
+      "template": "hero-reveal",
+      "durationFrames": 137,
+      "animationDurationFrames": 137,
+      "caption": {
+        "text": "mc-c6",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c6",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c6",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "whoosh",
+          "frame": {
+            "at": "dinosaurs"
+          },
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "mc-c7",
+      "template": "hero-reveal",
+      "durationFrames": 148,
+      "animationDurationFrames": 148,
+      "caption": {
+        "text": "mc-c7",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c7",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c7",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "ding",
+          "frame": {
+            "at": "mirrors"
+          },
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "mc-c8",
+      "template": "hero-reveal",
+      "durationFrames": 95,
+      "animationDurationFrames": 95,
+      "caption": {
+        "text": "mc-c8",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c8",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c8",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "tick",
+          "frame": {
+            "at": "four"
+          },
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "mc-c9",
+      "template": "hero-reveal",
+      "durationFrames": 58,
+      "animationDurationFrames": 58,
+      "caption": {
+        "text": "mc-c9",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-c9",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "c9",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 0,
+          "gainDb": -24
+        },
+        {
+          "sound": "whoosh",
+          "frame": {
+            "at": "leaving.",
+            "edge": "end",
+            "beat": "c9",
+            "offset": 2
+          },
+          "gainDb": -16
+        }
+      ]
+    }
+  ]
+}

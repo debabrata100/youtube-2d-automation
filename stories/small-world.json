@@ -1,0 +1,148 @@
+{
+ "schemaVersion": "1.0",
+ "id": "small-world",
+ "title": "This Is How Small We Are",
+ "topic": "Zooming out from Earth past the Moon (384,400 km, about 30 Earth diameters) and the Sun to the Milky Way; Gaia DR4 (ESA, 2 Dec 2026) measured nearly two billion stars; the Milky Way holds 100-400 billion stars",
+ "language": "en-US",
+ "targetAudience": "English-speaking science-curious viewers aged 16-35",
+ "durationSeconds": 31.4,
+ "padToSeconds": 31.2,
+ "storyboard": "storyboards/small-world.json",
+ "candidatesReport": "stories/small-world-script.md",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "sw-b1",
+   "intent": "hook",
+   "narration": "This is everyone you've ever known.",
+   "phrases": [
+    "This is everyone",
+    "you've ever known."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "sw-b2",
+   "intent": "hook",
+   "narration": "Every city. Every ocean. Every person who ever lived.",
+   "phrases": [
+    "Every city.",
+    "Every ocean.",
+    "Every person who ever",
+    "lived."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 2.5
+  },
+  {
+   "id": "b3",
+   "sceneId": "sw-b3",
+   "intent": "payoff",
+   "narration": "That's the Moon. Thirty Earths away.",
+   "phrases": [
+    "That's the Moon.",
+    "Thirty Earths away."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 7.0
+  },
+  {
+   "id": "b4",
+   "sceneId": "sw-b4",
+   "intent": "payoff",
+   "narration": "Keep going, and our whole world becomes a dot.",
+   "phrases": [
+    "Keep going,",
+    "and our whole world",
+    "becomes a dot."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 9.8
+  },
+  {
+   "id": "b5",
+   "sceneId": "sw-b5",
+   "intent": "payoff",
+   "narration": "Then the Sun becomes just another star.",
+   "phrases": [
+    "Then the Sun becomes",
+    "just another star."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 13.8
+  },
+  {
+   "id": "b6",
+   "sceneId": "sw-b6",
+   "intent": "payoff",
+   "narration": "Gaia just mapped nearly two billion of them.",
+   "phrases": [
+    "Gaia just mapped",
+    "nearly two billion of",
+    "them."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 17.8
+  },
+  {
+   "id": "b7",
+   "sceneId": "sw-b7",
+   "intent": "payoff",
+   "narration": "All in one galaxy, with hundreds of billions more.",
+   "phrases": [
+    "All in one galaxy,",
+    "with hundreds of",
+    "billions more."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 22.0
+  },
+  {
+   "id": "b8",
+   "sceneId": "sw-b8",
+   "intent": "closing",
+   "narration": "And somewhere in there... is everyone you've ever known.",
+   "phrases": [
+    "And somewhere in",
+    "there...",
+    "is everyone you've",
+    "ever known."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 26.8
+  }
+ ]
+}

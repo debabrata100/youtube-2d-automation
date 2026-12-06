@@ -1,0 +1,159 @@
+{
+ "schemaVersion": "1.0",
+ "id": "moon-used-to-be-close",
+ "title": "Our Moon Used to Be This Close",
+ "topic": "The Moon formed about 4.5 billion years ago from impact debris much closer to Earth and has been receding since (lunar laser ranging: about 3.8 cm a year, using Apollo retroreflectors since 1969); Earth's day was a few hours long early on, about 19 h 1.4 billion years ago (Meyers & Malinverno 2018) and about 23.5 h 70 million years ago (de Winter et al. 2020)",
+ "language": "en-US",
+ "targetAudience": "English-speaking science-curious viewers aged 16-35",
+ "durationSeconds": 29,
+ "storyboard": "storyboards/moon-used-to-be-close.json",
+ "candidatesReport": "stories/moon-close-script.md",
+ "beats": [
+  {
+   "id": "c1",
+   "sceneId": "mc-c1",
+   "intent": "hook",
+   "narration": "This was our Moon.",
+   "phrases": [
+    "This was our Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ]
+  },
+  {
+   "id": "c2",
+   "sceneId": "mc-c2",
+   "intent": "hook",
+   "narration": "Right after it formed, it was far closer, and many times bigger.",
+   "phrases": [
+    "Right after it formed,",
+    "it was far closer,",
+    "and many times bigger."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "c3",
+   "sceneId": "mc-c3",
+   "intent": "explanation",
+   "narration": "Its pull raised enormous tides.",
+   "phrases": [
+    "Its pull raised",
+    "enormous tides."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "c4",
+   "sceneId": "mc-c4",
+   "intent": "explanation",
+   "narration": "And a day lasted only a few hours.",
+   "phrases": [
+    "And a day lasted only",
+    "a few hours."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "c5",
+   "sceneId": "mc-c5",
+   "intent": "payoff",
+   "narration": "One point four billion years ago, a day was about nineteen hours.",
+   "phrases": [
+    "One point four billion",
+    "years ago,",
+    "a day was about",
+    "nineteen hours."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "c6",
+   "sceneId": "mc-c6",
+   "intent": "payoff",
+   "narration": "When dinosaurs looked up, a day was half an hour shorter than ours.",
+   "phrases": [
+    "When dinosaurs looked",
+    "up,",
+    "a day was half an hour",
+    "shorter than ours."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "c7",
+   "sceneId": "mc-c7",
+   "intent": "payoff",
+   "narration": "In nineteen sixty-nine, Apollo left mirrors up there. We still bounce lasers off them.",
+   "phrases": [
+    "In nineteen",
+    "sixty-nine,",
+    "Apollo left mirrors up",
+    "there.",
+    "We still bounce lasers",
+    "off them."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "c8",
+   "sceneId": "mc-c8",
+   "intent": "payoff",
+   "narration": "The Moon drifts away almost four centimetres every year.",
+   "phrases": [
+    "The Moon drifts away",
+    "almost four",
+    "centimetres every",
+    "year."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ]
+  },
+  {
+   "id": "c9",
+   "sceneId": "mc-c9",
+   "intent": "closing",
+   "narration": "Our Moon is still leaving.",
+   "phrases": [
+    "Our Moon is still",
+    "leaving."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ]
+  }
+ ]
+}

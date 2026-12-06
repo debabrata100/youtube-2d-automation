@@ -1,0 +1,7347 @@
+{
+  "schemaVersion": "2.1",
+  "projectId": "small-world",
+  "title": "This Is How Small We Are",
+  "themeId": "photo-night",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "styleId": "cinematic-illustrated",
+  "background": "#000000",
+  "accent": "@text.accent",
+  "assets": [
+    {
+      "id": "milkyway",
+      "path": "nasa/small-world/milky-way-pia10748-r180.webp",
+      "type": "webp",
+      "width": 5600,
+      "height": 5600,
+      "transparent": false
+    }
+  ],
+  "backdrop": {
+    "group": "backdrop"
+  },
+  "narrationTiming": {
+    "minimumSceneFrames": 30,
+    "maximumDeviationSeconds": 0.3
+  },
+  "audio": {
+    "music": "cues",
+    "musicGainDb": -3,
+    "duckRatio": 2.2,
+    "targetLufs": -14,
+    "crossfadeSeconds": 1.5,
+    "musicCues": [
+      {
+        "source": "assets/music/6-space-event-horizon.mp3",
+        "scene": "sw-b1",
+        "offsetSeconds": 8.5,
+        "loop": false
+      }
+    ],
+    "musicDropouts": [
+      {
+        "scene": "sw-b8",
+        "frame": 0,
+        "seconds": 4.0
+      }
+    ],
+    "dropoutFloorDb": -14
+  },
+  "groups": [
+    {
+      "id": "backdrop",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "flight",
+          "footage": {
+            "dir": "footage/small-world",
+            "prefix": "f_",
+            "digits": 5,
+            "ext": "jpg",
+            "count": 683,
+            "start": 0
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 1
+            },
+            {
+              "frame": 609,
+              "value": 1
+            },
+            {
+              "frame": 624,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "milkyway",
+          "asset": "milkyway",
+          "anchor": {
+            "x": 540,
+            "y": 960
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 609,
+              "value": 0
+            },
+            {
+              "frame": 624,
+              "value": 1
+            }
+          ],
+          "scale": [
+            {
+              "frame": 609,
+              "value": 7.0
+            },
+            {
+              "frame": 611,
+              "value": 6.9957
+            },
+            {
+              "frame": 613,
+              "value": 6.983
+            },
+            {
+              "frame": 615,
+              "value": 6.9621
+            },
+            {
+              "frame": 617,
+              "value": 6.9333
+            },
+            {
+              "frame": 619,
+              "value": 6.8968
+            },
+            {
+              "frame": 621,
+              "value": 6.853
+            },
+            {
+              "frame": 623,
+              "value": 6.8021
+            },
+            {
+              "frame": 625,
+              "value": 6.7445
+            },
+            {
+              "frame": 627,
+              "value": 6.6806
+            },
+            {
+              "frame": 629,
+              "value": 6.6107
+            },
+            {
+              "frame": 631,
+              "value": 6.5352
+            },
+            {
+              "frame": 633,
+              "value": 6.4544
+            },
+            {
+              "frame": 635,
+              "value": 6.3688
+            },
+            {
+              "frame": 637,
+              "value": 6.2787
+            },
+            {
+              "frame": 639,
+              "value": 6.1845
+            },
+            {
+              "frame": 641,
+              "value": 6.0866
+            },
+            {
+              "frame": 643,
+              "value": 5.9854
+            },
+            {
+              "frame": 645,
+              "value": 5.8813
+            },
+            {
+              "frame": 647,
+              "value": 5.7745
+            },
+            {
+              "frame": 649,
+              "value": 5.6655
+            },
+            {
+              "frame": 651,
+              "value": 5.5547
+            },
+            {
+              "frame": 653,
+              "value": 5.4422
+            },
+            {
+              "frame": 655,
+              "value": 5.3286
+            },
+            {
+              "frame": 657,
+              "value": 5.214
+            },
+            {
+              "frame": 659,
+              "value": 5.0988
+            },
+            {
+              "frame": 661,
+              "value": 4.9832
+            },
+            {
+              "frame": 663,
+              "value": 4.8676
+            },
+            {
+              "frame": 665,
+              "value": 4.7521
+            },
+            {
+              "frame": 667,
+              "value": 4.6371
+            },
+            {
+              "frame": 669,
+              "value": 4.5227
+            },
+            {
+              "frame": 671,
+              "value": 4.4091
+            },
+            {
+              "frame": 673,
+              "value": 4.2966
+            },
+            {
+              "frame": 675,
+              "value": 4.1852
+            },
+            {
+              "frame": 677,
+              "value": 4.0753
+            },
+            {
+              "frame": 679,
+              "value": 3.9668
+            },
+            {
+              "frame": 681,
+              "value": 3.8601
+            },
+            {
+              "frame": 683,
+              "value": 3.755
+            },
+            {
+              "frame": 685,
+              "value": 3.6519
+            },
+            {
+              "frame": 687,
+              "value": 3.5508
+            },
+            {
+              "frame": 689,
+              "value": 3.4517
+            },
+            {
+              "frame": 691,
+              "value": 3.3547
+            },
+            {
+              "frame": 693,
+              "value": 3.2599
+            },
+            {
+              "frame": 695,
+              "value": 3.1674
+            },
+            {
+              "frame": 697,
+              "value": 3.0772
+            },
+            {
+              "frame": 699,
+              "value": 2.9892
+            },
+            {
+              "frame": 701,
+              "value": 2.9037
+            },
+            {
+              "frame": 703,
+              "value": 2.8204
+            },
+            {
+              "frame": 705,
+              "value": 2.7396
+            },
+            {
+              "frame": 707,
+              "value": 2.6611
+            },
+            {
+              "frame": 709,
+              "value": 2.585
+            },
+            {
+              "frame": 711,
+              "value": 2.5112
+            },
+            {
+              "frame": 713,
+              "value": 2.4398
+            },
+            {
+              "frame": 715,
+              "value": 2.3707
+            },
+            {
+              "frame": 717,
+              "value": 2.3039
+            },
+            {
+              "frame": 719,
+              "value": 2.2394
+            },
+            {
+              "frame": 721,
+              "value": 2.1771
+            },
+            {
+              "frame": 723,
+              "value": 2.1171
+            },
+            {
+              "frame": 725,
+              "value": 2.0592
+            },
+            {
+              "frame": 727,
+              "value": 2.0035
+            },
+            {
+              "frame": 729,
+              "value": 1.9498
+            },
+            {
+              "frame": 731,
+              "value": 1.8983
+            },
+            {
+              "frame": 733,
+              "value": 1.8487
+            },
+            {
+              "frame": 735,
+              "value": 1.8012
+            },
+            {
+              "frame": 737,
+              "value": 1.7556
+            },
+            {
+              "frame": 739,
+              "value": 1.7119
+            },
+            {
+              "frame": 741,
+              "value": 1.67
+            },
+            {
+              "frame": 743,
+              "value": 1.63
+            },
+            {
+              "frame": 745,
+              "value": 1.5917
+            },
+            {
+              "frame": 747,
+              "value": 1.5552
+            },
+            {
+              "frame": 749,
+              "value": 1.5204
+            },
+            {
+              "frame": 751,
+              "value": 1.4873
+            },
+            {
+              "frame": 753,
+              "value": 1.4558
+            },
+            {
+              "frame": 755,
+              "value": 1.4258
+            },
+            {
+              "frame": 757,
+              "value": 1.3974
+            },
+            {
+              "frame": 759,
+              "value": 1.3706
+            },
+            {
+              "frame": 761,
+              "value": 1.3452
+            },
+            {
+              "frame": 763,
+              "value": 1.3213
+            },
+            {
+              "frame": 765,
+              "value": 1.2988
+            },
+            {
+              "frame": 767,
+              "value": 1.2777
+            },
+            {
+              "frame": 769,
+              "value": 1.258
+            },
+            {
+              "frame": 771,
+              "value": 1.2397
+            },
+            {
+              "frame": 773,
+              "value": 1.2227
+            },
+            {
+              "frame": 775,
+              "value": 1.207
+            },
+            {
+              "frame": 777,
+              "value": 1.1926
+            },
+            {
+              "frame": 779,
+              "value": 1.1796
+            },
+            {
+              "frame": 781,
+              "value": 1.1678
+            },
+            {
+              "frame": 783,
+              "value": 1.1573
+            },
+            {
+              "frame": 785,
+              "value": 1.1481
+            },
+            {
+              "frame": 787,
+              "value": 1.1402
+            },
+            {
+              "frame": 789,
+              "value": 1.1336
+            },
+            {
+              "frame": 791,
+              "value": 1.1283
+            },
+            {
+              "frame": 793,
+              "value": 1.1242
+            },
+            {
+              "frame": 795,
+              "value": 1.1215
+            },
+            {
+              "frame": 797,
+              "value": 1.1202
+            },
+            {
+              "frame": 799,
+              "value": 1.1196
+            },
+            {
+              "frame": 801,
+              "value": 1.1188
+            },
+            {
+              "frame": 803,
+              "value": 1.1179
+            },
+            {
+              "frame": 805,
+              "value": 1.1171
+            },
+            {
+              "frame": 807,
+              "value": 1.1163
+            },
+            {
+              "frame": 809,
+              "value": 1.1154
+            },
+            {
+              "frame": 811,
+              "value": 1.1146
+            },
+            {
+              "frame": 813,
+              "value": 1.1138
+            },
+            {
+              "frame": 815,
+              "value": 1.1129
+            },
+            {
+              "frame": 817,
+              "value": 1.1121
+            },
+            {
+              "frame": 819,
+              "value": 1.1113
+            },
+            {
+              "frame": 821,
+              "value": 1.1104
+            },
+            {
+              "frame": 823,
+              "value": 1.1096
+            },
+            {
+              "frame": 825,
+              "value": 1.1088
+            },
+            {
+              "frame": 827,
+              "value": 1.1079
+            },
+            {
+              "frame": 829,
+              "value": 1.1071
+            },
+            {
+              "frame": 831,
+              "value": 1.1063
+            },
+            {
+              "frame": 833,
+              "value": 1.1054
+            },
+            {
+              "frame": 835,
+              "value": 1.1046
+            },
+            {
+              "frame": 837,
+              "value": 1.1038
+            },
+            {
+              "frame": 839,
+              "value": 1.1029
+            },
+            {
+              "frame": 841,
+              "value": 1.1021
+            },
+            {
+              "frame": 843,
+              "value": 1.1013
+            },
+            {
+              "frame": 845,
+              "value": 1.1004
+            },
+            {
+              "frame": 847,
+              "value": 1.0996
+            },
+            {
+              "frame": 849,
+              "value": 1.0988
+            },
+            {
+              "frame": 851,
+              "value": 1.0979
+            },
+            {
+              "frame": 853,
+              "value": 1.0971
+            },
+            {
+              "frame": 855,
+              "value": 1.0963
+            },
+            {
+              "frame": 857,
+              "value": 1.0954
+            },
+            {
+              "frame": 859,
+              "value": 1.0946
+            },
+            {
+              "frame": 861,
+              "value": 1.0938
+            },
+            {
+              "frame": 863,
+              "value": 1.0929
+            },
+            {
+              "frame": 865,
+              "value": 1.0921
+            },
+            {
+              "frame": 867,
+              "value": 1.0913
+            },
+            {
+              "frame": 869,
+              "value": 1.0904
+            },
+            {
+              "frame": 871,
+              "value": 1.0896
+            },
+            {
+              "frame": 873,
+              "value": 1.0888
+            },
+            {
+              "frame": 875,
+              "value": 1.0879
+            },
+            {
+              "frame": 877,
+              "value": 1.0871
+            },
+            {
+              "frame": 879,
+              "value": 1.0863
+            },
+            {
+              "frame": 881,
+              "value": 1.0854
+            },
+            {
+              "frame": 883,
+              "value": 1.0846
+            },
+            {
+              "frame": 885,
+              "value": 1.0837
+            },
+            {
+              "frame": 887,
+              "value": 1.0829
+            },
+            {
+              "frame": 889,
+              "value": 1.0821
+            },
+            {
+              "frame": 891,
+              "value": 1.0813
+            },
+            {
+              "frame": 893,
+              "value": 1.0804
+            },
+            {
+              "frame": 895,
+              "value": 1.0796
+            },
+            {
+              "frame": 897,
+              "value": 1.0788
+            },
+            {
+              "frame": 899,
+              "value": 1.0779
+            },
+            {
+              "frame": 901,
+              "value": 1.0771
+            },
+            {
+              "frame": 903,
+              "value": 1.0762
+            },
+            {
+              "frame": 905,
+              "value": 1.0754
+            },
+            {
+              "frame": 907,
+              "value": 1.0746
+            },
+            {
+              "frame": 909,
+              "value": 1.0737
+            },
+            {
+              "frame": 911,
+              "value": 1.0729
+            },
+            {
+              "frame": 913,
+              "value": 1.0721
+            },
+            {
+              "frame": 915,
+              "value": 1.0713
+            },
+            {
+              "frame": 917,
+              "value": 1.0704
+            },
+            {
+              "frame": 919,
+              "value": 1.0696
+            },
+            {
+              "frame": 921,
+              "value": 1.0688
+            },
+            {
+              "frame": 923,
+              "value": 1.0679
+            },
+            {
+              "frame": 925,
+              "value": 1.0671
+            },
+            {
+              "frame": 927,
+              "value": 1.0663
+            },
+            {
+              "frame": 929,
+              "value": 1.0654
+            },
+            {
+              "frame": 931,
+              "value": 1.0646
+            },
+            {
+              "frame": 933,
+              "value": 1.0637
+            },
+            {
+              "frame": 935,
+              "value": 1.0629
+            },
+            {
+              "frame": 937,
+              "value": 1.0621
+            },
+            {
+              "frame": 939,
+              "value": 1.0613
+            },
+            {
+              "frame": 941,
+              "value": 1.0604
+            }
+          ],
+          "x": [
+            {
+              "frame": 609,
+              "value": 0.0
+            },
+            {
+              "frame": 611,
+              "value": 0.0
+            },
+            {
+              "frame": 613,
+              "value": 0.0
+            },
+            {
+              "frame": 615,
+              "value": 0.0
+            },
+            {
+              "frame": 617,
+              "value": 0.0
+            },
+            {
+              "frame": 619,
+              "value": 0.0
+            },
+            {
+              "frame": 621,
+              "value": 0.0
+            },
+            {
+              "frame": 623,
+              "value": 0.0
+            },
+            {
+              "frame": 625,
+              "value": 0.0
+            },
+            {
+              "frame": 627,
+              "value": 0.0
+            },
+            {
+              "frame": 629,
+              "value": 0.0
+            },
+            {
+              "frame": 631,
+              "value": 0.0
+            },
+            {
+              "frame": 633,
+              "value": 0.0
+            },
+            {
+              "frame": 635,
+              "value": 0.0
+            },
+            {
+              "frame": 637,
+              "value": 0.0
+            },
+            {
+              "frame": 639,
+              "value": 0.0
+            },
+            {
+              "frame": 641,
+              "value": 0.0
+            },
+            {
+              "frame": 643,
+              "value": 0.0
+            },
+            {
+              "frame": 645,
+              "value": 0.0
+            },
+            {
+              "frame": 647,
+              "value": 0.0
+            },
+            {
+              "frame": 649,
+              "value": 0.0
+            },
+            {
+              "frame": 651,
+              "value": 0.0
+            },
+            {
+              "frame": 653,
+              "value": 0.0
+            },
+            {
+              "frame": 655,
+              "value": 0.0
+            },
+            {
+              "frame": 657,
+              "value": 0.0
+            },
+            {
+              "frame": 659,
+              "value": 0.0
+            },
+            {
+              "frame": 661,
+              "value": 0.0
+            },
+            {
+              "frame": 663,
+              "value": 0.0
+            },
+            {
+              "frame": 665,
+              "value": 0.0
+            },
+            {
+              "frame": 667,
+              "value": 0.0
+            },
+            {
+              "frame": 669,
+              "value": 0.0
+            },
+            {
+              "frame": 671,
+              "value": 0.0
+            },
+            {
+              "frame": 673,
+              "value": 0.0
+            },
+            {
+              "frame": 675,
+              "value": 0.0
+            },
+            {
+              "frame": 677,
+              "value": 0.0
+            },
+            {
+              "frame": 679,
+              "value": 0.0
+            },
+            {
+              "frame": 681,
+              "value": 0.0
+            },
+            {
+              "frame": 683,
+              "value": 0.0
+            },
+            {
+              "frame": 685,
+              "value": 0.0
+            },
+            {
+              "frame": 687,
+              "value": 0.0
+            },
+            {
+              "frame": 689,
+              "value": 0.0
+            },
+            {
+              "frame": 691,
+              "value": 0.0
+            },
+            {
+              "frame": 693,
+              "value": 0.0
+            },
+            {
+              "frame": 695,
+              "value": 0.0
+            },
+            {
+              "frame": 697,
+              "value": 0.0
+            },
+            {
+              "frame": 699,
+              "value": 0.0
+            },
+            {
+              "frame": 701,
+              "value": 0.0
+            },
+            {
+              "frame": 703,
+              "value": 0.0
+            },
+            {
+              "frame": 705,
+              "value": 0.0
+            },
+            {
+              "frame": 707,
+              "value": 0.0
+            },
+            {
+              "frame": 709,
+              "value": 0.0
+            },
+            {
+              "frame": 711,
+              "value": 0.0
+            },
+            {
+              "frame": 713,
+              "value": 0.0
+            },
+            {
+              "frame": 715,
+              "value": 0.0
+            },
+            {
+              "frame": 717,
+              "value": 0.0
+            },
+            {
+              "frame": 719,
+              "value": 0.0
+            },
+            {
+              "frame": 721,
+              "value": 0.0
+            },
+            {
+              "frame": 723,
+              "value": 0.0
+            },
+            {
+              "frame": 725,
+              "value": 0.0
+            },
+            {
+              "frame": 727,
+              "value": 0.0
+            },
+            {
+              "frame": 729,
+              "value": 0.0
+            },
+            {
+              "frame": 731,
+              "value": 0.0
+            },
+            {
+              "frame": 733,
+              "value": 0.0
+            },
+            {
+              "frame": 735,
+              "value": 0.0
+            },
+            {
+              "frame": 737,
+              "value": 0.0
+            },
+            {
+              "frame": 739,
+              "value": 0.0
+            },
+            {
+              "frame": 741,
+              "value": 0.0
+            },
+            {
+              "frame": 743,
+              "value": 0.0
+            },
+            {
+              "frame": 745,
+              "value": 0.0
+            },
+            {
+              "frame": 747,
+              "value": 0.0
+            },
+            {
+              "frame": 749,
+              "value": 0.0
+            },
+            {
+              "frame": 751,
+              "value": 0.0
+            },
+            {
+              "frame": 753,
+              "value": 0.0
+            },
+            {
+              "frame": 755,
+              "value": 0.0
+            },
+            {
+              "frame": 757,
+              "value": 0.0
+            },
+            {
+              "frame": 759,
+              "value": 0.0
+            },
+            {
+              "frame": 761,
+              "value": 0.0
+            },
+            {
+              "frame": 763,
+              "value": 0.0
+            },
+            {
+              "frame": 765,
+              "value": 0.0
+            },
+            {
+              "frame": 767,
+              "value": 0.0
+            },
+            {
+              "frame": 769,
+              "value": 0.0
+            },
+            {
+              "frame": 771,
+              "value": 0.0
+            },
+            {
+              "frame": 773,
+              "value": 0.0
+            },
+            {
+              "frame": 775,
+              "value": 0.0
+            },
+            {
+              "frame": 777,
+              "value": 0.0
+            },
+            {
+              "frame": 779,
+              "value": 0.0
+            },
+            {
+              "frame": 781,
+              "value": 0.0
+            },
+            {
+              "frame": 783,
+              "value": 0.0
+            },
+            {
+              "frame": 785,
+              "value": 0.0
+            },
+            {
+              "frame": 787,
+              "value": 0.0
+            },
+            {
+              "frame": 789,
+              "value": 0.0
+            },
+            {
+              "frame": 791,
+              "value": 0.0
+            },
+            {
+              "frame": 793,
+              "value": 0.0
+            },
+            {
+              "frame": 795,
+              "value": 0.0
+            },
+            {
+              "frame": 797,
+              "value": 0.0
+            },
+            {
+              "frame": 799,
+              "value": 0.0
+            },
+            {
+              "frame": 801,
+              "value": 0.0
+            },
+            {
+              "frame": 803,
+              "value": 0.0
+            },
+            {
+              "frame": 805,
+              "value": 0.0
+            },
+            {
+              "frame": 807,
+              "value": 0.0
+            },
+            {
+              "frame": 809,
+              "value": 0.0
+            },
+            {
+              "frame": 811,
+              "value": 0.0
+            },
+            {
+              "frame": 813,
+              "value": 0.0
+            },
+            {
+              "frame": 815,
+              "value": 0.0
+            },
+            {
+              "frame": 817,
+              "value": 0.0
+            },
+            {
+              "frame": 819,
+              "value": 0.0
+            },
+            {
+              "frame": 821,
+              "value": 0.0
+            },
+            {
+              "frame": 823,
+              "value": 0.0
+            },
+            {
+              "frame": 825,
+              "value": 0.0
+            },
+            {
+              "frame": 827,
+              "value": 0.0
+            },
+            {
+              "frame": 829,
+              "value": 0.0
+            },
+            {
+              "frame": 831,
+              "value": 0.0
+            },
+            {
+              "frame": 833,
+              "value": 0.0
+            },
+            {
+              "frame": 835,
+              "value": 0.0
+            },
+            {
+              "frame": 837,
+              "value": 0.0
+            },
+            {
+              "frame": 839,
+              "value": 0.0
+            },
+            {
+              "frame": 841,
+              "value": 0.0
+            },
+            {
+              "frame": 843,
+              "value": 0.0
+            },
+            {
+              "frame": 845,
+              "value": 0.0
+            },
+            {
+              "frame": 847,
+              "value": 0.0
+            },
+            {
+              "frame": 849,
+              "value": 0.0
+            },
+            {
+              "frame": 851,
+              "value": 0.0
+            },
+            {
+              "frame": 853,
+              "value": 0.0
+            },
+            {
+              "frame": 855,
+              "value": 0.0
+            },
+            {
+              "frame": 857,
+              "value": 0.0
+            },
+            {
+              "frame": 859,
+              "value": 0.0
+            },
+            {
+              "frame": 861,
+              "value": 0.0
+            },
+            {
+              "frame": 863,
+              "value": 0.0
+            },
+            {
+              "frame": 865,
+              "value": 0.0
+            },
+            {
+              "frame": 867,
+              "value": 0.0
+            },
+            {
+              "frame": 869,
+              "value": 0.0
+            },
+            {
+              "frame": 871,
+              "value": 0.0
+            },
+            {
+              "frame": 873,
+              "value": 0.0
+            },
+            {
+              "frame": 875,
+              "value": 0.0
+            },
+            {
+              "frame": 877,
+              "value": 0.0
+            },
+            {
+              "frame": 879,
+              "value": 0.0
+            },
+            {
+              "frame": 881,
+              "value": 0.0
+            },
+            {
+              "frame": 883,
+              "value": 0.0
+            },
+            {
+              "frame": 885,
+              "value": 0.0
+            },
+            {
+              "frame": 887,
+              "value": 0.0
+            },
+            {
+              "frame": 889,
+              "value": 0.0
+            },
+            {
+              "frame": 891,
+              "value": 0.0
+            },
+            {
+              "frame": 893,
+              "value": 0.0
+            },
+            {
+              "frame": 895,
+              "value": 0.0
+            },
+            {
+              "frame": 897,
+              "value": 0.0
+            },
+            {
+              "frame": 899,
+              "value": 0.0
+            },
+            {
+              "frame": 901,
+              "value": 0.0
+            },
+            {
+              "frame": 903,
+              "value": 0.0
+            },
+            {
+              "frame": 905,
+              "value": 0.0
+            },
+            {
+              "frame": 907,
+              "value": 0.0
+            },
+            {
+              "frame": 909,
+              "value": 0.0
+            },
+            {
+              "frame": 911,
+              "value": 0.0
+            },
+            {
+              "frame": 913,
+              "value": 0.0
+            },
+            {
+              "frame": 915,
+              "value": 0.0
+            },
+            {
+              "frame": 917,
+              "value": 0.0
+            },
+            {
+              "frame": 919,
+              "value": 0.0
+            },
+            {
+              "frame": 921,
+              "value": 0.0
+            },
+            {
+              "frame": 923,
+              "value": 0.0
+            },
+            {
+              "frame": 925,
+              "value": 0.0
+            },
+            {
+              "frame": 927,
+              "value": 0.0
+            },
+            {
+              "frame": 929,
+              "value": 0.0
+            },
+            {
+              "frame": 931,
+              "value": 0.0
+            },
+            {
+              "frame": 933,
+              "value": 0.0
+            },
+            {
+              "frame": 935,
+              "value": 0.0
+            },
+            {
+              "frame": 937,
+              "value": 0.0
+            },
+            {
+              "frame": 939,
+              "value": 0.0
+            },
+            {
+              "frame": 941,
+              "value": 0.0
+            }
+          ],
+          "y": [
+            {
+              "frame": 609,
+              "value": 1876.5
+            },
+            {
+              "frame": 611,
+              "value": 1874.72
+            },
+            {
+              "frame": 613,
+              "value": 1869.44
+            },
+            {
+              "frame": 615,
+              "value": 1860.77
+            },
+            {
+              "frame": 617,
+              "value": 1848.81
+            },
+            {
+              "frame": 619,
+              "value": 1833.7
+            },
+            {
+              "frame": 621,
+              "value": 1815.58
+            },
+            {
+              "frame": 623,
+              "value": 1794.61
+            },
+            {
+              "frame": 625,
+              "value": 1770.93
+            },
+            {
+              "frame": 627,
+              "value": 1744.73
+            },
+            {
+              "frame": 629,
+              "value": 1716.18
+            },
+            {
+              "frame": 631,
+              "value": 1685.46
+            },
+            {
+              "frame": 633,
+              "value": 1652.74
+            },
+            {
+              "frame": 635,
+              "value": 1618.22
+            },
+            {
+              "frame": 637,
+              "value": 1582.08
+            },
+            {
+              "frame": 639,
+              "value": 1544.49
+            },
+            {
+              "frame": 641,
+              "value": 1505.65
+            },
+            {
+              "frame": 643,
+              "value": 1465.72
+            },
+            {
+              "frame": 645,
+              "value": 1424.89
+            },
+            {
+              "frame": 647,
+              "value": 1383.32
+            },
+            {
+              "frame": 649,
+              "value": 1341.17
+            },
+            {
+              "frame": 651,
+              "value": 1298.6
+            },
+            {
+              "frame": 653,
+              "value": 1255.77
+            },
+            {
+              "frame": 655,
+              "value": 1212.8
+            },
+            {
+              "frame": 657,
+              "value": 1169.84
+            },
+            {
+              "frame": 659,
+              "value": 1127.01
+            },
+            {
+              "frame": 661,
+              "value": 1084.43
+            },
+            {
+              "frame": 663,
+              "value": 1042.21
+            },
+            {
+              "frame": 665,
+              "value": 1000.44
+            },
+            {
+              "frame": 667,
+              "value": 959.23
+            },
+            {
+              "frame": 669,
+              "value": 918.65
+            },
+            {
+              "frame": 671,
+              "value": 878.78
+            },
+            {
+              "frame": 673,
+              "value": 839.69
+            },
+            {
+              "frame": 675,
+              "value": 801.44
+            },
+            {
+              "frame": 677,
+              "value": 764.07
+            },
+            {
+              "frame": 679,
+              "value": 727.64
+            },
+            {
+              "frame": 681,
+              "value": 692.18
+            },
+            {
+              "frame": 683,
+              "value": 657.72
+            },
+            {
+              "frame": 685,
+              "value": 624.29
+            },
+            {
+              "frame": 687,
+              "value": 591.9
+            },
+            {
+              "frame": 689,
+              "value": 560.58
+            },
+            {
+              "frame": 691,
+              "value": 530.32
+            },
+            {
+              "frame": 693,
+              "value": 501.13
+            },
+            {
+              "frame": 695,
+              "value": 473.02
+            },
+            {
+              "frame": 697,
+              "value": 445.97
+            },
+            {
+              "frame": 699,
+              "value": 419.98
+            },
+            {
+              "frame": 701,
+              "value": 395.03
+            },
+            {
+              "frame": 703,
+              "value": 371.12
+            },
+            {
+              "frame": 705,
+              "value": 348.22
+            },
+            {
+              "frame": 707,
+              "value": 326.32
+            },
+            {
+              "frame": 709,
+              "value": 305.39
+            },
+            {
+              "frame": 711,
+              "value": 285.42
+            },
+            {
+              "frame": 713,
+              "value": 266.37
+            },
+            {
+              "frame": 715,
+              "value": 248.22
+            },
+            {
+              "frame": 717,
+              "value": 230.96
+            },
+            {
+              "frame": 719,
+              "value": 214.53
+            },
+            {
+              "frame": 721,
+              "value": 198.93
+            },
+            {
+              "frame": 723,
+              "value": 184.13
+            },
+            {
+              "frame": 725,
+              "value": 170.08
+            },
+            {
+              "frame": 727,
+              "value": 156.78
+            },
+            {
+              "frame": 729,
+              "value": 144.18
+            },
+            {
+              "frame": 731,
+              "value": 132.27
+            },
+            {
+              "frame": 733,
+              "value": 121.0
+            },
+            {
+              "frame": 735,
+              "value": 110.37
+            },
+            {
+              "frame": 737,
+              "value": 100.33
+            },
+            {
+              "frame": 739,
+              "value": 90.87
+            },
+            {
+              "frame": 741,
+              "value": 81.96
+            },
+            {
+              "frame": 743,
+              "value": 73.57
+            },
+            {
+              "frame": 745,
+              "value": 65.68
+            },
+            {
+              "frame": 747,
+              "value": 58.27
+            },
+            {
+              "frame": 749,
+              "value": 51.32
+            },
+            {
+              "frame": 751,
+              "value": 44.8
+            },
+            {
+              "frame": 753,
+              "value": 38.7
+            },
+            {
+              "frame": 755,
+              "value": 32.99
+            },
+            {
+              "frame": 757,
+              "value": 27.65
+            },
+            {
+              "frame": 759,
+              "value": 22.68
+            },
+            {
+              "frame": 761,
+              "value": 18.05
+            },
+            {
+              "frame": 763,
+              "value": 13.74
+            },
+            {
+              "frame": 765,
+              "value": 9.75
+            },
+            {
+              "frame": 767,
+              "value": 6.06
+            },
+            {
+              "frame": 769,
+              "value": 2.65
+            },
+            {
+              "frame": 771,
+              "value": -0.48
+            },
+            {
+              "frame": 773,
+              "value": -3.36
+            },
+            {
+              "frame": 775,
+              "value": -5.97
+            },
+            {
+              "frame": 777,
+              "value": -8.35
+            },
+            {
+              "frame": 779,
+              "value": -10.49
+            },
+            {
+              "frame": 781,
+              "value": -12.4
+            },
+            {
+              "frame": 783,
+              "value": -14.09
+            },
+            {
+              "frame": 785,
+              "value": -15.56
+            },
+            {
+              "frame": 787,
+              "value": -16.82
+            },
+            {
+              "frame": 789,
+              "value": -17.87
+            },
+            {
+              "frame": 791,
+              "value": -18.71
+            },
+            {
+              "frame": 793,
+              "value": -19.34
+            },
+            {
+              "frame": 795,
+              "value": -19.76
+            },
+            {
+              "frame": 797,
+              "value": -19.97
+            },
+            {
+              "frame": 799,
+              "value": -20.0
+            },
+            {
+              "frame": 801,
+              "value": -20.0
+            },
+            {
+              "frame": 803,
+              "value": -20.0
+            },
+            {
+              "frame": 805,
+              "value": -20.0
+            },
+            {
+              "frame": 807,
+              "value": -20.0
+            },
+            {
+              "frame": 809,
+              "value": -20.0
+            },
+            {
+              "frame": 811,
+              "value": -20.0
+            },
+            {
+              "frame": 813,
+              "value": -20.0
+            },
+            {
+              "frame": 815,
+              "value": -20.0
+            },
+            {
+              "frame": 817,
+              "value": -20.0
+            },
+            {
+              "frame": 819,
+              "value": -20.0
+            },
+            {
+              "frame": 821,
+              "value": -20.0
+            },
+            {
+              "frame": 823,
+              "value": -20.0
+            },
+            {
+              "frame": 825,
+              "value": -20.0
+            },
+            {
+              "frame": 827,
+              "value": -20.0
+            },
+            {
+              "frame": 829,
+              "value": -20.0
+            },
+            {
+              "frame": 831,
+              "value": -20.0
+            },
+            {
+              "frame": 833,
+              "value": -20.0
+            },
+            {
+              "frame": 835,
+              "value": -20.0
+            },
+            {
+              "frame": 837,
+              "value": -20.0
+            },
+            {
+              "frame": 839,
+              "value": -20.0
+            },
+            {
+              "frame": 841,
+              "value": -20.0
+            },
+            {
+              "frame": 843,
+              "value": -20.0
+            },
+            {
+              "frame": 845,
+              "value": -20.0
+            },
+            {
+              "frame": 847,
+              "value": -20.0
+            },
+            {
+              "frame": 849,
+              "value": -20.0
+            },
+            {
+              "frame": 851,
+              "value": -20.0
+            },
+            {
+              "frame": 853,
+              "value": -20.0
+            },
+            {
+              "frame": 855,
+              "value": -20.0
+            },
+            {
+              "frame": 857,
+              "value": -20.0
+            },
+            {
+              "frame": 859,
+              "value": -20.0
+            },
+            {
+              "frame": 861,
+              "value": -20.0
+            },
+            {
+              "frame": 863,
+              "value": -20.0
+            },
+            {
+              "frame": 865,
+              "value": -20.0
+            },
+            {
+              "frame": 867,
+              "value": -20.0
+            },
+            {
+              "frame": 869,
+              "value": -20.0
+            },
+            {
+              "frame": 871,
+              "value": -20.0
+            },
+            {
+              "frame": 873,
+              "value": -20.0
+            },
+            {
+              "frame": 875,
+              "value": -20.0
+            },
+            {
+              "frame": 877,
+              "value": -20.0
+            },
+            {
+              "frame": 879,
+              "value": -20.0
+            },
+            {
+              "frame": 881,
+              "value": -20.0
+            },
+            {
+              "frame": 883,
+              "value": -20.0
+            },
+            {
+              "frame": 885,
+              "value": -20.0
+            },
+            {
+              "frame": 887,
+              "value": -20.0
+            },
+            {
+              "frame": 889,
+              "value": -20.0
+            },
+            {
+              "frame": 891,
+              "value": -20.0
+            },
+            {
+              "frame": 893,
+              "value": -20.0
+            },
+            {
+              "frame": 895,
+              "value": -20.0
+            },
+            {
+              "frame": 897,
+              "value": -20.0
+            },
+            {
+              "frame": 899,
+              "value": -20.0
+            },
+            {
+              "frame": 901,
+              "value": -20.0
+            },
+            {
+              "frame": 903,
+              "value": -20.0
+            },
+            {
+              "frame": 905,
+              "value": -20.0
+            },
+            {
+              "frame": 907,
+              "value": -20.0
+            },
+            {
+              "frame": 909,
+              "value": -20.0
+            },
+            {
+              "frame": 911,
+              "value": -20.0
+            },
+            {
+              "frame": 913,
+              "value": -20.0
+            },
+            {
+              "frame": 915,
+              "value": -20.0
+            },
+            {
+              "frame": 917,
+              "value": -20.0
+            },
+            {
+              "frame": 919,
+              "value": -20.0
+            },
+            {
+              "frame": 921,
+              "value": -20.0
+            },
+            {
+              "frame": 923,
+              "value": -20.0
+            },
+            {
+              "frame": 925,
+              "value": -20.0
+            },
+            {
+              "frame": 927,
+              "value": -20.0
+            },
+            {
+              "frame": 929,
+              "value": -20.0
+            },
+            {
+              "frame": 931,
+              "value": -20.0
+            },
+            {
+              "frame": 933,
+              "value": -20.0
+            },
+            {
+              "frame": 935,
+              "value": -20.0
+            },
+            {
+              "frame": 937,
+              "value": -20.0
+            },
+            {
+              "frame": 939,
+              "value": -20.0
+            },
+            {
+              "frame": 941,
+              "value": -20.0
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "counter",
+          "text": "40,000 km from Earth",
+          "texts": [
+            {
+              "frame": 75,
+              "text": "40,000 km from Earth"
+            },
+            {
+              "frame": 77,
+              "text": "41,000 km from Earth"
+            },
+            {
+              "frame": 79,
+              "text": "42,000 km from Earth"
+            },
+            {
+              "frame": 81,
+              "text": "43,000 km from Earth"
+            },
+            {
+              "frame": 83,
+              "text": "44,000 km from Earth"
+            },
+            {
+              "frame": 85,
+              "text": "45,000 km from Earth"
+            },
+            {
+              "frame": 87,
+              "text": "46,000 km from Earth"
+            },
+            {
+              "frame": 89,
+              "text": "47,000 km from Earth"
+            },
+            {
+              "frame": 91,
+              "text": "48,000 km from Earth"
+            },
+            {
+              "frame": 93,
+              "text": "49,000 km from Earth"
+            },
+            {
+              "frame": 95,
+              "text": "50,000 km from Earth"
+            },
+            {
+              "frame": 97,
+              "text": "51,000 km from Earth"
+            },
+            {
+              "frame": 99,
+              "text": "52,000 km from Earth"
+            },
+            {
+              "frame": 101,
+              "text": "53,000 km from Earth"
+            },
+            {
+              "frame": 103,
+              "text": "54,000 km from Earth"
+            },
+            {
+              "frame": 105,
+              "text": "55,000 km from Earth"
+            },
+            {
+              "frame": 107,
+              "text": "57,000 km from Earth"
+            },
+            {
+              "frame": 109,
+              "text": "58,000 km from Earth"
+            },
+            {
+              "frame": 111,
+              "text": "59,000 km from Earth"
+            },
+            {
+              "frame": 113,
+              "text": "61,000 km from Earth"
+            },
+            {
+              "frame": 115,
+              "text": "62,000 km from Earth"
+            },
+            {
+              "frame": 117,
+              "text": "64,000 km from Earth"
+            },
+            {
+              "frame": 119,
+              "text": "65,000 km from Earth"
+            },
+            {
+              "frame": 121,
+              "text": "67,000 km from Earth"
+            },
+            {
+              "frame": 123,
+              "text": "69,000 km from Earth"
+            },
+            {
+              "frame": 125,
+              "text": "70,000 km from Earth"
+            },
+            {
+              "frame": 127,
+              "text": "72,000 km from Earth"
+            },
+            {
+              "frame": 129,
+              "text": "74,000 km from Earth"
+            },
+            {
+              "frame": 131,
+              "text": "76,000 km from Earth"
+            },
+            {
+              "frame": 133,
+              "text": "78,000 km from Earth"
+            },
+            {
+              "frame": 135,
+              "text": "81,000 km from Earth"
+            },
+            {
+              "frame": 137,
+              "text": "83,000 km from Earth"
+            },
+            {
+              "frame": 139,
+              "text": "86,000 km from Earth"
+            },
+            {
+              "frame": 141,
+              "text": "89,000 km from Earth"
+            },
+            {
+              "frame": 143,
+              "text": "91,000 km from Earth"
+            },
+            {
+              "frame": 145,
+              "text": "95,000 km from Earth"
+            },
+            {
+              "frame": 147,
+              "text": "98,000 km from Earth"
+            },
+            {
+              "frame": 149,
+              "text": "100,000 km from Earth"
+            },
+            {
+              "frame": 151,
+              "text": "110,000 km from Earth"
+            },
+            {
+              "frame": 157,
+              "text": "120,000 km from Earth"
+            },
+            {
+              "frame": 161,
+              "text": "130,000 km from Earth"
+            },
+            {
+              "frame": 165,
+              "text": "140,000 km from Earth"
+            },
+            {
+              "frame": 167,
+              "text": "150,000 km from Earth"
+            },
+            {
+              "frame": 171,
+              "text": "160,000 km from Earth"
+            },
+            {
+              "frame": 173,
+              "text": "170,000 km from Earth"
+            },
+            {
+              "frame": 175,
+              "text": "190,000 km from Earth"
+            },
+            {
+              "frame": 177,
+              "text": "200,000 km from Earth"
+            },
+            {
+              "frame": 179,
+              "text": "220,000 km from Earth"
+            },
+            {
+              "frame": 181,
+              "text": "230,000 km from Earth"
+            },
+            {
+              "frame": 183,
+              "text": "260,000 km from Earth"
+            },
+            {
+              "frame": 185,
+              "text": "280,000 km from Earth"
+            },
+            {
+              "frame": 187,
+              "text": "300,000 km from Earth"
+            },
+            {
+              "frame": 189,
+              "text": "330,000 km from Earth"
+            },
+            {
+              "frame": 191,
+              "text": "360,000 km from Earth"
+            },
+            {
+              "frame": 193,
+              "text": "400,000 km from Earth"
+            },
+            {
+              "frame": 195,
+              "text": "430,000 km from Earth"
+            },
+            {
+              "frame": 197,
+              "text": "460,000 km from Earth"
+            },
+            {
+              "frame": 199,
+              "text": "500,000 km from Earth"
+            },
+            {
+              "frame": 201,
+              "text": "530,000 km from Earth"
+            },
+            {
+              "frame": 203,
+              "text": "560,000 km from Earth"
+            },
+            {
+              "frame": 205,
+              "text": "580,000 km from Earth"
+            },
+            {
+              "frame": 207,
+              "text": "600,000 km from Earth"
+            },
+            {
+              "frame": 209,
+              "text": "620,000 km from Earth"
+            },
+            {
+              "frame": 213,
+              "text": "630,000 km from Earth"
+            },
+            {
+              "frame": 215,
+              "text": "640,000 km from Earth"
+            },
+            {
+              "frame": 219,
+              "text": "650,000 km from Earth"
+            },
+            {
+              "frame": 223,
+              "text": "660,000 km from Earth"
+            },
+            {
+              "frame": 227,
+              "text": "670,000 km from Earth"
+            },
+            {
+              "frame": 233,
+              "text": "680,000 km from Earth"
+            },
+            {
+              "frame": 241,
+              "text": "690,000 km from Earth"
+            },
+            {
+              "frame": 249,
+              "text": "700,000 km from Earth"
+            },
+            {
+              "frame": 257,
+              "text": "710,000 km from Earth"
+            },
+            {
+              "frame": 261,
+              "text": "720,000 km from Earth"
+            },
+            {
+              "frame": 267,
+              "text": "730,000 km from Earth"
+            },
+            {
+              "frame": 269,
+              "text": "740,000 km from Earth"
+            },
+            {
+              "frame": 273,
+              "text": "750,000 km from Earth"
+            },
+            {
+              "frame": 275,
+              "text": "760,000 km from Earth"
+            },
+            {
+              "frame": 277,
+              "text": "770,000 km from Earth"
+            },
+            {
+              "frame": 279,
+              "text": "780,000 km from Earth"
+            },
+            {
+              "frame": 281,
+              "text": "790,000 km from Earth"
+            },
+            {
+              "frame": 283,
+              "text": "800,000 km from Earth"
+            },
+            {
+              "frame": 285,
+              "text": "810,000 km from Earth"
+            },
+            {
+              "frame": 287,
+              "text": "830,000 km from Earth"
+            },
+            {
+              "frame": 289,
+              "text": "840,000 km from Earth"
+            },
+            {
+              "frame": 291,
+              "text": "860,000 km from Earth"
+            },
+            {
+              "frame": 293,
+              "text": "890,000 km from Earth"
+            },
+            {
+              "frame": 295,
+              "text": "920,000 km from Earth"
+            },
+            {
+              "frame": 297,
+              "text": "960,000 km from Earth"
+            },
+            {
+              "frame": 299,
+              "text": "1,000,000 km from Earth"
+            },
+            {
+              "frame": 301,
+              "text": "1 million km from Earth"
+            },
+            {
+              "frame": 303,
+              "text": "1.1 million km from Earth"
+            },
+            {
+              "frame": 305,
+              "text": "1.2 million km from Earth"
+            },
+            {
+              "frame": 309,
+              "text": "1.3 million km from Earth"
+            },
+            {
+              "frame": 311,
+              "text": "1.4 million km from Earth"
+            },
+            {
+              "frame": 313,
+              "text": "1.5 million km from Earth"
+            },
+            {
+              "frame": 315,
+              "text": "1.6 million km from Earth"
+            },
+            {
+              "frame": 317,
+              "text": "1.8 million km from Earth"
+            },
+            {
+              "frame": 319,
+              "text": "1.9 million km from Earth"
+            },
+            {
+              "frame": 321,
+              "text": "2.1 million km from Earth"
+            },
+            {
+              "frame": 323,
+              "text": "2.3 million km from Earth"
+            },
+            {
+              "frame": 325,
+              "text": "2.5 million km from Earth"
+            },
+            {
+              "frame": 327,
+              "text": "2.7 million km from Earth"
+            },
+            {
+              "frame": 329,
+              "text": "3 million km from Earth"
+            },
+            {
+              "frame": 331,
+              "text": "3.3 million km from Earth"
+            },
+            {
+              "frame": 333,
+              "text": "3.7 million km from Earth"
+            },
+            {
+              "frame": 335,
+              "text": "4.1 million km from Earth"
+            },
+            {
+              "frame": 337,
+              "text": "4.6 million km from Earth"
+            },
+            {
+              "frame": 339,
+              "text": "5.1 million km from Earth"
+            },
+            {
+              "frame": 341,
+              "text": "5.7 million km from Earth"
+            },
+            {
+              "frame": 343,
+              "text": "6.4 million km from Earth"
+            },
+            {
+              "frame": 345,
+              "text": "7.2 million km from Earth"
+            },
+            {
+              "frame": 347,
+              "text": "8.1 million km from Earth"
+            },
+            {
+              "frame": 349,
+              "text": "9.1 million km from Earth"
+            },
+            {
+              "frame": 351,
+              "text": "10 million km from Earth"
+            },
+            {
+              "frame": 353,
+              "text": "12 million km from Earth"
+            },
+            {
+              "frame": 355,
+              "text": "13 million km from Earth"
+            },
+            {
+              "frame": 357,
+              "text": "15 million km from Earth"
+            },
+            {
+              "frame": 359,
+              "text": "17 million km from Earth"
+            },
+            {
+              "frame": 361,
+              "text": "20 million km from Earth"
+            },
+            {
+              "frame": 363,
+              "text": "22 million km from Earth"
+            },
+            {
+              "frame": 365,
+              "text": "26 million km from Earth"
+            },
+            {
+              "frame": 367,
+              "text": "29 million km from Earth"
+            },
+            {
+              "frame": 369,
+              "text": "33 million km from Earth"
+            },
+            {
+              "frame": 371,
+              "text": "38 million km from Earth"
+            },
+            {
+              "frame": 373,
+              "text": "44 million km from Earth"
+            },
+            {
+              "frame": 375,
+              "text": "50 million km from Earth"
+            },
+            {
+              "frame": 377,
+              "text": "58 million km from Earth"
+            },
+            {
+              "frame": 379,
+              "text": "66 million km from Earth"
+            },
+            {
+              "frame": 381,
+              "text": "76 million km from Earth"
+            },
+            {
+              "frame": 383,
+              "text": "88 million km from Earth"
+            },
+            {
+              "frame": 385,
+              "text": "100 million km from Earth"
+            },
+            {
+              "frame": 387,
+              "text": "120 million km from Earth"
+            },
+            {
+              "frame": 389,
+              "text": "130 million km from Earth"
+            },
+            {
+              "frame": 391,
+              "text": "150 million km from Earth"
+            },
+            {
+              "frame": 393,
+              "text": "180 million km from Earth"
+            },
+            {
+              "frame": 395,
+              "text": "200 million km from Earth"
+            },
+            {
+              "frame": 397,
+              "text": "230 million km from Earth"
+            },
+            {
+              "frame": 399,
+              "text": "270 million km from Earth"
+            },
+            {
+              "frame": 401,
+              "text": "310 million km from Earth"
+            },
+            {
+              "frame": 403,
+              "text": "350 million km from Earth"
+            },
+            {
+              "frame": 405,
+              "text": "400 million km from Earth"
+            },
+            {
+              "frame": 407,
+              "text": "450 million km from Earth"
+            },
+            {
+              "frame": 409,
+              "text": "510 million km from Earth"
+            },
+            {
+              "frame": 411,
+              "text": "570 million km from Earth"
+            },
+            {
+              "frame": 413,
+              "text": "650 million km from Earth"
+            },
+            {
+              "frame": 415,
+              "text": "740 million km from Earth"
+            },
+            {
+              "frame": 417,
+              "text": "840 million km from Earth"
+            },
+            {
+              "frame": 419,
+              "text": "960 million km from Earth"
+            },
+            {
+              "frame": 421,
+              "text": "1.1 billion km from Earth"
+            },
+            {
+              "frame": 423,
+              "text": "1.3 billion km from Earth"
+            },
+            {
+              "frame": 425,
+              "text": "1.4 billion km from Earth"
+            },
+            {
+              "frame": 427,
+              "text": "1.7 billion km from Earth"
+            },
+            {
+              "frame": 429,
+              "text": "1.9 billion km from Earth"
+            },
+            {
+              "frame": 431,
+              "text": "2.2 billion km from Earth"
+            },
+            {
+              "frame": 433,
+              "text": "2.5 billion km from Earth"
+            },
+            {
+              "frame": 435,
+              "text": "2.9 billion km from Earth"
+            },
+            {
+              "frame": 437,
+              "text": "3.4 billion km from Earth"
+            },
+            {
+              "frame": 439,
+              "text": "3.9 billion km from Earth"
+            },
+            {
+              "frame": 441,
+              "text": "4.5 billion km from Earth"
+            },
+            {
+              "frame": 443,
+              "text": "5.3 billion km from Earth"
+            },
+            {
+              "frame": 445,
+              "text": "6.1 billion km from Earth"
+            },
+            {
+              "frame": 447,
+              "text": "7.1 billion km from Earth"
+            },
+            {
+              "frame": 449,
+              "text": "8.3 billion km from Earth"
+            },
+            {
+              "frame": 451,
+              "text": "9.6 billion km from Earth"
+            },
+            {
+              "frame": 453,
+              "text": "11 billion km from Earth"
+            },
+            {
+              "frame": 455,
+              "text": "13 billion km from Earth"
+            },
+            {
+              "frame": 457,
+              "text": "15 billion km from Earth"
+            },
+            {
+              "frame": 459,
+              "text": "18 billion km from Earth"
+            },
+            {
+              "frame": 461,
+              "text": "21 billion km from Earth"
+            },
+            {
+              "frame": 463,
+              "text": "24 billion km from Earth"
+            },
+            {
+              "frame": 465,
+              "text": "28 billion km from Earth"
+            },
+            {
+              "frame": 467,
+              "text": "33 billion km from Earth"
+            },
+            {
+              "frame": 469,
+              "text": "39 billion km from Earth"
+            },
+            {
+              "frame": 471,
+              "text": "46 billion km from Earth"
+            },
+            {
+              "frame": 473,
+              "text": "53 billion km from Earth"
+            },
+            {
+              "frame": 475,
+              "text": "63 billion km from Earth"
+            },
+            {
+              "frame": 477,
+              "text": "73 billion km from Earth"
+            },
+            {
+              "frame": 479,
+              "text": "86 billion km from Earth"
+            },
+            {
+              "frame": 481,
+              "text": "100 billion km from Earth"
+            },
+            {
+              "frame": 483,
+              "text": "120 billion km from Earth"
+            },
+            {
+              "frame": 485,
+              "text": "140 billion km from Earth"
+            },
+            {
+              "frame": 487,
+              "text": "160 billion km from Earth"
+            },
+            {
+              "frame": 489,
+              "text": "190 billion km from Earth"
+            },
+            {
+              "frame": 491,
+              "text": "220 billion km from Earth"
+            },
+            {
+              "frame": 493,
+              "text": "260 billion km from Earth"
+            },
+            {
+              "frame": 495,
+              "text": "300 billion km from Earth"
+            },
+            {
+              "frame": 497,
+              "text": "360 billion km from Earth"
+            },
+            {
+              "frame": 499,
+              "text": "420 billion km from Earth"
+            },
+            {
+              "frame": 501,
+              "text": "490 billion km from Earth"
+            },
+            {
+              "frame": 503,
+              "text": "570 billion km from Earth"
+            },
+            {
+              "frame": 505,
+              "text": "670 billion km from Earth"
+            },
+            {
+              "frame": 507,
+              "text": "780 billion km from Earth"
+            },
+            {
+              "frame": 509,
+              "text": "910 billion km from Earth"
+            },
+            {
+              "frame": 511,
+              "text": "0.11 light-years from Earth"
+            },
+            {
+              "frame": 513,
+              "text": "0.13 light-years from Earth"
+            },
+            {
+              "frame": 515,
+              "text": "0.15 light-years from Earth"
+            },
+            {
+              "frame": 517,
+              "text": "0.18 light-years from Earth"
+            },
+            {
+              "frame": 519,
+              "text": "0.21 light-years from Earth"
+            },
+            {
+              "frame": 521,
+              "text": "0.24 light-years from Earth"
+            },
+            {
+              "frame": 523,
+              "text": "0.28 light-years from Earth"
+            },
+            {
+              "frame": 525,
+              "text": "0.32 light-years from Earth"
+            },
+            {
+              "frame": 527,
+              "text": "0.37 light-years from Earth"
+            },
+            {
+              "frame": 529,
+              "text": "0.43 light-years from Earth"
+            },
+            {
+              "frame": 531,
+              "text": "0.5 light-years from Earth"
+            },
+            {
+              "frame": 533,
+              "text": "0.58 light-years from Earth"
+            },
+            {
+              "frame": 535,
+              "text": "0.67 light-years from Earth"
+            },
+            {
+              "frame": 537,
+              "text": "0.78 light-years from Earth"
+            },
+            {
+              "frame": 539,
+              "text": "0.91 light-years from Earth"
+            },
+            {
+              "frame": 541,
+              "text": "1.1 light-years from Earth"
+            },
+            {
+              "frame": 543,
+              "text": "1.2 light-years from Earth"
+            },
+            {
+              "frame": 545,
+              "text": "1.4 light-years from Earth"
+            },
+            {
+              "frame": 547,
+              "text": "1.7 light-years from Earth"
+            },
+            {
+              "frame": 549,
+              "text": "2.0 light-years from Earth"
+            },
+            {
+              "frame": 551,
+              "text": "2.3 light-years from Earth"
+            },
+            {
+              "frame": 553,
+              "text": "2.7 light-years from Earth"
+            },
+            {
+              "frame": 555,
+              "text": "3.1 light-years from Earth"
+            },
+            {
+              "frame": 557,
+              "text": "3.6 light-years from Earth"
+            },
+            {
+              "frame": 559,
+              "text": "4.3 light-years from Earth"
+            },
+            {
+              "frame": 561,
+              "text": "5.0 light-years from Earth"
+            },
+            {
+              "frame": 563,
+              "text": "5.8 light-years from Earth"
+            },
+            {
+              "frame": 565,
+              "text": "6.8 light-years from Earth"
+            },
+            {
+              "frame": 567,
+              "text": "8.0 light-years from Earth"
+            },
+            {
+              "frame": 569,
+              "text": "9.3 light-years from Earth"
+            },
+            {
+              "frame": 571,
+              "text": "11 light-years from Earth"
+            },
+            {
+              "frame": 573,
+              "text": "13 light-years from Earth"
+            },
+            {
+              "frame": 575,
+              "text": "15 light-years from Earth"
+            },
+            {
+              "frame": 577,
+              "text": "17 light-years from Earth"
+            },
+            {
+              "frame": 579,
+              "text": "20 light-years from Earth"
+            },
+            {
+              "frame": 581,
+              "text": "24 light-years from Earth"
+            },
+            {
+              "frame": 583,
+              "text": "28 light-years from Earth"
+            },
+            {
+              "frame": 585,
+              "text": "32 light-years from Earth"
+            },
+            {
+              "frame": 587,
+              "text": "38 light-years from Earth"
+            },
+            {
+              "frame": 589,
+              "text": "44 light-years from Earth"
+            },
+            {
+              "frame": 591,
+              "text": "51 light-years from Earth"
+            },
+            {
+              "frame": 593,
+              "text": "60 light-years from Earth"
+            },
+            {
+              "frame": 595,
+              "text": "69 light-years from Earth"
+            },
+            {
+              "frame": 597,
+              "text": "81 light-years from Earth"
+            },
+            {
+              "frame": 599,
+              "text": "94 light-years from Earth"
+            },
+            {
+              "frame": 601,
+              "text": "110 light-years from Earth"
+            },
+            {
+              "frame": 603,
+              "text": "130 light-years from Earth"
+            },
+            {
+              "frame": 605,
+              "text": "150 light-years from Earth"
+            },
+            {
+              "frame": 607,
+              "text": "170 light-years from Earth"
+            },
+            {
+              "frame": 609,
+              "text": "190 light-years from Earth"
+            },
+            {
+              "frame": 630,
+              "text": "29,000 light-years from Earth"
+            },
+            {
+              "frame": 636,
+              "text": "30,000 light-years from Earth"
+            },
+            {
+              "frame": 640,
+              "text": "31,000 light-years from Earth"
+            },
+            {
+              "frame": 644,
+              "text": "32,000 light-years from Earth"
+            },
+            {
+              "frame": 648,
+              "text": "33,000 light-years from Earth"
+            },
+            {
+              "frame": 652,
+              "text": "34,000 light-years from Earth"
+            },
+            {
+              "frame": 654,
+              "text": "35,000 light-years from Earth"
+            },
+            {
+              "frame": 656,
+              "text": "36,000 light-years from Earth"
+            },
+            {
+              "frame": 660,
+              "text": "37,000 light-years from Earth"
+            },
+            {
+              "frame": 662,
+              "text": "38,000 light-years from Earth"
+            },
+            {
+              "frame": 664,
+              "text": "39,000 light-years from Earth"
+            },
+            {
+              "frame": 666,
+              "text": "40,000 light-years from Earth"
+            },
+            {
+              "frame": 668,
+              "text": "41,000 light-years from Earth"
+            },
+            {
+              "frame": 670,
+              "text": "42,000 light-years from Earth"
+            },
+            {
+              "frame": 672,
+              "text": "43,000 light-years from Earth"
+            },
+            {
+              "frame": 674,
+              "text": "44,000 light-years from Earth"
+            },
+            {
+              "frame": 676,
+              "text": "45,000 light-years from Earth"
+            },
+            {
+              "frame": 678,
+              "text": "47,000 light-years from Earth"
+            },
+            {
+              "frame": 680,
+              "text": "48,000 light-years from Earth"
+            },
+            {
+              "frame": 682,
+              "text": "49,000 light-years from Earth"
+            },
+            {
+              "frame": 684,
+              "text": "51,000 light-years from Earth"
+            },
+            {
+              "frame": 686,
+              "text": "52,000 light-years from Earth"
+            },
+            {
+              "frame": 688,
+              "text": "54,000 light-years from Earth"
+            },
+            {
+              "frame": 690,
+              "text": "55,000 light-years from Earth"
+            },
+            {
+              "frame": 692,
+              "text": "57,000 light-years from Earth"
+            },
+            {
+              "frame": 694,
+              "text": "58,000 light-years from Earth"
+            },
+            {
+              "frame": 696,
+              "text": "60,000 light-years from Earth"
+            },
+            {
+              "frame": 698,
+              "text": "62,000 light-years from Earth"
+            },
+            {
+              "frame": 700,
+              "text": "64,000 light-years from Earth"
+            },
+            {
+              "frame": 702,
+              "text": "66,000 light-years from Earth"
+            },
+            {
+              "frame": 704,
+              "text": "68,000 light-years from Earth"
+            },
+            {
+              "frame": 706,
+              "text": "70,000 light-years from Earth"
+            },
+            {
+              "frame": 708,
+              "text": "72,000 light-years from Earth"
+            },
+            {
+              "frame": 710,
+              "text": "74,000 light-years from Earth"
+            },
+            {
+              "frame": 712,
+              "text": "76,000 light-years from Earth"
+            },
+            {
+              "frame": 714,
+              "text": "78,000 light-years from Earth"
+            },
+            {
+              "frame": 716,
+              "text": "80,000 light-years from Earth"
+            },
+            {
+              "frame": 718,
+              "text": "83,000 light-years from Earth"
+            },
+            {
+              "frame": 720,
+              "text": "85,000 light-years from Earth"
+            },
+            {
+              "frame": 722,
+              "text": "87,000 light-years from Earth"
+            },
+            {
+              "frame": 724,
+              "text": "90,000 light-years from Earth"
+            },
+            {
+              "frame": 726,
+              "text": "92,000 light-years from Earth"
+            },
+            {
+              "frame": 728,
+              "text": "95,000 light-years from Earth"
+            },
+            {
+              "frame": 730,
+              "text": "98,000 light-years from Earth"
+            },
+            {
+              "frame": 732,
+              "text": "100,000 light-years from Earth"
+            },
+            {
+              "frame": 736,
+              "text": "110,000 light-years from Earth"
+            },
+            {
+              "frame": 744,
+              "text": "120,000 light-years from Earth"
+            },
+            {
+              "frame": 752,
+              "text": "130,000 light-years from Earth"
+            },
+            {
+              "frame": 758,
+              "text": "140,000 light-years from Earth"
+            },
+            {
+              "frame": 766,
+              "text": "150,000 light-years from Earth"
+            },
+            {
+              "frame": 776,
+              "text": "160,000 light-years from Earth"
+            },
+            {
+              "frame": 788,
+              "text": "170,000 light-years from Earth"
+            },
+            {
+              "frame": 912,
+              "text": "180,000 light-years from Earth"
+            }
+          ],
+          "x": 540.0,
+          "y": 205,
+          "size": 44,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#eef1f8",
+          "pop": false,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 75,
+              "value": 0
+            },
+            {
+              "frame": 87,
+              "value": 0.92
+            },
+            {
+              "frame": 609,
+              "value": 0.92
+            },
+            {
+              "frame": 618,
+              "value": 0
+            },
+            {
+              "frame": 630,
+              "value": 0
+            },
+            {
+              "frame": 639,
+              "value": 0.92
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "text": "MOON",
+          "x": 540.0,
+          "y": 261.1,
+          "variant": "ring",
+          "size": 40,
+          "color": "#eef1f8",
+          "pop": true,
+          "path": [
+            {
+              "frame": 207,
+              "x": 540.0,
+              "y": 261.1
+            },
+            {
+              "frame": 208,
+              "x": 540.0,
+              "y": 272.3
+            },
+            {
+              "frame": 209,
+              "x": 540.0,
+              "y": 280.5
+            },
+            {
+              "frame": 210,
+              "x": 540.0,
+              "y": 286.1
+            },
+            {
+              "frame": 211,
+              "x": 540.0,
+              "y": 290.4
+            },
+            {
+              "frame": 212,
+              "x": 540.0,
+              "y": 294.5
+            },
+            {
+              "frame": 213,
+              "x": 540.0,
+              "y": 298.4
+            },
+            {
+              "frame": 214,
+              "x": 540.0,
+              "y": 302.1
+            },
+            {
+              "frame": 215,
+              "x": 540.0,
+              "y": 305.7
+            },
+            {
+              "frame": 216,
+              "x": 540.0,
+              "y": 309.0
+            },
+            {
+              "frame": 217,
+              "x": 540.0,
+              "y": 312.2
+            },
+            {
+              "frame": 218,
+              "x": 540.0,
+              "y": 315.2
+            },
+            {
+              "frame": 219,
+              "x": 540.0,
+              "y": 318.1
+            },
+            {
+              "frame": 220,
+              "x": 540.0,
+              "y": 320.8
+            },
+            {
+              "frame": 221,
+              "x": 540.0,
+              "y": 323.4
+            },
+            {
+              "frame": 222,
+              "x": 540.0,
+              "y": 325.8
+            },
+            {
+              "frame": 223,
+              "x": 540.0,
+              "y": 328.1
+            },
+            {
+              "frame": 224,
+              "x": 540.0,
+              "y": 330.3
+            },
+            {
+              "frame": 225,
+              "x": 540.0,
+              "y": 332.4
+            },
+            {
+              "frame": 226,
+              "x": 540.0,
+              "y": 334.4
+            },
+            {
+              "frame": 227,
+              "x": 540.0,
+              "y": 336.2
+            },
+            {
+              "frame": 228,
+              "x": 540.0,
+              "y": 338.0
+            },
+            {
+              "frame": 229,
+              "x": 540.0,
+              "y": 339.7
+            },
+            {
+              "frame": 230,
+              "x": 540.0,
+              "y": 341.3
+            },
+            {
+              "frame": 231,
+              "x": 540.0,
+              "y": 342.8
+            },
+            {
+              "frame": 232,
+              "x": 540.0,
+              "y": 344.3
+            },
+            {
+              "frame": 233,
+              "x": 540.0,
+              "y": 345.7
+            },
+            {
+              "frame": 234,
+              "x": 540.0,
+              "y": 347.0
+            },
+            {
+              "frame": 235,
+              "x": 540.0,
+              "y": 348.3
+            },
+            {
+              "frame": 236,
+              "x": 540.0,
+              "y": 349.6
+            },
+            {
+              "frame": 237,
+              "x": 540.0,
+              "y": 350.7
+            },
+            {
+              "frame": 238,
+              "x": 540.0,
+              "y": 351.9
+            },
+            {
+              "frame": 239,
+              "x": 540.0,
+              "y": 353.0
+            },
+            {
+              "frame": 240,
+              "x": 540.0,
+              "y": 354.1
+            },
+            {
+              "frame": 241,
+              "x": 540.0,
+              "y": 355.2
+            },
+            {
+              "frame": 242,
+              "x": 540.0,
+              "y": 356.3
+            },
+            {
+              "frame": 243,
+              "x": 540.0,
+              "y": 357.3
+            },
+            {
+              "frame": 244,
+              "x": 540.0,
+              "y": 358.4
+            },
+            {
+              "frame": 245,
+              "x": 540.0,
+              "y": 359.4
+            },
+            {
+              "frame": 246,
+              "x": 540.0,
+              "y": 360.4
+            },
+            {
+              "frame": 247,
+              "x": 540.0,
+              "y": 361.5
+            },
+            {
+              "frame": 248,
+              "x": 540.0,
+              "y": 362.6
+            },
+            {
+              "frame": 249,
+              "x": 540.0,
+              "y": 363.7
+            },
+            {
+              "frame": 250,
+              "x": 540.0,
+              "y": 364.8
+            },
+            {
+              "frame": 251,
+              "x": 540.0,
+              "y": 365.9
+            },
+            {
+              "frame": 252,
+              "x": 540.0,
+              "y": 367.1
+            },
+            {
+              "frame": 253,
+              "x": 540.0,
+              "y": 368.3
+            },
+            {
+              "frame": 254,
+              "x": 540.0,
+              "y": 369.6
+            },
+            {
+              "frame": 255,
+              "x": 540.0,
+              "y": 370.9
+            },
+            {
+              "frame": 256,
+              "x": 540.0,
+              "y": 372.3
+            },
+            {
+              "frame": 257,
+              "x": 540.0,
+              "y": 373.7
+            },
+            {
+              "frame": 258,
+              "x": 540.0,
+              "y": 375.2
+            },
+            {
+              "frame": 259,
+              "x": 540.0,
+              "y": 376.7
+            },
+            {
+              "frame": 260,
+              "x": 540.0,
+              "y": 378.3
+            },
+            {
+              "frame": 261,
+              "x": 540.0,
+              "y": 380.0
+            },
+            {
+              "frame": 262,
+              "x": 540.0,
+              "y": 381.8
+            },
+            {
+              "frame": 263,
+              "x": 540.0,
+              "y": 383.7
+            },
+            {
+              "frame": 264,
+              "x": 540.0,
+              "y": 385.6
+            },
+            {
+              "frame": 265,
+              "x": 540.0,
+              "y": 387.7
+            },
+            {
+              "frame": 266,
+              "x": 540.0,
+              "y": 389.8
+            },
+            {
+              "frame": 267,
+              "x": 540.0,
+              "y": 392.1
+            },
+            {
+              "frame": 268,
+              "x": 540.0,
+              "y": 394.4
+            },
+            {
+              "frame": 269,
+              "x": 540.0,
+              "y": 396.8
+            },
+            {
+              "frame": 270,
+              "x": 540.0,
+              "y": 399.4
+            },
+            {
+              "frame": 271,
+              "x": 540.0,
+              "y": 402.1
+            },
+            {
+              "frame": 272,
+              "x": 540.0,
+              "y": 404.9
+            },
+            {
+              "frame": 273,
+              "x": 540.0,
+              "y": 407.8
+            },
+            {
+              "frame": 274,
+              "x": 540.0,
+              "y": 410.8
+            },
+            {
+              "frame": 275,
+              "x": 540.0,
+              "y": 413.9
+            },
+            {
+              "frame": 276,
+              "x": 540.0,
+              "y": 417.2
+            },
+            {
+              "frame": 277,
+              "x": 540.0,
+              "y": 420.6
+            },
+            {
+              "frame": 278,
+              "x": 540.0,
+              "y": 424.1
+            },
+            {
+              "frame": 279,
+              "x": 540.0,
+              "y": 427.8
+            },
+            {
+              "frame": 280,
+              "x": 540.0,
+              "y": 431.6
+            },
+            {
+              "frame": 281,
+              "x": 540.0,
+              "y": 435.5
+            },
+            {
+              "frame": 282,
+              "x": 540.0,
+              "y": 439.6
+            },
+            {
+              "frame": 283,
+              "x": 540.0,
+              "y": 443.8
+            },
+            {
+              "frame": 284,
+              "x": 540.0,
+              "y": 448.1
+            },
+            {
+              "frame": 285,
+              "x": 540.0,
+              "y": 452.6
+            },
+            {
+              "frame": 286,
+              "x": 540.0,
+              "y": 457.2
+            },
+            {
+              "frame": 287,
+              "x": 540.0,
+              "y": 462.0
+            },
+            {
+              "frame": 288,
+              "x": 540.0,
+              "y": 466.9
+            },
+            {
+              "frame": 289,
+              "x": 539.9,
+              "y": 472.1
+            },
+            {
+              "frame": 290,
+              "x": 539.5,
+              "y": 477.9
+            },
+            {
+              "frame": 291,
+              "x": 538.9,
+              "y": 484.2
+            },
+            {
+              "frame": 292,
+              "x": 538.1,
+              "y": 490.9
+            },
+            {
+              "frame": 293,
+              "x": 537.0,
+              "y": 498.1
+            },
+            {
+              "frame": 294,
+              "x": 535.8,
+              "y": 505.7
+            },
+            {
+              "frame": 295,
+              "x": 534.5,
+              "y": 513.8
+            },
+            {
+              "frame": 296,
+              "x": 532.9,
+              "y": 522.1
+            },
+            {
+              "frame": 297,
+              "x": 531.3,
+              "y": 530.9
+            },
+            {
+              "frame": 298,
+              "x": 529.5,
+              "y": 539.9
+            },
+            {
+              "frame": 299,
+              "x": 527.6,
+              "y": 549.2
+            },
+            {
+              "frame": 300,
+              "x": 525.7,
+              "y": 558.7
+            },
+            {
+              "frame": 301,
+              "x": 523.6,
+              "y": 568.5
+            },
+            {
+              "frame": 302,
+              "x": 521.6,
+              "y": 578.5
+            },
+            {
+              "frame": 303,
+              "x": 519.5,
+              "y": 588.6
+            },
+            {
+              "frame": 304,
+              "x": 517.4,
+              "y": 598.8
+            },
+            {
+              "frame": 305,
+              "x": 515.3,
+              "y": 609.2
+            },
+            {
+              "frame": 306,
+              "x": 513.2,
+              "y": 619.6
+            }
+          ],
+          "ring": {
+            "radius": 30,
+            "width": 4
+          },
+          "anchor": "start",
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 210,
+              "value": 0
+            },
+            {
+              "frame": 218,
+              "value": 1
+            },
+            {
+              "frame": 288,
+              "value": 1
+            },
+            {
+              "frame": 297,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "chain",
+          "text": "30 EARTHS",
+          "x": 540.0,
+          "y": 1410.4,
+          "path": [
+            {
+              "frame": 228,
+              "x": 540.0,
+              "y": 1410.4
+            },
+            {
+              "frame": 229,
+              "x": 540.0,
+              "y": 1409.2
+            },
+            {
+              "frame": 230,
+              "x": 540.0,
+              "y": 1408.0
+            },
+            {
+              "frame": 231,
+              "x": 540.0,
+              "y": 1406.9
+            },
+            {
+              "frame": 232,
+              "x": 540.0,
+              "y": 1405.8
+            },
+            {
+              "frame": 233,
+              "x": 540.0,
+              "y": 1404.8
+            },
+            {
+              "frame": 234,
+              "x": 540.0,
+              "y": 1403.9
+            },
+            {
+              "frame": 235,
+              "x": 540.0,
+              "y": 1402.9
+            },
+            {
+              "frame": 236,
+              "x": 540.0,
+              "y": 1402.0
+            },
+            {
+              "frame": 237,
+              "x": 540.0,
+              "y": 1401.2
+            },
+            {
+              "frame": 238,
+              "x": 540.0,
+              "y": 1400.3
+            },
+            {
+              "frame": 239,
+              "x": 540.0,
+              "y": 1399.5
+            },
+            {
+              "frame": 240,
+              "x": 540.0,
+              "y": 1398.7
+            },
+            {
+              "frame": 241,
+              "x": 540.0,
+              "y": 1398.0
+            },
+            {
+              "frame": 242,
+              "x": 540.0,
+              "y": 1397.2
+            },
+            {
+              "frame": 243,
+              "x": 540.0,
+              "y": 1396.4
+            },
+            {
+              "frame": 244,
+              "x": 540.0,
+              "y": 1395.7
+            },
+            {
+              "frame": 245,
+              "x": 540.0,
+              "y": 1394.9
+            },
+            {
+              "frame": 246,
+              "x": 540.0,
+              "y": 1394.2
+            },
+            {
+              "frame": 247,
+              "x": 540.0,
+              "y": 1393.4
+            },
+            {
+              "frame": 248,
+              "x": 540.0,
+              "y": 1392.6
+            },
+            {
+              "frame": 249,
+              "x": 540.0,
+              "y": 1391.8
+            },
+            {
+              "frame": 250,
+              "x": 540.0,
+              "y": 1391.0
+            },
+            {
+              "frame": 251,
+              "x": 540.0,
+              "y": 1390.2
+            },
+            {
+              "frame": 252,
+              "x": 540.0,
+              "y": 1389.3
+            },
+            {
+              "frame": 253,
+              "x": 540.0,
+              "y": 1388.5
+            },
+            {
+              "frame": 254,
+              "x": 540.0,
+              "y": 1387.5
+            },
+            {
+              "frame": 255,
+              "x": 540.0,
+              "y": 1386.6
+            },
+            {
+              "frame": 256,
+              "x": 540.0,
+              "y": 1385.6
+            },
+            {
+              "frame": 257,
+              "x": 540.0,
+              "y": 1384.6
+            },
+            {
+              "frame": 258,
+              "x": 540.0,
+              "y": 1383.5
+            },
+            {
+              "frame": 259,
+              "x": 540.0,
+              "y": 1382.4
+            },
+            {
+              "frame": 260,
+              "x": 540.0,
+              "y": 1381.2
+            },
+            {
+              "frame": 261,
+              "x": 540.0,
+              "y": 1380.0
+            },
+            {
+              "frame": 262,
+              "x": 540.0,
+              "y": 1378.7
+            },
+            {
+              "frame": 263,
+              "x": 540.0,
+              "y": 1377.3
+            },
+            {
+              "frame": 264,
+              "x": 540.0,
+              "y": 1375.9
+            },
+            {
+              "frame": 265,
+              "x": 540.0,
+              "y": 1374.4
+            },
+            {
+              "frame": 266,
+              "x": 540.0,
+              "y": 1372.9
+            },
+            {
+              "frame": 267,
+              "x": 540.0,
+              "y": 1371.3
+            },
+            {
+              "frame": 268,
+              "x": 540.0,
+              "y": 1369.6
+            },
+            {
+              "frame": 269,
+              "x": 540.0,
+              "y": 1367.8
+            },
+            {
+              "frame": 270,
+              "x": 540.0,
+              "y": 1366.0
+            },
+            {
+              "frame": 271,
+              "x": 540.0,
+              "y": 1364.0
+            },
+            {
+              "frame": 272,
+              "x": 540.0,
+              "y": 1362.0
+            },
+            {
+              "frame": 273,
+              "x": 540.0,
+              "y": 1359.9
+            },
+            {
+              "frame": 274,
+              "x": 540.0,
+              "y": 1357.7
+            },
+            {
+              "frame": 275,
+              "x": 540.0,
+              "y": 1355.4
+            },
+            {
+              "frame": 276,
+              "x": 540.0,
+              "y": 1353.1
+            },
+            {
+              "frame": 277,
+              "x": 540.0,
+              "y": 1350.6
+            },
+            {
+              "frame": 278,
+              "x": 540.0,
+              "y": 1348.0
+            },
+            {
+              "frame": 279,
+              "x": 540.0,
+              "y": 1345.4
+            },
+            {
+              "frame": 280,
+              "x": 540.0,
+              "y": 1342.6
+            },
+            {
+              "frame": 281,
+              "x": 540.0,
+              "y": 1339.8
+            },
+            {
+              "frame": 282,
+              "x": 540.0,
+              "y": 1336.8
+            },
+            {
+              "frame": 283,
+              "x": 540.0,
+              "y": 1333.8
+            },
+            {
+              "frame": 284,
+              "x": 540.0,
+              "y": 1330.7
+            },
+            {
+              "frame": 285,
+              "x": 540.0,
+              "y": 1327.4
+            },
+            {
+              "frame": 286,
+              "x": 540.0,
+              "y": 1324.1
+            },
+            {
+              "frame": 287,
+              "x": 540.0,
+              "y": 1320.6
+            },
+            {
+              "frame": 288,
+              "x": 540.0,
+              "y": 1317.1
+            },
+            {
+              "frame": 289,
+              "x": 540.1,
+              "y": 1313.3
+            },
+            {
+              "frame": 290,
+              "x": 540.4,
+              "y": 1309.1
+            },
+            {
+              "frame": 291,
+              "x": 540.8,
+              "y": 1304.6
+            },
+            {
+              "frame": 292,
+              "x": 541.4,
+              "y": 1299.7
+            },
+            {
+              "frame": 293,
+              "x": 542.1,
+              "y": 1294.5
+            },
+            {
+              "frame": 294,
+              "x": 543.0,
+              "y": 1289.0
+            },
+            {
+              "frame": 295,
+              "x": 544.0,
+              "y": 1283.2
+            },
+            {
+              "frame": 296,
+              "x": 545.1,
+              "y": 1277.1
+            },
+            {
+              "frame": 297,
+              "x": 546.4,
+              "y": 1270.8
+            },
+            {
+              "frame": 298,
+              "x": 547.6,
+              "y": 1264.3
+            },
+            {
+              "frame": 299,
+              "x": 549.0,
+              "y": 1257.5
+            },
+            {
+              "frame": 300,
+              "x": 550.4,
+              "y": 1250.6
+            }
+          ],
+          "size": 40,
+          "color": "#9fd4ff",
+          "anchor": "end",
+          "chain": {
+            "to": [
+              {
+                "frame": 228,
+                "x": 540.0,
+                "y": 338.0
+              },
+              {
+                "frame": 229,
+                "x": 540.0,
+                "y": 339.7
+              },
+              {
+                "frame": 230,
+                "x": 540.0,
+                "y": 341.3
+              },
+              {
+                "frame": 231,
+                "x": 540.0,
+                "y": 342.8
+              },
+              {
+                "frame": 232,
+                "x": 540.0,
+                "y": 344.3
+              },
+              {
+                "frame": 233,
+                "x": 540.0,
+                "y": 345.7
+              },
+              {
+                "frame": 234,
+                "x": 540.0,
+                "y": 347.0
+              },
+              {
+                "frame": 235,
+                "x": 540.0,
+                "y": 348.3
+              },
+              {
+                "frame": 236,
+                "x": 540.0,
+                "y": 349.6
+              },
+              {
+                "frame": 237,
+                "x": 540.0,
+                "y": 350.7
+              },
+              {
+                "frame": 238,
+                "x": 540.0,
+                "y": 351.9
+              },
+              {
+                "frame": 239,
+                "x": 540.0,
+                "y": 353.0
+              },
+              {
+                "frame": 240,
+                "x": 540.0,
+                "y": 354.1
+              },
+              {
+                "frame": 241,
+                "x": 540.0,
+                "y": 355.2
+              },
+              {
+                "frame": 242,
+                "x": 540.0,
+                "y": 356.3
+              },
+              {
+                "frame": 243,
+                "x": 540.0,
+                "y": 357.3
+              },
+              {
+                "frame": 244,
+                "x": 540.0,
+                "y": 358.4
+              },
+              {
+                "frame": 245,
+                "x": 540.0,
+                "y": 359.4
+              },
+              {
+                "frame": 246,
+                "x": 540.0,
+                "y": 360.4
+              },
+              {
+                "frame": 247,
+                "x": 540.0,
+                "y": 361.5
+              },
+              {
+                "frame": 248,
+                "x": 540.0,
+                "y": 362.6
+              },
+              {
+                "frame": 249,
+                "x": 540.0,
+                "y": 363.7
+              },
+              {
+                "frame": 250,
+                "x": 540.0,
+                "y": 364.8
+              },
+              {
+                "frame": 251,
+                "x": 540.0,
+                "y": 365.9
+              },
+              {
+                "frame": 252,
+                "x": 540.0,
+                "y": 367.1
+              },
+              {
+                "frame": 253,
+                "x": 540.0,
+                "y": 368.3
+              },
+              {
+                "frame": 254,
+                "x": 540.0,
+                "y": 369.6
+              },
+              {
+                "frame": 255,
+                "x": 540.0,
+                "y": 370.9
+              },
+              {
+                "frame": 256,
+                "x": 540.0,
+                "y": 372.3
+              },
+              {
+                "frame": 257,
+                "x": 540.0,
+                "y": 373.7
+              },
+              {
+                "frame": 258,
+                "x": 540.0,
+                "y": 375.2
+              },
+              {
+                "frame": 259,
+                "x": 540.0,
+                "y": 376.7
+              },
+              {
+                "frame": 260,
+                "x": 540.0,
+                "y": 378.3
+              },
+              {
+                "frame": 261,
+                "x": 540.0,
+                "y": 380.0
+              },
+              {
+                "frame": 262,
+                "x": 540.0,
+                "y": 381.8
+              },
+              {
+                "frame": 263,
+                "x": 540.0,
+                "y": 383.7
+              },
+              {
+                "frame": 264,
+                "x": 540.0,
+                "y": 385.6
+              },
+              {
+                "frame": 265,
+                "x": 540.0,
+                "y": 387.7
+              },
+              {
+                "frame": 266,
+                "x": 540.0,
+                "y": 389.8
+              },
+              {
+                "frame": 267,
+                "x": 540.0,
+                "y": 392.1
+              },
+              {
+                "frame": 268,
+                "x": 540.0,
+                "y": 394.4
+              },
+              {
+                "frame": 269,
+                "x": 540.0,
+                "y": 396.8
+              },
+              {
+                "frame": 270,
+                "x": 540.0,
+                "y": 399.4
+              },
+              {
+                "frame": 271,
+                "x": 540.0,
+                "y": 402.1
+              },
+              {
+                "frame": 272,
+                "x": 540.0,
+                "y": 404.9
+              },
+              {
+                "frame": 273,
+                "x": 540.0,
+                "y": 407.8
+              },
+              {
+                "frame": 274,
+                "x": 540.0,
+                "y": 410.8
+              },
+              {
+                "frame": 275,
+                "x": 540.0,
+                "y": 413.9
+              },
+              {
+                "frame": 276,
+                "x": 540.0,
+                "y": 417.2
+              },
+              {
+                "frame": 277,
+                "x": 540.0,
+                "y": 420.6
+              },
+              {
+                "frame": 278,
+                "x": 540.0,
+                "y": 424.1
+              },
+              {
+                "frame": 279,
+                "x": 540.0,
+                "y": 427.8
+              },
+              {
+                "frame": 280,
+                "x": 540.0,
+                "y": 431.6
+              },
+              {
+                "frame": 281,
+                "x": 540.0,
+                "y": 435.5
+              },
+              {
+                "frame": 282,
+                "x": 540.0,
+                "y": 439.6
+              },
+              {
+                "frame": 283,
+                "x": 540.0,
+                "y": 443.8
+              },
+              {
+                "frame": 284,
+                "x": 540.0,
+                "y": 448.1
+              },
+              {
+                "frame": 285,
+                "x": 540.0,
+                "y": 452.6
+              },
+              {
+                "frame": 286,
+                "x": 540.0,
+                "y": 457.2
+              },
+              {
+                "frame": 287,
+                "x": 540.0,
+                "y": 462.0
+              },
+              {
+                "frame": 288,
+                "x": 540.0,
+                "y": 466.9
+              },
+              {
+                "frame": 289,
+                "x": 539.9,
+                "y": 472.1
+              },
+              {
+                "frame": 290,
+                "x": 539.5,
+                "y": 477.9
+              },
+              {
+                "frame": 291,
+                "x": 538.9,
+                "y": 484.2
+              },
+              {
+                "frame": 292,
+                "x": 538.1,
+                "y": 490.9
+              },
+              {
+                "frame": 293,
+                "x": 537.0,
+                "y": 498.1
+              },
+              {
+                "frame": 294,
+                "x": 535.8,
+                "y": 505.7
+              },
+              {
+                "frame": 295,
+                "x": 534.5,
+                "y": 513.8
+              },
+              {
+                "frame": 296,
+                "x": 532.9,
+                "y": 522.1
+              },
+              {
+                "frame": 297,
+                "x": 531.3,
+                "y": 530.9
+              },
+              {
+                "frame": 298,
+                "x": 529.5,
+                "y": 539.9
+              },
+              {
+                "frame": 299,
+                "x": 527.6,
+                "y": 549.2
+              },
+              {
+                "frame": 300,
+                "x": 525.7,
+                "y": 558.7
+              }
+            ],
+            "count": 30,
+            "progress": [
+              {
+                "frame": 0,
+                "value": 0
+              },
+              {
+                "frame": 243,
+                "value": 0
+              },
+              {
+                "frame": 279,
+                "value": 1,
+                "ease": "ease-out-cubic"
+              }
+            ],
+            "fillOpacity": 0.16,
+            "labelOffset": -70
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 243,
+              "value": 0
+            },
+            {
+              "frame": 246,
+              "value": 1
+            },
+            {
+              "frame": 288,
+              "value": 1
+            },
+            {
+              "frame": 297,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "earth",
+          "text": "EARTH",
+          "x": 578.0,
+          "y": 1078.2,
+          "variant": "ring",
+          "size": 40,
+          "color": "#9fd4ff",
+          "pop": true,
+          "path": [
+            {
+              "frame": 324,
+              "x": 578.0,
+              "y": 1078.2
+            },
+            {
+              "frame": 325,
+              "x": 578.2,
+              "y": 1072.2
+            },
+            {
+              "frame": 326,
+              "x": 578.5,
+              "y": 1066.3
+            },
+            {
+              "frame": 327,
+              "x": 578.6,
+              "y": 1060.7
+            },
+            {
+              "frame": 328,
+              "x": 578.6,
+              "y": 1055.2
+            },
+            {
+              "frame": 329,
+              "x": 578.6,
+              "y": 1049.8
+            },
+            {
+              "frame": 330,
+              "x": 578.5,
+              "y": 1044.7
+            },
+            {
+              "frame": 331,
+              "x": 578.3,
+              "y": 1039.7
+            },
+            {
+              "frame": 332,
+              "x": 578.1,
+              "y": 1034.9
+            },
+            {
+              "frame": 333,
+              "x": 577.9,
+              "y": 1030.2
+            },
+            {
+              "frame": 334,
+              "x": 577.5,
+              "y": 1025.8
+            },
+            {
+              "frame": 335,
+              "x": 577.2,
+              "y": 1021.4
+            },
+            {
+              "frame": 336,
+              "x": 576.8,
+              "y": 1017.3
+            },
+            {
+              "frame": 337,
+              "x": 576.4,
+              "y": 1013.3
+            },
+            {
+              "frame": 338,
+              "x": 575.9,
+              "y": 1009.4
+            },
+            {
+              "frame": 339,
+              "x": 575.4,
+              "y": 1005.7
+            },
+            {
+              "frame": 340,
+              "x": 574.9,
+              "y": 1002.2
+            },
+            {
+              "frame": 341,
+              "x": 574.4,
+              "y": 998.7
+            },
+            {
+              "frame": 342,
+              "x": 573.9,
+              "y": 995.4
+            },
+            {
+              "frame": 343,
+              "x": 573.3,
+              "y": 992.2
+            },
+            {
+              "frame": 344,
+              "x": 572.8,
+              "y": 989.2
+            },
+            {
+              "frame": 345,
+              "x": 572.2,
+              "y": 986.2
+            },
+            {
+              "frame": 346,
+              "x": 571.7,
+              "y": 983.3
+            },
+            {
+              "frame": 347,
+              "x": 571.2,
+              "y": 980.6
+            },
+            {
+              "frame": 348,
+              "x": 570.7,
+              "y": 977.9
+            },
+            {
+              "frame": 349,
+              "x": 570.2,
+              "y": 975.2
+            },
+            {
+              "frame": 350,
+              "x": 569.8,
+              "y": 972.7
+            },
+            {
+              "frame": 351,
+              "x": 569.3,
+              "y": 970.1
+            },
+            {
+              "frame": 352,
+              "x": 568.9,
+              "y": 967.6
+            },
+            {
+              "frame": 353,
+              "x": 568.5,
+              "y": 965.2
+            },
+            {
+              "frame": 354,
+              "x": 568.1,
+              "y": 962.8
+            },
+            {
+              "frame": 355,
+              "x": 567.8,
+              "y": 960.3
+            },
+            {
+              "frame": 356,
+              "x": 567.5,
+              "y": 957.9
+            },
+            {
+              "frame": 357,
+              "x": 567.2,
+              "y": 955.5
+            },
+            {
+              "frame": 358,
+              "x": 567.0,
+              "y": 953.0
+            },
+            {
+              "frame": 359,
+              "x": 566.8,
+              "y": 950.5
+            },
+            {
+              "frame": 360,
+              "x": 566.6,
+              "y": 947.9
+            },
+            {
+              "frame": 361,
+              "x": 566.4,
+              "y": 945.3
+            },
+            {
+              "frame": 362,
+              "x": 566.3,
+              "y": 942.6
+            },
+            {
+              "frame": 363,
+              "x": 566.2,
+              "y": 939.8
+            },
+            {
+              "frame": 364,
+              "x": 566.1,
+              "y": 936.9
+            },
+            {
+              "frame": 365,
+              "x": 566.1,
+              "y": 933.9
+            },
+            {
+              "frame": 366,
+              "x": 566.0,
+              "y": 930.7
+            },
+            {
+              "frame": 367,
+              "x": 566.0,
+              "y": 927.4
+            },
+            {
+              "frame": 368,
+              "x": 566.0,
+              "y": 924.0
+            },
+            {
+              "frame": 369,
+              "x": 566.0,
+              "y": 920.4
+            },
+            {
+              "frame": 370,
+              "x": 566.0,
+              "y": 916.6
+            },
+            {
+              "frame": 371,
+              "x": 565.9,
+              "y": 912.6
+            },
+            {
+              "frame": 372,
+              "x": 565.9,
+              "y": 908.4
+            },
+            {
+              "frame": 373,
+              "x": 565.9,
+              "y": 904.0
+            },
+            {
+              "frame": 374,
+              "x": 565.8,
+              "y": 899.3
+            },
+            {
+              "frame": 375,
+              "x": 565.8,
+              "y": 894.4
+            },
+            {
+              "frame": 376,
+              "x": 565.7,
+              "y": 889.3
+            },
+            {
+              "frame": 377,
+              "x": 565.5,
+              "y": 883.9
+            },
+            {
+              "frame": 378,
+              "x": 565.4,
+              "y": 878.1
+            },
+            {
+              "frame": 379,
+              "x": 565.1,
+              "y": 872.2
+            },
+            {
+              "frame": 380,
+              "x": 564.9,
+              "y": 865.9
+            },
+            {
+              "frame": 381,
+              "x": 564.5,
+              "y": 859.3
+            },
+            {
+              "frame": 382,
+              "x": 564.1,
+              "y": 852.4
+            },
+            {
+              "frame": 383,
+              "x": 563.7,
+              "y": 845.2
+            },
+            {
+              "frame": 384,
+              "x": 563.1,
+              "y": 837.7
+            },
+            {
+              "frame": 385,
+              "x": 562.5,
+              "y": 829.9
+            },
+            {
+              "frame": 386,
+              "x": 561.8,
+              "y": 821.8
+            },
+            {
+              "frame": 387,
+              "x": 561.0,
+              "y": 813.5
+            },
+            {
+              "frame": 388,
+              "x": 560.2,
+              "y": 804.9
+            },
+            {
+              "frame": 389,
+              "x": 559.3,
+              "y": 796.0
+            },
+            {
+              "frame": 390,
+              "x": 558.2,
+              "y": 787.0
+            },
+            {
+              "frame": 391,
+              "x": 557.2,
+              "y": 777.8
+            },
+            {
+              "frame": 392,
+              "x": 556.0,
+              "y": 768.5
+            },
+            {
+              "frame": 393,
+              "x": 554.8,
+              "y": 759.2
+            },
+            {
+              "frame": 394,
+              "x": 553.5,
+              "y": 750.0
+            },
+            {
+              "frame": 395,
+              "x": 552.2,
+              "y": 740.8
+            },
+            {
+              "frame": 396,
+              "x": 550.9,
+              "y": 732.0
+            },
+            {
+              "frame": 397,
+              "x": 549.5,
+              "y": 723.4
+            },
+            {
+              "frame": 398,
+              "x": 548.1,
+              "y": 715.4
+            },
+            {
+              "frame": 399,
+              "x": 546.8,
+              "y": 708.0
+            },
+            {
+              "frame": 400,
+              "x": 545.6,
+              "y": 701.6
+            },
+            {
+              "frame": 401,
+              "x": 544.4,
+              "y": 696.2
+            },
+            {
+              "frame": 402,
+              "x": 543.3,
+              "y": 692.2
+            },
+            {
+              "frame": 403,
+              "x": 542.3,
+              "y": 689.9
+            },
+            {
+              "frame": 404,
+              "x": 541.5,
+              "y": 689.5
+            },
+            {
+              "frame": 405,
+              "x": 540.8,
+              "y": 691.6
+            },
+            {
+              "frame": 406,
+              "x": 540.4,
+              "y": 696.6
+            },
+            {
+              "frame": 407,
+              "x": 540.1,
+              "y": 705.0
+            },
+            {
+              "frame": 408,
+              "x": 540.0,
+              "y": 717.5
+            },
+            {
+              "frame": 409,
+              "x": 540.0,
+              "y": 731.9
+            },
+            {
+              "frame": 410,
+              "x": 540.0,
+              "y": 745.3
+            },
+            {
+              "frame": 411,
+              "x": 540.0,
+              "y": 758.0
+            },
+            {
+              "frame": 412,
+              "x": 540.0,
+              "y": 770.0
+            },
+            {
+              "frame": 413,
+              "x": 540.0,
+              "y": 781.3
+            },
+            {
+              "frame": 414,
+              "x": 540.0,
+              "y": 791.9
+            },
+            {
+              "frame": 415,
+              "x": 540.0,
+              "y": 801.9
+            },
+            {
+              "frame": 416,
+              "x": 540.0,
+              "y": 811.3
+            },
+            {
+              "frame": 417,
+              "x": 540.0,
+              "y": 820.2
+            }
+          ],
+          "ring": {
+            "radius": 34
+          },
+          "anchor": "start",
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 330,
+              "value": 0
+            },
+            {
+              "frame": 338,
+              "value": 1
+            },
+            {
+              "frame": 405,
+              "value": 1
+            },
+            {
+              "frame": 414,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "text": "OUR SUN",
+          "x": 540.0,
+          "y": 966.5,
+          "variant": "ring",
+          "size": 40,
+          "color": "#ffd25e",
+          "pop": true,
+          "path": [
+            {
+              "frame": 456,
+              "x": 540.0,
+              "y": 966.5
+            },
+            {
+              "frame": 457,
+              "x": 540.0,
+              "y": 965.9
+            },
+            {
+              "frame": 458,
+              "x": 540.0,
+              "y": 965.3
+            },
+            {
+              "frame": 459,
+              "x": 540.0,
+              "y": 964.8
+            },
+            {
+              "frame": 460,
+              "x": 540.0,
+              "y": 964.4
+            },
+            {
+              "frame": 461,
+              "x": 540.0,
+              "y": 964.0
+            },
+            {
+              "frame": 462,
+              "x": 540.0,
+              "y": 963.6
+            },
+            {
+              "frame": 463,
+              "x": 540.0,
+              "y": 963.2
+            },
+            {
+              "frame": 464,
+              "x": 540.0,
+              "y": 962.9
+            },
+            {
+              "frame": 465,
+              "x": 540.0,
+              "y": 962.6
+            },
+            {
+              "frame": 466,
+              "x": 540.0,
+              "y": 962.4
+            },
+            {
+              "frame": 467,
+              "x": 540.0,
+              "y": 962.2
+            },
+            {
+              "frame": 468,
+              "x": 540.0,
+              "y": 962.0
+            },
+            {
+              "frame": 469,
+              "x": 540.0,
+              "y": 961.8
+            },
+            {
+              "frame": 470,
+              "x": 540.0,
+              "y": 961.6
+            },
+            {
+              "frame": 471,
+              "x": 540.0,
+              "y": 961.4
+            },
+            {
+              "frame": 472,
+              "x": 540.0,
+              "y": 961.3
+            },
+            {
+              "frame": 473,
+              "x": 540.0,
+              "y": 961.1
+            },
+            {
+              "frame": 474,
+              "x": 540.0,
+              "y": 961.0
+            },
+            {
+              "frame": 475,
+              "x": 540.0,
+              "y": 960.9
+            },
+            {
+              "frame": 476,
+              "x": 540.0,
+              "y": 960.8
+            },
+            {
+              "frame": 477,
+              "x": 540.0,
+              "y": 960.7
+            },
+            {
+              "frame": 478,
+              "x": 540.0,
+              "y": 960.7
+            },
+            {
+              "frame": 479,
+              "x": 540.0,
+              "y": 960.6
+            },
+            {
+              "frame": 480,
+              "x": 540.0,
+              "y": 960.5
+            },
+            {
+              "frame": 481,
+              "x": 540.0,
+              "y": 960.5
+            },
+            {
+              "frame": 482,
+              "x": 540.0,
+              "y": 960.4
+            },
+            {
+              "frame": 483,
+              "x": 540.0,
+              "y": 960.4
+            },
+            {
+              "frame": 484,
+              "x": 540.0,
+              "y": 960.3
+            },
+            {
+              "frame": 485,
+              "x": 540.0,
+              "y": 960.3
+            },
+            {
+              "frame": 486,
+              "x": 540.0,
+              "y": 960.3
+            },
+            {
+              "frame": 487,
+              "x": 540.0,
+              "y": 960.2
+            },
+            {
+              "frame": 488,
+              "x": 540.0,
+              "y": 960.2
+            },
+            {
+              "frame": 489,
+              "x": 540.0,
+              "y": 960.2
+            },
+            {
+              "frame": 490,
+              "x": 540.0,
+              "y": 960.2
+            },
+            {
+              "frame": 491,
+              "x": 540.0,
+              "y": 960.1
+            },
+            {
+              "frame": 492,
+              "x": 540.0,
+              "y": 960.1
+            },
+            {
+              "frame": 493,
+              "x": 540.0,
+              "y": 960.1
+            },
+            {
+              "frame": 494,
+              "x": 540.0,
+              "y": 960.1
+            },
+            {
+              "frame": 495,
+              "x": 540.0,
+              "y": 960.1
+            },
+            {
+              "frame": 496,
+              "x": 540.0,
+              "y": 960.1
+            },
+            {
+              "frame": 497,
+              "x": 540.0,
+              "y": 960.1
+            },
+            {
+              "frame": 498,
+              "x": 540.0,
+              "y": 960.1
+            },
+            {
+              "frame": 499,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 500,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 501,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 502,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 503,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 504,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 505,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 506,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 507,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 508,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 509,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 510,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 511,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 512,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 513,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 514,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 515,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 516,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 517,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 518,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 519,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 520,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 521,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 522,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 523,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 524,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 525,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 526,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 527,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 528,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 529,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 530,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 531,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 532,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 533,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 534,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 535,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 536,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 537,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 538,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 539,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 540,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 541,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 542,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 543,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 544,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 545,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 546,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 547,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 548,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 549,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 550,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 551,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 552,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 553,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 554,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 555,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 556,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 557,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 558,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 559,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 560,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 561,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 562,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 563,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 564,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 565,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 566,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 567,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 568,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 569,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 570,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 571,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 572,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 573,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 574,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 575,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 576,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 577,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 578,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 579,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 580,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 581,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 582,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 583,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 584,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 585,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 586,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 587,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 588,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 589,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 590,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 591,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 592,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 593,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 594,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 595,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 596,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 597,
+              "x": 540.0,
+              "y": 960.0
+            }
+          ],
+          "ring": {
+            "radius": 40
+          },
+          "anchor": "start",
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 462,
+              "value": 0
+            },
+            {
+              "frame": 470,
+              "value": 1
+            },
+            {
+              "frame": 579,
+              "value": 1
+            },
+            {
+              "frame": 588,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "here",
+          "text": "YOU ARE HERE",
+          "x": 540.0,
+          "y": 960.0,
+          "variant": "ring",
+          "size": 46,
+          "color": "#ffd25e",
+          "pop": true,
+          "path": [
+            {
+              "frame": 609,
+              "x": 540.0,
+              "y": 960.0
+            },
+            {
+              "frame": 611,
+              "x": 540.0,
+              "y": 959.4
+            },
+            {
+              "frame": 613,
+              "x": 540.0,
+              "y": 957.5
+            },
+            {
+              "frame": 615,
+              "x": 540.0,
+              "y": 954.4
+            },
+            {
+              "frame": 617,
+              "x": 540.0,
+              "y": 950.2
+            },
+            {
+              "frame": 619,
+              "x": 540.0,
+              "y": 944.9
+            },
+            {
+              "frame": 621,
+              "x": 540.0,
+              "y": 938.5
+            },
+            {
+              "frame": 623,
+              "x": 540.0,
+              "y": 931.2
+            },
+            {
+              "frame": 625,
+              "x": 540.0,
+              "y": 922.9
+            },
+            {
+              "frame": 627,
+              "x": 540.0,
+              "y": 913.9
+            },
+            {
+              "frame": 629,
+              "x": 540.0,
+              "y": 904.0
+            },
+            {
+              "frame": 631,
+              "x": 540.0,
+              "y": 893.6
+            },
+            {
+              "frame": 633,
+              "x": 540.0,
+              "y": 882.5
+            },
+            {
+              "frame": 635,
+              "x": 540.0,
+              "y": 870.9
+            },
+            {
+              "frame": 637,
+              "x": 540.0,
+              "y": 858.9
+            },
+            {
+              "frame": 639,
+              "x": 540.0,
+              "y": 846.6
+            },
+            {
+              "frame": 641,
+              "x": 540.0,
+              "y": 834.0
+            },
+            {
+              "frame": 643,
+              "x": 540.0,
+              "y": 821.2
+            },
+            {
+              "frame": 645,
+              "x": 540.0,
+              "y": 808.3
+            },
+            {
+              "frame": 647,
+              "x": 540.0,
+              "y": 795.3
+            },
+            {
+              "frame": 649,
+              "x": 540.0,
+              "y": 782.4
+            },
+            {
+              "frame": 651,
+              "x": 540.0,
+              "y": 769.6
+            },
+            {
+              "frame": 653,
+              "x": 540.0,
+              "y": 756.9
+            },
+            {
+              "frame": 655,
+              "x": 540.0,
+              "y": 744.4
+            },
+            {
+              "frame": 657,
+              "x": 540.0,
+              "y": 732.1
+            },
+            {
+              "frame": 659,
+              "x": 540.0,
+              "y": 720.2
+            },
+            {
+              "frame": 661,
+              "x": 540.0,
+              "y": 708.6
+            },
+            {
+              "frame": 663,
+              "x": 540.0,
+              "y": 697.3
+            },
+            {
+              "frame": 665,
+              "x": 540.0,
+              "y": 686.5
+            },
+            {
+              "frame": 667,
+              "x": 540.0,
+              "y": 676.2
+            },
+            {
+              "frame": 669,
+              "x": 540.0,
+              "y": 666.3
+            },
+            {
+              "frame": 671,
+              "x": 540.0,
+              "y": 656.8
+            },
+            {
+              "frame": 673,
+              "x": 540.0,
+              "y": 647.9
+            },
+            {
+              "frame": 675,
+              "x": 540.0,
+              "y": 639.5
+            },
+            {
+              "frame": 677,
+              "x": 540.0,
+              "y": 631.6
+            },
+            {
+              "frame": 679,
+              "x": 540.0,
+              "y": 624.2
+            },
+            {
+              "frame": 681,
+              "x": 540.0,
+              "y": 617.4
+            },
+            {
+              "frame": 683,
+              "x": 540.0,
+              "y": 611.1
+            },
+            {
+              "frame": 685,
+              "x": 540.0,
+              "y": 605.3
+            },
+            {
+              "frame": 687,
+              "x": 540.0,
+              "y": 600.0
+            },
+            {
+              "frame": 689,
+              "x": 540.0,
+              "y": 595.3
+            },
+            {
+              "frame": 691,
+              "x": 540.0,
+              "y": 591.0
+            },
+            {
+              "frame": 693,
+              "x": 540.0,
+              "y": 587.2
+            },
+            {
+              "frame": 695,
+              "x": 540.0,
+              "y": 583.9
+            },
+            {
+              "frame": 697,
+              "x": 540.0,
+              "y": 581.1
+            },
+            {
+              "frame": 699,
+              "x": 540.0,
+              "y": 578.6
+            },
+            {
+              "frame": 701,
+              "x": 540.0,
+              "y": 576.6
+            },
+            {
+              "frame": 703,
+              "x": 540.0,
+              "y": 575.0
+            },
+            {
+              "frame": 705,
+              "x": 540.0,
+              "y": 573.8
+            },
+            {
+              "frame": 707,
+              "x": 540.0,
+              "y": 573.0
+            },
+            {
+              "frame": 709,
+              "x": 540.0,
+              "y": 572.4
+            },
+            {
+              "frame": 711,
+              "x": 540.0,
+              "y": 572.2
+            },
+            {
+              "frame": 713,
+              "x": 540.0,
+              "y": 572.3
+            },
+            {
+              "frame": 715,
+              "x": 540.0,
+              "y": 572.7
+            },
+            {
+              "frame": 717,
+              "x": 540.0,
+              "y": 573.3
+            },
+            {
+              "frame": 719,
+              "x": 540.0,
+              "y": 574.2
+            },
+            {
+              "frame": 721,
+              "x": 540.0,
+              "y": 575.3
+            },
+            {
+              "frame": 723,
+              "x": 540.0,
+              "y": 576.6
+            },
+            {
+              "frame": 725,
+              "x": 540.0,
+              "y": 578.1
+            },
+            {
+              "frame": 727,
+              "x": 540.0,
+              "y": 579.7
+            },
+            {
+              "frame": 729,
+              "x": 540.0,
+              "y": 581.5
+            },
+            {
+              "frame": 731,
+              "x": 540.0,
+              "y": 583.4
+            },
+            {
+              "frame": 733,
+              "x": 540.0,
+              "y": 585.4
+            },
+            {
+              "frame": 735,
+              "x": 540.0,
+              "y": 587.5
+            },
+            {
+              "frame": 737,
+              "x": 540.0,
+              "y": 589.7
+            },
+            {
+              "frame": 739,
+              "x": 540.0,
+              "y": 592.0
+            },
+            {
+              "frame": 741,
+              "x": 540.0,
+              "y": 594.3
+            },
+            {
+              "frame": 743,
+              "x": 540.0,
+              "y": 596.6
+            },
+            {
+              "frame": 745,
+              "x": 540.0,
+              "y": 599.0
+            },
+            {
+              "frame": 747,
+              "x": 540.0,
+              "y": 601.4
+            },
+            {
+              "frame": 749,
+              "x": 540.0,
+              "y": 603.7
+            },
+            {
+              "frame": 751,
+              "x": 540.0,
+              "y": 606.1
+            },
+            {
+              "frame": 753,
+              "x": 540.0,
+              "y": 608.4
+            },
+            {
+              "frame": 755,
+              "x": 540.0,
+              "y": 610.8
+            },
+            {
+              "frame": 757,
+              "x": 540.0,
+              "y": 613.0
+            },
+            {
+              "frame": 759,
+              "x": 540.0,
+              "y": 615.3
+            },
+            {
+              "frame": 761,
+              "x": 540.0,
+              "y": 617.4
+            },
+            {
+              "frame": 763,
+              "x": 540.0,
+              "y": 619.6
+            },
+            {
+              "frame": 765,
+              "x": 540.0,
+              "y": 621.6
+            },
+            {
+              "frame": 767,
+              "x": 540.0,
+              "y": 623.5
+            },
+            {
+              "frame": 769,
+              "x": 540.0,
+              "y": 625.4
+            },
+            {
+              "frame": 771,
+              "x": 540.0,
+              "y": 627.2
+            },
+            {
+              "frame": 773,
+              "x": 540.0,
+              "y": 628.9
+            },
+            {
+              "frame": 775,
+              "x": 540.0,
+              "y": 630.5
+            },
+            {
+              "frame": 777,
+              "x": 540.0,
+              "y": 631.9
+            },
+            {
+              "frame": 779,
+              "x": 540.0,
+              "y": 633.3
+            },
+            {
+              "frame": 781,
+              "x": 540.0,
+              "y": 634.5
+            },
+            {
+              "frame": 783,
+              "x": 540.0,
+              "y": 635.7
+            },
+            {
+              "frame": 785,
+              "x": 540.0,
+              "y": 636.7
+            },
+            {
+              "frame": 787,
+              "x": 540.0,
+              "y": 637.5
+            },
+            {
+              "frame": 789,
+              "x": 540.0,
+              "y": 638.2
+            },
+            {
+              "frame": 791,
+              "x": 540.0,
+              "y": 638.8
+            },
+            {
+              "frame": 793,
+              "x": 540.0,
+              "y": 639.3
+            },
+            {
+              "frame": 795,
+              "x": 540.0,
+              "y": 639.6
+            },
+            {
+              "frame": 797,
+              "x": 540.0,
+              "y": 639.7
+            },
+            {
+              "frame": 799,
+              "x": 540.0,
+              "y": 639.9
+            },
+            {
+              "frame": 801,
+              "x": 540.0,
+              "y": 640.1
+            },
+            {
+              "frame": 803,
+              "x": 540.0,
+              "y": 640.3
+            },
+            {
+              "frame": 805,
+              "x": 540.0,
+              "y": 640.5
+            },
+            {
+              "frame": 807,
+              "x": 540.0,
+              "y": 640.8
+            },
+            {
+              "frame": 809,
+              "x": 540.0,
+              "y": 641.0
+            },
+            {
+              "frame": 811,
+              "x": 540.0,
+              "y": 641.2
+            },
+            {
+              "frame": 813,
+              "x": 540.0,
+              "y": 641.4
+            },
+            {
+              "frame": 815,
+              "x": 540.0,
+              "y": 641.7
+            },
+            {
+              "frame": 817,
+              "x": 540.0,
+              "y": 641.9
+            },
+            {
+              "frame": 819,
+              "x": 540.0,
+              "y": 642.1
+            },
+            {
+              "frame": 821,
+              "x": 540.0,
+              "y": 642.3
+            },
+            {
+              "frame": 823,
+              "x": 540.0,
+              "y": 642.6
+            },
+            {
+              "frame": 825,
+              "x": 540.0,
+              "y": 642.8
+            },
+            {
+              "frame": 827,
+              "x": 540.0,
+              "y": 643.0
+            },
+            {
+              "frame": 829,
+              "x": 540.0,
+              "y": 643.2
+            },
+            {
+              "frame": 831,
+              "x": 540.0,
+              "y": 643.4
+            },
+            {
+              "frame": 833,
+              "x": 540.0,
+              "y": 643.7
+            },
+            {
+              "frame": 835,
+              "x": 540.0,
+              "y": 643.9
+            },
+            {
+              "frame": 837,
+              "x": 540.0,
+              "y": 644.1
+            },
+            {
+              "frame": 839,
+              "x": 540.0,
+              "y": 644.3
+            },
+            {
+              "frame": 841,
+              "x": 540.0,
+              "y": 644.6
+            },
+            {
+              "frame": 843,
+              "x": 540.0,
+              "y": 644.8
+            },
+            {
+              "frame": 845,
+              "x": 540.0,
+              "y": 645.0
+            },
+            {
+              "frame": 847,
+              "x": 540.0,
+              "y": 645.2
+            },
+            {
+              "frame": 849,
+              "x": 540.0,
+              "y": 645.5
+            },
+            {
+              "frame": 851,
+              "x": 540.0,
+              "y": 645.7
+            },
+            {
+              "frame": 853,
+              "x": 540.0,
+              "y": 645.9
+            },
+            {
+              "frame": 855,
+              "x": 540.0,
+              "y": 646.1
+            },
+            {
+              "frame": 857,
+              "x": 540.0,
+              "y": 646.4
+            },
+            {
+              "frame": 859,
+              "x": 540.0,
+              "y": 646.6
+            },
+            {
+              "frame": 861,
+              "x": 540.0,
+              "y": 646.8
+            },
+            {
+              "frame": 863,
+              "x": 540.0,
+              "y": 647.0
+            },
+            {
+              "frame": 865,
+              "x": 540.0,
+              "y": 647.2
+            },
+            {
+              "frame": 867,
+              "x": 540.0,
+              "y": 647.5
+            },
+            {
+              "frame": 869,
+              "x": 540.0,
+              "y": 647.7
+            },
+            {
+              "frame": 871,
+              "x": 540.0,
+              "y": 647.9
+            },
+            {
+              "frame": 873,
+              "x": 540.0,
+              "y": 648.1
+            },
+            {
+              "frame": 875,
+              "x": 540.0,
+              "y": 648.4
+            },
+            {
+              "frame": 877,
+              "x": 540.0,
+              "y": 648.6
+            },
+            {
+              "frame": 879,
+              "x": 540.0,
+              "y": 648.8
+            },
+            {
+              "frame": 881,
+              "x": 540.0,
+              "y": 649.0
+            },
+            {
+              "frame": 883,
+              "x": 540.0,
+              "y": 649.3
+            },
+            {
+              "frame": 885,
+              "x": 540.0,
+              "y": 649.5
+            },
+            {
+              "frame": 887,
+              "x": 540.0,
+              "y": 649.7
+            },
+            {
+              "frame": 889,
+              "x": 540.0,
+              "y": 649.9
+            },
+            {
+              "frame": 891,
+              "x": 540.0,
+              "y": 650.1
+            },
+            {
+              "frame": 893,
+              "x": 540.0,
+              "y": 650.4
+            },
+            {
+              "frame": 895,
+              "x": 540.0,
+              "y": 650.6
+            },
+            {
+              "frame": 897,
+              "x": 540.0,
+              "y": 650.8
+            },
+            {
+              "frame": 899,
+              "x": 540.0,
+              "y": 651.0
+            },
+            {
+              "frame": 901,
+              "x": 540.0,
+              "y": 651.3
+            },
+            {
+              "frame": 903,
+              "x": 540.0,
+              "y": 651.5
+            },
+            {
+              "frame": 905,
+              "x": 540.0,
+              "y": 651.7
+            },
+            {
+              "frame": 907,
+              "x": 540.0,
+              "y": 651.9
+            },
+            {
+              "frame": 909,
+              "x": 540.0,
+              "y": 652.2
+            },
+            {
+              "frame": 911,
+              "x": 540.0,
+              "y": 652.4
+            },
+            {
+              "frame": 913,
+              "x": 540.0,
+              "y": 652.6
+            },
+            {
+              "frame": 915,
+              "x": 540.0,
+              "y": 652.8
+            },
+            {
+              "frame": 917,
+              "x": 540.0,
+              "y": 653.1
+            },
+            {
+              "frame": 919,
+              "x": 540.0,
+              "y": 653.3
+            },
+            {
+              "frame": 921,
+              "x": 540.0,
+              "y": 653.5
+            },
+            {
+              "frame": 923,
+              "x": 540.0,
+              "y": 653.7
+            },
+            {
+              "frame": 925,
+              "x": 540.0,
+              "y": 653.9
+            },
+            {
+              "frame": 927,
+              "x": 540.0,
+              "y": 654.2
+            },
+            {
+              "frame": 929,
+              "x": 540.0,
+              "y": 654.4
+            },
+            {
+              "frame": 931,
+              "x": 540.0,
+              "y": 654.6
+            },
+            {
+              "frame": 933,
+              "x": 540.0,
+              "y": 654.8
+            },
+            {
+              "frame": 935,
+              "x": 540.0,
+              "y": 655.1
+            },
+            {
+              "frame": 937,
+              "x": 540.0,
+              "y": 655.3
+            },
+            {
+              "frame": 939,
+              "x": 540.0,
+              "y": 655.5
+            },
+            {
+              "frame": 941,
+              "x": 540.0,
+              "y": 655.7
+            }
+          ],
+          "ring": {
+            "radius": 26,
+            "width": 5
+          },
+          "anchor": "start",
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 840,
+              "value": 0
+            },
+            {
+              "frame": 852,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "credit",
+          "text": "Real star positions: ESA/Gaia DR4 · Gaia Sky",
+          "x": 540.0,
+          "y": 266,
+          "size": 31,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#eef1f8",
+          "pop": false,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 537,
+              "value": 0
+            },
+            {
+              "frame": 549,
+              "value": 1
+            },
+            {
+              "frame": 606,
+              "value": 1
+            },
+            {
+              "frame": 618,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "credit2",
+          "text": "Milky Way: artist's illustration · NASA/JPL-Caltech",
+          "x": 540.0,
+          "y": 266,
+          "size": 31,
+          "anchor": "middle",
+          "variant": "plain",
+          "color": "#eef1f8",
+          "pop": false,
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            },
+            {
+              "frame": 633,
+              "value": 0
+            },
+            {
+              "frame": 648,
+              "value": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-b1",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b1",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b2",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b2",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b3",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b3",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b4",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b4",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b5",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b5",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b6",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b6",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b7",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b7",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b8",
+      "width": 1080,
+      "height": 1920,
+      "layers": [
+        {
+          "id": "hold-b8",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sw-b1",
+      "template": "hero-reveal",
+      "durationFrames": 89,
+      "animationDurationFrames": 89,
+      "caption": {
+        "text": "sw-b1",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b1",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b1",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 57,
+          "gainDb": -22
+        }
+      ]
+    },
+    {
+      "id": "sw-b2",
+      "template": "hero-reveal",
+      "durationFrames": 134,
+      "animationDurationFrames": 134,
+      "caption": {
+        "text": "sw-b2",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b2",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b2",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "sw-b3",
+      "template": "hero-reveal",
+      "durationFrames": 89,
+      "animationDurationFrames": 89,
+      "caption": {
+        "text": "sw-b3",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b3",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b3",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "sw-b4",
+      "template": "hero-reveal",
+      "durationFrames": 134,
+      "animationDurationFrames": 134,
+      "caption": {
+        "text": "sw-b4",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b4",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b4",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "sw-b5",
+      "template": "hero-reveal",
+      "durationFrames": 104,
+      "animationDurationFrames": 104,
+      "caption": {
+        "text": "sw-b5",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b5",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b5",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "sw-b6",
+      "template": "hero-reveal",
+      "durationFrames": 119,
+      "animationDurationFrames": 119,
+      "caption": {
+        "text": "sw-b6",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b6",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b6",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": [
+        {
+          "sound": "whoosh",
+          "frame": 72,
+          "gainDb": -22
+        }
+      ]
+    },
+    {
+      "id": "sw-b7",
+      "template": "hero-reveal",
+      "durationFrames": 134,
+      "animationDurationFrames": 134,
+      "caption": {
+        "text": "sw-b7",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b7",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b7",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "sw-b8",
+      "template": "hero-reveal",
+      "durationFrames": 139.0,
+      "animationDurationFrames": 139.0,
+      "caption": {
+        "text": "sw-b8",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 7005,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b8",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b8",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    }
+  ]
+}

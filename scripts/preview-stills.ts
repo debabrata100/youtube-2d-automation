@@ -18,6 +18,7 @@ import {estimateAlignment} from '../src/storytelling/timing/estimate';
 import {encodeWav} from '../src/audio/synth';
 import {densityGaps, infoCoverage} from '../src/engine/storyboard/density';
 import {holdShortNotes, readabilityIssues} from '../src/engine/storyboard/readability';
+import {placeFootage} from './storyboard-assets';
 
 const {values: o} = parseArgs({options: {
   script: {type: 'string'}, storyboard: {type: 'string'}, metadata: {type: 'string'}, audio: {type: 'string'},
@@ -62,6 +63,7 @@ for (const asset of storyboard.assets) {
   await mkdir(path.dirname(dest), {recursive: true});
   await copyFile(path.resolve('assets', asset.path), dest);
 }
+await placeFootage(storyboard, publicDir);
 if (narration) {
   await mkdir(path.join(publicDir, 'narration'));
   if (o.audio && !o['estimate-timing']) await copyFile(o.audio, path.join(publicDir, 'narration/narration.wav'));

@@ -3,7 +3,7 @@ import {Img, staticFile} from 'remotion';
 import {MotionEffect} from '../motion/primitives/renderer';
 import type {AssetRegistry} from '../assets/registry';
 import type {IllustrationGroup, IllustrationLayerConfig} from '../storyboard/layers';
-import {layerAssetIds} from '../storyboard/layers';
+import {footageFile, layerAssetIds, pathAt, textAt} from '../storyboard/layers';
 import {flowPositionAt, layerStateAt, maskSequenceAt, trackAt, wipeRectAt} from '../motion/layers';
 import type {Storyboard, SubjectConfig} from '../storyboard/schema';
 import {KitElement} from '../kit/KitElement';
@@ -39,9 +39,10 @@ export const shotTransform = (shots: ShotKey[], frame: number, width: number, he
 };
 
 const Layer: React.FC<{layer: IllustrationLayerConfig; frame: number; group: IllustrationGroup; assets: AssetRegistry; prefix: string; theme?: Theme}> = ({layer, frame, group, assets, prefix, theme}) => {
-  const id = `${prefix}-${layer.id}`, state = layerStateAt(layer, frame), source = layer.asset ? staticFile(assets.resolve(layer.asset).path) : null;
+  const id = `${prefix}-${layer.id}`, state = layerStateAt(layer, frame);
+  const source = layer.asset ? staticFile(assets.resolve(layer.asset).path) : layer.footage ? staticFile(footageFile(layer.footage, frame)) : null;
   const anchor = layer.anchor ?? {x: group.width / 2, y: group.height / 2};
-  const image = source ? <image href={source} width={group.width} height={group.height} preserveAspectRatio="xMidYMid meet"/> : null;
+  const image = source ? <image href={source} width={group.width} height={group.height} preserveAspectRatio={layer.footage ? 'xMidYMid slice' : 'xMidYMid meet'}/> : null;
   const texture = layer.textureDrift;
   const phase = texture ? frame * 2 * Math.PI / texture.periodFrames : 0;
   const flow=layer.flow, pad=layer.maskPadding??0;
@@ -118,7 +119,44 @@ const InkNote: React.FC<{label: Label; opacity: number; theme?: Theme}> = ({labe
       transform={s !== 1 ? `translate(${label.x} ${cy}) scale(${s}) translate(${-label.x} ${-cy})` : undefined}>{label.text}</text>
   </g>;
 };
-const Annotation: React.FC<{label: Label; opacity: number; theme?: Theme}> = ({label, opacity, theme}) => {
+/** Ring marker: a circle around a (tracked) point with outlined text beside it. */
+const RingMarker: React.FC<{label: Label; opacity: number; theme?: Theme}> = ({label, opacity, theme}) => {
+  const color = label.color ?? '#ffd25e', r = label.ring?.radius ?? 38, sw = label.ring?.width ?? 4;
+  const dx = label.ring?.dx ?? r + label.size * .45, dy = label.ring?.dy ?? label.size * .35;
+  const s = label.pop ? .6 + .4 * easeMotion(Math.min(1, opacity), 'ease-out-back') : 1;
+  const font = theme?.label.fontFamily ?? 'Arial, sans-serif', weight = 800;
+  return <g opacity={opacity}>
+    <circle cx={label.x} cy={label.y} r={r * s} fill="none" stroke="#000" strokeOpacity=".45" strokeWidth={sw + 4}/>
+    <circle cx={label.x} cy={label.y} r={r * s} fill="none" stroke={color} strokeWidth={sw}/>
+    <text x={label.x + dx} y={label.y + dy} textAnchor={label.anchor} fill={color} fontFamily={font} fontWeight={weight} fontSize={label.size}
+      stroke="#0b0d18" strokeWidth={label.size * .18} strokeLinejoin="round" paintOrder="stroke" letterSpacing={label.size * .04}>{label.text}</text>
+  </g>;
+};
+/** A row of touching circles from the point to `chain.to`, drawn in by `progress`, with the text beside the middle. */
+const ChainMarker: React.FC<{label: Label; frame: number; opacity: number; theme?: Theme}> = ({label, frame, opacity, theme}) => {
+  const c = label.chain!, to = pathAt(c.to, frame), n = c.count;
+  const vx = to.x - label.x, vy = to.y - label.y, len = Math.hypot(vx, vy), r = len / (2 * n);
+  const p = c.progress ? trackAt(frame, c.progress, 1) : 1, color = label.color ?? '#9fd4ff';
+  const nx = len ? -vy / len : 0, ny = len ? vx / len : 0, mid = {x: label.x + vx / 2 + nx * c.labelOffset, y: label.y + vy / 2 + ny * c.labelOffset};
+  const font = theme?.label.fontFamily ?? 'Arial, sans-serif';
+  return <g opacity={opacity}>
+    {Array.from({length: n}, (_, i) => {
+      const a = Math.max(0, Math.min(1, p * n - i));
+      if (a <= 0) return null;
+      const t = (i + .5) / n;
+      return <circle key={i} cx={label.x + vx * t} cy={label.y + vy * t} r={r * (.55 + .45 * a)} fill={color} fillOpacity={c.fillOpacity * a}
+        stroke={color} strokeOpacity={.9 * a} strokeWidth={Math.max(1.2, r * .14)}/>;
+    })}
+    <text x={mid.x} y={mid.y + label.size * .35} textAnchor={label.anchor} fill={color} fontFamily={font} fontWeight={800} fontSize={label.size}
+      stroke="#0b0d18" strokeWidth={label.size * .18} strokeLinejoin="round" paintOrder="stroke" opacity={Math.max(0, Math.min(1, p * 1.4 - .4))}>{label.text}</text>
+  </g>;
+};
+const Annotation: React.FC<{label: Label; frame: number; opacity: number; theme?: Theme}> = ({label: raw, frame, opacity, theme}) => {
+  if (opacity <= 0) return null;
+  const at = raw.path ? pathAt(raw.path, frame) : null;
+  const label = at || raw.texts ? {...raw, ...(at ?? {}), text: raw.texts ? textAt(raw.texts, frame) : raw.text} : raw;
+  if (label.chain) return <ChainMarker label={label} frame={frame} opacity={opacity} theme={theme}/>;
+  if (label.variant === 'ring') return <RingMarker label={label} opacity={opacity} theme={theme}/>;
   if (label.variant === 'ink') return <InkNote label={label} opacity={opacity} theme={theme}/>;
   const pill = label.variant === 'pill';
   const fg = pill ? theme?.palette.label.fg ?? '#fff6e8' : '#fff1dc', bg = theme?.palette.label.bg ?? '#1a1226', line = pill ? theme?.palette.label.line ?? '#ffd6a0' : '#ffd6a0';
@@ -142,6 +180,7 @@ export const LayeredSubject: React.FC<{group: IllustrationGroup; subject: Subjec
   const width = storyboard.format.width * subject.size, height = width * group.height / group.width;
   const local = frame + (subject.timeOffset ?? 0);
   const references = [...new Set(group.layers.flatMap(layerAssetIds))];
+  const footage = group.layers.flatMap(l => l.footage ? [staticFile(footageFile(l.footage, local))] : []);
   const theme = storyboard.themeId ? getTheme(storyboard.themeId) : undefined;
   ensureFont(theme?.label.fontFamily);
   const ink = theme?.ink, boil = ink ? boilTile(ink.seed + Math.floor(Math.max(0, local) * ink.fps / storyboard.format.fps)) : null, tile = ink ? 4 / ink.frequency : 0;
@@ -155,10 +194,10 @@ export const LayeredSubject: React.FC<{group: IllustrationGroup; subject: Subjec
       </filter></defs>}
       <g filter={ink ? `url(#${prefix}-ink)` : undefined}>
         {group.layers.map(layer => <Layer key={layer.id} layer={layer} frame={local} group={group} assets={assets} prefix={prefix} theme={theme}/>)}
-        {group.annotations?.map(label => <Annotation key={label.id} label={label} opacity={trackAt(local, label.opacity, 1)} theme={theme}/>)}
+        {group.annotations?.map(label => <Annotation key={label.id} label={label} frame={local} opacity={trackAt(local, label.opacity, 1)} theme={theme}/>)}
       </g>
     </svg>
     {/* Remotion loading gates also cover native SVG image/mask references. */}
-    <div style={{position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0, pointerEvents: 'none'}}>{references.map(id => <Img key={id} src={staticFile(assets.resolve(id).path)} style={{width: 1, height: 1}}/>)}{ink && NOISE_TILES.map(src => <Img key={src} src={src} style={{width: 1, height: 1}}/>)}</div>
+    <div style={{position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0, pointerEvents: 'none'}}>{references.map(id => <Img key={id} src={staticFile(assets.resolve(id).path)} style={{width: 1, height: 1}}/>)}{footage.map(src => <Img key={src} src={src} style={{width: 1, height: 1}}/>)}{ink && NOISE_TILES.map(src => <Img key={src} src={src} style={{width: 1, height: 1}}/>)}</div>
   </div>;
 };

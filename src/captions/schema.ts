@@ -1,7 +1,9 @@
 import {z} from 'zod';
-export const captionStyleSchema=z.object({enabled:z.boolean().optional(),fontFamily:z.string().min(1).optional(),fontSize:z.number().min(36).max(72).default(60),top:z.number().min(.08).max(.2).default(.105),left:z.number().min(.06).max(.12).default(.08),right:z.number().min(.14).max(.2).default(.16),maxCharactersPerLine:z.number().int().min(16).max(28).default(26),
+export const captionStyleSchema=z.object({enabled:z.boolean().optional(),fontFamily:z.string().min(1).optional(),fontSize:z.number().min(36).max(72).default(60),top:z.number().min(.08).max(.8).default(.105),left:z.number().min(.06).max(.12).default(.08),right:z.number().min(.14).max(.2).default(.16),maxCharactersPerLine:z.number().int().min(16).max(28).default(26),
  /** box: legacy dark rounded background. outline: no background, heavy stroke and shadow for legibility over imagery. */
  variant:z.enum(['box','outline']).default('box'),
+ /** frames a cue takes to fade in; 0 = fully visible on its first frame (Shorts rule v2: the first caption is readable at frame 0). */
+ fadeInFrames:z.number().int().min(0).max(6).default(3),
  /** word: highlight each word as it is spoken (needs cue word timings). */
  highlight:z.enum(['none','word']).default('none'),
  highlightColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#ffd34d'),

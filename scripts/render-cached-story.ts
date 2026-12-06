@@ -13,7 +13,7 @@ import {captionsFromProviderTiming} from '../src/captions/provider-timing';
 import {captionStyleSchema,narrationOverlaySchema} from '../src/captions/schema';
 import {getTheme} from '../src/engine/style/theme';
 import {measureAudio} from '../src/audio/metadata';
-import {validateAssetFiles} from './storyboard-assets';
+import {validateAssetFiles,placeFootage} from './storyboard-assets';
 import {browserExecutable,run} from './media-tools';
 import {muxAudio,prepareMix} from './lib/mix-audio';
 import {holdShortNotes,readabilityIssues} from '../src/engine/storyboard/readability';
@@ -42,7 +42,7 @@ const main=async()=>{
  const timeline=storyboardTimeline(board),beats=story.beats.map((beat,i)=>{const cues=mapping.cues.filter(c=>c.beatId===beat.id);return{beatId:beat.id,sceneId:beat.sceneId,visualStartFrame:timeline[i].startFrame,visualEndFrame:timeline[i].endFrame,captionStartFrame:cues[0].startFrame,captionEndFrame:cues.at(-1)!.endFrame,narrationLeadFrames:timeline[i].startFrame-cues[0].startFrame};});
  await json('reports/timing-report.json',{...mapping.timingReport,beats,visualTimelinePreserved:!schedule.enabled,narrationDrivenScenes:schedule.enabled,captionBasis:'Provider character timestamps mapped to all spoken words; no forced alignment or estimated ASR timing used.',sceneAlignmentNote:schedule.enabled?'Scene crossfade midpoints follow exact provider phrase cues; illustration clocks normalized to preserve source keyframes. Audio unchanged.':'Original scene durations preserved; see narration lead frames.'});
  await copyFile(o.audio,path.join(job,'audio/narration.wav'));await json('audio/narration-metadata.json',{...metadata,audioPath:path.join(job,'audio/narration.wav'),sourceAudio:path.resolve(o.audio),approvedNarrationReused:true,paidRequestsThisRender:0});
- const publicDir=path.join(job,'public');for(const asset of board.assets){const dest=path.join(publicDir,asset.path);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.resolve('assets',asset.path),dest);}await mkdir(path.join(publicDir,'narration'));await copyFile(o.audio,path.join(publicDir,'narration/narration.wav'));
+ const publicDir=path.join(job,'public');for(const asset of board.assets){const dest=path.join(publicDir,asset.path);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.resolve('assets',asset.path),dest);}await placeFootage(board,publicDir);await mkdir(path.join(publicDir,'narration'));await copyFile(o.audio,path.join(publicDir,'narration/narration.wav'));
  // Sound design: scene sound cues resolve to absolute times on the scheduled timeline; music is generated or a supplied licensed file.
  const scheduled=storyboardTimeline(board),sfx=board.scenes.flatMap((scene,i)=>(scene.sounds??[]).map(s=>({sound:s.sound,startSeconds:(scheduled[i].startFrame+Math.min(s.frame,scene.durationFrames-1))/board.format.fps,gainDb:s.gainDb})));
  const sceneStart=(id:string)=>{const i=board.scenes.findIndex(s=>s.id===id);return scheduled[i].startFrame/board.format.fps;};

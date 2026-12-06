@@ -29,3 +29,18 @@ export const validateAssetFiles = async (assets: readonly AssetDefinition[], dir
     return {id: asset.id, path: asset.path, width, height};
   }));
 };
+
+/** Footage image sequences referenced by layers (e.g. Gaia Sky flights): checks every file exists and places them in a
+ * job's public directory, hard-linked where possible (sequences are large) and copied otherwise. Returns the file count. */
+export const placeFootage = async (board: {groups?: Array<{layers: Array<{footage?: import('../src/engine/storyboard/layers').FootageConfig}>}>}, publicDir: string, directory = path.resolve('assets')) => {
+  const {footageFiles} = await import('../src/engine/storyboard/layers');
+  const {mkdir, link, copyFile, access} = await import('node:fs/promises');
+  const files = [...new Set((board.groups ?? []).flatMap(g => g.layers.flatMap(l => l.footage ? footageFiles(l.footage) : [])))];
+  for (const rel of files) {
+    const src = path.join(directory, rel), dest = path.join(publicDir, rel);
+    try { await access(src); } catch { throw new Error(`Missing footage frame: ${rel}`); }
+    await mkdir(path.dirname(dest), {recursive: true});
+    try { await link(src, dest); } catch { await copyFile(src, dest); }
+  }
+  return files.length;
+};
