@@ -1,7 +1,7 @@
 # 27 · Short: "This Is How Small We Are 🌍" (zoom out from Earth to the Milky Way)
 
-Status: built 5 Dec 2026 with the scratch voice for Debabrata's review. ElevenLabs narration only after he approves the cut
-(about 360 characters). Script, fact check and sources: `stories/small-world-script.md`.
+Status: final cut 6 Dec 2026 with the ElevenLabs voice (1 request, 366 characters, request DFSm6XwHOsVwxUrXxdyI), fitted to the beats by scripts/fit-narration-to-beats.py.
+Script, fact check and sources: `stories/small-world-script.md`.
 
 Pipeline: Gaia Sky flight `scripts/gaiasky/flight-small-world.py` (rendered on the Mac, 0-22.8 s) -> footage frames in
 `assets/footage/small-world/` (git-ignored) -> `scripts/authoring/plan-small-world.py` -> render with
