@@ -47,7 +47,7 @@ await writeFile(path.join(job, 'audio/narration.wav'), encodeWav(voice));
 const sfx = cues.filter(c => !isVoice(c.sound)).map(c => ({sound: c.sound, startSeconds: c.startSeconds, gainDb: c.gainDb}));
 
 const sceneStart = (id: string) => timeline[board.scenes.findIndex(s => s.id === id)].startFrame / fps;
-const cueMusic = board.audio?.music === 'cues' && o.music !== 'none' ? {kind: 'cues' as const, crossfadeSeconds: board.audio.crossfadeSeconds, dropoutFloorDb: board.audio.dropoutFloorDb ?? -24,
+const cueMusic = board.audio?.music === 'cues' && o.music !== 'none' ? {kind: 'cues' as const, crossfadeSeconds: board.audio.crossfadeSeconds, dropoutFloorDb: board.audio.dropoutFloorDb ?? -24, endFadeSeconds: board.audio.musicEndFadeSeconds ?? 1.6,
   cues: (board.audio.musicCues ?? []).map((c, i, all) => ({source: path.resolve(c.source), startSeconds: sceneStart(c.scene) + (c.frame ?? 0) / fps,
     endSeconds: c.until ? sceneStart(c.scene) + c.until / fps : i < all.length - 1 ? sceneStart(all[i + 1].scene) + (all[i + 1].frame ?? 0) / fps : seconds, offsetSeconds: c.offsetSeconds, loop: c.loop, gainDb: c.gainDb, levelDb: 0})),
   dropouts: (board.audio.musicDropouts ?? []).map(d => { const i = board.scenes.findIndex(s => s.id === d.scene), a = (timeline[i].startFrame + Math.min(d.frame, board.scenes[i].durationFrames - 1)) / fps; return [a, a + d.seconds] as [number, number]; })} : null;

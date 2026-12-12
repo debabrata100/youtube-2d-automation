@@ -1,0 +1,23 @@
+{
+ "falling": 1.2,
+ "b2": 2.68,
+ "andromeda": 3.85,
+ "willhit": 5.02,
+ "drift": 5.97,
+ "decides": 7.7,
+ "b3": 8.81,
+ "slow": 10.51,
+ "guess": 12.7,
+ "b4": 13.76,
+ "fastdrift": 15.59,
+ "coin": 17.07,
+ "b5": 18.12,
+ "slower": 19.14,
+ "ninety": 20.09,
+ "b6": 21.57,
+ "sky": 23.61,
+ "end_voice": 25.73,
+ "total": 26.1,
+ "wemiss": 9.66,
+ "wecrash": 11.61
+}

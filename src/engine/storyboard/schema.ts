@@ -57,6 +57,8 @@ export const storyboardSchema = z.object({
     /** Short music drop-outs (before punchlines and reveals), anchored to a scene frame. */
     /** How far the music dips in a drop-out (default -24 dB); -60 is silence, e.g. under a no-narration Short's only line. */
     dropoutFloorDb: z.number().min(-60).max(-3).optional(),
+    /** Music fade-out at the very end (default 1.6 s); looping Shorts use ~0.2 s. */
+    musicEndFadeSeconds: z.number().min(0).max(6).optional(),
     musicDropouts: z.array(z.object({scene: z.string().min(1), frame: z.number().int().min(0), seconds: z.number().min(.2).max(4)}).strict()).max(100).optional(),
     crossfadeSeconds: z.number().min(0).max(6).default(1.5),
     /** Licensed recorded clips (dialogue-free films, M4.4): a span of an audio file placed at a scene frame, mixed on the voice

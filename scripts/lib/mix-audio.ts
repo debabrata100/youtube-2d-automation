@@ -20,7 +20,8 @@ export const mixPlanSchema = z.object({
     z.object({kind: z.literal('cues'), crossfadeSeconds: z.number().min(0).max(6).default(1.5),
       cues: z.array(z.object({source: z.string().min(1), startSeconds: z.number().min(0), endSeconds: z.number().positive(), offsetSeconds: z.number().min(0).default(0),
         loop: z.boolean().default(true), gainDb: z.number().min(-12).max(12).default(0), levelDb: z.number().min(-30).max(30).default(0)}).strict()).min(1).max(20),
-      dropouts: z.array(z.tuple([z.number().min(0), z.number().min(0)])).max(100).default([]), dropoutFloorDb: z.number().min(-60).max(-3).default(-24)}).strict(),
+      dropouts: z.array(z.tuple([z.number().min(0), z.number().min(0)])).max(100).default([]), dropoutFloorDb: z.number().min(-60).max(-3).default(-24),
+      /** music fade at the very end; Shorts that loop use ~0.2 s so the loop does not audibly restart */ endFadeSeconds: z.number().min(0).max(6).default(1.6)}).strict(),
   ]),
   musicGainDb: z.number().min(-40).max(0),
   duckRatio: z.number().min(1).max(20),
@@ -105,7 +106,7 @@ export const muxAudio = async (job: string, video: string, output: string, secon
   if (plan.music.kind === 'cues') {
     const cues = cueGraph(plan.music, dir, seconds, index);
     inputs.push(...cues.inputs); graph.push(...cues.graph);
-    graph.push(`[cues]afade=t=out:st=${Math.max(0, seconds - 1.6)}:d=1.6,volume=${plan.musicGainDb}dB,asplit=2[mus][musref]`,
+    graph.push(`[cues]afade=t=out:st=${Math.max(0, seconds - plan.music.endFadeSeconds)}:d=${Math.max(.01, plan.music.endFadeSeconds)},volume=${plan.musicGainDb}dB,asplit=2[mus][musref]`,
       `[mus][sc]sidechaincompress=threshold=0.012:ratio=${plan.duckRatio}:attack=25:release=450:knee=4[duck]`, '[duck]asplit=2[duckmix][duckstem]');
     mixLabels.push('[duckmix]');
     index += cues.count;

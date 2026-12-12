@@ -1,0 +1,127 @@
+{
+ "schemaVersion": "1.0",
+ "id": "andromeda-part2",
+ "title": "A Trillion Stars Are Falling Toward Us (Part 2)",
+ "topic": "Andromeda falls toward the Milky Way at about 110 km/s; whether they merge depends on its sideways motion. Sawala et al. 2025 (Nature Astronomy): ~50% chance of a merger within 10 billion years; Wu et al. 2026 (ApJL), with a smaller Gaia-based sideways speed: 90% in their main model, still inconclusive. Gaia DR4 (Dec 2026) is expected to help.",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+ "durationSeconds": 26.1,
+ "padToSeconds": 25.8,
+ "storyboard": "storyboards/andromeda-part2.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "and-b1",
+   "intent": "hook",
+   "narration": "A trillion stars are falling toward us right now.",
+   "phrases": [
+    "A trillion stars are",
+    "falling toward us",
+    "right now."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "and-b2",
+   "intent": "payoff",
+   "narration": "Our neighbour galaxy, Andromeda. Will it hit? One tiny sideways drift decides.",
+   "phrases": [
+    "Our neighbour galaxy,",
+    "Andromeda.",
+    "Will it hit?",
+    "One tiny sideways",
+    "drift decides."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 2.68
+  },
+  {
+   "id": "b3",
+   "sceneId": "and-b3",
+   "intent": "payoff",
+   "narration": "Drift fast, we miss. Drift slow, we crash. Guess which.",
+   "phrases": [
+    "Drift fast,",
+    "we miss.",
+    "Drift slow,",
+    "we crash.",
+    "Guess which."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 8.81
+  },
+  {
+   "id": "b4",
+   "sceneId": "and-b4",
+   "intent": "payoff",
+   "narration": "Last year, astronomers measured a fast drift. Coin flip.",
+   "phrases": [
+    "Last year,",
+    "astronomers measured a",
+    "fast drift.",
+    "Coin flip."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 13.76
+  },
+  {
+   "id": "b5",
+   "sceneId": "and-b5",
+   "intent": "payoff",
+   "narration": "This year? Slower. Ninety percent crash.",
+   "phrases": [
+    "This year?",
+    "Slower.",
+    "Ninety percent crash."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 18.12
+  },
+  {
+   "id": "b6",
+   "sceneId": "and-b6",
+   "intent": "closing",
+   "narration": "In five billion years... this could be your night sky.",
+   "phrases": [
+    "In five billion",
+    "years...",
+    "this could be your",
+    "night sky."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 21.57
+  }
+ ]
+}
