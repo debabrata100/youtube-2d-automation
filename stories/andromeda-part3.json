@@ -1,0 +1,147 @@
+{
+ "schemaVersion": "1.0",
+ "id": "andromeda-part3",
+ "title": "Every Star You See Is Ours. Except This (Part 3)",
+ "topic": "Every naked-eye star is in the Milky Way; Andromeda (M31), 2.5 million light-years away, is a naked-eye galaxy of about a trillion stars, six full Moons wide in the sky though the eye sees only its core. Find it from a dark spot via Cassiopeia's deeper V. It approaches the Milky Way at about 110 km/s (~9.5 million km a day).",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+ "durationSeconds": 30.0,
+ "padToSeconds": 29.7,
+ "storyboard": "storyboards/andromeda-part3.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "and-b1",
+   "intent": "hook",
+   "narration": "Every star you see is in our galaxy.",
+   "phrases": [
+    "Every star you see is",
+    "in our galaxy."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "and-b2",
+   "intent": "payoff",
+   "narration": "Except this smudge: another galaxy of a trillion stars.",
+   "phrases": [
+    "Except this smudge:",
+    "another galaxy of a",
+    "trillion stars."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 3.27
+  },
+  {
+   "id": "b3",
+   "sceneId": "and-b3",
+   "intent": "payoff",
+   "narration": "Guess: smaller than the Moon, or bigger?",
+   "phrases": [
+    "Guess:",
+    "smaller than the Moon,",
+    "or bigger?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 8.01
+  },
+  {
+   "id": "b4",
+   "sceneId": "and-b4",
+   "intent": "payoff",
+   "narration": "Six Moons wide. Your eyes only catch its heart.",
+   "phrases": [
+    "Six Moons wide.",
+    "Your eyes only catch",
+    "its heart."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 11.37
+  },
+  {
+   "id": "b5",
+   "sceneId": "and-b5",
+   "intent": "payoff",
+   "narration": "This week, from a dark spot, look north for a zigzag.",
+   "phrases": [
+    "This week,",
+    "from a dark spot,",
+    "look north for a",
+    "zigzag."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 15.23
+  },
+  {
+   "id": "b6",
+   "sceneId": "and-b6",
+   "intent": "payoff",
+   "narration": "Its deeper V points the way.",
+   "phrases": [
+    "Its deeper V points",
+    "the way."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 19.27
+  },
+  {
+   "id": "b7",
+   "sceneId": "and-b7",
+   "intent": "payoff",
+   "narration": "Each night you look, it's ten million kilometres closer.",
+   "phrases": [
+    "Each night you look,",
+    "it's ten million",
+    "kilometres closer."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 21.87
+  },
+  {
+   "id": "b8",
+   "sceneId": "and-b8",
+   "intent": "closing",
+   "narration": "The light you'll see left before humans like us existed.",
+   "phrases": [
+    "The light you'll see",
+    "left before humans",
+    "like us existed."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 25.91
+  }
+ ]
+}
