@@ -67,7 +67,7 @@ def source(t):
     def seg_at(seg, u):                  # u = 0..1 through the segment
         n = len(CAM['segments'][seg]) - 1
         return seg, 1 + int(round(u * (n - 1)))
-    if t < T['B0']: return seg_at('A', t / T['B0']) + (1.0,)
+    if t < T['B0']: return seg_at('A', t / T['B0']) + (1.0 + .07 * t / T['B0'],)   # slow push-in from frame 0 (motion in the first 0.5 s)
     if t < T['C0']: return seg_at('B', (t - T['B0']) / (T['C0'] - T['B0'])) + (1.0,)
     if t < T['D0']: return seg_at('C', (t - T['C0']) / (T['D0'] - T['C0'])) + (1.0,)
     if t < T['E0']: return seg_at('D', (t - T['D0']) / (T['E0'] - T['D0'])) + (1.0,)
@@ -136,7 +136,7 @@ for k in range(total):
         im = Image.composite(Image.new('RGBA', im.size, (0, 0, 0, 255)), im, m)
     glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
     for n, (x, y) in stars.items():
-        s = 1.0 - (.65 * dim if n not in ('Mizar', 'Alcor') else -.25 * dim)
+        s = (1.0 - (.65 * dim if n not in ('Mizar', 'Alcor') else -.25 * dim)) * (1 + .7 * math.exp(-((t - .35) / .28) ** 2))   # glow pulse at 0-0.8 s
         r = (22 if n != 'Alcor' else 13) * s
         gd.ellipse((x - r, y - r, x + r, y + r), fill=(255, 240, 200, int(170 * min(1, s))))
     im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(14)))

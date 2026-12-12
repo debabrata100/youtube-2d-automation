@@ -11,7 +11,7 @@ Usage: python3 scripts/authoring/plan-small-world.py --script-only
        python3 scripts/authoring/plan-small-world.py assets/footage/small-world/camera.json
 Render with --caption-style config/caption-styles/shorts-punch.json.
 """
-import json, math, pathlib, re, sys
+import json, os, math, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from recipes import *  # noqa: F401,F403
 
@@ -172,6 +172,17 @@ notes.append({'id': 'credit', 'text': 'Real star positions: ESA/Gaia DR4 · Gaia
               'color': LIGHT, 'pop': False, 'opacity': fade(17.9, G0 + .3, .4, .4)})
 notes.append({'id': 'credit2', 'text': "Milky Way: artist's illustration · NASA/JPL-Caltech", 'x': W / 2, 'y': 266, 'size': 31, 'anchor': 'middle', 'variant': 'plain',
               'color': LIGHT, 'pop': False, 'opacity': track((0, 0), (S(G0 + .8), 0), (S(G0 + 1.3), .7))})
+# Series label (12 Dec 2026, Debabrata): "PART 1" from frame 0 (constant, so the loop still matches) and a short
+# "Part 2" tease in the last seconds that fades out before the loop point. Part 2 must really follow within a week.
+if os.environ.get('SW_PART1'):
+    # Big and centred for the first 2.4 s (people decide in that time), then a small corner tag for the rest.
+    notes.append({'id': 'part1big', 'text': 'PART 1', 'x': W / 2, 'y': 230, 'size': 64, 'anchor': 'middle', 'variant': 'pill',
+                  'color': GOLD, 'pop': False, 'opacity': track((0, 1), (S(2.1), 1), (S(2.4), 0))})
+    notes.append({'id': 'part1', 'text': 'PART 1', 'x': 64, 'y': 214, 'size': 38, 'anchor': 'start', 'variant': 'pill',
+                  'color': GOLD, 'pop': False, 'opacity': track((0, 0), (S(2.2), 0), (S(2.5), 1))})
+    notes.append({'id': 'part2', 'text': 'PART 2: BEYOND THE MILKY WAY', 'x': W / 2, 'y': 400, 'size': 50, 'anchor': 'middle',
+                  'variant': 'pill', 'color': GOLD, 'pop': True, 'opacity': track((0, 0), (S(TOTAL - 2.7), 0), (S(TOTAL - 2.4), 1),
+                                                                                     (S(TOTAL - .5), 1), (S(TOTAL - .2), 0))})
 for n in notes:
     for k in ('path',):
         if k in n and not n[k]: raise SystemExit(f"{n['id']}: object never on screen in its window")
