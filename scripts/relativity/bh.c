@@ -46,13 +46,16 @@ int main(int argc, char **argv) {
   Img sky = load_ppm(argv[7]);
   double rin = argc > 9 ? atof(argv[9]) : 3.0, rout = argc > 10 ? atof(argv[10]) : 14.0, expo = argc > 11 ? atof(argv[11]) : 1.0;
   int disk_on = argc > 12 ? atoi(argv[12]) : 1; double Tbase = argc > 13 ? atof(argv[13]) : 6500; double tsim = argc > 14 ? atof(argv[14]) : 0; nz_init();
+  double Rstar = argc > 15 ? atof(argv[15]) : 0;   /* > 0: a solid star of this radius (rs units), e.g. a neutron star */
+  int bend = argc > 16 ? atoi(argv[16]) : 1;        /* 0: switch gravity's light bending off (flat-space comparison) */
+  double spin = argc > 17 ? atof(argv[17]) : 0;     /* star rotation angle (rad) */
   /* camera: on a sphere of radius R0, polar angle inc from the disk axis (+y), looking at the origin */
   double cp[3] = { R0 * sin(inc) * sin(yaw), R0 * cos(inc), R0 * sin(inc) * cos(yaw) };
   double fw[3] = { -cp[0] / R0, -cp[1] / R0, -cp[2] / R0 }, up0[3] = { 0, 1, 0 }, rt[3], up[3];
   rt[0] = fw[1] * up0[2] - fw[2] * up0[1]; rt[1] = fw[2] * up0[0] - fw[0] * up0[2]; rt[2] = fw[0] * up0[1] - fw[1] * up0[0];
   double n = sqrt(rt[0] * rt[0] + rt[1] * rt[1] + rt[2] * rt[2]); for (int k = 0; k < 3; k++) rt[k] /= n;
   up[0] = rt[1] * fw[2] - rt[2] * fw[1]; up[1] = rt[2] * fw[0] - rt[0] * fw[2]; up[2] = rt[0] * fw[1] - rt[1] * fw[0];
-  double tf = tan(fov / 2);
+  double tf = tan(fov / 2); double cdir[3] = { cp[0] / R0, cp[1] / R0, cp[2] / R0 };
   float *out = calloc((size_t)W * H * 3, sizeof(float));
   #pragma omp parallel for schedule(dynamic, 4)
   for (int j = 0; j < H; j++) for (int i = 0; i < W; i++) {
@@ -70,7 +73,7 @@ int main(int argc, char **argv) {
         double dl = fmin(0.05 * r, 0.8) ; if (r < 3) dl = 0.02 * r;
         /* RK4 */
         double k1x[3], k1v[3], k2x[3], k2v[3], k3x[3], k3v[3], k4x[3], k4v[3], xt[3], vt[3];
-        #define ACC(X, A) { double rr = sqrt(X[0]*X[0]+X[1]*X[1]+X[2]*X[2]); double f = -1.5 * h2 / (rr*rr*rr*rr*rr); A[0]=f*X[0]; A[1]=f*X[1]; A[2]=f*X[2]; }
+        #define ACC(X, A) { double rr = sqrt(X[0]*X[0]+X[1]*X[1]+X[2]*X[2]); double f = bend ? -1.5 * h2 / (rr*rr*rr*rr*rr) : 0; A[0]=f*X[0]; A[1]=f*X[1]; A[2]=f*X[2]; }
         for (int k = 0; k < 3; k++) k1x[k] = v[k]; ACC(x, k1v);
         for (int k = 0; k < 3; k++) { xt[k] = x[k] + .5 * dl * k1x[k]; vt[k] = v[k] + .5 * dl * k1v[k]; } for (int k = 0; k < 3; k++) k2x[k] = vt[k]; ACC(xt, k2v);
         for (int k = 0; k < 3; k++) { xt[k] = x[k] + .5 * dl * k2x[k]; vt[k] = v[k] + .5 * dl * k2v[k]; } for (int k = 0; k < 3; k++) k3x[k] = vt[k]; ACC(xt, k3v);
@@ -98,7 +101,21 @@ int main(int argc, char **argv) {
         }
         for (int k = 0; k < 3; k++) { x[k] = xn[k]; v[k] = vn[k]; }
         double r2 = sqrt(x[0] * x[0] + x[1] * x[1] + x[2] * x[2]);
-        if (r2 < 1.0005) { done = 1; }                                    /* horizon */
+        if (Rstar > 0 && r2 < Rstar) {                                     /* hit the star's surface */
+          double nn[3] = { x[0] / r2, x[1] / r2, x[2] / r2 };
+          double lat = asin(fmax(-1, fmin(1, nn[1]))), lon = atan2(nn[0], nn[2]) + spin;
+          double facing = nn[0] * cdir[0] + nn[1] * cdir[1] + nn[2] * cdir[2];
+          double base[3]; if (facing >= 0) { base[0] = 0.55; base[1] = 0.75; base[2] = 1.0; } else { base[0] = 1.0; base[1] = 0.55; base[2] = 0.18; }
+          double gl = fmin(fabs(sin(6 * lat)), fabs(sin(6 * lon)));                       /* 30-degree grid */
+          double line = 0.35 + 0.65 * fmin(1, fmax(0, (gl - 0.03) / 0.05));
+          double gtex = 0.8 + 0.4 * fbm(lat * 3 + 5, lon);
+          double pole = exp(-pow((M_PI / 2 - fabs(lat)) / 0.22, 2)) * 2.5;              /* hot spots at the poles */
+          double rsh = bend ? sqrt(1 - 1.0 / Rstar) : 1.0;                               /* gravitational redshift dims the light */
+          double lam = 0.55 + 0.45 * fabs(v[0] * nn[0] + v[1] * nn[1] + v[2] * nn[2]) / sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);
+          for (int k = 0; k < 3; k++) col[k] += trans * (base[k] * gtex * line * lam + pole) * 0.9 * rsh * rsh * expo;
+          done = 1;
+        }
+        else if (r2 < 1.0005) { done = 1; }                                    /* horizon */
         else if (r2 > 60 && (x[0] * v[0] + x[1] * v[1] + x[2] * v[2]) > 0) {     /* escaped: sample the sky */
           double vn2 = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
           double lon = atan2(v[0], v[2]), lat = asin(fmax(-1, fmin(1, v[1] / vn2)));
