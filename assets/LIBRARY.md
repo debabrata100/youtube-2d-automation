@@ -89,3 +89,8 @@ Measured on 13 Dec 2026 (key, pulse clarity 0–1, bass share below 120 Hz). Rul
 
 ## NASA photos: `assets/nasa/`
 Earlier Shorts' NASA/JPL/Apollo photos (public domain). The originals from `Downloads/nasa-photos` are copied here.
+
+| File | What it shows | Source | Licence / on-screen credit | Used in |
+|---|---|---|---|---|
+| moon-photos/nasa-not-so-super-moon.webp | Full Moon, NASA's "not-so-super" side of the supermoon comparison (630 px web copy, disc cropped) | https://science.nasa.gov/moon/what-is-a-supermoon/ | NASA (public domain) | Short 32 research only: measures ~8% smaller than the supermoon image, not the 14% extreme |
+| moon-photos/nasa-supermoon.webp | Full Moon, NASA's supermoon side of the same comparison (630 px web copy) | https://science.nasa.gov/moon/what-is-a-supermoon/ | NASA (public domain) | Short 32 research only |

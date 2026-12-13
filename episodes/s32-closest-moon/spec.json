@@ -1,0 +1,312 @@
+{
+ "title": "The Closest Full Moon Since 2018 🌕",
+ "layout": "short",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "timing": "episodes/s32-closest-moon/timing.json",
+ "assets": [
+  "assets/footage/s32"
+ ],
+ "plugins": "episodes/s32-closest-moon/plugins.py",
+ "text": {
+  "adaptive": true
+ },
+ "lines": [
+  {
+   "section": "hook",
+   "text": "You'll see the closest full Moon since 2018 this week. It'll barely look bigger.",
+   "pause": 0.3,
+   "mark": null
+  },
+  {
+   "section": "guess",
+   "text": "Guess how much bigger.",
+   "pause": 0.6,
+   "mark": "question"
+  },
+  {
+   "section": "reveal",
+   "text": "Next to an average full Moon: just eight percent.",
+   "pause": 0.35,
+   "mark": null
+  },
+  {
+   "section": "rare",
+   "text": "But none comes this close again until 2028.",
+   "pause": 0.35,
+   "mark": null
+  },
+  {
+   "section": "illusion",
+   "text": "If it looks huge on the horizon, your brain is tricking you.",
+   "pause": 0.3,
+   "mark": null
+  },
+  {
+   "section": "test",
+   "text": "Hold out your little finger. The nail still covers it.",
+   "pause": 0.6,
+   "mark": "end"
+  }
+ ],
+ "shots": [
+  {
+   "type": "plugin",
+   "fn": "hand_tease",
+   "label": "REAL HAND · MOON PHOTO ADDED TO SCALE",
+   "credit": "Hand: filmed by Debabrata · Moon: NASA",
+   "to": "W0:since-0.2",
+   "from": 0
+  },
+  {
+   "type": "plugin",
+   "fn": "moon_push",
+   "label": "REAL PHOTO",
+   "credit": "Moon: NASA",
+   "to": "L1-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "rising",
+   "label": "ILLUSTRATION · 23 DEC MOONRISE · TRUE SIZE",
+   "credit": "Stars: Yale Bright Star Catalogue · Moon: NASA",
+   "to": "L2-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "side_by_side",
+   "label": "SIZES TO SCALE",
+   "credit": "Moon: NASA",
+   "to": "L3-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "years",
+   "label": "REAL PHOTO",
+   "credit": "Moon: NASA",
+   "to": "L4-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "illusion",
+   "label": "ILLUSTRATION · TRUE SIZES",
+   "credit": "Stars: Yale Bright Star Catalogue · Moon: NASA",
+   "to": "L5-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "hand_payoff",
+   "label": "REAL HAND · MOON PHOTO ADDED TO SCALE",
+   "credit": "Hand: filmed by Debabrata · Moon: NASA",
+   "to": "total"
+  }
+ ],
+ "devices": {
+  "overlays": [
+   {
+    "fn": "distance_counter"
+   }
+  ],
+  "callouts": [
+   {
+    "from": "W1:how+0.1",
+    "to": "L2-0.1",
+    "in": [
+     "W1:how+0.1",
+     "W1:how+0.4"
+    ],
+    "text": "2×",
+    "x": "22%",
+    "y": 330,
+    "style": {
+     "name": "bebas",
+     "size": 130,
+     "weight": null
+    }
+   },
+   {
+    "from": "W1:how+0.4",
+    "to": "L2-0.1",
+    "in": [
+     "W1:how+0.4",
+     "W1:how+0.7"
+    ],
+    "text": "+50%",
+    "x": "50%",
+    "y": 330,
+    "style": {
+     "name": "bebas",
+     "size": 130,
+     "weight": null
+    }
+   },
+   {
+    "from": "W1:how+0.7",
+    "to": "L2-0.1",
+    "in": [
+     "W1:how+0.7",
+     "W1:how+1.0"
+    ],
+    "text": "+8%",
+    "x": "78%",
+    "y": 330,
+    "style": {
+     "name": "bebas",
+     "size": 130,
+     "weight": null
+    }
+   },
+   {
+    "from": "W2:eight",
+    "to": "L3-0.1",
+    "in": [
+     "W2:eight",
+     "W2:eight+0.3"
+    ],
+    "text": "+8% WIDER",
+    "x": "50%",
+    "y": 230,
+    "style": {
+     "name": "bebas",
+     "size": 130,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "from": "W4:horizon",
+    "to": "L5-0.1",
+    "in": [
+     "W4:horizon",
+     "W4:horizon+0.3"
+    ],
+    "text": "MOON ILLUSION",
+    "x": "50%",
+    "y": 180,
+    "style": {
+     "size": 40,
+     "weight": 500,
+     "track": 0.2
+    }
+   }
+  ],
+  "captions": {
+   "keys": [
+    "closest",
+    "2018",
+    "bigger.",
+    "bigger",
+    "eight",
+    "percent.",
+    "2028.",
+    "brain",
+    "tricking",
+    "finger.",
+    "nail",
+    "covers"
+   ],
+   "y": 1330,
+   "size": 112
+  }
+ },
+ "audit": {
+  "0": {
+   "closest full Moon since 2018": [
+    "hand_tease",
+    "moon_push"
+   ]
+  },
+  "2": {
+   "eight percent": "callout:+8% WIDER"
+  },
+  "3": {
+   "until 2028": "years"
+  }
+ },
+ "notes": {
+  "hook": "You'll see the closest full Moon since 2018 this week, and it'll barely look bigger. Here's why it can still look huge, and a test you can do with your own hand.",
+  "sources": [
+   "Full Moon 24 Dec 2026, 01:28 UTC (06:58 IST), 356,740 km; closest full Moon since 2 Jan 2018, next closer 10 Feb 2028: Fred Espenak, AstroPixels tables",
+   "About 8% bigger than an average full Moon (384,400 km): NASA; Star Walk",
+   "The Moon illusion and the fingernail test: NASA / NASA JPL"
+  ],
+  "credits": [
+   "Moon photo: NASA",
+   "Stars: Yale Bright Star Catalogue (Hoffleit & Warren)",
+   "The hand is real (filmed by Debabrata for this video); the NASA Moon photo is added behind it at true scale.",
+   "Skies and riverbank are our own illustrations, drawn with our own animation code at true sizes (not camera footage).",
+   "Music: \"There's Something More\" (YouTube Audio Library)"
+  ],
+  "hashtags": "#supermoon #fullmoon #moon #shorts",
+  "made": "How this video was made: research and script by Debabrata with AI assistance, every fact sourced; animation made with our own code; narration voiced with AI (ElevenLabs)."
+ },
+ "hud_from": 1.8,
+ "sound": {
+  "cues": [
+   {
+    "track": "assets/music/10-curio-theres-something-more.mp3",
+    "track_at": 0.0,
+    "from": 0.0,
+    "to": "W5:The-0.3",
+    "gain": 0,
+    "fade_out": 0.35
+   },
+   {
+    "track": "assets/music/10-curio-theres-something-more.mp3",
+    "track_at": 0.0,
+    "from": "W5:covers-0.05",
+    "to": "total",
+    "gain": -2,
+    "fade_in": 0.2
+   }
+  ],
+  "duck": {
+   "bed_db": -8,
+   "floor": 0.32,
+   "knee": 0.02,
+   "power": 1.3,
+   "window": 0.3
+  },
+  "end_soften": [
+   0.5,
+   0.6
+  ],
+  "hits": [
+   {
+    "file": "assets/sfx/rake-swing-whoosh-hall.mp3",
+    "offset": 3.5,
+    "dur": 0.8,
+    "at": "W0:since-0.64",
+    "gain": -9
+   },
+   {
+    "file": "assets/sfx/clock-ticking.mp3",
+    "offset": 6.96,
+    "dur": 0.2,
+    "at": "W1:how+0.1",
+    "gain": 8
+   },
+   {
+    "file": "assets/sfx/clock-ticking.mp3",
+    "offset": 6.96,
+    "dur": 0.2,
+    "at": "W1:how+0.4",
+    "gain": 8
+   },
+   {
+    "file": "assets/sfx/clock-ticking.mp3",
+    "offset": 6.96,
+    "dur": 0.2,
+    "at": "W1:how+0.7",
+    "gain": 8
+   }
+  ]
+ }
+}

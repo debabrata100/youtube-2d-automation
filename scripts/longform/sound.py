@@ -253,12 +253,20 @@ def build_short(spec_path, voice_wav, out_wav, timing=None):
     Spec "sound": {cues [{track, track_at | anchor [track_time, story_anchor], from, to, gain, fade_in, fade_out}],
                    duck {...}, end_soften [seconds, to_level], hits [{sample|file, offset, dur, at, gain}], plugin}"""
     from longform.timeline import Timeline, cut_from
-    S = json.load(open(spec_path)); C = S['sound']; src = json.load(open(rpath(S['source']['spec'])))
-    stiming = json.load(open(timing or os.environ.get('LONGFORM_TIMING') or rpath(src['timing'])))
-    tm, lines, plan = cut_from(stiming, src['lines'], S['source']['segments'])
+    S = json.load(open(spec_path)); C = S['sound']
+    if S.get('source'):                                   # narration cut from a long video's take
+        src = json.load(open(rpath(S['source']['spec'])))
+        stiming = json.load(open(timing or os.environ.get('LONGFORM_TIMING') or rpath(src['timing'])))
+        tm, lines, plan = cut_from(stiming, src['lines'], S['source']['segments'])
+    else:                                                 # its own take: the whole take placed at timing['lead']
+        tm = json.load(open(timing or rpath(S['timing']))); lines = S['lines']
+        with wave.open(voice_wav) as w: n = w.getnframes() / w.getframerate()
+        plan = [dict(a=0.0, b=n, t0=tm.get('lead', 0.0))]
     tl = Timeline(tm, lines); at = tl.at; total = tm['total']; sr = SR
     with wave.open(voice_wav) as w:
-        V = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32767
+        V = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32767; vr, ch = w.getframerate(), w.getnchannels()
+    if ch > 1: V = V.reshape(-1, ch).mean(1)
+    if vr != sr: V = np.interp(np.arange(int(len(V) * sr / vr)) * vr / sr, np.arange(len(V)), V).astype(np.float32)   # e.g. a 24 kHz take
     N = int(total * sr); v = np.zeros(N, np.float32)
     for p in plan:
         s = V[int(p['a'] * sr):int(p['b'] * sr)].copy(); f = int(.01 * sr); s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f)

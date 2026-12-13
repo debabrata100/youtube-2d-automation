@@ -70,3 +70,37 @@ def cut_from(src_timing, src_lines, segments, pre=.06, lead=.04, post=.08):
                         start=t + (L['start'] - a), end=t + (L['end'] - a)))
         lines.append(src_lines[i]); plan.append(dict(line=i, a=a, b=b, t0=t, word=w)); t += (b - a) + pause
     return dict(total=t, title=0.0, lines=out, sections={}), lines, plan
+
+
+
+def estimate(lines, cps=12.5, lead=0.4):
+    """Scratch timing before any narration exists: each line lasts len(text)/cps seconds (our narrator reads ~12.5
+    characters/s), then its pause. Lets a video be laid out and checked as stills before the paid take."""
+    t = lead; out = []; secs = {}
+    for i, ln in enumerate(lines):
+        d = len(ln['text']) / cps; out.append(dict(i=i, sec=ln.get('section', 'main'), mark=ln.get('mark'), start=round(t, 3), end=round(t + d, 3)))
+        secs.setdefault(out[-1]['sec'], [t, None]); t += d + ln.get('pause', 0.0)
+    keys = list(secs)
+    for k, n in zip(keys, keys[1:] + [None]): secs[k][1] = secs[n][0] if n else t
+    return dict(total=round(t, 3), title=0.0, lines=out, sections=secs, estimated=True)
+
+
+def from_take(meta, lines, lead=0.0, tail=0.6, fps=30):
+    """Timing for a Short (or film) with its own narration take: each line located in the take's character alignment
+    (ElevenLabs narration-metadata.json, dict or path), with per-character offsets (cofs) for exact word anchors.
+    lead: where the take starts on the film's clock; tail: hold after the last word (the loop or end beat)."""
+    import json as _j, math as _m
+    M = _j.load(open(meta)) if isinstance(meta, str) else meta; A = M['alignment']
+    text = ''.join(A['characters']); st, en = A['character_start_times_seconds'], A['character_end_times_seconds']
+    out, secs, pos = [], {}, 0
+    for i, ln in enumerate(lines):
+        t = ln['text'] if isinstance(ln, dict) else ln[1]; k = text.find(t, pos)
+        if k < 0: raise ValueError(f'line {i} not found in the take: {t!r}')
+        pos = k + len(t); s0 = st[k] + lead
+        out.append(dict(i=i, sec=ln.get('section', 'main') if isinstance(ln, dict) else ln[0], start=round(s0, 3),
+                        end=round(en[k + len(t) - 1] + lead, 3), cofs=[round(st[k + j] - st[k], 3) for j in range(len(t))]))
+        secs.setdefault(out[-1]['sec'], [s0, None])
+    total = _m.ceil((en[-1] + lead + tail) * fps) / fps
+    keys = list(secs)
+    for a, b in zip(keys, keys[1:] + [None]): secs[a][1] = secs[b][0] if b else total
+    return dict(total=round(total, 4), title=0.0, lines=out, sections=secs, voice_end=round(en[-1] + lead, 3), lead=lead)

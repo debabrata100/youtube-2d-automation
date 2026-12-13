@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0",
+ "id": "s32-closest-moon",
+ "title": "The Closest Full Moon Since 2018",
+ "topic": "Full Moon 24 Dec 2026 01:28 UTC at 356,740 km: closest since 2 Jan 2018, next closer 10 Feb 2028 (Espenak/AstroPixels); ~8% wider than an average full Moon; the Moon illusion; a fingernail at arm's length covers it (NASA JPL).",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+ "durationSeconds": 26.1,
+ "storyboard": "storyboards/s32-closest-moon.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "and-b1",
+   "intent": "hook",
+   "narration": "You'll see the closest full Moon since 2018 this week. It'll barely look bigger.",
+   "phrases": [
+    "You'll see the closest full Moon",
+    "since 2018 this week.",
+    "It'll barely look bigger."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "and-b2",
+   "intent": "payoff",
+   "narration": "Guess how much bigger.",
+   "phrases": [
+    "Guess how much bigger."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 7.1
+  },
+  {
+   "id": "b3",
+   "sceneId": "and-b3",
+   "intent": "payoff",
+   "narration": "Next to an average full Moon: just eight percent.",
+   "phrases": [
+    "Next to an average full Moon:",
+    "just eight percent."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 9.46
+  },
+  {
+   "id": "b4",
+   "sceneId": "and-b4",
+   "intent": "payoff",
+   "narration": "But none comes this close again until 2028.",
+   "phrases": [
+    "But none comes this close",
+    "again until 2028."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 13.73
+  },
+  {
+   "id": "b5",
+   "sceneId": "and-b5",
+   "intent": "payoff",
+   "narration": "If it looks huge on the horizon, your brain is tricking you.",
+   "phrases": [
+    "If it looks huge on the horizon,",
+    "your brain is tricking you."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 17.52
+  },
+  {
+   "id": "b6",
+   "sceneId": "and-b6",
+   "intent": "closing",
+   "narration": "Hold out your little finger. The nail still covers it.",
+   "phrases": [
+    "Hold out your little finger.",
+    "The nail still covers it."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 22.62
+  }
+ ]
+}

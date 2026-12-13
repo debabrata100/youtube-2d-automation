@@ -177,7 +177,11 @@ class Devices:
             txt = film.lines[k]['text']; start = txt.find(L['word']) if L.get('word') else 0
             words = []; j0 = start
             for w in txt[start:].split(' '):
-                j = txt.find(w, j0); words.append((w, L['t0'] + (L['src_start'] + L['cofs'][min(j, len(L['cofs']) - 1)] - L['a']))); j0 = j + len(w)
+                j = txt.find(w, j0); j0 = j + len(w)
+                if 't0' in L: tw = L['t0'] + (L['src_start'] + L['cofs'][min(j, len(L['cofs']) - 1)] - L['a'])    # cut from a long take
+                elif L.get('cofs'): tw = L['start'] + L['cofs'][min(j, len(L['cofs']) - 1)]                  # its own take
+                else: tw = L['start'] + (L['end'] - L['start']) * j / len(txt)                                # estimated timing
+                words.append((w, tw))
             cur = []
             for (w, t) in words:
                 cur.append((w, t))

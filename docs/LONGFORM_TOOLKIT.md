@@ -76,3 +76,12 @@ point `LONGFORM_FLIGHTS` / `LONGFORM_COLD` at them.
 - The cold open is still its own frame renderer (`scripts/lv1/coldopen.py`); the film lays shots over its frames.
 - Thumbnails are still a per-video script (`scripts/lv1/thumbs.py`, which uses `cut.py`); `scripts/lv1/shorts.py` and
   `cut.py` stay as the reference the rebuild tests compare against.
+
+## Shorts with their own narration (added 13 Dec 2026, Short 33 "The Closest Full Moon Since 2018")
+A Short no longer has to be cut from a long video's take. Give the spec `lines` (no `source`) and:
+1. `build.py scratch-timing SPEC OUT.json`: estimated timing (12.5 characters/s) so stills and QA run before any paid narration.
+2. One paid take (`npm run narration:synthesize`, after approval), then `build.py take-timing SPEC TAKE_DIR timing.json [--tail 0.9]`: exact line and word times from the take's character alignment.
+3. `build.py short-sound SPEC TAKE_DIR/audio/narration.wav MIX.wav`: the whole take placed at `lead`, any sample rate (24 kHz takes are resampled).
+4. `build.py short SPEC OUT.mp4 MIX.wav`, then `qa`.
+Spec option `hud_from` (seconds) keeps the what-it-is tags and credits off the first frames (frame 0 stays clean).
+Real footage in a Short: see `episodes/s32-closest-moon/prep_hand.py` (track a feature per frame, lock the clip to it, key a dark background).

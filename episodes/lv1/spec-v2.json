@@ -1,0 +1,2090 @@
+{
+ "title": "What If Earth Moved to the Center of the Milky Way?",
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "timing": "scripts/lv1/timing-final.json",
+ "assets": [
+  "assets/footage/lv1",
+  "assets/lv1"
+ ],
+ "flights": {
+  "dir": "assets/footage/lv1/flights",
+  "durations": {
+   "step1": {
+    "from": "L9",
+    "to": "E11+0.6",
+    "pad": 0.3
+   },
+   "step2": {
+    "from": "L16",
+    "to": "L17",
+    "pad": 0.3
+   },
+   "step3": {
+    "from": "L23",
+    "to": "L24",
+    "pad": 0.3
+   },
+   "dustfade": {
+    "from": "L26",
+    "to": "E26+1.2",
+    "pad": 0.3
+   },
+   "step4": {
+    "from": "L29",
+    "to": "L31",
+    "pad": 0.3
+   },
+   "home": {
+    "from": "L38",
+    "to": "L40-0.2",
+    "pad": 0.3
+   }
+  }
+ },
+ "plugins": "episodes/lv1/plugins.py",
+ "lines": [
+  {
+   "section": "cold",
+   "text": "If Earth sat at the centre of our galaxy, night would never come.",
+   "pause": 0.35,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "Your sky would be packed with up to a million times more stars.",
+   "pause": 0.35,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "And at the very middle, a black hole four million times heavier than the Sun would never stop flaring.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "Right now, we live out in the quiet suburbs, twenty-seven thousand light-years from all that.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "So let's move Earth in, one step at a time, and answer three questions.",
+   "pause": 0.45,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "Would night still be dark?",
+   "pause": 0.3,
+   "mark": "q1"
+  },
+  {
+   "section": "cold",
+   "text": "Would we survive?",
+   "pause": 0.3,
+   "mark": "q2"
+  },
+  {
+   "section": "cold",
+   "text": "And would the black hole swallow us?",
+   "pause": 1.0,
+   "mark": "q3"
+  },
+  {
+   "section": "cold",
+   "text": "The answers aren't what you'd expect.",
+   "pause": 3.5,
+   "mark": "title"
+  },
+  {
+   "section": "s1",
+   "text": "Step one: five thousand light-years in, the next spiral arm.",
+   "pause": 0.5,
+   "mark": "step"
+  },
+  {
+   "section": "s1",
+   "text": "This is where stars are born.",
+   "pause": 0.3,
+   "mark": null
+  },
+  {
+   "section": "s1",
+   "text": "Fly past the Lagoon Nebula, and a glowing cloud a hundred light-years wide hangs across your sky.",
+   "pause": 4.0,
+   "mark": "breath"
+  },
+  {
+   "section": "s1",
+   "text": "Our night is still dark.",
+   "pause": 0.35,
+   "mark": null
+  },
+  {
+   "section": "s1",
+   "text": "But the neighbours here are giant young stars, and giant stars explode.",
+   "pause": 0.7,
+   "mark": "boom"
+  },
+  {
+   "section": "s1",
+   "text": "Within about sixty light-years, one supernova could badly damage our ozone layer.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "s1",
+   "text": "Out in the suburbs, that's rare. In here, the nurseries are full of future explosions.",
+   "pause": 2.5,
+   "mark": "breath"
+  },
+  {
+   "section": "s2",
+   "text": "Step two: halfway in. Thirteen thousand light-years to go.",
+   "pause": 0.5,
+   "mark": "step"
+  },
+  {
+   "section": "s2",
+   "text": "The night sky starts to fill up. So surely this is getting deadly?",
+   "pause": 0.7,
+   "mark": null
+  },
+  {
+   "section": "s2",
+   "text": "That's what astronomers thought. They drew a safe ring around the galaxy, and put us right in it.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "s2",
+   "text": "Then, in 2021, a team replayed the galaxy's whole history of supernovae and gamma-ray bursts.",
+   "pause": 1.3,
+   "mark": "hit"
+  },
+  {
+   "section": "s2",
+   "text": "Over the last five hundred million years, the safest zone wasn't out here. It was closer in, and we sit right at its outer edge.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "s2",
+   "text": "Further out, the galaxy's edges were blasted by deadly gamma-ray bursts two to five times.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "s2",
+   "text": "Halfway in, Earth might actually be safer than at home.",
+   "pause": 3.0,
+   "mark": "breath"
+  },
+  {
+   "section": "s3",
+   "text": "Step three: the bulge, a giant swarm of old stars around the centre.",
+   "pause": 0.5,
+   "mark": "step"
+  },
+  {
+   "section": "s3",
+   "text": "From home, we can't even see it. Dust blocks almost all of its light.",
+   "pause": 0.35,
+   "mark": null
+  },
+  {
+   "section": "s3",
+   "text": "Only infrared telescopes look through, and they find millions of stars.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "s3",
+   "text": "Without that dust, even from home, the core would outshine the full Moon.",
+   "pause": 3.0,
+   "mark": "breath"
+  },
+  {
+   "section": "s3",
+   "text": "Inside it, there is no dark night. Question one: answered.",
+   "pause": 1.0,
+   "mark": "tick"
+  },
+  {
+   "section": "s3",
+   "text": "But crowds bring a new danger. Stars pass close to each other, and a close pass can tug a planet out of its orbit.",
+   "pause": 2.5,
+   "mark": "breath"
+  },
+  {
+   "section": "s4",
+   "text": "Final step: the very centre.",
+   "pause": 0.6,
+   "mark": "step"
+  },
+  {
+   "section": "s4",
+   "text": "Ten million stars crowd into a ball just six light-years wide.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "s4",
+   "text": "Our nearest star is four light-years away. Here, the nearest would be less than a week of light away.",
+   "pause": 0.8,
+   "mark": null
+  },
+  {
+   "section": "s4",
+   "text": "And in the middle: Sagittarius A star, a black hole four point three million times heavier than the Sun.",
+   "pause": 1.2,
+   "mark": "heart"
+  },
+  {
+   "section": "s4",
+   "text": "Would it swallow us?",
+   "pause": 1.0,
+   "mark": "silence"
+  },
+  {
+   "section": "s4",
+   "text": "No. Even three light-years away, it would pull on Earth thousands of times more weakly than our own Sun.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "s4",
+   "text": "The star S2 swings past it every sixteen years at seven thousand six hundred kilometres per second, fast enough to cross the Earth in under two seconds, and it survives.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "s4",
+   "text": "The real threat is its temper. Webb sees it flare five or six times a day, every day.",
+   "pause": 0.7,
+   "mark": "flare"
+  },
+  {
+   "section": "s4",
+   "text": "Question three: answered.",
+   "pause": 2.5,
+   "mark": "tick"
+  },
+  {
+   "section": "home",
+   "text": "So, would we survive? Maybe.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "home",
+   "text": "The deadly zone isn't where we thought. The real danger at the centre is the crowd.",
+   "pause": 1.0,
+   "mark": "tick"
+  },
+  {
+   "section": "home",
+   "text": "But moving in would cost us one thing: the dark.",
+   "pause": 1.2,
+   "mark": null
+  },
+  {
+   "section": "home",
+   "text": "Out here, our nights are dark enough to see past our own galaxy, to Andromeda and beyond.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "home",
+   "text": "That darkness is how we discovered the universe.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "home",
+   "text": "We didn't get the brightest spot in the galaxy. We got the one where night is dark enough to wonder.",
+   "pause": 4.0,
+   "mark": "end"
+  }
+ ],
+ "cold": {
+  "until": "L9",
+  "frames": "assets/footage/lv1/cold-frames",
+  "inserts": [
+   {
+    "type": "clip",
+    "file": "rooftop-gathering_pexels-32284758.mp4",
+    "start": 1.5,
+    "zoom": 1.3,
+    "zoom1": 1.42,
+    "cx": 0.42,
+    "cy": 0.56,
+    "credit": "Pexels",
+    "to": "W3:quiet-0.1+1.7",
+    "from": "W3:quiet-0.1"
+   }
+  ],
+  "uses": [
+   "Stars: Yale Bright Star Catalogue",
+   "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)",
+   "Milky Way illustration: NASA/JPL-Caltech/R. Hurt",
+   "Earth: NASA"
+  ]
+ },
+ "shots": [
+  {
+   "type": "flight",
+   "name": "step1",
+   "label": "ILLUSTRATION",
+   "section": "Step 1",
+   "to": "L9+3.3",
+   "from": "L9"
+  },
+  {
+   "type": "plugin",
+   "fn": "map_step1",
+   "wrap": "tilted",
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt",
+   "to": "L10-0.2",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "flight",
+   "name": "step1",
+   "start": {
+    "since": "L9"
+   },
+   "label": "ILLUSTRATION",
+   "credit": "Lagoon Nebula: ESO/VPHAS+ team (CC BY 4.0, placed in a 3D model)",
+   "to": "W11:hangs-0.15"
+  },
+  {
+   "type": "plugin",
+   "fn": "lagoon_sky",
+   "label": "ILLUSTRATION · THE LAGOON NEBULA IN OUR SKY",
+   "credit": "Lagoon Nebula: ESO/VPHAS+ team (CC BY 4.0)",
+   "to": "E11+1.4",
+   "uses": [
+    "Stars: Yale Bright Star Catalogue",
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)"
+   ]
+  },
+  {
+   "type": "still",
+   "file": "eso1403a-4k.png",
+   "max": 4100,
+   "zoom": [
+    1.0,
+    1.35
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.6,
+     0.62
+    ]
+   ],
+   "label": "REAL PHOTO",
+   "credit": "Lagoon Nebula: ESO/VPHAS+ team (CC BY 4.0, zoomed)",
+   "to": "L12"
+  },
+  {
+   "type": "clip",
+   "file": "binoculars-blue-hour_pexels-9127873.mp4",
+   "start": 1.0,
+   "zoom": 1.0,
+   "cy": 0.64,
+   "credit": "Pexels",
+   "to": "L13",
+   "from": "L12"
+  },
+  {
+   "type": "clip",
+   "file": "20378_GRB_Sequence_1080.mp4",
+   "start": 0.0,
+   "speed": 1.2,
+   "credit": "Animation: NASA's Goddard Space Flight Center Conceptual Image Lab",
+   "to": "W13:giant stars explode",
+   "from": "L13"
+  },
+  {
+   "type": "clip",
+   "file": "SN_HQ_Full_1080_V001.mp4",
+   "start": 2.0,
+   "speed": 1.6,
+   "credit": "Animation: NASA's Goddard Space Flight Center Conceptual Image Lab",
+   "to": "L14"
+  },
+  {
+   "type": "plugin",
+   "fn": "sixty_ly",
+   "args": {
+    "t_sn": {
+     "rel": "W14:one supernova"
+    }
+   },
+   "label": "ILLUSTRATION · NOT TO SCALE",
+   "to": "W14:could",
+   "from": "L14-0.1",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "clip",
+   "file": "SN_HQ_Full_1080_V001.mp4",
+   "start": 21.0,
+   "speed": 1.0,
+   "zoom": 1.15,
+   "credit": "Animation: NASA's Goddard Space Flight Center Conceptual Image Lab",
+   "to": "W14:ozone",
+   "from": "W14:could"
+  },
+  {
+   "type": "plugin",
+   "fn": "ozone",
+   "label": "REAL PHOTO",
+   "credit": "Earth from the ISS: NASA (ISS066-E-86970)",
+   "to": "L15",
+   "from": "W14:ozone"
+  },
+  {
+   "type": "clip",
+   "file": "group-stargazing-tower_pexels-3779849.mp4",
+   "start": 0.5,
+   "zoom": 1.0,
+   "cy": 0.55,
+   "credit": "Pexels",
+   "to": "W15:In here",
+   "from": "L15"
+  },
+  {
+   "type": "plugin",
+   "fn": "lagoon_future",
+   "args": {
+    "t_f": {
+     "rel": "W15:future"
+    }
+   },
+   "label": "REAL PHOTO",
+   "credit": "Lagoon Nebula: ESO/VPHAS+ team (CC BY 4.0, zoomed)",
+   "to": "E15+0.5",
+   "from": "W15:In here"
+  },
+  {
+   "type": "still",
+   "file": "eso1403a-4k.png",
+   "max": 4100,
+   "zoom": [
+    2.6,
+    3.4
+   ],
+   "centre": [
+    [
+     0.62,
+     0.58
+    ],
+    [
+     0.66,
+     0.55
+    ]
+   ],
+   "label": "REAL PHOTO",
+   "credit": "Lagoon Nebula: ESO/VPHAS+ team (CC BY 4.0, zoomed)",
+   "to": "L16",
+   "from": "E15+0.5"
+  },
+  {
+   "type": "flight",
+   "name": "step2",
+   "label": "ILLUSTRATION",
+   "section": "Step 2",
+   "to": "L17",
+   "from": "L16"
+  },
+  {
+   "type": "clip",
+   "file": "boy-looking-up_pexels-7476131.mp4",
+   "start": 1.0,
+   "zoom": 1.04,
+   "zoom1": 1.12,
+   "cy": 0.5,
+   "credit": "Pexels",
+   "to": "W17:starts+0.25",
+   "from": "L17-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "sky_filling",
+   "label": "ILLUSTRATION",
+   "to": "W17:So surely",
+   "from": "W17:starts+0.25",
+   "uses": [
+    "Stars: Yale Bright Star Catalogue",
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "map_danger",
+   "wrap": "tilted",
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt",
+   "to": "L18",
+   "from": "W17:So surely",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "still",
+   "file": "MilkyWayZONES_Final.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.42,
+     0.52
+    ]
+   ],
+   "fit": "contain",
+   "credit": "Infographic: NASA's Goddard Space Flight Center (2026)",
+   "hud": false,
+   "to": "W18:and put us",
+   "from": "L18"
+  },
+  {
+   "type": "plugin",
+   "fn": "map_safe_ring",
+   "wrap": "tilted",
+   "shift": 1.2,
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt",
+   "to": "L19",
+   "from": "W18:and put us",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "clip",
+   "file": "20378_GRB_Sequence_1080.mp4",
+   "start": 17.0,
+   "speed": 1.0,
+   "credit": "Animation: NASA's Goddard Space Flight Center Conceptual Image Lab",
+   "to": "W19:replayed",
+   "from": "L19"
+  },
+  {
+   "type": "plugin",
+   "fn": "map_history",
+   "wrap": "tilted",
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt",
+   "to": "L20",
+   "from": "W19:replayed",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "map_new_zone",
+   "wrap": "tilted",
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt · zone: Spinelli et al. 2021",
+   "to": "W20:and we sit",
+   "from": "L20",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "map_new_zone",
+   "wrap": "tilted",
+   "shift": 6,
+   "args": {
+    "edge": true
+   },
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt · zone: Spinelli et al. 2021",
+   "to": "L21",
+   "from": "W20:and we sit",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "map_beams",
+   "wrap": "tilted",
+   "dur": {
+    "from": "L21",
+    "to": "L22"
+   },
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt",
+   "to": "W21:deadly-0.1",
+   "from": "L21",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "clip",
+   "file": "20378_GRB_Sequence_1080.mp4",
+   "start": 10.3,
+   "speed": 1.3,
+   "label": "ANIMATION",
+   "credit": "Gamma-ray burst: NASA's Goddard Space Flight Center Conceptual Image Lab",
+   "to": "W21:two to five-0.15",
+   "from": "W21:deadly-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "map_beams",
+   "wrap": "tilted",
+   "shift": {
+    "since": "L21"
+   },
+   "dur": {
+    "from": "L21",
+    "to": "L22"
+   },
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt",
+   "to": "L22",
+   "from": "W21:two to five-0.15",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "map_halfway",
+   "wrap": "tilted",
+   "credit": "Milky Way illustration: NASA/JPL-Caltech/R. Hurt",
+   "to": "E22+0.4",
+   "from": "L22",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "clip",
+   "file": "star-trails-moonrise_pexels-18184370.mp4",
+   "start": 14.0,
+   "speed": 1.0,
+   "cy": 0.32,
+   "credit": "Pexels",
+   "to": "L23",
+   "from": "E22+0.4"
+  },
+  {
+   "type": "flight",
+   "name": "step3",
+   "label": "ILLUSTRATION",
+   "section": "Step 3",
+   "to": "L24",
+   "from": "L23"
+  },
+  {
+   "type": "plugin",
+   "fn": "rooftop",
+   "args": {
+    "s0": 1.02,
+    "s1": 1.12,
+    "cx": 930,
+    "cy": 470
+   },
+   "label": "OUR REAL SKY · toward the centre",
+   "to": "L24+2.0",
+   "from": "L24",
+   "uses": [
+    "Stars: Yale Bright Star Catalogue",
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "eso1242c_kb",
+   "args": {
+    "part": "vis",
+    "z0": 1.0,
+    "z1": 1.15
+   },
+   "label": "REAL PHOTO · VISIBLE LIGHT",
+   "credit": "ESO/VVV Survey/D. Minniti/Serge Brunier (CC BY 4.0, zoomed)",
+   "to": "L25+0.2",
+   "from": "L24+2.0"
+  },
+  {
+   "type": "plugin",
+   "fn": "wipe_ir",
+   "label": "REAL PHOTO · INFRARED",
+   "credit": "ESO/VVV Survey/D. Minniti/Serge Brunier (CC BY 4.0, zoomed)",
+   "to": "W25:and they find",
+   "from": "L25+0.2"
+  },
+  {
+   "type": "plugin",
+   "fn": "co_kenburns",
+   "args": {
+    "name": "eso1242a.tif",
+    "extra": 1,
+    "z0": 2.0,
+    "z1": 6.0,
+    "c0": [
+     0.5,
+     0.38
+    ],
+    "c1": [
+     0.507,
+     0.344
+    ]
+   },
+   "label": "REAL PHOTO · INFRARED",
+   "credit": "ESO/VVV Survey/D. Minniti (CC BY 4.0, zoomed)",
+   "to": "L26",
+   "from": "W25:and they find"
+  },
+  {
+   "type": "flight",
+   "name": "dustfade",
+   "label": "ILLUSTRATION · IF THE DUST WERE GONE",
+   "to": "E26+1.2",
+   "from": "L26"
+  },
+  {
+   "type": "plugin",
+   "fn": "moon_compare",
+   "label": "ILLUSTRATION · IF THE DUST WERE GONE",
+   "to": "L27",
+   "from": "E26+1.2",
+   "uses": [
+    "Moon: NASA"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "rooftop",
+   "args": {
+    "s0": 1.0,
+    "s1": 1.05,
+    "layer": "centre"
+   },
+   "label": "ILLUSTRATION",
+   "to": "W27:Question",
+   "from": "L27",
+   "uses": [
+    "Stars: Yale Bright Star Catalogue",
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "city_blaze",
+   "label": "ILLUSTRATION",
+   "credit": "City: Pexels",
+   "to": "L28",
+   "from": "W27:Question",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)"
+   ]
+  },
+  {
+   "type": "flight",
+   "name": "step3",
+   "start": {
+    "const": -2.4,
+    "flight_end": 1
+   },
+   "speed": 0.35,
+   "label": "ILLUSTRATION",
+   "to": "W28:and a close pass",
+   "from": "L28"
+  },
+  {
+   "type": "plugin",
+   "fn": "flyby",
+   "label": "ILLUSTRATION",
+   "to": "L29",
+   "from": "W28:and a close pass",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "step4_arrival",
+   "args": {
+    "te0": {
+     "rel": "W30:Ten-0.3"
+    }
+   },
+   "label": "ILLUSTRATION · EARTH AT THE CENTRE",
+   "credit": "Earth: NASA",
+   "section": "Step 4",
+   "to": "L31",
+   "from": "L29"
+  },
+  {
+   "type": "plugin",
+   "fn": "scalebars",
+   "args": {
+    "part": "a"
+   },
+   "label": "REAL PHOTO (HUBBLE, INFRARED)",
+   "credit": "Hubble: NASA, ESA, Hubble Heritage Team (STScI/AURA); T. Do, A. Ghez (UCLA)",
+   "to": "W31:Here,-0.1",
+   "from": "L31"
+  },
+  {
+   "type": "plugin",
+   "fn": "scalebars",
+   "args": {
+    "part": "b"
+   },
+   "label": "ILLUSTRATION",
+   "to": "L32",
+   "from": "W31:Here,-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "eht_kb",
+   "args": {
+    "z0": 1.0,
+    "z1": 1.25
+   },
+   "label": "REAL IMAGE (EHT, 2022)",
+   "credit": "EHT Collaboration (CC BY 4.0, ESO release eso2208)",
+   "to": "W32:a black hole",
+   "from": "L32"
+  },
+  {
+   "type": "plugin",
+   "fn": "co_clip",
+   "args": {
+    "name": "BH_AccretionDisk_Sim_360_wide_16x9_1080.mp4",
+    "start": 4.0
+   },
+   "label": "SIMULATION",
+   "credit": "Visualisation: NASA's Goddard Space Flight Center / Jeremy Schnittman",
+   "to": "W32:four-0.25",
+   "from": "W32:a black hole"
+  },
+  {
+   "type": "plugin",
+   "fn": "suns_mass",
+   "args": {
+    "t_grow": 0.35,
+    "t_full": {
+     "rel": "W32:Sun.+0.25"
+    }
+   },
+   "label": "ILLUSTRATION",
+   "hud": false,
+   "to": "L33-0.2",
+   "from": "W32:four-0.25",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "co_clip",
+   "args": {
+    "name": "BH_AccretionDisk_Sim_360_wide_16x9_1080.mp4",
+    "start": 11.0
+   },
+   "dim_out": [
+    0.65,
+    1.9,
+    1.0
+   ],
+   "label": "SIMULATION",
+   "credit": "Visualisation: NASA's Goddard Space Flight Center / Jeremy Schnittman",
+   "to": "L34",
+   "from": "L33-0.2"
+  },
+  {
+   "type": "plugin",
+   "fn": "bh_distance",
+   "label": "ILLUSTRATION · NOT TO SCALE",
+   "credit": "Black hole: EHT Collaboration (CC BY 4.0) · Earth: NASA",
+   "to": "W34:it would-0.1",
+   "from": "L34-0.1",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "gravity",
+   "to": "L35",
+   "from": "W34:it would-0.1",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "clip",
+   "file": "eso1825g.mp4",
+   "start": 2.0,
+   "speed": 1.0,
+   "label": "ANIMATION",
+   "credit": "ESO/L. Calçada/spaceengine.org (CC BY 4.0)",
+   "to": "W35:at seven",
+   "from": "L35"
+  },
+  {
+   "type": "clip",
+   "file": "eso1825d.mp4",
+   "start": 0.0,
+   "speed": 1.0,
+   "zoom": 1.0,
+   "label": "REAL TELESCOPE IMAGES (VLT/GRAVITY)",
+   "credit": "ESO/GRAVITY Collaboration (CC BY 4.0)",
+   "to": "W35:fast enough",
+   "from": "W35:at seven"
+  },
+  {
+   "type": "plugin",
+   "fn": "s2streak",
+   "credit": "Earth: NASA",
+   "to": "L36",
+   "from": "W35:fast enough",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "co_clip",
+   "args": {
+    "name": "JWST_SAG_A_STAR_FINAL_WIDE.mp4",
+    "start": 98.0
+   },
+   "label": "ANIMATION",
+   "credit": "Visualisation of Sgr A* flares: NASA's Goddard Space Flight Center",
+   "to": "W36:Webb sees",
+   "from": "L36"
+  },
+  {
+   "type": "plugin",
+   "fn": "co_clip",
+   "args": {
+    "name": "JWST_SAG_A_STAR_FINAL_WIDE.mp4",
+    "start": 36.0
+   },
+   "label": "REAL WEBB DATA (NIRCAM)",
+   "credit": "NASA, ESA, CSA, Webb / NASA's Goddard Space Flight Center",
+   "hud": false,
+   "to": "W36:five+0.4",
+   "from": "W36:Webb sees"
+  },
+  {
+   "type": "plugin",
+   "fn": "flare_clock",
+   "label": "ILLUSTRATION",
+   "credit": "Flare rate: Yusef-Zadeh et al. 2025 (Webb)",
+   "to": "L37",
+   "from": "W36:five+0.4",
+   "uses": [
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO) (darkened star field)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "co_clip",
+   "args": {
+    "name": "BH_AccretionDisk_Sim_360_wide_16x9_1080.mp4",
+    "start": 6.0,
+    "dark": 0.8
+   },
+   "label": "SIMULATION",
+   "credit": "Visualisation: NASA's Goddard Space Flight Center / Jeremy Schnittman",
+   "to": "L38",
+   "from": "L37"
+  },
+  {
+   "type": "flight",
+   "name": "home",
+   "label": "ILLUSTRATION",
+   "section": "Home",
+   "to": "W38:Maybe-0.15",
+   "from": "L38"
+  },
+  {
+   "type": "clip",
+   "file": "telescope-person_pexels-9121273.mp4",
+   "start": 1.0,
+   "zoom": 1.0,
+   "zoom1": 1.06,
+   "credit": "Pexels",
+   "to": "E38+0.5",
+   "from": "W38:Maybe-0.15"
+  },
+  {
+   "type": "flight",
+   "name": "home",
+   "start": {
+    "since": "L38"
+   },
+   "label": "ILLUSTRATION",
+   "to": "W39:The real danger",
+   "from": "E38+0.5"
+  },
+  {
+   "type": "still",
+   "file": "5174x4469.jpg",
+   "max": 4200,
+   "zoom": [
+    1.3,
+    1.9
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.52,
+     0.47
+    ]
+   ],
+   "label": "REAL PHOTO (HUBBLE, INFRARED)",
+   "credit": "Hubble: NASA, ESA, Hubble Heritage Team (STScI/AURA); T. Do, A. Ghez (UCLA)",
+   "to": "E39+0.3",
+   "from": "W39:The real danger"
+  },
+  {
+   "type": "flight",
+   "name": "home",
+   "start": {
+    "const": -0.3,
+    "flight_end": 1,
+    "shot_dur": -1
+   },
+   "label": "ILLUSTRATION",
+   "to": "L40-0.2",
+   "from": "E39+0.3"
+  },
+  {
+   "type": "plugin",
+   "fn": "rooftop",
+   "args": {
+    "s0": 1.0,
+    "s1": 1.06,
+    "cy": 560
+   },
+   "label": "OUR REAL SKY",
+   "to": "L41+1.0",
+   "from": "L40-0.2",
+   "uses": [
+    "Stars: Yale Bright Star Catalogue",
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "andromeda_sky",
+   "label": "OUR REAL SKY · December evenings",
+   "credit": "Stars: Yale Bright Star Catalogue · Milky Way: ESA/Gaia/DPAC",
+   "to": "W41:and beyond",
+   "from": "L41+1.0"
+  },
+  {
+   "type": "still",
+   "file": "Hubble_M31Mosaic_2025_10552x2468_STScI-01JGY92V0Z2HJTVH605N4WH9XQ.jpg",
+   "max": 7000,
+   "zoom": [
+    1.7,
+    2.6
+   ],
+   "centre": [
+    [
+     0.5,
+     0.47
+    ],
+    [
+     0.47,
+     0.48
+    ]
+   ],
+   "label": "REAL PHOTO (HUBBLE)",
+   "credit": "Andromeda: NASA, ESA, B. Williams (University of Washington)",
+   "to": "E41+0.2",
+   "from": "W41:and beyond"
+  },
+  {
+   "type": "still",
+   "file": "weic2209a.tif",
+   "max": 4600,
+   "zoom": [
+    1.0,
+    1.4
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.55,
+     0.45
+    ]
+   ],
+   "label": "REAL PHOTO (WEBB)",
+   "credit": "Webb: NASA, ESA, CSA, STScI",
+   "to": "L42",
+   "from": "E41+0.2"
+  },
+  {
+   "type": "still",
+   "file": "potw1045a.tif",
+   "max": 4000,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.4
+    ]
+   ],
+   "label": "REAL PHOTO",
+   "credit": "ESO/Yuri Beletsky (CC BY 4.0)",
+   "to": "W42:discovered",
+   "from": "L42"
+  },
+  {
+   "type": "clip",
+   "file": "telescope-silhouette-twilight_pexels-9121282.mp4",
+   "start": 0.0,
+   "credit": "Pexels",
+   "to": "L43",
+   "from": "W42:discovered"
+  },
+  {
+   "type": "clip",
+   "file": "city-dusk-to-night-timelapse_pexels-10161903.mp4",
+   "start": 5.0,
+   "speed": 1.0,
+   "credit": "Pexels",
+   "to": "W43:We got",
+   "from": "L43"
+  },
+  {
+   "type": "clip",
+   "file": "stargazing-milky-way_pexels-38929837.mp4",
+   "start": 3.0,
+   "zoom": 1.0,
+   "zoom1": 1.07,
+   "cy": 0.55,
+   "credit": "Pexels",
+   "to": "W43:dark enough-0.2",
+   "from": "W43:We got"
+  },
+  {
+   "type": "plugin",
+   "fn": "rooftop",
+   "args": {
+    "s0": 1.0,
+    "s1": 1.08,
+    "cy": 500
+   },
+   "dim_out": [
+    1.0,
+    2.2,
+    0.0
+   ],
+   "label": "OUR REAL SKY",
+   "to": "total",
+   "from": "W43:dark enough-0.2",
+   "uses": [
+    "Stars: Yale Bright Star Catalogue",
+    "Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)"
+   ]
+  }
+ ],
+ "devices": {
+  "progress": {
+   "keys": [
+    [
+     0,
+     27000,
+     0.05
+    ],
+    [
+     "L9+0.3",
+     27000,
+     0.05
+    ],
+    [
+     "L9+2.8",
+     22000,
+     0.08
+    ],
+    [
+     "L16+0.3",
+     22000,
+     0.08
+    ],
+    [
+     "L16+2.8",
+     13000,
+     0.22
+    ],
+    [
+     "L23+0.3",
+     13000,
+     0.22
+    ],
+    [
+     "L23+2.8",
+     3000,
+     0.78
+    ],
+    [
+     "L29+0.3",
+     3000,
+     0.78
+    ],
+    [
+     "L29+2.0",
+     1400,
+     0.86
+    ],
+    [
+     "L29+4.0",
+     500,
+     0.93
+    ],
+    [
+     "L31-0.3",
+     0,
+     1.0
+    ],
+    [
+     "L38+0.2",
+     0,
+     1.0
+    ],
+    [
+     "L38+8.2",
+     27000,
+     0.05
+    ]
+   ],
+   "on": [
+    "L9+0.2",
+    "L9+0.8"
+   ],
+   "off": [
+    "L40-0.6",
+    "L40"
+   ],
+   "counter": {
+    "title": "DISTANCE TO THE CENTRE",
+    "unit": "LY",
+    "round": 100,
+    "zero": "0 LY"
+   },
+   "meter": {
+    "title": "NIGHT SKY",
+    "labels": [
+     [
+      0.15,
+      "DARK"
+     ],
+     [
+      0.5,
+      "FILLING UP"
+     ],
+     [
+      0.95,
+      "NO DARK NIGHT"
+     ],
+     [
+      99,
+      "BLAZING"
+     ]
+    ]
+   }
+  },
+  "checklist": {
+   "questions": [
+    "NIGHT STILL DARK?",
+    "WE SURVIVE?",
+    "SWALLOWED?"
+   ],
+   "windows": [
+    [
+     "W4:three",
+     "title-1.2",
+     null
+    ],
+    [
+     "L12-0.2",
+     "E12+1.6",
+     0
+    ],
+    [
+     "L27+0.8",
+     "E27+2.2",
+     0
+    ],
+    [
+     "L37-0.1",
+     "E37+2.0",
+     2
+    ],
+    [
+     "L39-0.3",
+     "E39+2.2",
+     1
+    ]
+   ],
+   "answers": [
+    {
+     "q": 0,
+     "text": "NO",
+     "from": "E27-0.3",
+     "tick": [
+      "E27-0.3",
+      "E27"
+     ]
+    },
+    {
+     "q": 2,
+     "text": "NO",
+     "from": "E37-0.3",
+     "tick": [
+      "E37-0.3",
+      "E37"
+     ]
+    },
+    {
+     "q": 1,
+     "text": "MAYBE",
+     "from": "E39-0.4",
+     "tick": [
+      "E39-0.3",
+      "E39"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "at": "L9-0.05",
+    "n": 1,
+    "title": "THE NEXT SPIRAL ARM",
+    "sub": "22,000 LIGHT-YEARS TO THE CENTRE"
+   },
+   {
+    "at": "L16-0.05",
+    "n": 2,
+    "title": "HALFWAY IN",
+    "sub": "13,000 LIGHT-YEARS TO GO"
+   },
+   {
+    "at": "L23-0.05",
+    "n": 3,
+    "title": "THE BULGE",
+    "sub": "3,000 LIGHT-YEARS FROM THE CENTRE"
+   },
+   {
+    "at": "L29-0.05",
+    "n": 4,
+    "title": "THE VERY CENTRE",
+    "sub": "SAGITTARIUS A*"
+   }
+  ],
+  "verdicts": [
+   {
+    "from": "E15-1.0",
+    "to": "L16-0.3",
+    "text": "STEP 1   ·   NIGHT: STILL DARK   ·   DANGER: EXPLODING STARS",
+    "accent": [
+     "STEP 1",
+     "STEP 2",
+     "STEP 3"
+    ]
+   },
+   {
+    "from": "E22-0.4",
+    "to": "L23-0.3",
+    "text": "STEP 2   ·   SAFER THAN HOME?",
+    "accent": [
+     "STEP 1",
+     "STEP 2",
+     "STEP 3"
+    ]
+   },
+   {
+    "from": "E28-0.2",
+    "to": "L29-0.3",
+    "text": "STEP 3   ·   NO DARK NIGHT   ·   NEW DANGER: THE CROWD",
+    "accent": [
+     "STEP 1",
+     "STEP 2",
+     "STEP 3"
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "from": "L33-0.1",
+    "to": "L34-0.1",
+    "start": "L33",
+    "text": "WOULD IT SWALLOW US?",
+    "y": 880,
+    "accent": [
+     "SWALLOW"
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "from": "L36+0.2",
+    "to": "W36:Webb sees-0.1",
+    "in": [
+     "L36+0.2",
+     "L36+0.5"
+    ],
+    "out": [
+     "W36:Webb sees-0.4",
+     "W36:Webb sees-0.1"
+    ],
+    "text": "A FLARE",
+    "x": "50%",
+    "y": 800,
+    "style": {
+     "name": "bebas",
+     "size": 100,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "from": "L36+0.2",
+    "to": "W36:Webb sees-0.1",
+    "in": [
+     "L36+0.2",
+     "L36+0.5"
+    ],
+    "out": [
+     "W36:Webb sees-0.4",
+     "W36:Webb sees-0.1"
+    ],
+    "text": "HOT GAS AROUND THE BLACK HOLE ERUPTS · ARTIST'S VIEW",
+    "x": "50%",
+    "y": 925,
+    "style": {
+     "size": 34,
+     "weight": 500,
+     "track": 0.12
+    }
+   },
+   {
+    "from": "W36:Webb sees+0.3",
+    "to": "W36:five+0.3",
+    "in": [
+     "W36:Webb sees+0.3",
+     "W36:Webb sees+0.6"
+    ],
+    "text": "5–6 BIG FLARES A DAY",
+    "x": "50%",
+    "y": 860,
+    "style": {
+     "name": "bebas",
+     "size": 96,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "from": "L30+1.4",
+    "to": "L31-0.2",
+    "in": [
+     "L30+1.4",
+     "L30+1.8"
+    ],
+    "out": [
+     "L31-0.6",
+     "L31-0.2"
+    ],
+    "text": "10 MILLION STARS · A BALL 6 LIGHT-YEARS WIDE",
+    "x": "50%",
+    "y": 880,
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null
+    }
+   }
+  ],
+  "clock": {
+   "to": "L1-0.1",
+   "in": [
+    0.15,
+    0.45
+   ],
+   "out": [
+    "L1-0.5",
+    "L1-0.1"
+   ],
+   "run": [
+    0.3,
+    "L1-0.4"
+   ],
+   "curve": 1.6,
+   "start_min": 1200,
+   "span_min": 480,
+   "step": 5,
+   "caption": [
+    0.55,
+    "TONIGHT",
+    "AND STILL NO NIGHT"
+   ]
+  },
+  "sting": {
+   "from": "title+0.6",
+   "to": "L9-0.2",
+   "out": [
+    "L9-0.7",
+    "L9-0.2"
+   ],
+   "wipe": "title+1.8",
+   "text": "GAHANARKA",
+   "y": 752
+  }
+ },
+ "grade": true,
+ "sound": {
+  "sr": 48000,
+  "lead": 0.4,
+  "voice_peak": 0.5,
+  "title": "E8+0.15",
+  "seed": 7,
+  "tracks": {
+   "mj12": "assets/music/10-curio-majestic-12.mp3",
+   "bts": "assets/music/10-curio-between-the-spaces.mp3",
+   "tsm": "assets/music/10-curio-theres-something-more.mp3",
+   "anc": "assets/music/11-danger-ancient-civilisations.mp3",
+   "dss9": "assets/music/11-danger-deep-space-sector-9.mp3",
+   "sing": "assets/music/6-space-singularity.mp3",
+   "red": "assets/music/9-home-red-shift.mp3"
+  },
+  "music": {
+   "xfade": 1.2,
+   "cues": [
+    {
+     "track": "mj12",
+     "from": 0,
+     "to": "S:s1-0.6",
+     "gain": 0,
+     "anchor": [
+      24.0,
+      0
+     ],
+     "why": "mystery pulse; its dip falls on \"the quiet suburbs\", swells into the title"
+    },
+    {
+     "track": "bts",
+     "from": "S:s1-0.6",
+     "to": "L19-0.1",
+     "gain": 0,
+     "anchor": [
+      82.0,
+      "E11+0.4"
+     ],
+     "why": "D minor investigative pulse; full band in the Lagoon breath"
+    },
+    {
+     "track": "tsm",
+     "from": "L19-0.1",
+     "to": "S:s3-0.6",
+     "gain": -2,
+     "anchor": [
+      9.6,
+      "L19-0.05"
+     ],
+     "why": "A minor drive in at full on \"Then, in 2021\""
+    },
+    {
+     "track": "anc",
+     "from": "S:s3-0.6",
+     "to": "S:s4-0.6",
+     "gain": -2,
+     "anchor": [
+      16.5,
+      "S:s3+1.0"
+     ],
+     "why": "G minor, heavy low end: the crowd; build peaks into the Step 3 card"
+    },
+    {
+     "track": "dss9",
+     "from": "S:s4-0.6",
+     "to": "E33+0.2",
+     "gain": 0,
+     "anchor": [
+      63.0,
+      "E33-0.1"
+     ],
+     "why": "loudest bar under \"Would it swallow us?\""
+    },
+    {
+     "track": "sing",
+     "from": "L34-0.3",
+     "to": "S:home-0.6",
+     "gain": 3,
+     "anchor": [
+      2.3,
+      "L34"
+     ],
+     "why": "after the silence, rises from its opening under \"No.\""
+    },
+    {
+     "track": "red",
+     "from": "S:home-0.6",
+     "to": "total",
+     "gain": 1,
+     "anchor": [
+      150.0,
+      "L42-0.3"
+     ],
+     "why": "the lift on \"That darkness is how we discovered the universe\""
+    }
+   ]
+  },
+  "silences": [
+   {
+    "from": "E33+0.05",
+    "to": "L34-0.1",
+    "floor": 0.06,
+    "ease_in": 0.25,
+    "swell": 1.6,
+    "why": "\"Would it swallow us?\" ... \"No.\""
+   },
+   {
+    "from": "E19+0.15",
+    "to": "L20-0.1",
+    "floor": 0.3,
+    "ease_in": 0.2,
+    "swell": 0.3,
+    "why": "v2: a beat before the reveal \"the safest zone wasn't out here\""
+   }
+  ],
+  "duck": {
+   "bed_db": -7,
+   "floor": 0.32,
+   "knee": 0.02,
+   "power": 1.3,
+   "window": 0.3
+  },
+  "breaths": {
+   "marks": [
+    "breath",
+    "end"
+   ],
+   "gain": 1.6,
+   "ramp": 0.4,
+   "after": 0.15,
+   "before": 0.25
+  },
+  "end_fade": {
+   "seconds": 3,
+   "power": 1.5
+  },
+  "ambience": {
+   "file": "assets/sfx/outdoor-suburb-ambience.mp3",
+   "offset": 39.0,
+   "dur": 53,
+   "beds": [
+    {
+     "from": 0,
+     "to": "E3+1",
+     "gain": -30
+    },
+    {
+     "from": "L40",
+     "to": "total",
+     "gain": -28
+    }
+   ]
+  },
+  "samples": {
+   "swish": {
+    "file": "assets/sfx/rake-swing-whoosh-hall.mp3",
+    "dur": 1.2,
+    "offset": 3.45,
+    "fade": [
+     0.25,
+     0.4
+    ]
+   },
+   "boom": {
+    "file": "assets/sfx/big-explosion-distant.mp3",
+    "dur": 1.4,
+    "offset": 0.88
+   },
+   "blast": {
+    "file": "assets/sfx/big-explosion-cut-off.mp3",
+    "dur": 2.2
+   },
+   "crack": {
+    "file": "assets/sfx/thunder-crack.mp3",
+    "dur": 3.2
+   },
+   "rumble": {
+    "file": "assets/sfx/distant-thunder.mp3",
+    "dur": 26,
+    "offset": 2.6,
+    "fade": [
+     2.0,
+     2.5
+    ]
+   }
+  },
+  "sfx": [
+   {
+    "sfx": "whoosh",
+    "args": [
+     1.0
+    ],
+    "at": "L2-0.5",
+    "gain": -12
+   },
+   {
+    "sfx": "whoosh",
+    "args": [
+     0.7,
+     0.4
+    ],
+    "at": [
+     "L5-0.3",
+     "L6-0.3",
+     "L7-0.3"
+    ],
+    "gain": -16
+   },
+   {
+    "sfx": "riser",
+    "args": [
+     2.9
+    ],
+    "at": "title-2.9",
+    "gain": -9
+   },
+   {
+    "marks": {
+     "step": [
+      {
+       "sfx": "riser",
+       "args": [
+        2.0
+       ],
+       "rel": "start",
+       "off": -2.2,
+       "gain": -14
+      },
+      {
+       "sfx": "tick",
+       "rel": "start",
+       "off": 0.4,
+       "repeat": [
+        6,
+        0.18
+       ],
+       "gain": -18
+      }
+     ],
+     "boom": [
+      {
+       "sfx": "impact",
+       "args": [
+        2.6
+       ],
+       "rel": "end",
+       "off": -0.35,
+       "gain": -6
+      }
+     ],
+     "hit": [
+      {
+       "sfx": "whoosh",
+       "args": [
+        0.9,
+        0.7
+       ],
+       "rel": "start",
+       "off": -0.7,
+       "gain": -14
+      }
+     ],
+     "tick": [
+      {
+       "sfx": "tick",
+       "rel": "end",
+       "off": -0.2,
+       "gain": -8
+      },
+      {
+       "sfx": "tick",
+       "rel": "end",
+       "off": -0.08,
+       "gain": -10
+      }
+     ]
+    }
+   },
+   {
+    "pulse": {
+     "sfx": "thump",
+     "from": "L32+2.0",
+     "to": "L34-0.2",
+     "every": 1.0,
+     "gain": -14,
+     "ramp": [
+      6,
+      4
+     ],
+     "second": {
+      "sfx": "thump",
+      "args": [
+       50
+      ],
+      "delay": 0.28,
+      "gain": -18
+     },
+     "why": "heartbeat under Sagittarius A* and the question"
+    }
+   },
+   {
+    "marks": {
+     "step": [
+      {
+       "sample": "swish",
+       "rel": "start",
+       "off": -0.75,
+       "gain": -10
+      },
+      {
+       "sample": "boom",
+       "rel": "start",
+       "off": -0.02,
+       "gain": -14
+      }
+     ]
+    }
+   },
+   {
+    "sample": "swish",
+    "at": "title-0.75",
+    "gain": -9
+   },
+   {
+    "sample": "boom",
+    "at": "title-0.02",
+    "gain": -8
+   },
+   {
+    "sample": "blast",
+    "at": "W14:one supernova+0.08",
+    "gain": -9
+   },
+   {
+    "sample": "crack",
+    "at": "W21:deadly-0.12",
+    "gain": -14
+   },
+   {
+    "sample": "boom",
+    "at": "W21:deadly-0.05",
+    "gain": -10
+   },
+   {
+    "sample": "boom",
+    "at": "L33-0.75",
+    "gain": -6
+   },
+   {
+    "sample": "rumble",
+    "at": "S:s4",
+    "until": "E33",
+    "gain": -20
+   },
+   {
+    "plugin": "flare_clock_sfx"
+   },
+   {
+    "sample": "boom",
+    "at": "L20-0.02",
+    "gain": -13
+   }
+  ]
+ },
+ "notes": {
+  "hook": "If Earth sat at the centre of our galaxy, night would never come. So we move it there, step by step, and answer three questions: would the night still be dark, would we survive, and would the black hole swallow us? The answers aren't what you'd expect.",
+  "chapters": [
+   [
+    0,
+    "If Earth sat at the centre"
+   ],
+   [
+    "L9",
+    "Step 1: The next spiral arm"
+   ],
+   [
+    "L16",
+    "Step 2: Halfway in"
+   ],
+   [
+    "L19",
+    "The 2021 surprise: the safest zone"
+   ],
+   [
+    "L23",
+    "Step 3: The bulge"
+   ],
+   [
+    "L29",
+    "Step 4: The very centre"
+   ],
+   [
+    "L32",
+    "Sagittarius A*: would it swallow us?"
+   ],
+   [
+    "L38",
+    "So, would we survive?"
+   ],
+   [
+    "L40",
+    "What we'd lose: the dark"
+   ]
+  ],
+  "sources": [
+   "Spinelli et al. 2021, \"The best place and time to live in the Milky Way\", A&A 647, A41",
+   "Gehrels et al. 2003, \"Ozone depletion from nearby supernovae\", ApJ 585, 1169; Thomas & Yelland 2023, ApJ",
+   "Yusef-Zadeh et al. 2025, Webb NIRCam flares of Sagittarius A*, ApJL",
+   "GRAVITY Collaboration 2018 (star S2), EHT Collaboration 2022 (image of Sgr A*)"
+  ],
+  "credits_title": "Image and video credits (CC BY 4.0 items are modified: zoomed, graded, cropped)",
+  "credits": [
+   "Lagoon Nebula: ESO/VPHAS+ team (CC BY 4.0)",
+   "Galactic centre, visible and infrared: ESO/VVV Survey/D. Minniti/Serge Brunier (CC BY 4.0)",
+   "S2 orbit animation: ESO/L. Calçada/spaceengine.org (CC BY 4.0); GRAVITY time-lapse: ESO/GRAVITY Collaboration (CC BY 4.0)",
+   "Sagittarius A* image: EHT Collaboration (CC BY 4.0)",
+   "VLT laser: ESO/Yuri Beletsky (CC BY 4.0)",
+   "Webb deep field: NASA, ESA, CSA, STScI",
+   "Nuclear star cluster: NASA, ESA, Hubble Heritage Team (STScI/AURA); T. Do, A. Ghez (UCLA)",
+   "Andromeda: NASA, ESA, B. Williams (University of Washington)",
+   "Black hole, flares, supernova and gamma-ray burst visualisations: NASA's Goddard Space Flight Center (Conceptual Image Lab; Jeremy Schnittman)",
+   "Habitable-zone infographic: NASA's Goddard Space Flight Center",
+   "Earth: NASA",
+   "Stock footage: Pexels",
+   "Galaxy map: NASA/JPL-Caltech/R. Hurt",
+   "Milky Way glow in our sky views: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO); stars: Yale Bright Star Catalogue (Hoffleit & Warren)",
+   "Galaxy flights, rooftop skies and maps: our own illustrations",
+   "Music and sound effects: YouTube Audio Library"
+  ],
+  "hashtags": "#space #milkyway #blackhole"
+ },
+ "audit": {
+  "1": {
+   "a million times more stars": "cold"
+  },
+  "2": {
+   "four million times heavier": "cold"
+  },
+  "3": {
+   "twenty-seven thousand light-years": "cold"
+  },
+  "9": {
+   "five thousand light-years": [
+    "map_step1",
+    "counter",
+    "step"
+   ]
+  },
+  "11": {
+   "a hundred light-years wide": {
+    "none": "the Lagoon is shown over our rooftop; its size is not printed"
+   }
+  },
+  "14": {
+   "sixty light-years": "sixty_ly"
+  },
+  "16": {
+   "thirteen thousand light-years": [
+    "step",
+    "counter"
+   ]
+  },
+  "20": {
+   "five hundred million years": "map_history"
+  },
+  "21": {
+   "two to five times": "map_beams"
+  },
+  "30": {
+   "ten million stars": "callout:10 MILLION STARS",
+   "six light-years wide": "callout:10 MILLION STARS"
+  },
+  "31": {
+   "four light-years": "scalebars"
+  },
+  "32": {
+   "4.3 million times heavier": "suns_mass"
+  },
+  "34": {
+   "three light-years away": "bh_distance",
+   "thousands of times more weakly": "gravity"
+  },
+  "35": {
+   "every sixteen years": {
+    "none": "the ESO orbit animation shows the orbit; the period is not printed"
+   },
+   "7,650 km/s": "s2streak",
+   "under two seconds": "s2streak"
+  },
+  "36": {
+   "five or six times a day": [
+    "callout:5–6 BIG FLARES",
+    "flare_clock"
+   ]
+  }
+ },
+ "text": {
+  "adaptive": false,
+  "why": "published before adaptive text existed; kept off so the rebuild matches the release"
+ },
+ "version": "v2 (13 Dec): title card 2.5 s shorter; 0.8 s beat before the 2021 reveal (YouTube Studio feedback)"
+}

@@ -5,6 +5,7 @@
   python3 scripts/longform/build.py sound   SPEC NARRATION_META.json MIX.wav TIMING.json   (see sound.py)
   python3 scripts/longform/build.py short-sound SHORT_SPEC VOICE_STEM.wav MIX.wav   Short: its mix from the long video's voice stem
   python3 scripts/longform/build.py short SHORT_SPEC OUT.mp4 MIX.wav              Short: picture + mix, -14 LUFS
+  python3 scripts/longform/build.py scratch-timing SPEC OUT.json                  estimated timing (12.5 characters/s) for stills before narration
   python3 scripts/longform/build.py captions SPEC OUT.srt [--timing T.json]
   python3 scripts/longform/build.py notes   SPEC OUT.md                           description: chapters, credits
   python3 scripts/longform/build.py qa      SPEC [--video FILE.mp4] [--audio MIX.wav]
@@ -37,6 +38,14 @@ def main():
     elif cmd == 'short':
         from longform.film import Film
         f = Film(spec); f.render(sys.argv[3], preset='veryfast', crf=17, audio=sys.argv[4])
+    elif cmd == 'take-timing':                                   # SPEC TAKE_DIR OUT.json [--lead s] [--tail s]
+        import json; from longform.timeline import from_take
+        S = json.load(open(sys.argv[2])); T = from_take(f'{sys.argv[3]}/audio/narration-metadata.json', S['lines'], opt('--lead', 0.0, float), opt('--tail', 0.6, float))
+        json.dump(T, open(sys.argv[4], 'w'), indent=1); print('wrote', sys.argv[4], 'total', T['total'], [(l['start'], l['end']) for l in T['lines']])
+    elif cmd == 'scratch-timing':
+        import json
+        from longform.timeline import estimate
+        S = json.load(open(spec)); json.dump(estimate(S['lines']), open(sys.argv[3], 'w'), indent=1); print('wrote', sys.argv[3])
     elif cmd == 'captions':
         from longform import outputs
         outputs.captions(spec, sys.argv[3], opt('--timing'))

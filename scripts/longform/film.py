@@ -147,8 +147,10 @@ class Film:
         img = D.clock_draw(img, t)
         img = D.callout(img, t)
         for f in self.overlay_fns: img = f(img, t)
-        if s['lab']: img = A.put(img, s['lab'], 60, 70, align='l', op=.85, size=26, weight=500, track=0.12, color=(225, 225, 232))
-        if s['cr']: img = A.put(img, s['cr'], 60, 112, align='l', op=.7, size=22, weight=400, track=0.04, color=(205, 205, 212))
+        hf = self.S.get('hud_from')                       # optional: keep tags and credits off the first seconds
+        k = 1.0 if hf is None else ramp(t, hf, hf + .3)
+        if s['lab'] and k > 0: img = A.put(img, s['lab'], 60, 70, align='l', op=.85 * k, size=26, weight=500, track=0.12, color=(225, 225, 232))
+        if s['cr'] and k > 0: img = A.put(img, s['cr'], 60, 112, align='l', op=.7 * k, size=22, weight=400, track=0.04, color=(205, 205, 212))
         img = D.caption_draw(img, t)
         return D.pointer_draw(img, t, self.tl.total)
 

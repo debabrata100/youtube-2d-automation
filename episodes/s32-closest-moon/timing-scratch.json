@@ -1,0 +1,75 @@
+{
+ "total": 27.54,
+ "title": 0.0,
+ "lines": [
+  {
+   "i": 0,
+   "sec": "hook",
+   "mark": null,
+   "start": 0.4,
+   "end": 6.8
+  },
+  {
+   "i": 1,
+   "sec": "guess",
+   "mark": "question",
+   "start": 7.1,
+   "end": 8.86
+  },
+  {
+   "i": 2,
+   "sec": "reveal",
+   "mark": null,
+   "start": 9.46,
+   "end": 13.38
+  },
+  {
+   "i": 3,
+   "sec": "rare",
+   "mark": null,
+   "start": 13.73,
+   "end": 17.17
+  },
+  {
+   "i": 4,
+   "sec": "illusion",
+   "mark": null,
+   "start": 17.52,
+   "end": 22.32
+  },
+  {
+   "i": 5,
+   "sec": "test",
+   "mark": "end",
+   "start": 22.62,
+   "end": 26.94
+  }
+ ],
+ "sections": {
+  "hook": [
+   0.4,
+   7.1000000000000005
+  ],
+  "guess": [
+   7.1000000000000005,
+   9.46
+  ],
+  "reveal": [
+   9.46,
+   13.73
+  ],
+  "rare": [
+   13.73,
+   17.52
+  ],
+  "illusion": [
+   17.52,
+   22.619999999999997
+  ],
+  "test": [
+   22.619999999999997,
+   27.54
+  ]
+ },
+ "estimated": true
+}
