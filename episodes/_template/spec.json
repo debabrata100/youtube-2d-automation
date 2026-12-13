@@ -1,0 +1,182 @@
+{
+ "title": "Video title (the search phrase)",
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "timing": "episodes/ID/timing.json",
+ "assets": [
+  "assets/footage/ID"
+ ],
+ "plugins": "episodes/ID/plugins.py",
+ "text": {
+  "adaptive": true
+ },
+ "lines": [
+  {
+   "section": "cold",
+   "text": "First line: a scene or 'you', never a claim to believe.",
+   "pause": 0.35,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "Second line.",
+   "pause": 0.9,
+   "mark": "title"
+  },
+  {
+   "section": "s1",
+   "text": "Step one: ...",
+   "pause": 0.4,
+   "mark": "step"
+  }
+ ],
+ "shots": [
+  {
+   "type": "still",
+   "file": "photo.jpg",
+   "from": 0,
+   "to": "L1",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.52,
+     0.48
+    ]
+   ],
+   "label": "REAL PHOTO",
+   "credit": "Owner (licence)"
+  },
+  {
+   "type": "clip",
+   "file": "clip.mp4",
+   "to": "W1:Second+0.2",
+   "start": 2.0,
+   "credit": "Pexels"
+  },
+  {
+   "type": "plugin",
+   "fn": "example_card",
+   "to": "total",
+   "args": {
+    "text": "HELLO"
+   },
+   "label": "ILLUSTRATION"
+  }
+ ],
+ "devices": {
+  "steps": [
+   {
+    "at": "L2-0.05",
+    "n": 1,
+    "title": "STEP TITLE",
+    "sub": "SUBTITLE"
+   }
+  ],
+  "callouts": [
+   {
+    "from": "L1",
+    "to": "E1",
+    "in": [
+     "L1",
+     "L1+0.3"
+    ],
+    "text": "A NUMBER ON SCREEN",
+    "x": "50%",
+    "y": 860,
+    "style": {
+     "name": "bebas",
+     "size": 96,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   }
+  ]
+ },
+ "audit": {},
+ "notes": {
+  "hook": "One paragraph: the promise of the video.",
+  "chapters": [
+   [
+    0,
+    "Opening"
+   ],
+   [
+    "L2",
+    "Step 1"
+   ]
+  ],
+  "sources": [
+   "Author et al. Year, Journal"
+  ],
+  "credits": [
+   "Owner: what (licence)",
+   "Music and sound effects: YouTube Audio Library"
+  ],
+  "hashtags": "#space"
+ },
+ "sound": {
+  "lead": 0.4,
+  "title": "E1+0.15",
+  "tracks": {
+   "main": "assets/music/FILE.mp3"
+  },
+  "music": {
+   "xfade": 1.2,
+   "cues": [
+    {
+     "track": "main",
+     "from": 0,
+     "to": "total",
+     "gain": 0,
+     "anchor": [
+      0.0,
+      0
+     ]
+    }
+   ]
+  },
+  "duck": {
+   "bed_db": -7
+  },
+  "breaths": {
+   "marks": [
+    "breath",
+    "end"
+   ]
+  },
+  "end_fade": {
+   "seconds": 3
+  },
+  "sfx": [
+   {
+    "marks": {
+     "step": [
+      {
+       "sfx": "riser",
+       "args": [
+        2.0
+       ],
+       "rel": "start",
+       "off": -2.2,
+       "gain": -14
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

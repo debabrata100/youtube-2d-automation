@@ -1,0 +1,115 @@
+"""Unit tests for the long-video toolkit (no media needed): python3 -m unittest scripts/longform/test_longform.py -v"""
+import os, sys, json, tempfile, textwrap, unittest
+import numpy as np, cv2
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from longform.timeline import Timeline
+from longform import outputs, qa, api as A
+from longform.sound import Synth
+
+LINES = [{'section': 'a', 'text': 'Hello there, world.', 'pause': .2, 'mark': None},
+         {'section': 'b', 'text': 'Ten million stars crowd into a ball just six light-years wide.', 'pause': .3, 'mark': 'step'}]
+TIMING = {'total': 12.0, 'title': 2.5, 'sections': {'a': [0.4, 4.0], 'b': [4.0, 12.0]},
+          'lines': [{'i': 0, 'start': 0.4, 'end': 2.0, 'cofs': [round(.08 * k, 3) for k in range(19)]},
+                    {'i': 1, 'start': 4.0, 'end': 9.0}]}
+
+
+class TimelineTest(unittest.TestCase):
+    def setUp(self): self.tl = Timeline(TIMING, LINES)
+
+    def test_anchors(self):
+        at = self.tl.at
+        self.assertEqual(at('L1'), 4.0); self.assertEqual(at('E1'), 9.0); self.assertEqual(at(3), 3.0)
+        self.assertAlmostEqual(at('E0+0.6'), 2.6); self.assertAlmostEqual(at('title-1.2-0.3'), 1.0)
+        self.assertAlmostEqual(at('S:b-0.5'), 3.5); self.assertEqual(at('SE:a'), 4.0); self.assertEqual(at('total'), 12.0)
+
+    def test_word_times(self):
+        self.assertAlmostEqual(self.tl.at('W0:world'), 0.4 + .08 * 13)              # exact, from the alignment
+        k = LINES[1]['text'].find('six'); self.assertAlmostEqual(self.tl.at('W1:six'), 4.0 + 5.0 * k / len(LINES[1]['text']))
+        self.assertAlmostEqual(self.tl.at('W1:six light-years+0.2'), self.tl.at('W1:six') + .2)
+
+
+class CaptionsTest(unittest.TestCase):
+    def test_every_cue_fits_two_lines(self):
+        long = ('Within about sixty light-years, one supernova could badly damage our ozone layer. '
+                'Stars pass close to each other, and a close pass can fling a planet right out of its orbit around its star.')
+        for p in outputs.pieces(long): self.assertLessEqual(len(textwrap.wrap(p, 42)), 2, p)
+        self.assertEqual(''.join(outputs.pieces(long)).replace(' ', ''), long.replace(' ', ''))
+
+    def test_cues_cover_lines(self):
+        cues = outputs.caption_cues({'lines': LINES}, TIMING)
+        self.assertEqual(cues[0][0], 0.4); self.assertLess(cues[-1][0], cues[-1][1])
+
+
+class CreditsTest(unittest.TestCase):
+    def test_owners(self):
+        self.assertEqual(qa.owners('Milky Way illustration: NASA/JPL-Caltech/R. Hurt'), ['NASA', 'JPL-Caltech', 'Hurt'])
+        self.assertEqual(qa.owners("Animation: NASA's Goddard Space Flight Center"), ['NASA'])
+        self.assertEqual(qa.owners('Stars: Yale Bright Star Catalogue · Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)'), ['Yale', 'ESA', 'Gaia', 'DPAC'])
+        self.assertEqual(qa.owners('Pexels'), ['Pexels'])
+
+    def test_numbers_found(self):
+        hits = [m.group(0) for m in qa.NUM.finditer(LINES[1]['text'])]
+        self.assertIn('Ten million', hits); self.assertIn('six light-years', hits)
+        self.assertEqual([m.group(0) for m in qa.NUM.finditer('Question one: answered, one step at a time.')], [])
+
+
+class FilmTest(unittest.TestCase):
+    """A tiny film: two stills and a plug-in shot, a counter, a callout; checks frames, crossfade and QA."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        for name, col in (('a.png', (40, 40, 40)), ('b.png', (200, 200, 200))):
+            cv2.imwrite(os.path.join(self.d, name), np.full((360, 640, 3), col, np.uint8))
+        open(os.path.join(self.d, 'plug.py'), 'w').write(
+            'import numpy as np\nfrom longform.api import W, H\ndef red(t, d):\n    f = np.zeros((H, W, 3), np.uint8); f[..., 2] = 200; return f\n')
+        json.dump(TIMING, open(os.path.join(self.d, 'timing.json'), 'w'))
+        self.spec = os.path.join(self.d, 'spec.json')
+        json.dump({'canvas': {'w': 320, 'h': 180, 'fps': 30}, 'timing': os.path.join(self.d, 'timing.json'), 'assets': [self.d],
+                   'plugins': os.path.join(self.d, 'plug.py'), 'lines': LINES, 'grade': False,
+                   'shots': [{'type': 'still', 'file': 'a.png', 'from': 0, 'to': 'L1', 'credit': 'Pexels'},
+                             {'type': 'plugin', 'fn': 'red', 'to': 'E1'},
+                             {'type': 'still', 'file': 'b.png', 'to': 'total', 'credit': 'Pexels', 'zoom': [1, 1]}],
+                   'devices': {'progress': {'keys': [[0, 1000, 0], ['L1', 0, 1]], 'on': [0, 0.1], 'off': [11, 11.5],
+                                            'counter': {'title': 'DIST', 'unit': 'LY', 'round': 100}},
+                               'callouts': [{'from': 'L1', 'to': 'E1', 'text': 'TEN MILLION', 'x': '50%', 'y': 100}]},
+                   'audit': {'1': {'ten million stars': 'callout:TEN MILLION', 'six light-years': 'red'}},
+                   'notes': {'hook': 'x', 'chapters': [[0, 'One'], ['L1', 'Two']], 'credits': ['Stock footage: Pexels']}},
+                  open(self.spec, 'w'))
+        from longform.film import Film
+        self.F = Film(self.spec)
+
+    def test_frames_and_crossfade(self):
+        F = self.F
+        self.assertEqual(F.frame(1.0).shape, (180, 320, 3))
+        self.assertGreater(F.frame(6.0)[60:120, 100:220, 2].mean(), 150)                 # the plug-in shot
+        mid = F.frame(4.0 - .05)                                                            # crossfading into it
+        self.assertGreater(mid[150:170, 10:40, 2].mean(), 45)
+        self.assertEqual(F.dev.stage(F.tl.at('L1'))[0], 0.0)
+
+    def test_qa(self):
+        R = qa.Report(); qa.check_spec(self.F, R); qa.check_numbers(self.F, R); qa.check_credits(self.F, R)
+        self.assertEqual(R.fails(), [], R.rows)
+        S = json.load(open(self.spec)); S['audit'] = {}; json.dump(S, open(self.spec, 'w'))
+        from longform.film import Film
+        R = qa.Report(); qa.check_numbers(Film(self.spec), R); self.assertTrue(R.fails())
+
+
+class TextTest(unittest.TestCase):
+    def test_adaptive_backing_only_on_bright(self):
+        A.configure(640, 360)
+        for adaptive, bg, expect_darker in ((True, 230, True), (True, 10, False), (False, 230, False)):
+            A.TEXT_ADAPTIVE = adaptive
+            img = np.full((360, 640, 3), bg, np.uint8); A.put(img, 'HELLO', 320, 150, align='c', size=60)
+            ring = img[136:152, 270:370]                                    # just above the letters (inside the backing)
+            self.assertEqual(bool(ring.mean() < bg - 8), expect_darker, (adaptive, bg, ring.mean()))
+        A.TEXT_ADAPTIVE = True
+
+
+class SynthTest(unittest.TestCase):
+    def test_repeatable(self):
+        a, b = Synth(7), Synth(7)
+        self.assertTrue(np.array_equal(a.whoosh(.3), b.whoosh(.3)))
+        self.assertFalse(np.array_equal(a.whoosh(.3), Synth(8).whoosh(.3)))
+
+
+if __name__ == '__main__':
+    unittest.main()
