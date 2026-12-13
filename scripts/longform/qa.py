@@ -147,13 +147,13 @@ class TextRecorder:
         def comp(frame, layer, glow=0.55, glow_sigma=16, shadow=0.5, opacity=1.0):
             if opacity >= .9: rec.items.append(('(kinetic)', 0, 0, layer[..., 3] > 200))
             return rec._comp(frame, layer, glow, glow_sigma, shadow, opacity)
-        A.put = put; K.composite = comp
+        A.put = put; K.composite = comp; A.TEXT_LOG = self.caps = []
         import longform.devices as DV; DV.put = put; self._dvput = DV.put
         if F_PLUG[0] is not None and hasattr(F_PLUG[0], 'put'): self._pput = F_PLUG[0].put; F_PLUG[0].put = put
         return self
 
     def __exit__(self, *a):
-        A.put = self._put; K.composite = self._comp
+        A.put = self._put; K.composite = self._comp; self.items += [('(caption) ' + x[0],) + tuple(x[1:]) for x in self.caps]; A.TEXT_LOG = None
         import longform.devices as DV; DV.put = self._put
         if F_PLUG[0] is not None and hasattr(self, '_pput'): F_PLUG[0].put = self._pput
 
@@ -221,13 +221,13 @@ def check_contrast(F, R, step=2.0):
 
 # ------------------------------------------------------------------ captions + chapters
 def check_captions(F, R):
-    cues = outputs.caption_cues(F.S, F.timing); bad = 0
+    cues = outputs.caption_cues({'lines': F.lines}, F.timing); bad = 0
     import textwrap
     for a, b, p in cues:
         ls = textwrap.wrap(p, 42)
         if len(ls) > 2 or any(len(x) > 42 for x in ls): R.add('FAIL', 'captions', f'cue at {a:.1f}s longer than 2 lines: "{p[:50]}"'); bad += 1
         if b <= a: R.add('FAIL', 'captions', f'cue at {a:.1f}s has no length'); bad += 1
-    ch = outputs.chapters(F.S, F.tl)
+    ch = outputs.chapters(F.S, F.tl) if F.layout != 'short' else []
     if ch:
         if ch[0][0] != 0: R.add('FAIL', 'captions', 'first chapter must start at 0:00'); bad += 1
         if len(ch) < 3: R.add('FAIL', 'captions', 'YouTube needs at least 3 chapters'); bad += 1
@@ -257,9 +257,47 @@ def check_loudness(path, R, target=-14.0):
     if abs(I - target) <= 1 and P <= -1: R.add('OK', 'loudness', f'{I} LUFS, true peak {P} dBTP')
 
 
+# ------------------------------------------------------------------ Shorts
+def _small(img): return cv2.resize(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (img.shape[1] // 8, img.shape[0] // 8), interpolation=cv2.INTER_AREA).astype(np.float32)
+
+
+def check_short(F, R):
+    """Shorts rules (gahanarka-shorts skill + lessons): length, caption at 0 s, motion in frame 0, caption band clear,
+    loop back to frame 0."""
+    T = F.tl.total
+    if T > 60: R.add('FAIL', 'short', f'{T:.1f}s: Shorts must be 60 s or less')
+    elif not 20 <= T <= 35: R.add('WARN', 'short', f'{T:.1f}s: one-idea Shorts work best at 24-34 s (50-60 s only for a 6+ turn story)')
+    else: R.add('OK', 'short', f'length {T:.1f}s')
+    D = F.dev
+    if D.captions and D.cues and D.cues[0][0] <= 0.0: R.add('OK', 'short', 'a caption is on screen from frame 0')
+    elif D.captions: R.add('FAIL', 'short', f'first caption only at {D.cues[0][0]:.2f}s (must be visible at frame 0)')
+    f0, f5 = _small(F.frame(0.0)), _small(F.frame(0.5)); mv = float(np.abs(f0 - f5).mean())
+    R.add('OK' if mv >= 1.5 else 'FAIL', 'short', f'picture change in the first 0.5 s: {mv:.1f} (needs >= 1.5: something must move at frame 0)')
+    end = _small(F.frame(T - 1.0 / F.FPS)); lp = float(np.abs(f0 - end).mean())
+    R.add('OK' if lp <= 20 else 'WARN', 'short', f'last frame vs first frame difference {lp:.0f} (<= 20 loops cleanly back to frame 0)')
+    # captions stay clear: no other text overlaps the caption letters (rows, with a 25 px margin)
+    if D.captions:
+        hits = {}; t = 0.1
+        while t < T:
+            with TextRecorder() as rec:
+                F.frame(t)
+            caps = [it for it in rec.items if it[0].startswith('(caption)')]
+            if caps:
+                rows = [(Y + np.where(core.any(1))[0].min() - 25, Y + np.where(core.any(1))[0].max() + 25) for _, X, Y, core in caps if core.any()]
+                c0, c1 = min(r[0] for r in rows), max(r[1] for r in rows)
+                for it in rec.items:
+                    name, X, Y, core = it
+                    if name.startswith('(caption)') or name == '(kinetic)' or not core.any(): continue
+                    ys = np.where(core.any(1))[0]
+                    if Y + ys.min() < c1 and Y + ys.max() > c0: hits.setdefault(name, t)
+            t += 0.5
+        for name, t in hits.items(): R.add('FAIL', 'short', f'"{name[:40]}" overlaps the captions at {t:.1f}s')
+        if not hits: R.add('OK', 'short', 'no other text overlaps the captions')
+
 def main(spec, video=None, audio=None, timing=None):
     R = Report(); F = Film(spec, timing=timing)
     check_spec(F, R); check_numbers(F, R); check_credits(F, R); check_captions(F, R)
+    if F.layout == 'short': F_PLUG[0] = F.plugins; check_short(F, R)
     if '--fast' not in sys.argv: check_contrast(F, R)
     if video: check_motion(video, R); check_loudness(video, R)
     elif audio: check_loudness(audio, R)

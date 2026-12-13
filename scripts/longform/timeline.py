@@ -23,13 +23,21 @@ class Timeline:
         self.text = [l['text'] if isinstance(l, dict) else l[1] for l in lines]
         self.sections = {k: tuple(v) for k, v in timing.get('sections', {}).items()}
 
-    def ls(self, i): return self.L[i]['start']
-    def le(self, i): return self.L[i]['end']
+    # A Short's lines are pieces of a long video's take: {t0, a, src_start, src_end} map source time to Short time
+    # (t0 + source time - a), the piece starting at source time a (the line start, or a word inside it).
+    def ls(self, i):
+        L = self.L[i]
+        return L['t0'] + (max(L['a'], L['src_start']) - L['a']) if 't0' in L else L['start']
+
+    def le(self, i):
+        L = self.L[i]
+        return L['t0'] + (L['src_end'] - L['a']) if 't0' in L else L['end']
 
     def word(self, i, word):
         """Time the first occurrence of `word` in line i is spoken: exact from the narration's character alignment
         when present, otherwise interpolated through the line by character position."""
         txt = self.text[i]; k = max(0, txt.find(word)); L = self.L[i]
+        if 't0' in L: return L['t0'] + (L['src_start'] + L['cofs'][min(k, len(L['cofs']) - 1)] - L['a'])
         if 'cofs' in L: return L['start'] + L['cofs'][min(k, len(L['cofs']) - 1)]
         return L['start'] + (L['end'] - L['start']) * k / len(txt)
 
@@ -50,3 +58,15 @@ class Timeline:
         elif base[0] == 'E': t = self.le(int(base[1:]))
         else: t = float(base)
         return t + off
+
+
+def cut_from(src_timing, src_lines, segments, pre=.06, lead=.04, post=.08):
+    """A Short's narration as pieces of a long video's take. segments: [[line, from_word or null, pause after], ...].
+    Returns (timing, lines, plan): the Short's own timing (lines renumbered 0..n-1) and the cut list for the sound."""
+    src = Timeline(src_timing, src_lines); t = 0.0; out, lines, plan = [], [], []
+    for k, (i, w, pause) in enumerate(segments):
+        L = src.L[i]; a = (src.word(i, w) - pre) if w else L['start'] - lead; b = L['end'] + post
+        out.append(dict(i=k, src=i, t0=t, a=a, b=b, src_start=L['start'], src_end=L['end'], cofs=L.get('cofs'), word=w,
+                        start=t + (L['start'] - a), end=t + (L['end'] - a)))
+        lines.append(src_lines[i]); plan.append(dict(line=i, a=a, b=b, t0=t, word=w)); t += (b - a) + pause
+    return dict(total=t, title=0.0, lines=out, sections={}), lines, plan

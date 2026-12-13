@@ -20,6 +20,7 @@ TL = None            # timeline.Timeline
 LAY = {}             # named picture layers a video's plug-ins prepare once (e.g. skies, silhouettes)
 FD = {}              # flight name -> rendered duration (seconds)
 NOW = 0.0            # time of the frame being drawn (seconds)
+TEXT_LOG = None      # when a list, burned-in captions note where their letters land (QA)
 AMBER = (92, 196, 255)   # BGR
 
 

@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, os.path.dirname(HERE))
 from longform import api as A
 from longform.api import ramp, ease, blend
-from longform.timeline import Timeline
+from longform.timeline import Timeline, cut_from
 from longform.devices import Devices
 from longform.grade import grade as _grade
 
@@ -37,9 +37,15 @@ class Film:
         self.S = json.load(open(spec_path))
         S = self.S; cv = S.get('canvas', {})
         self.W, self.H, self.FPS = cv.get('w', 1920), cv.get('h', 1080), cv.get('fps', 30)
-        self.lines = S['lines']
-        tpath = timing or os.environ.get('LONGFORM_TIMING') or rpath(S['timing'])
-        self.timing = json.load(open(tpath))
+        self.layout = S.get('layout', 'long')
+        if S.get('source'):                       # a Short cut from a long video's narration
+            src = json.load(open(rpath(S['source']['spec'])))
+            stiming = json.load(open(timing or os.environ.get('LONGFORM_TIMING') or rpath(src['timing'])))
+            self.timing, self.lines, self.plan = cut_from(stiming, src['lines'], S['source']['segments'])
+        else:
+            self.lines = S['lines']; self.plan = None
+            tpath = timing or os.environ.get('LONGFORM_TIMING') or rpath(S['timing'])
+            self.timing = json.load(open(tpath))
         self.tl = Timeline(self.timing, self.lines)
         roots = [p for p in (assets or os.environ.get('LONGFORM_ASSETS', '')).split(':') if p] + [rpath(p) for p in S.get('assets', [])]
         fl = S.get('flights', {})
@@ -59,6 +65,8 @@ class Film:
         for x in S['shots']:
             s = self._shot(x, prev); self.shots.append(s); prev = s
         self.use_grade = S.get('grade', True)
+        self.overlay_fns = [getattr(self.plugins, o['fn']) for o in S.get('devices', {}).get('overlays', [])]
+        if self.dev.captions: self.dev.caption_cues(self)
         A.TEXT_ADAPTIVE = S.get('text', {}).get('adaptive', True)
 
     # ---------------------------------------------------------------- shots
@@ -109,6 +117,7 @@ class Film:
 
     def frame(self, t):
         A.NOW = t
+        if self.layout == 'short': return self.frame_short(t)
         if t < self.cold_until:
             f = int(t * self.FPS); p = f'{self.cold_dir}/f_{f:05d}.jpg'
             img = cv2.imread(p) if os.path.exists(p) else np.zeros((self.H, self.W, 3), np.uint8)
@@ -128,6 +137,21 @@ class Film:
             img = blend(img, n['fn'](0, n['b'] - n['a']), ease(u * .5))
         return self.overlays(self.grade(img, t), t, s['lab'], s['cr'], hud=s.get('hud', True))
 
+    def frame_short(self, t):
+        """Vertical Short: picture -> grade -> story text (clock, callouts, plug-in overlays) -> what-it-is tag and credit
+        (top left, clear of the caption band) -> burned-in captions -> the end pointer."""
+        S = self.shots; D = self.dev
+        cur = [s for s in S if s['a'] <= t < s['b']] or [S[-1]]
+        s = cur[0]; img = s['fn'](t - s['a'], s['b'] - s['a'])
+        img = self.grade(img, t)
+        img = D.clock_draw(img, t)
+        img = D.callout(img, t)
+        for f in self.overlay_fns: img = f(img, t)
+        if s['lab']: img = A.put(img, s['lab'], 60, 70, align='l', op=.85, size=26, weight=500, track=0.12, color=(225, 225, 232))
+        if s['cr']: img = A.put(img, s['cr'], 60, 112, align='l', op=.7, size=22, weight=400, track=0.04, color=(205, 205, 212))
+        img = D.caption_draw(img, t)
+        return D.pointer_draw(img, t, self.tl.total)
+
     def overlays(self, img, t, lab, cr, cold=False, hud=True):
         img = np.ascontiguousarray(img); D = self.dev
         if not cold:
@@ -145,10 +169,13 @@ class Film:
         return img
 
     # ---------------------------------------------------------------- output
-    def render(self, out, a=0.0, b=None, preset='veryfast', crf=19):
+    def render(self, out, a=0.0, b=None, preset='veryfast', crf=19, audio=None):
+        """Picture to H.264; with `audio` (a mix WAV), muxed in one pass and loudness-normalised to -14 LUFS (Shorts)."""
         b = self.tl.total if b is None else b
-        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{self.W}x{self.H}', '-r', str(self.FPS), '-i', '-',
-                               '-c:v', 'libx264', '-preset', preset, '-crf', str(crf), '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+        aud = (['-i', audio, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k'] if audio else [])
+        tail = (['-shortest', '-movflags', '+faststart'] if audio else [])
+        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{self.W}x{self.H}', '-r', str(self.FPS), '-i', '-']
+                              + aud + ['-c:v', 'libx264', '-preset', preset, '-crf', str(crf), '-pix_fmt', 'yuv420p'] + tail + [out], stdin=subprocess.PIPE)
         n0, n1 = int(round(a * self.FPS)), int(round(b * self.FPS))
         for f in range(n0, n1):
             ff.stdin.write(self.frame(f / self.FPS).tobytes())

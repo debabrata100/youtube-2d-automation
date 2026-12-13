@@ -45,8 +45,10 @@ class Devices:
             self.callouts.append(x)
         k = d.get('clock'); self.clock = None
         if k:
-            self.clock = dict(k, b=at(k['to']), fin=tuple(at(v) for v in k['in']), fout=tuple(at(v) for v in k['out']),
-                              run=tuple(at(v) for v in k['run']))
+            self.clock = dict(k, b=at(k['to']), fin=tuple(at(v) for v in k['in']) if 'in' in k else None,
+                              fout=tuple(at(v) for v in k['out']) if 'out' in k else None, run=tuple(at(v) for v in k['run']))
+        self.captions = d.get('captions'); self.cues = []
+        self.pointer = d.get('pointer')
         s = d.get('sting'); self.sting = None
         if s:
             self.sting = dict(s, a=at(s['from']), b=at(s['to']), fout=tuple(at(v) for v in s['out']), wipe=at(s['wipe']))
@@ -140,15 +142,19 @@ class Devices:
 
     # ---------------------------------------------------------------- cold-open devices
     def clock_draw(self, img, t):
+        """A running clock with a caption that switches (e.g. TONIGHT -> AND STILL NO NIGHT). Position, size and fades
+        come from the spec (defaults: top-right, long-video cold open)."""
         k = self.clock
         if not k or t >= k['b']: return img
-        o = ramp(t, *k['fin']) * (1 - ramp(t, *k['fout'])); u = ramp(t, *k['run']) ** k.get('curve', 1.0)
+        o = (ramp(t, *k['fin']) if k['fin'] else 1.0) * ((1 - ramp(t, *k['fout'])) if k['fout'] else 1.0)
+        u = ramp(t, *k['run']) ** k.get('curve', 1.0)
         step = k.get('step', 5); mins = int(k['start_min'] + u * k['span_min']) // step * step; hh, mm = (mins // 60) % 24, mins % 60
         stamp = f'{(hh - 1) % 12 + 1}:{mm:02d} {"PM" if hh >= 12 else "AM"}'
-        put(img, stamp, A.W - 70, 60, align='r', op=o, name='bebas', size=84, weight=None, color=(255, 236, 205))
-        thr, before, after = k['caption']
-        put(img, after if u > thr else before, A.W - 72, 158, align='r', op=o, size=26, weight=500, track=0.24,
-            color=(150, 214, 255) if u > thr else (220, 220, 228))
+        x = _xy(k['x'], A.W) if 'x' in k else A.W - 70; al = k.get('align', 'r')
+        put(img, stamp, x, k.get('y', 60), align=al, op=o, name='bebas', size=k.get('size', 84), weight=None, color=(255, 236, 205))
+        thr, before, after = k['caption']; cols = [tuple(c) for c in k.get('caption_colors', [[220, 220, 228], [150, 214, 255]])]
+        put(img, after if u > thr else before, (_xy(k['x'], A.W) if 'x' in k else A.W - 72), k.get('caption_y', 158), align=al, op=o,
+            size=k.get('caption_size', 26), weight=500, track=k.get('caption_track', 0.24), color=cols[1] if u > thr else cols[0])
         return img
 
     def sting_draw(self, img, t):
@@ -161,3 +167,74 @@ class Devices:
         img = cv2.addWeighted(ov, o, img, 1 - o, 0)
         put(img, s['text'], W / 2, y, align='c', op=o, name='bebas', size=46, weight=None, track=0.42, color=col)
         return img
+
+    # ---------------------------------------------------------------- Shorts: burned-in captions, end pointer
+    def caption_cues(self, film):
+        """Caption chunks of 1-3 words (a chunk also ends at punctuation, or after 2 long words), timed by the voice
+        alignment; the first one is on screen from frame 0. Needs the Short's cut plan (t0, a) per line."""
+        c = self.captions; out = []
+        for k, L in enumerate(film.timing['lines']):
+            txt = film.lines[k]['text']; start = txt.find(L['word']) if L.get('word') else 0
+            words = []; j0 = start
+            for w in txt[start:].split(' '):
+                j = txt.find(w, j0); words.append((w, L['t0'] + (L['src_start'] + L['cofs'][min(j, len(L['cofs']) - 1)] - L['a']))); j0 = j + len(w)
+            cur = []
+            for (w, t) in words:
+                cur.append((w, t))
+                if len(cur) == c.get('max_words', 3) or w[-1] in ',.?:!' or (len(cur) == 2 and len(''.join(x for x, _ in cur)) > 12):
+                    out.append(cur); cur = []
+            if cur: out.append(cur)
+        res = []
+        for n, ch in enumerate(out):
+            a = 0.0 if n == 0 else ch[0][1]; b = out[n + 1][0][1] if n + 1 < len(out) else a + 1.2
+            res.append((a, min(b, a + c.get('max_hold', 2.2)), ' '.join(w for w, _ in ch)))
+        self.cues = res; self.keys = set(k.lower() for k in c.get('keys', []))
+        return res
+
+    def caption_draw(self, img, t):
+        c = self.captions
+        if not c: return img
+        VW, VH = A.W, A.H; gold = tuple(c.get('key_color', [90, 190, 255]))
+        for (a, b, text) in self.cues:
+            if a - .02 <= t < b:
+                words = text.upper().split(' '); x = VW / 2; y = c.get('y', 1330)
+                spr = [A.sprite(w, name='bebas', size=c.get('size', 112), weight=None, track=0.02,
+                                color=gold if w.strip(',.?:!').lower() in self.keys else (255, 255, 255)) for w in words]
+                gap = c.get('gap', 26); tw = sum(s_[0].shape[1] for s_ in spr) + gap * (len(spr) - 1); xx = x - tw / 2
+                sh = np.zeros_like(img)
+                for (s_, dx, dy) in spr:
+                    h, w = s_.shape[:2]; Y = int(y + dy); X = int(xx)
+                    if 0 <= Y and Y + h <= VH and 0 <= X and X + w <= VW:
+                        sh[Y:Y + h, X:X + w] = np.maximum(sh[Y:Y + h, X:X + w], (s_[..., 3:4] * 255).astype(np.uint8).repeat(3, 2))
+                    xx += w + gap
+                sh = cv2.GaussianBlur(sh, (0, 0), 9)
+                if A.TEXT_ADAPTIVE:      # brighter background -> stronger, wider dark backing (0 extra on a dark sky)
+                    rows = np.where(sh.max((1, 2)) > 8)[0]
+                    under = cv2.cvtColor(img[rows.min():rows.max() + 1], cv2.COLOR_BGR2GRAY) if len(rows) else np.zeros((1, 1), np.uint8)
+                    k = min(1.0, max(0.0, (float(np.percentile(under, 85)) - 40) / 100))
+                    if k > 0.01:
+                        wide = cv2.GaussianBlur(cv2.resize(sh, (VW // 4, VH // 4), interpolation=cv2.INTER_AREA), (0, 0), 6)
+                        wide = cv2.resize(np.clip(wide.astype(np.float32) * 2.2, 0, 255), (VW, VH), interpolation=cv2.INTER_LINEAR)
+                        img = cv2.subtract(img, (wide * .55 * k).astype(np.uint8))
+                    img = cv2.subtract(img, (sh.astype(np.float32) * min(1.0, .85 + .3 * k)).astype(np.uint8))
+                else:
+                    img = cv2.subtract(img, (sh.astype(np.float32) * .85).astype(np.uint8))
+                xx = x - tw / 2
+                for (s_, dx, dy) in spr:
+                    h, w = s_.shape[:2]; Y = int(y + dy); X = int(xx)
+                    if 0 <= Y and Y + h <= VH and 0 <= X and X + w <= VW:
+                        al = s_[..., 3:4]; roi = img[Y:Y + h, X:X + w].astype(np.float32); img[Y:Y + h, X:X + w] = (roi * (1 - al) + s_[..., :3] * al).astype(np.uint8)
+                        if A.TEXT_LOG is not None: A.TEXT_LOG.append((text, X, Y, (s_[..., 3] > .9) & (s_[..., :3].max(2) > 60)))
+                    xx += w + gap
+                break
+        return img
+
+    def pointer_draw(self, img, t, total):
+        """A quiet pointer to the Related-video link in the last seconds (no voice, so the loop stays clean)."""
+        p = self.pointer
+        if not p or t < total - p.get('seconds', 2.0): return img
+        sec = p.get('seconds', 2.0); o = ramp(t, total - sec, total - sec + .3) * .9; col = (255, 236, 205)
+        put(img, p['text'], p.get('x', 64), p.get('y', 1505), align='l', op=o, name='bebas', size=p.get('size', 58), weight=None, color=col)
+        ax, ay0, ay1 = p.get('arrow', [110, 1585, 1655])
+        ov = img.copy(); cv2.arrowedLine(ov, (ax, ay0), (ax, ay1), col, 7, cv2.LINE_AA, tipLength=.45)
+        return cv2.addWeighted(ov, o, img, 1 - o, 0)

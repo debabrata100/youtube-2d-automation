@@ -111,5 +111,46 @@ class SynthTest(unittest.TestCase):
         self.assertFalse(np.array_equal(a.whoosh(.3), Synth(8).whoosh(.3)))
 
 
+class ShortTest(unittest.TestCase):
+    """A Short cut from the tiny long video: pieces, timing, burned-in captions, and the Shorts QA."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        T = dict(TIMING); T['lines'] = [dict(TIMING['lines'][0]), dict(TIMING['lines'][1], cofs=[round(.075 * k, 3) for k in range(len(LINES[1]['text']))])]
+        json.dump(T, open(os.path.join(self.d, 'timing.json'), 'w'))
+        json.dump({'timing': os.path.join(self.d, 'timing.json'), 'lines': LINES, 'shots': []}, open(os.path.join(self.d, 'long.json'), 'w'))
+        open(os.path.join(self.d, 'plug.py'), 'w').write(
+            'import numpy as np\nfrom longform import api\nfrom longform.api import W, H\n'
+            'def sky(t, d):\n    f = np.zeros((H, W, 3), np.uint8); f[..., 0] = int(40 + 60 * api.NOW) % 255; return f\n')
+        self.spec = os.path.join(self.d, 'short.json')
+        json.dump({'layout': 'short', 'canvas': {'w': 270, 'h': 480, 'fps': 30}, 'grade': False, 'plugins': os.path.join(self.d, 'plug.py'),
+                   'source': {'spec': os.path.join(self.d, 'long.json'), 'segments': [[1, 'six', .3], [0, None, .2]]},
+                   'shots': [{'type': 'plugin', 'fn': 'sky', 'from': 0, 'to': 'total', 'label': 'ILLUSTRATION'}],
+                   'devices': {'captions': {'keys': ['six'], 'y': 330, 'size': 28}, 'pointer': {'text': 'MORE', 'seconds': 1.0, 'y': 420, 'arrow': [40, 440, 470]}},
+                   'audit': {'0': {'six light-years': 'sky'}}, 'notes': {'credits': []}}, open(self.spec, 'w'))
+
+    def test_cut_and_timing(self):
+        from longform.timeline import cut_from
+        tm, lines, plan = cut_from(json.load(open(os.path.join(self.d, 'timing.json'))), LINES, [[1, 'six', .3], [0, None, .2]])
+        k = LINES[1]['text'].find('six'); a = 4.0 + .075 * k - .06
+        self.assertAlmostEqual(plan[0]['a'], a); self.assertEqual(plan[0]['t0'], 0.0)
+        self.assertAlmostEqual(plan[1]['t0'], (9.0 + .08 - a) + .3)
+        tl = Timeline(tm, lines)
+        self.assertAlmostEqual(tl.at('W0:six'), .06)                       # the cut starts 60 ms before the word
+        self.assertAlmostEqual(tl.at('L1'), plan[1]['t0'] + .04)
+        self.assertAlmostEqual(tm['total'], plan[1]['t0'] + (2.0 + .08 - (0.4 - .04)) + .2)
+
+    def test_short_frames_and_qa(self):
+        from longform.film import Film
+        F = Film(self.spec)
+        self.assertEqual(F.dev.cues[0][0], 0.0)                              # a caption from frame 0
+        self.assertTrue(F.dev.cues[0][2].startswith('six'))
+        fr = F.frame(0.0); self.assertEqual(fr.shape, (480, 270, 3))
+        self.assertGreater(fr[300:370].max(), 200)                          # caption letters drawn
+        R = qa.Report(); qa.F_PLUG[0] = F.plugins; qa.check_short(F, R)
+        txt = '\n'.join(r[2] for r in R.rows)
+        self.assertIn('caption is on screen from frame 0', txt); self.assertIn('no other text overlaps', txt)
+        self.assertTrue(any(r[0] == 'OK' and 'first 0.5 s' in r[2] for r in R.rows), R.rows)   # the sky brightens: it moves
+
+
 if __name__ == '__main__':
     unittest.main()

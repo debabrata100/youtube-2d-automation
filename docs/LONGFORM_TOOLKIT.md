@@ -1,7 +1,7 @@
 # Long-video toolkit (`scripts/longform`)
 
-One spec file describes a long video; the toolkit turns it into the picture, the sound mix, captions, the YouTube
-description and a QA report. Long video 1 is the first spec (`episodes/lv1/`), and its rebuild matches the released
+One spec file describes a long video or a Short; the toolkit turns it into the picture, the sound mix, captions, the
+YouTube description and a QA report. Long video 1 is the first spec (`episodes/lv1/`), and its rebuild matches the released
 film exactly (picture: 102 checked frames identical, including every crossfade; sound: sample-identical; captions identical).
 
 ## What's in it
@@ -29,6 +29,21 @@ film exactly (picture: 102 checked frames identical, including every crossfade; 
 
 Machine-specific folders go in the environment, not the spec: `LONGFORM_ASSETS` (extra media folders, searched first),
 `LONGFORM_FLIGHTS`, `LONGFORM_COLD`, `LONGFORM_TIMING`.
+
+## Shorts (`"layout": "short"`)
+A Short is a spec too (examples: `episodes/lv1/shorts/night.json`, `suns.json`, the long video's two launch Shorts; both
+rebuild identical to the released files). Differences from a long video:
+- `source`: `{spec, segments [[line, from_word or null, pause after], ...]}` cuts the narration from a long video's take
+  (no new paid narration). Anchors then count the Short's own lines from 0 (`L1` = the Short's second piece).
+- 1080 x 1920 canvas; shots cut without crossfades; the shot's label and credit sit top left.
+- `devices.captions` burns in 1-3-word captions (keywords coloured), the first one on screen at frame 0;
+  `devices.pointer` adds a quiet "FULL JOURNEY ↓" to the Related-video link in the last seconds; `devices.overlays`
+  runs plug-in drawing after the grade (e.g. a live counter); `devices.clock` takes a position and size.
+- Plug-in shots may read the Short's clock directly (`api.NOW`, `at('W2:twenty-seven')`) when a move is timed to words.
+- Sound: `build.py short-sound SPEC VOICE_STEM.wav MIX.wav` (the stem is `VOICE_OUT` of the long video's sound build),
+  then `build.py short SPEC OUT.mp4 MIX.wav` (picture + mix, -14 LUFS).
+- QA adds the Shorts rules: length (≤ 60 s; 20-35 s for one idea), a caption at 0 s, movement in the first 0.5 s,
+  no other text over the captions, and whether the last frame loops back to the first.
 
 ## Shot fields
 `from` (default: the previous shot's `to`), `to`, `label` (what it is: REAL PHOTO, ILLUSTRATION, ANIMATION…), `credit` (on screen),
@@ -59,4 +74,5 @@ point `LONGFORM_FLIGHTS` / `LONGFORM_COLD` at them.
 
 ## Not yet in the toolkit
 - The cold open is still its own frame renderer (`scripts/lv1/coldopen.py`); the film lays shots over its frames.
-- Companion Shorts and thumbnails are still per-video scripts (`scripts/lv1/shorts.py`, `thumbs.py`, which use `cut.py`).
+- Thumbnails are still a per-video script (`scripts/lv1/thumbs.py`, which uses `cut.py`); `scripts/lv1/shorts.py` and
+  `cut.py` stay as the reference the rebuild tests compare against.

@@ -244,3 +244,43 @@ def loudness(path):
     import re
     I = float(re.search(r'I:\s+(-?[\d.]+) LUFS', tail).group(1)); P = float(re.search(r'Peak:\s+(-?[\d.]+) dBFS', tail).group(1))
     return I, P
+
+
+def build_short(spec_path, voice_wav, out_wav, timing=None):
+    """A Short's mix from a long video's voice-only stem (VOICE_OUT of the long build): the spec's narration pieces,
+    10 ms fades at each cut, music cues ducked under the voice, the very end softened for the loop, then hits.
+
+    Spec "sound": {cues [{track, track_at | anchor [track_time, story_anchor], from, to, gain, fade_in, fade_out}],
+                   duck {...}, end_soften [seconds, to_level], hits [{sample|file, offset, dur, at, gain}], plugin}"""
+    from longform.timeline import Timeline, cut_from
+    S = json.load(open(spec_path)); C = S['sound']; src = json.load(open(rpath(S['source']['spec'])))
+    stiming = json.load(open(timing or os.environ.get('LONGFORM_TIMING') or rpath(src['timing'])))
+    tm, lines, plan = cut_from(stiming, src['lines'], S['source']['segments'])
+    tl = Timeline(tm, lines); at = tl.at; total = tm['total']; sr = SR
+    with wave.open(voice_wav) as w:
+        V = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32767
+    N = int(total * sr); v = np.zeros(N, np.float32)
+    for p in plan:
+        s = V[int(p['a'] * sr):int(p['b'] * sr)].copy(); f = int(.01 * sr); s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f)
+        i = int(p['t0'] * sr); v[i:i + len(s)] += s[:N - i]
+    m = np.zeros((N, 2), np.float32)
+    for q in C.get('cues', []):
+        a, b = at(q['from']), at(q['to'])
+        tt = q['track_at'] if 'track_at' in q else q['anchor'][0] - (at(q['anchor'][1]) - a)
+        seg = load(rpath(q['track']), b - a, tt) * 10 ** (q.get('gain', 0) / 20); n = len(seg)
+        if q.get('fade_in'): k = int(q['fade_in'] * sr); seg[:k] *= np.linspace(0, 1, k)[:, None]
+        if q.get('fade_out'): k = int(q['fade_out'] * sr); seg[-k:] *= np.linspace(1, 0, k)[:, None]
+        i = int(a * sr); m[i:i + n] += seg[:N - i]
+    D = C.get('duck', {}); win = int(D.get('window', .3) * sr)
+    env = np.convolve(np.abs(v), np.ones(win) / win, 'same')
+    fl = D.get('floor', .32); m *= 10 ** (D.get('bed_db', -7) / 20) * (fl + (1 - fl) / (1 + (env / D.get('knee', .02)) ** D.get('power', 1.3)))[:, None]
+    es = C.get('end_soften')
+    if es: m[-int(es[0] * sr):] *= np.linspace(1, es[1], int(es[0] * sr))[:, None]
+    for h in C.get('hits', []):
+        x = load(rpath(h['file']), h['dur'], h.get('offset', 0.0)) * 10 ** (h['gain'] / 20); i = int(at(h['at']) * sr); m[i:i + len(x)] += x[:N - i]
+    if C.get('plugin'):
+        plugins = load_module(rpath(S['plugins']), 'short_plugins')
+        getattr(plugins, C['plugin'])(SoundCtx(tl, m, m, Synth(C.get('seed', 7), sr), {}, sr))
+    out = np.stack([v, v], 1) + m; out /= max(1.0, np.abs(out).max() / .95)
+    write_wav(out_wav, out, sr)
+    print('short mix', round(total, 2), 's ->', out_wav)

@@ -3,6 +3,8 @@
   python3 scripts/longform/build.py picture SPEC OUT.mp4 [--from S] [--to S]      picture only (H.264, no sound)
   python3 scripts/longform/build.py stills  SPEC OUT_DIR --at 10,60.5,200         JPG stills at those times
   python3 scripts/longform/build.py sound   SPEC NARRATION_META.json MIX.wav TIMING.json   (see sound.py)
+  python3 scripts/longform/build.py short-sound SHORT_SPEC VOICE_STEM.wav MIX.wav   Short: its mix from the long video's voice stem
+  python3 scripts/longform/build.py short SHORT_SPEC OUT.mp4 MIX.wav              Short: picture + mix, -14 LUFS
   python3 scripts/longform/build.py captions SPEC OUT.srt [--timing T.json]
   python3 scripts/longform/build.py notes   SPEC OUT.md                           description: chapters, credits
   python3 scripts/longform/build.py qa      SPEC [--video FILE.mp4] [--audio MIX.wav]
@@ -29,6 +31,12 @@ def main():
     elif cmd == 'sound':
         from longform import sound
         sound.build(spec, sys.argv[3], sys.argv[4], sys.argv[5])
+    elif cmd == 'short-sound':
+        from longform import sound
+        sound.build_short(spec, sys.argv[3], sys.argv[4])
+    elif cmd == 'short':
+        from longform.film import Film
+        f = Film(spec); f.render(sys.argv[3], preset='veryfast', crf=17, audio=sys.argv[4])
     elif cmd == 'captions':
         from longform import outputs
         outputs.captions(spec, sys.argv[3], opt('--timing'))
