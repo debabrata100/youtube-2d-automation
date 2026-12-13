@@ -162,11 +162,13 @@ class Film:
             img = D.verdict(img, t)
             img = D.question(img, t)
             img = D.callout(img, t)
+            img = D.dual_draw(img, t)
             img = A.label(img, lab, 1.0)
             img = A.credit(img, cr)
         img = D.checklist(img, t)
         if cold:
             img = D.clock_draw(img, t)
+            img = D.dual_draw(img, t)
             img = D.sting_draw(img, t)
         return img
 

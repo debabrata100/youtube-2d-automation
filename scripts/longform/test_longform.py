@@ -154,3 +154,18 @@ class ShortTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DualClockTest(unittest.TestCase):
+    def test_format_and_reset(self):
+        from longform.devices import Devices
+        Y = 365.25 * 86400
+        self.assertEqual([Devices.fmt_dur(x) for x in (0.0089, 5.5, 162, 9.9 * 3600, 56 * Y, 10807 * Y)],
+                         ['0.009 S', '5.5 S', '2.7 MIN', '9.9 H', '56 YEARS', '10,807 YEARS'])
+        class TL:
+            def at(self, x): return float(x)
+        D = Devices({'dualclock': {'on': [0, .1], 'keys': [[0, 0, 0], [2, 10, 10], [3, 0, 0, 'reset'], [5, 8 * 3600, 56 * Y]]}}, TL())
+        self.assertAlmostEqual(D.dual_values(2)[0], 10, 3)
+        self.assertEqual(D.dual_values(3.0), (0.0, 0.0))            # new trip starts at zero, no slide back
+        y, e = D.dual_values(5); self.assertAlmostEqual(e / Y, 56, 3); self.assertAlmostEqual(y, 8 * 3600, 0)
+        y, e = D.dual_values(4); self.assertTrue(0 < e < 56 * Y and e > y)

@@ -6,6 +6,8 @@
   callouts   timed text (number cards, "what this animation shows")
   clock      a running clock with a caption that changes (cold open: "8:00 PM ... AND STILL NO NIGHT")
   sting      the brand sting inside the title card
+  dualclock  two clocks side by side (e.g. YOU / EARTH) whose elapsed times follow keyframes, with the gap and a row
+             of chapter tiles (YEAR · MONTH · ... · STEP) that light up and keep each chapter's result
 Each draw function takes (img, t) and returns the frame; all text goes through api.put (dark halo, readable).
 """
 import numpy as np, cv2
@@ -49,6 +51,11 @@ class Devices:
                               fout=tuple(at(v) for v in k['out']) if 'out' in k else None, run=tuple(at(v) for v in k['run']))
         self.captions = d.get('captions'); self.cues = []
         self.pointer = d.get('pointer')
+        q = d.get('dualclock'); self.dual = None
+        if q:
+            self.dual = dict(q, on=[at(x) for x in q['on']], off=[at(x) for x in q['off']] if 'off' in q else None,
+                             keys=[(at(k[0]), float(k[1]), float(k[2]), len(k) > 3 and k[3] == 'reset') for k in q['keys']],
+                             tiles=[dict(c, t0=at(c['at']), tr=at(c['reveal']) if 'reveal' in c else None) for c in q.get('tiles', [])])
         s = d.get('sting'); self.sting = None
         if s:
             self.sting = dict(s, a=at(s['from']), b=at(s['to']), fout=tuple(at(v) for v in s['out']), wipe=at(s['wipe']))
@@ -155,6 +162,86 @@ class Devices:
         thr, before, after = k['caption']; cols = [tuple(c) for c in k.get('caption_colors', [[220, 220, 228], [150, 214, 255]])]
         put(img, after if u > thr else before, (_xy(k['x'], A.W) if 'x' in k else A.W - 72), k.get('caption_y', 158), align=al, op=o,
             size=k.get('caption_size', 26), weight=500, track=k.get('caption_track', 0.24), color=cols[1] if u > thr else cols[0])
+        return img
+
+    # ---------------------------------------------------------------- dual clock (time dilation)
+    @staticmethod
+    def fmt_dur(s):
+        """Elapsed seconds as a short readable stamp: 0.01 S, 5.5 S, 2.7 MIN, 10 H, 3 DAYS, 56 YEARS, 10,000 YEARS."""
+        a = abs(s); Y = 365.25 * 86400
+        if a < 0.995: return f'{a:.2f} S' if a >= 0.01 or a == 0 else f'{a:.3f} S'
+        if a < 60: return f'{a:.1f} S' if a < 10 else f'{a:.0f} S'
+        if a < 3600: return f'{a / 60:.1f} MIN' if a < 600 else f'{a / 60:.0f} MIN'
+        if a < 2 * 86400: return f'{a / 3600:.1f} H' if a < 36000 else f'{a / 3600:.0f} H'
+        if a < 2 * Y: return f'{a / 86400:,.0f} DAYS'
+        return f'{a / Y:,.0f} YEARS' if a < 1e5 * Y else f'{a / Y:,.3g} YEARS'
+
+    def dual_values(self, t):
+        """(you, earth) elapsed seconds at time t. Keys [anchor, you, earth] are interpolated in log space (huge jumps
+        feel like an accelerating fast-forward); a key [anchor, you, earth, "reset"] starts a new trip: the clocks
+        jump there instead of sliding back."""
+        K = self.dual['keys']; seg = [K[0]]
+        for k in K[1:]:
+            if k[3] and k[0] <= t: seg = [k]
+            elif k[3]: break
+            else: seg.append(k)
+        ts = [k[0] for k in seg]
+        def f(vals):
+            if len(ts) == 1: return vals[0]
+            lv = np.log10(np.asarray(vals) + 1e-3)
+            return float(10 ** np.interp(t, ts, lv) - 1e-3)
+        return max(0.0, f([k[1] for k in seg])), max(0.0, f([k[2] for k in seg]))
+
+    def _dial(self, img, cx, cy, r, value, rate, col, op):
+        """Analog dial; the hand turns with the value in its current unit, and trails when the clock races."""
+        a = abs(value); Y = 365.25 * 86400
+        for lim, per in ((60, 60), (3600, 3600), (86400, 43200), (2 * Y, 86400 * 30), (1e4 * Y, 100 * Y), (1e99, 1e4 * Y)):
+            if a < lim: break
+        ang = 2 * np.pi * (a % per) / per - np.pi / 2
+        ov = img.copy()
+        cv2.circle(ov, (int(cx), int(cy)), int(r), (20, 16, 14), -1, cv2.LINE_AA)
+        cv2.circle(ov, (int(cx), int(cy)), int(r), col, 3, cv2.LINE_AA)
+        for k in range(12):
+            q = 2 * np.pi * k / 12; cv2.line(ov, (int(cx + .82 * r * np.cos(q)), int(cy + .82 * r * np.sin(q))),
+                                            (int(cx + .94 * r * np.cos(q)), int(cy + .94 * r * np.sin(q))), (200, 200, 205), 2, cv2.LINE_AA)
+        trail = int(np.clip(np.log10(1 + rate), 0, 6))            # rate = this clock's seconds per film second
+        for j in range(trail, -1, -1):
+            q = ang - j * 0.35; w = 0.25 + 0.75 * (j == 0)
+            c2 = tuple(int(v * w) for v in col)
+            cv2.line(ov, (int(cx), int(cy)), (int(cx + .78 * r * np.cos(q)), int(cy + .78 * r * np.sin(q))), c2, 4 if j == 0 else 3, cv2.LINE_AA)
+        cv2.circle(ov, (int(cx), int(cy)), 6, col, -1, cv2.LINE_AA)
+        img[:] = cv2.addWeighted(ov, op, img, 1 - op, 0)
+
+    def dual_draw(self, img, t):
+        q = self.dual
+        if not q or t < q['on'][0]: return img
+        op = ramp(t, *q['on']) * ((1 - ramp(t, *q['off'])) if q['off'] else 1.0)
+        if op <= 0: return img
+        you, earth = self.dual_values(t); y1, e1 = self.dual_values(t + 1 / 30)
+        W = A.W; cy = q.get('y', 120); gap = q.get('gap', 430); r = q.get('r', 54); cx = _xy(q.get('x', '50%'), W)
+        labs = q.get('labels', ['YOU', 'EARTH']); cols = [tuple(c) for c in q.get('colors', [[150, 214, 255], [255, 214, 150]])]
+        for i, (v, rate) in enumerate(((you, (y1 - you) * 30), (earth, (e1 - earth) * 30))):
+            x = cx + (i - .5) * gap
+            self._dial(img, x, cy, r, v, rate, cols[i], op)
+            al = 'r' if i == 0 else 'l'; tx = x - r - 22 if i == 0 else x + r + 22
+            put(img, labs[i], tx, cy - 50, align=al, op=op * .9, size=24, weight=500, track=0.2, color=cols[i])
+            put(img, self.fmt_dur(v), tx, cy - 18, align=al, op=op, name='bebas', size=64, weight=None, track=0.03)
+        d = earth - you
+        if q.get('show_gap', True) and abs(d) > 1e-3:
+            put(img, ('EARTH AHEAD BY ' if d > 0 else 'YOU AHEAD BY ') + self.fmt_dur(d), cx, cy + r + 30, align='c', op=op * .95,
+                size=26, weight=500, track=0.14, color=(255, 214, 150))
+        tiles = q['tiles']
+        if tiles:
+            n = len(tiles); tw = q.get('tile_w', 128); ty = q['tile_y'] if 'tile_y' in q else cy + r + 104; x0 = cx - tw * n / 2   # under the clocks, clear of credits
+            for j, c in enumerate(tiles):
+                lit = t >= c['t0']; cur = lit and (j == n - 1 or t < tiles[j + 1]['t0'])
+                o = op * (1.0 if cur else .75 if lit else .35); xx = x0 + tw * (j + .5)
+                ov = img.copy(); cv2.rectangle(ov, (int(xx - tw / 2 + 6), int(ty - 34)), (int(xx + tw / 2 - 6), int(ty + 30)),
+                                               (255, 214, 150) if cur else (60, 52, 46), 2 if cur else 1, cv2.LINE_AA)
+                img[:] = cv2.addWeighted(ov, o, img, 1 - o, 0)
+                put(img, c['title'], xx, ty - 26, align='c', op=o, size=20, weight=500, track=0.16, color=(255, 214, 150) if cur else (225, 225, 232))
+                if lit and c.get('result') and ((c['tr'] is not None and t >= c['tr']) or (c['tr'] is None and not cur)):
+                    put(img, c['result'], xx, ty + 2, align='c', op=o, name='bebas', size=30, weight=None, color=(255, 255, 255))
         return img
 
     def sting_draw(self, img, t):
