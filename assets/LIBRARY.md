@@ -1,0 +1,90 @@
+# Asset library: reference sheet
+
+Downloaded media lives here so it never has to be downloaded again. **The media files are git-ignored** (licences, size); only this sheet is committed. When you add a download, add a row here: file, what it shows, source page, licence and credit line, and where it was used.
+
+Licence quick rules:
+- **NASA** (svs.gsfc.nasa.gov, science.nasa.gov, earthobservatory): public domain. Credit on screen anyway.
+- **ESO / ESA / Webb (esawebb)**: CC BY 4.0. A visible on-screen credit is required, plus "modified (zoomed/graded)" in the description. ESO videos carry music that is **not** covered: always mute it.
+- **EHT** (via ESO release eso2208): CC BY 4.0.
+- **Pexels**: free, no attribution required (we credit "Pexels" on screen anyway). No logos or recognisable trademarks in the frame.
+- **YouTube Audio Library**: free in any video, including monetised ones. Check the licence column in Studio: the tracks below all say "no attribution required" (checked 13 Dec 2026).
+
+To render long video 1 on the Mac, point the scripts at this folder:
+`LV1_ASSETS=assets/footage/lv1`
+
+## Footage and stills: `assets/footage/lv1/`
+| File | What it shows | Source | Licence / on-screen credit | Used in |
+|---|---|---|---|---|
+| 20378_GRB_Sequence_1080.mp4 | Giant star collapsing, gamma-ray burst jet | https://svs.gsfc.nasa.gov/20378 | NASA's Goddard Space Flight Center Conceptual Image Lab | LV1 1:07, 1:44, 2:04 |
+| SN_HQ_Full_1080_V001.mp4 | Supernova explosion | https://svs.gsfc.nasa.gov/20413 | NASA's Goddard Space Flight Center Conceptual Image Lab | LV1 1:10, 1:16 |
+| BH_AccretionDisk_Sim_360_wide_16x9_1080.mp4 | Black hole with accretion disc (simulation) | https://svs.gsfc.nasa.gov/13326 | NASA's Goddard Space Flight Center / Jeremy Schnittman | LV1 cold open, 3:16–3:23, 3:50 |
+| JWST_SAG_A_STAR_FINAL_WIDE.mp4 | Sgr A* flares (animation) + real Webb NIRCam data | https://svs.gsfc.nasa.gov/14787 | NASA, ESA, CSA, Webb / NASA's Goddard Space Flight Center. **Burned-in "Animation"/"NIRCam Data" labels: removed by `coldopen.unlabel()`** | LV1 0:13–0:18, 3:44–3:48 |
+| 5174x4469.jpg | Milky Way nuclear star cluster (Hubble, infrared) | https://science.nasa.gov/asset/hubble/milky-way-nuclear-star-cluster | NASA, ESA, Hubble Heritage Team (STScI/AURA); T. Do, A. Ghez (UCLA) | LV1 3:04, 4:00 |
+| MilkyWayZONES_Final.jpg | Galactic habitable zone infographic | https://svs.gsfc.nasa.gov/15047 | NASA's Goddard Space Flight Center (2026) | LV1 1:38 |
+| iss066e086970_lrg.jpg | Earth's limb with a crescent Moon (ISS) | https://earthobservatory.nasa.gov/images/150240/ | NASA (ISS066-E-86970) | LV1 1:18 ozone |
+| Hubble_M31Mosaic_2025_10552x2468_STScI-….jpg | Andromeda, Hubble 2025 mosaic | https://science.nasa.gov (Hubble Andromeda 2025 mosaic, STScI) | NASA, ESA, B. Williams (Univ. of Washington) | LV1 4:14 |
+| eso1403a.tif (4K PNG copy: `assets/lv1/eso1403a-4k.png`) | Lagoon Nebula | https://www.eso.org/public/images/eso1403a/ | ESO/VPHAS+ team, CC BY 4.0 | LV1 Step 1, Lagoon sky, future supernovae |
+| eso1242a.tif | VISTA infrared mosaic of the galactic centre | https://www.eso.org/public/images/eso1242a/ | ESO/VVV Survey/D. Minniti, CC BY 4.0 | LV1 cold open title, 2:30 |
+| eso1242c.tif | Galactic centre, visible vs infrared | https://www.eso.org/public/images/eso1242c/ | ESO/VVV Survey/D. Minniti/Serge Brunier, CC BY 4.0 | LV1 2:24–2:28 |
+| eso0949i.tif | Visible vs infrared close-up | https://www.eso.org/public/images/eso0949i/ | ESO/VISTA, CC BY 4.0 | spare |
+| eso1825g.mp4 | S2 orbit animation | https://www.eso.org/public/videos/eso1825g/ | ESO/L. Calçada/spaceengine.org, CC BY 4.0 (**music muted**) | LV1 3:32 |
+| eso1825d.mp4 | Real GRAVITY time-lapse of S2 | https://www.eso.org/public/videos/eso1825d/ | ESO/GRAVITY Collaboration, CC BY 4.0 (**music muted**) | LV1 3:36 |
+| eso2208-eht-mwa.tif | First image of Sgr A* | https://www.eso.org/public/images/eso2208-eht-mwa/ | EHT Collaboration, CC BY 4.0 (ESO release eso2208) | LV1 3:12, 3:24 |
+| weic2209a.tif | Webb's first deep field | https://esawebb.org/images/weic2209a/ | NASA, ESA, CSA, STScI | LV1 4:16 |
+| potw1045a.tif | VLT laser aimed at the galactic centre | https://www.eso.org/public/images/potw1045a/ | ESO/Yuri Beletsky, CC BY 4.0 | LV1 4:17 |
+| binoculars-blue-hour_pexels-9127873.mp4 | Person with binoculars at blue hour | https://www.pexels.com/video/9127873/ | Pexels | LV1 1:05 |
+| group-stargazing-tower_pexels-3779849.mp4 | People stargazing on a wooden tower | https://www.pexels.com/video/3779849/ | Pexels | LV1 1:20 |
+| star-trails-moonrise_pexels-18184370.mp4 | Star trails | https://www.pexels.com/video/18184370/ | Pexels | LV1 2:12 |
+| city-night-aerial_pexels-9709108.mp4 | City at night from the air | https://www.pexels.com/video/9709108/ | Pexels | LV1 2:44 |
+| city-dusk-to-night-timelapse_pexels-10161903.mp4 | City from dusk to night | https://www.pexels.com/video/10161903/ | Pexels | LV1 4:22 |
+| telescope-silhouette-twilight_pexels-9121282.mp4 | Man by a telescope, silhouette | https://www.pexels.com/video/9121282/ | Pexels | LV1 4:18 |
+| rooftop-gathering_pexels-32284758.mp4 (1080p) | Friends on a city rooftop at dusk (aerial) | https://www.pexels.com/video/dusk-rooftop-gathering-in-urban-skyline-32284758/ | Pexels | LV1 0:20 |
+| boy-looking-up_pexels-7476131.mp4 (1080p) | Boy looking up at the stars | https://www.pexels.com/video/boy-looking-up-at-the-stars-7476131/ | Pexels | LV1 1:33 |
+| telescope-person_pexels-9121273.mp4 (1080p) | Person using a telescope at twilight | https://www.pexels.com/video/a-person-using-a-telescope-9121273/ | Pexels | LV1 3:57 |
+| stargazing-milky-way_pexels-38929837.mp4 (1080p) | Stargazer under the Milky Way | https://www.pexels.com/video/stargazing-under-the-milky-way-night-sky-38929837/ | Pexels | LV1 4:24 |
+
+Full-resolution originals of the last four (4K / 1440p) are in `assets/footage/originals/`.
+
+Wanted but not downloaded yet: Pexels "boy pointing up at the stars" https://www.pexels.com/video/boy-pointing-up-at-the-stars-7476130/
+
+## Music: `assets/music/` (YouTube Audio Library, no attribution required)
+Measured on 13 Dec 2026 (key, pulse clarity 0–1, bass share below 120 Hz). Rule: curiosity needs pulse; danger needs a minor key and bass; wonder only where the story is wonder.
+
+| File | Track (artist) | Key | Pulse | Bass | Mood / where it works |
+|---|---|---|---|---|---|
+| 10-curio-majestic-12.mp3 | Majestic-12 (Alex Jones / Xander Jones) | F minor | 0.68 | 0.60 | Mystery pulse. LV1 cold open |
+| 10-curio-between-the-spaces.mp3 | Between The Spaces (The Soundlings) | D minor | 0.88 | 0.63 | Investigative pulse. LV1 Steps 1–2 |
+| 10-curio-theres-something-more.mp3 | There's Something More (The Soundlings) | A minor | 0.66 | 0.64 | Driving curiosity. LV1 from "Then, in 2021" |
+| 10-curio-outside-the-universe.mp3 | Outside the Universe (Joel Cummins, Kris Myers, Andy Farag) | A major | 0.57 | 0.53 | Bright electronic drive. Spare |
+| 11-danger-ancient-civilisations.mp3 | Ancient Civilisations (Alex Jones / Xander Jones) | G minor | 0.52 | 0.79 | Heavy, dark build. LV1 Step 3 |
+| 11-danger-deep-space-sector-9.mp3 | Deep Space Sector 9 (Ezra Lipp) | G minor | 0.53 | 0.79 | Danger build to a peak. LV1 Step 4 |
+| 11-danger-cosmic-nightmares.mp3 | Cosmic Nightmares (Jimena Contreras) | – | 0.47 | 0.71 | Steady dread. Spare |
+| 11-danger-in-battery.mp3 | In Battery (Density & Time) | – | 0.74 | 0.19 | Tense pulse. Spare |
+| 6-space-singularity.mp3 | Singularity (The Grey Room / Density & Time) | F minor | 0.42 | 0.26 | Weight, flares. LV1 3:23–3:55 |
+| 9-home-red-shift.mp3 | Red Shift | C minor | 0.54 | 0.02 | Emotional ending. LV1 home |
+| 6-space-event-horizon.mp3 | Event Horizon | F major | 0.47 | 0.08 | Wonder (too airy for danger) |
+| 8-space-laniakea.mp3 | Laniakea | E♭ major | 0.67 | 0.01 | Bright shimmer, wonder only |
+| 8-space-spaghettification.mp3 | Spaghettification | G major | 0.18 | 0.01 | Flat wall; avoid for danger |
+| 4-tense-a-false-vacuum-decay.mp3 | False Vacuum Decay (The Grey Room / Density & Time) | A♭ major | 0.51 | 0.29 | One big hit at 17.9 s |
+| 9-drone-aether.mp3 | AETHER (Density & Time) | D minor | 0.24 | 0.04 | Drone bed |
+| 7-space-rapid-unscheduled-disassembly.mp3 | Rapid Unscheduled Disassembly (The Grey Room / Density & Time) | D minor | 0.39 | 0.04 | Slow tension |
+| Other files (1-curious-*, 2-playful-*, 3-eerie-*, 4-tense-b-standoff, 5-uplifting-*, 9-space-pulsar, 9-home-b-kayak) | Earlier Shorts picks | – | – | – | Not measured yet |
+
+## Sound effects: `assets/sfx/` (YouTube Audio Library unless noted)
+| File | Sound | Notes | Used in |
+|---|---|---|---|
+| rake-swing-whoosh-hall.mp3 | Swing whooshes | Clean swing at 3.45–4.65 s | LV1 title and step cards |
+| big-explosion-distant.mp3 | Deep distant boom | Onset at 0.88 s; bass 0.87 | LV1 step cards, title, GRB, collapse |
+| big-explosion-cut-off.mp3 | Big explosion | Sharp onset | LV1 supernova 1:15 |
+| thunder-crack.mp3 | Thunder crack | Use as a space "crack", low level | LV1 GRB 2:04, flare clock |
+| distant-thunder.mp3 | Long distant rumble (32 s) | Peak at 3.9 s, then decays | LV1 under Step 4 |
+| rolling-thunder.mp3 | Rolling thunder | | spare |
+| clock-ticking.mp3 | Household clock ticking (8 s) | Low, bassy tick: keep it quiet | LV1 flare clock 3:48 |
+| outdoor-suburb-ambience.mp3 | Night suburb with insects | Quiet stretch 39–92 s | LV1 rooftop moments |
+| outdoor-summer-ambience.mp3 | Summer outdoor ambience | | spare |
+| audio-library/*, pixabay/* | Cartoon and comedy effects, laughs, screams | Pixabay licence for `pixabay/` | Earlier Shorts |
+
+| beeper-emergency-call.mp3 | Emergency beeper | Sounds like an alarm; not used for checklist ticks | spare |
+
+## NASA photos: `assets/nasa/`
+Earlier Shorts' NASA/JPL/Apollo photos (public domain). The originals from `Downloads/nasa-photos` are copied here.
