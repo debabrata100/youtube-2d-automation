@@ -3,7 +3,10 @@
    Thin disk in the y=0 plane from r_in to r_out (Novikov-Thorne-like flux), observed colour from the redshift
    factor g = sqrt(1 - 1.5/r) / (1 + Omega*Lz) for circular orbits; intensity ~ g^4, temperature ~ g.
    Background: an equirectangular sky image (lensed). Output: binary PPM (16-bit linear -> tone-mapped 8-bit).
-   usage: bh W H cam_r incl_deg fov_deg yaw_deg sky.ppm out.ppm [r_in r_out exposure disk_on spin_lz] */
+   usage: bh W H cam_r incl_deg fov_deg yaw_deg sky.ppm out.ppm [r_in r_out exposure disk_on Tbase tsim Rstar bend spin]
+   Geometry cache for animation: with BH_CACHE=file set, the light paths are traced once and every disk crossing
+   (radius, angle, weighted colour) is written to the file with the rest of the picture (sky, star); bhshade then
+   re-shades the turning disk for any time t in a fraction of a second per frame. The camera must stay still. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -12,6 +15,9 @@
 #include <omp.h>
 #endif
 typedef struct { int w, h; unsigned char *p; } Img;
+typedef struct { float r, ang, c[3]; } Cross;                 /* one disk crossing, colour already weighted */
+typedef struct { Cross *v; int n, cap; } CrossBuf;
+static void cpush(CrossBuf *b, Cross c) { if (b->n == b->cap) { b->cap = b->cap ? b->cap * 2 : 256; b->v = realloc(b->v, sizeof(Cross) * b->cap); } b->v[b->n++] = c; }
 /* periodic value noise in (radial, azimuthal) for the disk: elongated along the orbit like sheared gas */
 static float NZ[256 * 256];
 static void nz_init(void) { unsigned s = 12345; for (int k = 0; k < 256 * 256; k++) { s = s * 1664525u + 1013904223u; NZ[k] = (s >> 8) / 16777216.0f; } }
@@ -57,9 +63,12 @@ int main(int argc, char **argv) {
   up[0] = rt[1] * fw[2] - rt[2] * fw[1]; up[1] = rt[2] * fw[0] - rt[0] * fw[2]; up[2] = rt[0] * fw[1] - rt[1] * fw[0];
   double tf = tan(fov / 2); double cdir[3] = { cp[0] / R0, cp[1] / R0, cp[2] / R0 };
   float *out = calloc((size_t)W * H * 3, sizeof(float));
+  const char *cache = getenv("BH_CACHE");
+  CrossBuf *rows = cache ? calloc(H, sizeof(CrossBuf)) : 0; unsigned short *cnt = cache ? calloc((size_t)W * H, sizeof(unsigned short)) : 0;
   #pragma omp parallel for schedule(dynamic, 4)
   for (int j = 0; j < H; j++) for (int i = 0; i < W; i++) {
     double acc[3] = {0, 0, 0}; int SS = 2;          /* 2x2 supersampling: the photon ring is sub-pixel thin */
+    int nc0 = cache ? rows[j].n : 0;
     for (int sj = 0; sj < SS; sj++) for (int si = 0; si < SS; si++) {
       double sx = ((i + (si + .5) / SS) / W * 2 - 1) * tf * W / H, sy = (1 - (j + (sj + .5) / SS) / H * 2) * tf;
       double d[3], x[3], v[3]; for (int k = 0; k < 3; k++) d[k] = fw[k] + sx * rt[k] + sy * up[k];
@@ -91,10 +100,12 @@ int main(int argc, char **argv) {
             double I = flux * pow(g, 4) * 900 * expo;
             double c3[3]; bb(fmax(T, 1200), c3);
             double ang = atan2(pz, px) + Om * tsim;            /* each ring turns at its own orbital speed */
-            double tex = 0.35 + 1.3 * fbm(log(rr), ang);
             double fade = fmin(1, (rout - rr) / 3.0);
             double a = fmin(1, 0.97 * fade);
-            for (int k = 0; k < 3; k++) col[k] += trans * a * I * tex * c3[k];
+            if (cache) { Cross cr = { (float)rr, (float)atan2(pz, px), { 0, 0, 0 } };
+              for (int k = 0; k < 3; k++) cr.c[k] = (float)(trans * a * I * c3[k] / (SS * SS));
+              cpush(&rows[j], cr); }
+            else { double tex = 0.35 + 1.3 * fbm(log(rr), ang); for (int k = 0; k < 3; k++) col[k] += trans * a * I * tex * c3[k]; }
             trans *= (1 - a);
             if (trans < 0.02) done = 1;
           }
@@ -128,6 +139,14 @@ int main(int argc, char **argv) {
       for (int k = 0; k < 3; k++) acc[k] += col[k] / (SS * SS);
     }
     for (int k = 0; k < 3; k++) out[((size_t)j * W + i) * 3 + k] = acc[k];
+    if (cache) cnt[(size_t)j * W + i] = (unsigned short)(rows[j].n - nc0);
+  }
+  if (cache) {   /* header, static picture (float RGB), crossings per pixel, then all crossings in pixel order */
+    FILE *fc = fopen(cache, "wb"); int hdr[4] = { 0x42484331, W, H, 0 }; double par[2] = { rin, rout };
+    fwrite(hdr, sizeof hdr, 1, fc); fwrite(par, sizeof par, 1, fc);
+    fwrite(out, sizeof(float), (size_t)W * H * 3, fc); fwrite(cnt, sizeof(unsigned short), (size_t)W * H, fc);
+    for (int j = 0; j < H; j++) fwrite(rows[j].v, sizeof(Cross), rows[j].n, fc);
+    fclose(fc);
   }
   FILE *fo = fopen(argv[8], "wb"); fprintf(fo, "P6\n%d %d\n255\n", W, H);
   for (size_t q = 0; q < (size_t)W * H * 3; q++) {
