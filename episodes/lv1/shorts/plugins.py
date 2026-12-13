@@ -210,3 +210,19 @@ def flare_cracks(ctx):
     crack = ctx.load(os.path.join(ROOT, 'assets/sfx/thunder-crack.mp3'), 1.2, 0)
     for f in LV1.FLARES:
         tf = t0 + .15 + float(np.interp(f, ee, uu)) * (d - .6); ctx.place(ctx.music, crack, tf, -22)
+
+
+# ------------------------------------------------------------------ Short "suns" v2: motion from frame 0
+def s_mass_v2(t, d):
+    """As s_mass, plus motion from the very first frame: a slow push-in and the Sun's corona breathing until the count
+    starts (QA found v1 near-still for 0.66 s)."""
+    img = s_mass(t, d); T = api.NOW; t_go = at('W0:four') - .3
+    if T < t_go + .6:
+        a = 1 - ramp(T, t_go, t_go + .6)                               # hand over smoothly to the climbing count
+        b = .5 - .5 * math.cos(2 * math.pi * T / 1.1)
+        c = (VW // 2, int(VH * .42)); ov = np.zeros_like(img)                # a corona ring: the disc's texture stays visible
+        cv2.circle(ov, c, 250, (60, 150, 255), -1, cv2.LINE_AA); cv2.circle(ov, c, 168, (0, 0, 0), -1, cv2.LINE_AA)
+        img = cv2.add(img, (cv2.GaussianBlur(ov, (0, 0), 28) * (.35 + .65 * b) * a).astype(np.uint8))
+    k = 1 + .07 * ease(min(1.0, T / (at('L1') - .15)))                  # push in across the whole crowd shot
+    M = cv2.getRotationMatrix2D((VW / 2, VH * .45), 0, k)
+    return cv2.warpAffine(img, M, (VW, VH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
