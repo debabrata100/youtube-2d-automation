@@ -79,6 +79,7 @@ Measured on 13 Dec 2026 (key, pulse clarity 0–1, bass share below 120 Hz). Rul
 | thunder-crack.mp3 | Thunder crack | Use as a space "crack", low level | LV1 GRB 2:04, flare clock |
 | distant-thunder.mp3 | Long distant rumble (32 s) | Peak at 3.9 s, then decays | LV1 under Step 4 |
 | rolling-thunder.mp3 | Rolling thunder | | spare |
+| machine-rumble.mp3 | Steady machine rumble (10 s) | Mid-low drone, little bass | spare |
 | clock-ticking.mp3 | Household clock ticking (8 s) | Low, bassy tick: keep it quiet | LV1 flare clock 3:48 |
 | outdoor-suburb-ambience.mp3 | Night suburb with insects | Quiet stretch 39–92 s | LV1 rooftop moments |
 | outdoor-summer-ambience.mp3 | Summer outdoor ambience | | spare |
