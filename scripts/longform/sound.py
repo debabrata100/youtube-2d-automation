@@ -92,6 +92,38 @@ class Synth:
         n = int(0.08 * self.sr); t = np.arange(n) / self.sr
         y = np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 60) * 0.3; return np.stack([y, y], 1)
 
+    # --- the two clocks of long video 2: YOU (warm, wooden) and EARTH (bright, glassy), and Earth's clock racing
+    def tock(self, d=.35):
+        """YOU clock: a warm wooden tock (two damped partials over a soft low body)."""
+        n = int(d * self.sr); t = np.arange(n) / self.sr
+        y = (np.sin(2 * np.pi * 950 * t) * np.exp(-t * 55) * 0.35 + np.sin(2 * np.pi * 2380 * t) * np.exp(-t * 90) * 0.18
+             + np.sin(2 * np.pi * 140 * t) * np.exp(-t * 22) * 0.5)
+        y += self.band(self.rng.standard_normal((n, 1)).astype(np.float32), 1500, 6000)[:, 0] * np.exp(-t * 300) * 0.2
+        return np.stack([y, y], 1)
+
+    def glass(self, d=.18, pan=0.0):
+        """EARTH clock: a bright glassy tick (inharmonic partials, very short)."""
+        n = int(d * self.sr); t = np.arange(n) / self.sr
+        y = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in [(3150, .3, 70), (5120, .18, 110), (7890, .08, 160)])
+        y += self.band(self.rng.standard_normal((n, 1)).astype(np.float32), 4000, 12000)[:, 0] * np.exp(-t * 400) * 0.15
+        return np.stack([y * (1 - pan * .5), y * (1 + pan * .5)], 1)
+
+    def race(self, d=4.0, r0=2.0, r1=120.0, settle=0.0):
+        """Earth's clock racing: glass ticks whose rate climbs exponentially from r0 to r1 per second until they blur into
+        a whirr, under a rising airy rush. settle > 0 slows back down over the last `settle` seconds (landing on a number)."""
+        n = int(d * self.sr); out = np.zeros((n, 2), np.float32); g = self.glass()
+        tt = 0.0; k = 0
+        while tt < d:
+            u = tt / d
+            if settle and tt > d - settle: u = (d - settle) / d * (1 - (tt - (d - settle)) / settle) ** 2
+            rate = r0 * (r1 / r0) ** u
+            i = int(tt * self.sr); j = min(n, i + len(g)); amp = 0.5 + 0.5 * min(1, 8 / rate)
+            out[i:j] += g[:j - i] * amp * (1 if k % 2 == 0 else 0.8); tt += 1 / rate; k += 1
+        t = np.arange(n) / self.sr
+        rush = self.band(self.rng.standard_normal((n, 2)).astype(np.float32), 800, 9000) * (t / d)[:, None] ** 2 * 0.25
+        if settle: rush *= np.clip((d - t) / settle, 0, 1)[:, None]
+        return out + rush
+
     def thump(self, f0=55, d=.25):
         n = int(d * self.sr); tt = np.arange(n) / self.sr
         y = np.sin(2 * np.pi * f0 * tt * (1 - .3 * tt / d)) * np.exp(-tt * 18); return np.stack([y, y], 1)
