@@ -1,0 +1,817 @@
+{
+ "schemaVersion": "1.0",
+ "id": "lv1-galactic-centre",
+ "title": "What If Earth Moved to the Center of the Milky Way?",
+ "topic": "Long video 1: moving Earth step by step from the quiet suburbs (27,000 ly) to the galactic centre; script v2.1 (fact-checked).",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+ "durationSeconds": 300.0,
+ "padToSeconds": 299.7,
+ "storyboard": "storyboards/lv1-galactic-centre.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "lv1-b1",
+   "intent": "hook",
+   "narration": "If Earth sat at the centre of our galaxy, night would never come.",
+   "phrases": [
+    "If Earth sat at the",
+    "centre of our galaxy,",
+    "night would never come."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "lv1-b2",
+   "intent": "payoff",
+   "narration": "Your sky would be packed with up to a million times more stars.",
+   "phrases": [
+    "Your sky would be packed",
+    "with up to a million",
+    "times more stars."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 4.95
+  },
+  {
+   "id": "b3",
+   "sceneId": "lv1-b3",
+   "intent": "payoff",
+   "narration": "And at the very middle, a black hole four million times heavier than the Sun would never stop flaring.",
+   "phrases": [
+    "And at the very middle,",
+    "a black hole four million",
+    "times heavier than the Sun",
+    "would never stop flaring."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 9.33
+  },
+  {
+   "id": "b4",
+   "sceneId": "lv1-b4",
+   "intent": "payoff",
+   "narration": "Right now, we live out in the quiet suburbs, twenty-seven thousand light-years from all that.",
+   "phrases": [
+    "Right now,",
+    "we live out in the",
+    "quiet suburbs,",
+    "twenty-seven thousand light-years from all",
+    "that."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 17.26
+  },
+  {
+   "id": "b5",
+   "sceneId": "lv1-b5",
+   "intent": "payoff",
+   "narration": "So let's move Earth in, one step at a time, and answer three questions.",
+   "phrases": [
+    "So let's move Earth in,",
+    "one step at a time,",
+    "and answer three questions."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 24.38
+  },
+  {
+   "id": "b6",
+   "sceneId": "lv1-b6",
+   "intent": "payoff",
+   "narration": "Would night still be dark?",
+   "phrases": [
+    "Would night still be dark?"
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 30.46
+  },
+  {
+   "id": "b7",
+   "sceneId": "lv1-b7",
+   "intent": "payoff",
+   "narration": "Would we survive?",
+   "phrases": [
+    "Would we survive?"
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 32.43
+  },
+  {
+   "id": "b8",
+   "sceneId": "lv1-b8",
+   "intent": "payoff",
+   "narration": "And would the black hole swallow us?",
+   "phrases": [
+    "And would the black hole",
+    "swallow us?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 33.68
+  },
+  {
+   "id": "b9",
+   "sceneId": "lv1-b9",
+   "intent": "payoff",
+   "narration": "The answers aren't what you'd expect.",
+   "phrases": [
+    "The answers aren't what you'd",
+    "expect."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 36.83
+  },
+  {
+   "id": "b10",
+   "sceneId": "lv1-b10",
+   "intent": "payoff",
+   "narration": "Step one: five thousand light-years in, the next spiral arm.",
+   "phrases": [
+    "Step one:",
+    "five thousand light-years in,",
+    "the next spiral arm."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 45.03
+  },
+  {
+   "id": "b11",
+   "sceneId": "lv1-b11",
+   "intent": "payoff",
+   "narration": "This is where stars are born.",
+   "phrases": [
+    "This is where stars are",
+    "born."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 50.76
+  },
+  {
+   "id": "b12",
+   "sceneId": "lv1-b12",
+   "intent": "payoff",
+   "narration": "Fly past the Lagoon Nebula, and a glowing cloud a hundred light-years wide hangs across your sky.",
+   "phrases": [
+    "Fly past the Lagoon Nebula,",
+    "and a glowing cloud a",
+    "hundred light-years wide hangs across",
+    "your sky."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 53.01
+  },
+  {
+   "id": "b13",
+   "sceneId": "lv1-b13",
+   "intent": "payoff",
+   "narration": "Our night is still dark.",
+   "phrases": [
+    "Our night is still dark."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 63.46
+  },
+  {
+   "id": "b14",
+   "sceneId": "lv1-b14",
+   "intent": "payoff",
+   "narration": "But the neighbours here are giant young stars, and giant stars explode.",
+   "phrases": [
+    "But the neighbours here are",
+    "giant young stars,",
+    "and giant stars explode."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 65.43
+  },
+  {
+   "id": "b15",
+   "sceneId": "lv1-b15",
+   "intent": "payoff",
+   "narration": "Within about sixty light-years, one supernova could badly damage our ozone layer.",
+   "phrases": [
+    "Within about sixty light-years,",
+    "one supernova could badly damage",
+    "our ozone layer."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 71.43
+  },
+  {
+   "id": "b16",
+   "sceneId": "lv1-b16",
+   "intent": "payoff",
+   "narration": "Out in the suburbs, that's rare. In here, the nurseries are full of future explosions.",
+   "phrases": [
+    "Out in the suburbs,",
+    "that's rare.",
+    "In here,",
+    "the nurseries are full of",
+    "future explosions."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 77.69
+  },
+  {
+   "id": "b17",
+   "sceneId": "lv1-b17",
+   "intent": "payoff",
+   "narration": "Step two: halfway in. Thirteen thousand light-years to go.",
+   "phrases": [
+    "Step two:",
+    "halfway in.",
+    "Thirteen thousand light-years to go."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 86.83
+  },
+  {
+   "id": "b18",
+   "sceneId": "lv1-b18",
+   "intent": "payoff",
+   "narration": "The night sky starts to fill up. So surely this is getting deadly?",
+   "phrases": [
+    "The night sky starts to",
+    "fill up.",
+    "So surely this is getting",
+    "deadly?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 92.06
+  },
+  {
+   "id": "b19",
+   "sceneId": "lv1-b19",
+   "intent": "payoff",
+   "narration": "That's what astronomers thought. They drew a safe ring around the galaxy, and put us right in it.",
+   "phrases": [
+    "That's what astronomers thought.",
+    "They drew a safe ring",
+    "around the galaxy,",
+    "and put us right in",
+    "it."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 97.27
+  },
+  {
+   "id": "b20",
+   "sceneId": "lv1-b20",
+   "intent": "payoff",
+   "narration": "Then, in 2021, a team replayed the galaxy's whole history of supernovae and gamma-ray bursts.",
+   "phrases": [
+    "Then,",
+    "in 2021,",
+    "a team replayed the galaxy's",
+    "whole history of supernovae and",
+    "gamma-ray bursts."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 104.44
+  },
+  {
+   "id": "b21",
+   "sceneId": "lv1-b21",
+   "intent": "payoff",
+   "narration": "Over the last five hundred million years, the safest zone wasn't out here. It was closer in, and we sit right at its outer edge.",
+   "phrases": [
+    "Over the last five hundred",
+    "million years,",
+    "the safest zone wasn't out",
+    "here.",
+    "It was closer in,",
+    "and we sit right at",
+    "its outer edge."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 113.52
+  },
+  {
+   "id": "b22",
+   "sceneId": "lv1-b22",
+   "intent": "payoff",
+   "narration": "Further out, the galaxy's edges were blasted by deadly gamma-ray bursts two to five times.",
+   "phrases": [
+    "Further out,",
+    "the galaxy's edges were blasted",
+    "by deadly gamma-ray bursts two",
+    "to five times."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 123.02
+  },
+  {
+   "id": "b23",
+   "sceneId": "lv1-b23",
+   "intent": "payoff",
+   "narration": "Halfway in, Earth might actually be safer than at home.",
+   "phrases": [
+    "Halfway in,",
+    "Earth might actually be safer",
+    "than at home."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 130.17
+  },
+  {
+   "id": "b24",
+   "sceneId": "lv1-b24",
+   "intent": "payoff",
+   "narration": "Step three: the bulge, a giant swarm of old stars around the centre.",
+   "phrases": [
+    "Step three:",
+    "the bulge,",
+    "a giant swarm of old",
+    "stars around the centre."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 136.98
+  },
+  {
+   "id": "b25",
+   "sceneId": "lv1-b25",
+   "intent": "payoff",
+   "narration": "From home, we can't even see it. Dust blocks almost all of its light.",
+   "phrases": [
+    "From home,",
+    "we can't even see it.",
+    "Dust blocks almost all of",
+    "its light."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 143.04
+  },
+  {
+   "id": "b26",
+   "sceneId": "lv1-b26",
+   "intent": "payoff",
+   "narration": "Only infrared telescopes look through, and they find millions of stars.",
+   "phrases": [
+    "Only infrared telescopes look through,",
+    "and they find millions of",
+    "stars."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 148.74
+  },
+  {
+   "id": "b27",
+   "sceneId": "lv1-b27",
+   "intent": "payoff",
+   "narration": "Without that dust, even from home, the core would outshine the full Moon.",
+   "phrases": [
+    "Without that dust,",
+    "even from home,",
+    "the core would outshine the",
+    "full Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 154.15
+  },
+  {
+   "id": "b28",
+   "sceneId": "lv1-b28",
+   "intent": "payoff",
+   "narration": "Inside it, there is no dark night. Question one: answered.",
+   "phrases": [
+    "Inside it,",
+    "there is no dark night.",
+    "Question one:",
+    "answered."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 162.08
+  },
+  {
+   "id": "b29",
+   "sceneId": "lv1-b29",
+   "intent": "payoff",
+   "narration": "But crowds bring a new danger. Stars pass close to each other, and a close pass can tug a planet out of its orbit.",
+   "phrases": [
+    "But crowds bring a new",
+    "danger.",
+    "Stars pass close to each",
+    "other,",
+    "and a close pass can",
+    "tug a planet out of",
+    "its orbit."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 167.67
+  },
+  {
+   "id": "b30",
+   "sceneId": "lv1-b30",
+   "intent": "payoff",
+   "narration": "Final step: the very centre.",
+   "phrases": [
+    "Final step:",
+    "the very centre."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 178.8
+  },
+  {
+   "id": "b31",
+   "sceneId": "lv1-b31",
+   "intent": "payoff",
+   "narration": "Ten million stars crowd into a ball just six light-years wide.",
+   "phrases": [
+    "Ten million stars crowd into",
+    "a ball just six light-years",
+    "wide."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 181.71
+  },
+  {
+   "id": "b32",
+   "sceneId": "lv1-b32",
+   "intent": "payoff",
+   "narration": "Our nearest star is four light-years away. Here, the nearest would be less than a week of light away.",
+   "phrases": [
+    "Our nearest star is four",
+    "light-years away.",
+    "Here,",
+    "the nearest would be less",
+    "than a week of light",
+    "away."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 186.67
+  },
+  {
+   "id": "b33",
+   "sceneId": "lv1-b33",
+   "intent": "payoff",
+   "narration": "And in the middle: Sagittarius A star, a black hole four point three million times heavier than the Sun.",
+   "phrases": [
+    "And in the middle:",
+    "Sagittarius A star,",
+    "a black hole four point",
+    "three million times heavier than",
+    "the Sun."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 193.86
+  },
+  {
+   "id": "b34",
+   "sceneId": "lv1-b34",
+   "intent": "payoff",
+   "narration": "Would it swallow us?",
+   "phrases": [
+    "Would it swallow us?"
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 202.79
+  },
+  {
+   "id": "b35",
+   "sceneId": "lv1-b35",
+   "intent": "payoff",
+   "narration": "No. Even three light-years away, it would pull on Earth thousands of times more weakly than our own Sun.",
+   "phrases": [
+    "No.",
+    "Even three light-years away,",
+    "it would pull on Earth",
+    "thousands of times more weakly",
+    "than our own Sun."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 205.53
+  },
+  {
+   "id": "b36",
+   "sceneId": "lv1-b36",
+   "intent": "payoff",
+   "narration": "The star S2 swings past it every sixteen years at seven thousand six hundred kilometres per second, fast enough to cross the Earth in under two seconds, and it survives.",
+   "phrases": [
+    "The star S2 swings past",
+    "it every sixteen years at",
+    "seven thousand six hundred kilometres",
+    "per second,",
+    "fast enough to cross the",
+    "Earth in under two seconds,",
+    "and it survives."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 213.51
+  },
+  {
+   "id": "b37",
+   "sceneId": "lv1-b37",
+   "intent": "payoff",
+   "narration": "The real threat is its temper. Webb sees it flare five or six times a day, every day.",
+   "phrases": [
+    "The real threat is its",
+    "temper.",
+    "Webb sees it flare five",
+    "or six times a day,",
+    "every day."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 226.86
+  },
+  {
+   "id": "b38",
+   "sceneId": "lv1-b38",
+   "intent": "payoff",
+   "narration": "Question three: answered.",
+   "phrases": [
+    "Question three:",
+    "answered."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 234.75
+  },
+  {
+   "id": "b39",
+   "sceneId": "lv1-b39",
+   "intent": "payoff",
+   "narration": "So, would we survive? Maybe.",
+   "phrases": [
+    "So,",
+    "would we survive?",
+    "Maybe."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 239.28
+  },
+  {
+   "id": "b40",
+   "sceneId": "lv1-b40",
+   "intent": "payoff",
+   "narration": "The deadly zone isn't where we thought. The real danger at the centre is the crowd.",
+   "phrases": [
+    "The deadly zone isn't where",
+    "we thought.",
+    "The real danger at the",
+    "centre is the crowd."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 242.34
+  },
+  {
+   "id": "b41",
+   "sceneId": "lv1-b41",
+   "intent": "payoff",
+   "narration": "But moving in would cost us one thing: the dark.",
+   "phrases": [
+    "But moving in would cost",
+    "us one thing:",
+    "the dark."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 248.97
+  },
+  {
+   "id": "b42",
+   "sceneId": "lv1-b42",
+   "intent": "payoff",
+   "narration": "Out here, our nights are dark enough to see past our own galaxy, to Andromeda and beyond.",
+   "phrases": [
+    "Out here,",
+    "our nights are dark enough",
+    "to see past our own",
+    "galaxy,",
+    "to Andromeda and beyond."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 253.33
+  },
+  {
+   "id": "b43",
+   "sceneId": "lv1-b43",
+   "intent": "payoff",
+   "narration": "That darkness is how we discovered the universe.",
+   "phrases": [
+    "That darkness is how we",
+    "discovered the universe."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 260.25
+  },
+  {
+   "id": "b44",
+   "sceneId": "lv1-b44",
+   "intent": "closing",
+   "narration": "We didn't get the brightest spot in the galaxy. We got the one where night is dark enough to wonder.",
+   "phrases": [
+    "We didn't get the brightest",
+    "spot in the galaxy.",
+    "We got the one where",
+    "night is dark enough to",
+    "wonder."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 264.67
+  }
+ ]
+}

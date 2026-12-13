@@ -1,6 +1,6 @@
 """Driver for the galaxy renderer: camera poses -> galaxy (C) -> tone map + bloom -> BGR uint8 frames.
 Used by the stills test and by the step flights."""
-import subprocess, numpy as np, cv2, pathlib, math
+import os, subprocess, numpy as np, cv2, pathlib, math
 HERE = pathlib.Path(__file__).resolve().parent
 R0 = 26700.0
 SUN = np.array([-R0, 0.0, 50.0])
@@ -14,7 +14,7 @@ def render(poses, W=1920, H=1080, far='/tmp/far.bin', nsc='/tmp/nsc.bin'):
     for P in poses:
         p, f, u = P['p'], P['f'], P.get('u', (0, 0, 1))
         lines.append(' '.join(f'{v:.4f}' for v in (*p, *f, *u, P.get('fov', 60), P.get('dust', 1.0))) + f' {W} {H} 0')
-    txt = pathlib.Path('/tmp/galaxy_frames.txt'); txt.write_text('\n'.join(lines) + '\n')
+    txt = pathlib.Path(f'/tmp/galaxy_frames_{os.getpid()}.txt'); txt.write_text('\n'.join(lines) + '\n')
     proc = subprocess.Popen([str(HERE / 'galaxy'), far, str(txt), nsc], stdout=subprocess.PIPE)
     n = W * H * 3 * 4
     for _ in poses:

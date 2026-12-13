@@ -11,6 +11,8 @@ import os, sys, math, json, numpy as np, cv2, cairocffi as cairo
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'scripts', 'realsky'))
 import layers as LY
+import kinetic as K
+NEW_TYPE = os.environ.get('LV1_NEWTYPE', '1') == '1'   # kinetic titles (approved style); checklist drawn by the cut overlay
 import overlays as O
 from overlays import ramp, ease, lerp
 
@@ -38,6 +40,17 @@ def warp(img2x, scale, cx, cy, interp=cv2.INTER_AREA):
 def fadeblend(a, b, u): return cv2.addWeighted(a, 1 - u, b, u, 0) if 0 < u < 1 else (b if u >= 1 else a)
 
 _clips = {}
+def unlabel(fr):
+    """NASA's Sgr A* video burns in grey serif labels top-left ("Animation", "NIRCam Data"). Remove them by inpainting
+    the grey text pixels (the background there is space or nebula), so only our own labels and credits show."""
+    box = fr[10:130, 20:620]; b = box.astype(np.int16)
+    bg = cv2.medianBlur(box, 31).astype(np.int16)
+    m = ((b - bg).min(2) > 22).astype(np.uint8) * 255                   # the labels add white on top: every channel rises
+    if m.any():
+        m = cv2.dilate(m, np.ones((5, 5), np.uint8))
+        fr[10:130, 20:620] = cv2.inpaint(box, m, 4, cv2.INPAINT_TELEA)
+    return fr
+
 def clip_frame(name, t, label, start=0.0, speed=1.0):
     """Frame from a downloaded clip at time t (seconds into the clip), scaled to fill 16:9; placeholder if missing."""
     p = f'{ASSETS}/{name}'
@@ -46,6 +59,7 @@ def clip_frame(name, t, label, start=0.0, speed=1.0):
         cap = _clips[name]; fps = cap.get(cv2.CAP_PROP_FPS) or 30
         cap.set(cv2.CAP_PROP_POS_FRAMES, int((start + t * speed) * fps)); ok, fr = cap.read()
         if ok:
+            if name.startswith('JWST_SAG_A_STAR'): fr = unlabel(fr)
             h, w = fr.shape[:2]; k = max(W / w, H / h); fr = cv2.resize(fr, (int(w * k + .5), int(h * k + .5)), interpolation=cv2.INTER_AREA)
             y0 = (fr.shape[0] - H) // 2; x0 = (fr.shape[1] - W) // 2; return fr[y0:y0 + H, x0:x0 + W].copy()
     img = np.zeros((H, W, 3), np.uint8); img[:] = (24, 16, 12)
@@ -168,7 +182,7 @@ def frame(f, T, L):
         s = 1.06 - 0.05 * ease(ramp(t, l4, l4 + 3.4)); cx, cy = 960, 520
         img = fadeblend(warp(L['centre'], s, cx, cy), warp(L['real'], s, cx, cy), ease(u))
         img = LY.over(img, cv2.warpAffine(roof, crop2x(roof, s, cx, cy), (W, H), flags=cv2.INTER_LINEAR))
-        lab = 'OUR REAL SKY · Kolkata, 5 July 2027, 10 pm' if u > .5 else 'ILLUSTRATION · if Earth sat near the galactic centre'
+        lab = 'OUR REAL SKY' if u > .5 else 'ILLUSTRATION · if Earth sat near the galactic centre'
     elif t < q1:                                                  # shots 8-10: rise into the galaxy map
         ts = l4 + 3.4
         rot = 3 * (t - ts) / 10
@@ -209,25 +223,43 @@ def frame(f, T, L):
         yy = (np.arange(H, dtype=np.float32)[:, None] - H * .5) / (H * .32)
         img = (img * (1 - .45 * np.exp(-yy ** 2) * ramp(t, tt, tt + .5))[..., None]).clip(0, 255).astype(np.uint8)
         cr = 'ESO/VVV Survey/D. Minniti (CC BY 4.0, zoomed)'
+        if t >= tt - .25:                                         # the title's promise, shown: Earth at the centre of the galaxy
+            import hero as HR
+            bg = (HR.core_still().astype(np.float32) * (1 - .5 * np.exp(-yy ** 2))[..., None] * .8).clip(0, 255).astype(np.uint8)
+            img = HR.hero(t - (tt - .25), 6.4, base=bg, x0=.17, x1=.16, y0=.84, y1=.81, s0=600, s1=660)
+            cr = 'ILLUSTRATION · Earth: NASA · stars: our galaxy model'
     # light leaks on the big transitions
     img = light_leak(img, ramp(t, l4 - .3, l4 + .5), .35)
     img = light_leak(img, ramp(t, l7 + .2, l7 + 1.6), .45)
     img = light_leak(img, ramp(t, tt - .5, tt + .7), .6)
 
     bgra, surf, c = O.surface(img)
+    kjobs = []
     # -------- overlays
     if l2 + .4 <= t < l3:
         a = ramp(t, l2 + .4, l2 + .7) * (1 - ramp(t, l3 - .4, l3 - .1))
         k = 1 + .12 * (1 - ease(ramp(t, l2 + .4, l2 + .9)))
-        big_text(c, 'UP TO 1,000,000×', H * .5, 110 * k, a, GOLD)
-        big_text(c, 'MORE STARS', H * .5 + 90, 54, a, WHITE, .12)
+        if NEW_TYPE:
+            kjobs.append(lambda im, a=a: K.draw_line(im, 'UP TO 1,000,000×', t - (l2 + .4), size=170, y=H * .5 - 150, accent=('1,000,000×',), opacity=a))
+            kjobs.append(lambda im, a=a: K.draw_line(im, 'MORE STARS', t - (l2 + .7), name='oswald', size=60, y=H * .5 + 40, weight=500, track=0.18, opacity=a))
+        else:
+            big_text(c, 'UP TO 1,000,000×', H * .5, 110 * k, a, GOLD)
+            big_text(c, 'MORE STARS', H * .5 + 90, 54, a, WHITE, .12)
+    if NEW_TYPE and 'four' in T and T['four'] - .1 <= t < T['never'] + .3:     # 'four million times heavier than the Sun': say it on screen too
+        t0 = T['four'] - .1; a = ramp(t, t0, t0 + .25) * (1 - ramp(t, T['never'], T['never'] + .3))
+        kjobs.append(lambda im, a=a, t0=t0: K.draw_line(im, '4,000,000 × THE SUN', t - t0, size=120, y=770, accent=('4,000,000',), opacity=a))
+        kjobs.append(lambda im, a=a, t0=t0: K.draw_line(im, 'IN MASS', t - (t0 + .35), name='oswald', size=46, y=905, weight=500, track=0.22, opacity=a))
+    if NEW_TYPE and 'four' in T and T['never'] + .3 <= t < T['l4'] - .2:          # the flare animation: say what it is
+        t0 = T['never'] + .3; a = ramp(t, t0, t0 + .25) * (1 - ramp(t, T['l4'] - .5, T['l4'] - .2))
+        kjobs.append(lambda im, a=a, t0=t0: K.draw_line(im, 'A FLARE', t - t0, size=110, y=770, accent=('FLARE',), opacity=a))
+        kjobs.append(lambda im, a=a, t0=t0: K.draw_line(im, 'HOT GAS AROUND IT ERUPTS', t - (t0 + .3), name='oswald', size=44, y=905, weight=500, track=0.18, opacity=a))
     if l4 + 3.4 <= t < q1:                                        # map overlays
         sun, gc = L['_map']
         ts = l4 + 3.4
         a = ramp(t, ts + .6, ts + 1.0)
         O.ring(c, sun[0], sun[1], 22 + 4 * math.sin(t * 4), a)
         O.label(c, 'YOU ARE HERE', sun[0] + 40, sun[1] + 10, 34, GOLD, a * (1 - ramp(t, T['move'], T['move'] + .4)), 'l')
-        O.label(c, '27,000', 70, 120, 64, WHITE, a, 'l'); O.label(c, 'LIGHT-YEARS TO THE CENTRE', 72, 160, 24, (.85, .85, .9), a, 'l')
+        if not NEW_TYPE: O.label(c, '27,000', 70, 120, 64, WHITE, a, 'l'); O.label(c, 'LIGHT-YEARS TO THE CENTRE', 72, 160, 24, (.85, .85, .9), a, 'l')
         # Earth lifts and the path to the centre
         if t >= T['move'] - .1:
             ue = ease(ramp(t, T['move'], T['move'] + .6))
@@ -254,21 +286,31 @@ def frame(f, T, L):
         t0 = [q1, q2, q3][qi]
         a = ramp(t, t0, t0 + .2) * (1 - ramp(t, [q2, q3, l7][qi] - .2, [q2, q3, l7][qi]))
         k = 1 + .08 * (1 - ease(ramp(t, t0, t0 + .4)))
-        big_text(c, qs[qi], H * .86, 72 * k if qi < 2 else 62 * k, a, WHITE, .04)
-    if T['three'] <= t < tt - 1.2:
+        if NEW_TYPE:
+            acc = [('DARK',), ('SURVIVE',), ('SWALLOW',)][qi]
+            kjobs.append(lambda im, a=a, qi=qi, t0=t0, acc=acc: K.composite(im, K.text_layer(qs[qi], 'bebas', 104, t - t0, track=0.035, stagger=0.028, dur=0.35, drop=True, colors=K.colorize(qs[qi], acc), canvas=(W, H), y=880)[0], glow=0.5, opacity=a))
+        else:
+            big_text(c, qs[qi], H * .86, 72 * k if qi < 2 else 62 * k, a, WHITE, .04)
+    if T['three'] <= t < tt - 1.2 and not NEW_TYPE:
         hl = None if t < q1 else (0 if t < q2 else (1 if t < q3 else (2 if t < l7 else None)))
         checklist(c, t, T, hl, flicker=t >= l7, a=1 - ramp(t, tt - 1.8, tt - 1.2))
-    if t >= l7 and t < tt - 1.6:
-        big_text(c, "THE ANSWERS AREN'T WHAT YOU'D EXPECT", H * .82, 34, ramp(t, l7 + .1, l7 + .4) * (1 - ramp(t, tt - 2.2, tt - 1.8)), (.9, .9, .95), .08)
+    if t >= l7 and t < tt - 0.2:
+        a = ramp(t, l7 + .1, l7 + .4) * (1 - ramp(t, tt - 0.7, tt - 0.25))
+        if NEW_TYPE: kjobs.append(lambda im, a=a: K.draw_line(im, "THE ANSWERS AREN'T WHAT YOU'D EXPECT", t - (l7 + .1), name='oswald', size=52, y=860, weight=500, track=0.1, stagger=0.015, accent=("AREN'T",), opacity=a))
+        else: big_text(c, "THE ANSWERS AREN'T WHAT YOU'D EXPECT", H * .82, 34, a, (.9, .9, .95), .08)
     if t >= tt:                                                    # title
         a = ramp(t, tt, tt + .35)
         k = 1 + .05 * (1 - ease(ramp(t, tt, tt + 1.2)))
-        big_text(c, 'WHAT IF EARTH MOVED', H * .45, 104 * k, a, WHITE, .05)
-        big_text(c, 'TO THE CENTRE?', H * .45 + 120, 104 * k, a, GOLD, .05)
+        if NEW_TYPE: kjobs.append(lambda im: K.title_card(im, 'WHAT IF EARTH MOVED', 'TO THE CENTRE?', t - tt))
+        else:
+            big_text(c, 'WHAT IF EARTH MOVED', H * .45, 104 * k, a, WHITE, .05)
+            big_text(c, 'TO THE CENTRE?', H * .45 + 120, 104 * k, a, GOLD, .05)
     if lab: O.label(c, lab, W - 40, H - 34, 20, (.85, .85, .9), .8 * ramp(t, .6, 1.0), 'r')
     if cr: credit(c, cr, 1.0)
     surf.flush()
-    return cv2.cvtColor(bgra, cv2.COLOR_BGRA2BGR)
+    out = cv2.cvtColor(bgra, cv2.COLOR_BGRA2BGR)
+    for job in kjobs: out = job(out)
+    return out
 
 def load_layers():
     return dict(real=LY.real_sky(), centre=LY.centre_sky(), roof=LY.rooftop_wide())

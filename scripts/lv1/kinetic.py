@@ -110,9 +110,9 @@ def colorize(text, accent_words=(), accent=ACCENT):
         if k >= 0: cols[k:k + len(w)] = [accent] * len(w)
     return cols
 
-def draw_line(frame, text, t, name='bebas', size=120, y=480, accent=(), **kw):
+def draw_line(frame, text, t, name='bebas', size=120, y=480, accent=(), opacity=1.0, glow=0.55, **kw):
     layer, _, _ = text_layer(text, name, size, t, colors=colorize(text, accent), canvas=(frame.shape[1], frame.shape[0]), y=y, **kw)
-    return composite(frame, layer, opacity=kw.get('opacity', 1.0))
+    return composite(frame, layer, opacity=opacity, glow=glow)
 
 def step_card(frame, n, title, sub, t, out_t=None):
     """STEP n card, centred: thin amber rule wipes out from the centre, 'STEP n' tracks open, title letters rise,
