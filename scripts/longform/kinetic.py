@@ -114,7 +114,7 @@ def draw_line(frame, text, t, name='bebas', size=120, y=480, accent=(), opacity=
     layer, _, _ = text_layer(text, name, size, t, colors=colorize(text, accent), canvas=(frame.shape[1], frame.shape[0]), y=y, **kw)
     return composite(frame, layer, opacity=opacity, glow=glow)
 
-def step_card(frame, n, title, sub, t, out_t=None):
+def step_card(frame, n, title, sub, t, out_t=None, word='STEP'):
     """STEP n card, centred: thin amber rule wipes out from the centre, 'STEP n' tracks open, title letters rise,
     subtitle (distance) fades up. out_t: seconds since exit began (letters fall away)."""
     H, W = frame.shape[:2]; f = frame.copy()
@@ -125,18 +125,18 @@ def step_card(frame, n, title, sub, t, out_t=None):
     rw = int(ease_out(t / 0.5) * 360 * fade)
     if rw > 2:
         ov = f.copy(); cv2.line(ov, (W // 2 - rw, 430), (W // 2 + rw, 430), ACCENT[::-1], 3, cv2.LINE_AA); f = cv2.addWeighted(ov, fade, f, 1 - fade, 0)
-    lab, _, _ = text_layer(f'STEP {n}', 'oswald', 54, t - 0.05, weight=500, track=0.45 - 0.2 * ease_out(t / 0.8), stagger=0.03, colors=[ACCENT] * 10, canvas=(W, H), y=350)
+    lab, _, _ = text_layer(f'{word} {n}', 'oswald', 54, t - 0.05, weight=500, track=0.45 - 0.2 * ease_out(t / 0.8), stagger=0.03, colors=[ACCENT] * 10, canvas=(W, H), y=350)
     f = composite(f, lab, glow=0.35, opacity=fade)
     ttl, _, _ = text_layer(title, 'bebas', 150, t - 0.25, track=0.03, stagger=0.03, canvas=(W, H), y=450)
     f = composite(f, ttl, glow=0.6, opacity=fade)
     sb, _, _ = text_layer(sub, 'oswald', 50, t - 0.75, weight=450, track=0.12, stagger=0.012, dur=0.6, rise=0.2, canvas=(W, H), y=625)
     return composite(f, sb, glow=0.2, opacity=fade * 0.92)
 
-def title_card(frame, l1, l2, t):
+def title_card(frame, l1, l2, t, accent=('CENTRE',)):
     """Two-line title; line 2 bigger, a light sweep passes across the letters once settled."""
     H, W = frame.shape[:2]
     a, _, _ = text_layer(l1, 'bebas', 110, t, track=0.06, stagger=0.03, canvas=(W, H), y=360)
-    b, x0, tot = text_layer(l2, 'bebas', 190, t - 0.35, track=0.03, stagger=0.035, canvas=(W, H), y=470, colors=colorize(l2, ('CENTRE',)))
+    b, x0, tot = text_layer(l2, 'bebas', 190, t - 0.35, track=0.03, stagger=0.035, canvas=(W, H), y=470, colors=colorize(l2, accent))
     if t > 1.3:   # light sweep: a bright diagonal band moving left to right over line 2
         s = (t - 1.3) / 0.9
         if s < 1:

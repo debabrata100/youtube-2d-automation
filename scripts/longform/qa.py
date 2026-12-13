@@ -71,6 +71,7 @@ def _on_screen(F, ref, a, b):
     if ref == 'verdict': return any(v['a'] < b and v['b'] > a for v in D.verdicts)
     if ref == 'question': return any(q['a'] < b and q['b'] > a for q in D.questions)
     if ref == 'clock': return bool(D.clock) and a < D.clock['b']
+    if ref == 'dualclock': return bool(D.dual) and any(w[0] < b and (len(w) < 4 or w[3] > a) for w in D.dual['wins'])
     if ref == 'cold': return a < F.cold_until
     return any((_name(s) == ref or (s['lab'] or '') == ref) and s['a'] < b and s['b'] > a for s in F.shots + F.inserts)
 

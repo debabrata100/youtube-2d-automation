@@ -1,0 +1,1942 @@
+{
+ "title": "One Second Here = 10,000 Years on Earth",
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "timing": "episodes/lv2/timing.json",
+ "assets": [
+  "assets/footage/lv2",
+  "assets/nasa/lv2",
+  "assets/footage/lv1",
+  "assets/nasa/moon-photos"
+ ],
+ "plugins": "episodes/lv2/plugins.py",
+ "text": {
+  "adaptive": true
+ },
+ "lines": [
+  {
+   "section": "cold",
+   "text": "Take one step here, and about ten thousand years pass on Earth.",
+   "pause": 1.3,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "No trick. No wormhole. Just Einstein, and something that really happened.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "So here's the deal. You're indestructible. Everything else is real physics.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "You're going to leave Earth six times, each trip shorter than the last. And every time you come home, more of Earth's time will be gone.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "So how short can a trip be before everyone you know is gone? A month? A week? A day? One night's sleep? Pick one in the comments. You'll find out on trip five.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "Two more on the way: can anything beat that? And where on Earth does time run slowest?",
+   "pause": 3.6,
+   "mark": "title"
+  },
+  {
+   "section": "ch1",
+   "text": "You've probably heard time slows down near black holes, or at light speed. But it's happening to you right now: your head is ageing faster than your feet.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch1",
+   "text": "In 2010, physicists lifted one atomic clock just a third of a metre above another, and it ran faster. Gravity slows time. So does speed.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch1",
+   "text": "Your phone proves it every day. GPS satellites orbit twenty thousand kilometres up, and their clocks run fast by thirty-eight millionths of a second a day.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch1",
+   "text": "Left alone for one day, the dot on your map would drift about eleven kilometres.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch1",
+   "text": "In 1977, the first GPS test satellite with a caesium clock flew for twenty days with that correction switched off. Its clock drifted exactly as Einstein predicted.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch1",
+   "text": "Now let's push it.",
+   "pause": 1.0,
+   "mark": null
+  },
+  {
+   "section": "ch2",
+   "text": "Trip one: a whole year on the space station, four hundred kilometres up.",
+   "pause": 0.4,
+   "mark": "step"
+  },
+  {
+   "section": "ch2",
+   "text": "Up here, weaker gravity speeds your clock up. But you're racing around Earth at almost eight kilometres a second, and speed wins.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch2",
+   "text": "After a year, you come home about a hundredth of a second younger than if you'd stayed.",
+   "pause": 0.7,
+   "mark": null
+  },
+  {
+   "section": "ch2",
+   "text": "A whole year away, for a hundredth of a second. Not much of a time machine.",
+   "pause": 1.0,
+   "mark": "breath"
+  },
+  {
+   "section": "ch2",
+   "text": "To slow time properly, we need something much heavier than Earth.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "ch3",
+   "text": "Trip two is shorter: one month. But we go somewhere three hundred and thirty thousand times heavier than Earth.",
+   "pause": 0.4,
+   "mark": "step"
+  },
+  {
+   "section": "ch3",
+   "text": "You hover just above the Sun's boiling surface. The rule keeps you alive.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch3",
+   "text": "Here, your time runs slow by about two parts in a million. After one month, Earth's clock is five and a half seconds ahead of yours.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "ch3",
+   "text": "And the Sun's own light carries the proof. Climbing out of all that gravity, sunlight gets stretched, just a little redder. In 2020, astronomers caught it in sunlight bounced off the Moon, and the stretch matched Einstein.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "ch3",
+   "text": "Five seconds. Better. But the Sun is huge and fluffy. For more, you need weight crushed into a tiny space.",
+   "pause": 1.0,
+   "mark": "breath"
+  },
+  {
+   "section": "ch4",
+   "text": "Trip three: one week. Look for the brightest star in our night sky, Sirius.",
+   "pause": 0.4,
+   "mark": "step"
+  },
+  {
+   "section": "ch4",
+   "text": "It has a tiny, hidden companion: Sirius B. A white dwarf, about as heavy as the Sun, crushed down to roughly the size of Earth.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch4",
+   "text": "A single teaspoon of it would weigh about twelve tonnes.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch4",
+   "text": "Spend one week here, and Earth gets almost three minutes ahead of you.",
+   "pause": 0.8,
+   "mark": null
+  },
+  {
+   "section": "ch4",
+   "text": "Hubble measured its light stretching too, by exactly the amount its gravity predicts.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch4",
+   "text": "Three minutes in a week. We're getting somewhere. Now, squeeze harder.",
+   "pause": 1.0,
+   "mark": "breath"
+  },
+  {
+   "section": "ch5",
+   "text": "Trip four: one day. When a giant star dies, its core can collapse into something far stranger than a white dwarf. A neutron star.",
+   "pause": 0.4,
+   "mark": "step"
+  },
+  {
+   "section": "ch5",
+   "text": "We're going to the heaviest one ever measured reliably. More than two Suns, squeezed into a ball about twenty-five kilometres across. The size of a city.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch5",
+   "text": "Gravity here bends light so hard that, from its surface, you could see more than half of the star at once.",
+   "pause": 0.7,
+   "mark": null
+  },
+  {
+   "section": "ch5",
+   "text": "Spend one day here, and Earth races about ten hours ahead. Your clock runs at around seventy percent of Earth's speed.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "ch5",
+   "text": "And this isn't a guess. NASA's NICER telescope, on that same space station, measured this star by watching hot spots spin across its surface, their light bent by exactly this gravity.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch5",
+   "text": "Ten hours for one day. Now it stops being a number.",
+   "pause": 1.5,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "Trip five. You don't even need to stay awake. One night's sleep. Eight hours.",
+   "pause": 0.6,
+   "mark": "step"
+  },
+  {
+   "section": "ch6",
+   "text": "Only one kind of place can do what comes next: a black hole. But not just any black hole.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "It has to be enormous, spinning almost as fast as nature allows, and your orbit has to hug it as tightly as physics permits.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "Physicist Kip Thorne, who later won a Nobel Prize, worked out exactly this case. With a black hole spinning that fast, one hour in the tightest orbit is seven years on Earth.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "We've never found a black hole spinning quite that fast, so this is the limit of what physics allows, not a place we've been.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "You fall asleep. Eight hours later, you wake up.",
+   "pause": 4.4,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "On Earth, fifty-six years have passed.",
+   "pause": 2.6,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "If you left at twenty-five, your friends are now in their eighties. The phone in your pocket is a museum piece. Most of the people who waved you off are gone.",
+   "pause": 0.8,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "That's the answer to our question. One night's sleep.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "And black holes are real. This is the one at the centre of our galaxy, photographed by the Event Horizon Telescope in 2022.",
+   "pause": 0.8,
+   "mark": null
+  },
+  {
+   "section": "ch6",
+   "text": "But question two is still open: can anything beat that? There's one trip left, and it doesn't need gravity at all.",
+   "pause": 1.5,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "Trip six: one step. One second.",
+   "pause": 0.4,
+   "mark": "step"
+  },
+  {
+   "section": "ch7",
+   "text": "On the fifteenth of October 1991, a detector in the Utah desert caught a single particle from space carrying as much energy as a cricket ball bowled at ninety kilometres an hour.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "All of that, packed into one particle smaller than an atom. Physicists called it the Oh-My-God particle.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "And nobody knows what launched it. In 2021, a detector in the same desert caught another one, nicknamed Amaterasu, and it seemed to come from an almost empty patch of space.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "It was travelling so close to the speed of light that it fell short by just five parts in a million billion billion.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "Now ride it. As you speed up, the stars ahead crowd together and turn blue, and the sky behind you goes dark.",
+   "pause": 0.8,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "At its full speed, the whole universe is squeezed into one blazing point straight ahead.",
+   "pause": 1.3,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "One second passes for you.",
+   "pause": 0.3,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "On Earth, about ten thousand years go by. Twice as long as all of written history. Give or take a few thousand: nobody could measure its energy exactly.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "ch7",
+   "text": "A year cost you a hundredth of a second. A single step cost ten thousand years.",
+   "pause": 1.5,
+   "mark": "breath"
+  },
+  {
+   "section": "ch8",
+   "text": "Last question: where on Earth does time run slowest? Here's the strangest part. You never needed to leave to find out.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch8",
+   "text": "Time runs slower deeper down, even inside our own planet. Earth's core has been ticking slower than its surface for four and a half billion years.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "ch8",
+   "text": "Add it all up, and the centre of the Earth is about two and a half years younger than the ground you're standing on.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "ch8",
+   "text": "Your feet, your head, the heart of the planet: everything keeps its own time.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "ch8",
+   "text": "Einstein's clocks don't care how long you meant to be away. Only where you were, and how fast you went.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "ch8",
+   "text": "So if one night's sleep cost you fifty-six years\u2026 would you still go?",
+   "pause": 17.0,
+   "mark": "end"
+  }
+ ],
+ "shots": [
+  {
+   "type": "plugin",
+   "fn": "footstep",
+   "to": "L1-0.1",
+   "label": "ILLUSTRATION",
+   "from": 0
+  },
+  {
+   "type": "clip",
+   "file": "desert-stars-timelapse_pexels-29408930.mp4",
+   "start": 19.0,
+   "speed": 0.6,
+   "zoom": 1.0,
+   "to": "L2-0.1",
+   "credit": "Pexels"
+  },
+  {
+   "type": "plugin",
+   "fn": "rule_card",
+   "to": "L3-0.1",
+   "args": {
+    "t2": {
+     "rel": "W2:indestructible"
+    },
+    "t3": {
+     "rel": "W2:Everything"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "trip_tiles",
+   "to": "L4-0.1",
+   "uses": [
+    "Space station photo: NASA",
+    "Sun: NASA/SDO"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "predict",
+   "to": "L5-0.1",
+   "credit": "Earth: NASA",
+   "args": {
+    "tq": {
+     "rel": "L4"
+    },
+    "tm": {
+     "rel": "W4:month"
+    },
+    "tw": {
+     "rel": "W4:week"
+    },
+    "tdy": {
+     "rel": "W4:day"
+    },
+    "ts": {
+     "rel": "W4:sleep"
+    },
+    "tp": {
+     "rel": "W4:Pick"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "dark_stars",
+   "to": "title"
+  },
+  {
+   "type": "plugin",
+   "fn": "title_card",
+   "to": "L6-0.2",
+   "hud": false
+  },
+  {
+   "type": "plugin",
+   "fn": "head_feet",
+   "to": "L7-0.1",
+   "credit": "Pexels",
+   "args": {
+    "th": {
+     "rel": "W6:head"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "atomic_clocks",
+   "to": "L8-0.1",
+   "label": "ILLUSTRATION",
+   "args": {
+    "tg": {
+     "rel": "W7:Gravity"
+    },
+    "ts": {
+     "rel": "W7:So does"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "gps",
+   "to": "L9-0.1",
+   "label": "TRUE SCALE",
+   "credit": "Earth: NASA",
+   "args": {
+    "tn": {
+     "rel": "W8:thirty-eight"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "map_drift",
+   "to": "L10-0.1",
+   "label": "ILLUSTRATION \u00b7 NOT A REAL CITY"
+  },
+  {
+   "type": "plugin",
+   "fn": "drift_graph",
+   "to": "L11-0.05",
+   "args": {
+    "tm": {
+     "rel": "W10:drifted"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "dark_stars",
+   "to": "L12-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "iss",
+   "to": "L14-0.1",
+   "label": "REAL FOOTAGE \u00b7 FROM THE SPACE STATION",
+   "credit": "NASA's Goddard Space Flight Center",
+   "args": {
+    "tg": {
+     "rel": "W13:weaker"
+    },
+    "ts": {
+     "rel": "W13:racing"
+    }
+   }
+  },
+  {
+   "type": "still",
+   "file": "nasa-iss068e068975.jpg",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.55,
+     0.5
+    ]
+   ],
+   "to": "L15-0.1",
+   "label": "REAL PHOTO",
+   "credit": "NASA (ISS068-E-68975)"
+  },
+  {
+   "type": "still",
+   "file": "iss066e086970_lrg.jpg",
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.45,
+     0.52
+    ]
+   ],
+   "to": "L16+1.8",
+   "label": "REAL PHOTO",
+   "credit": "NASA (ISS066-E-86970)"
+  },
+  {
+   "type": "plugin",
+   "fn": "sun_171",
+   "to": "L17-0.1",
+   "xf": 0.05,
+   "label": "REAL IMAGE \u00b7 THE SUN",
+   "credit": "NASA/SDO"
+  },
+  {
+   "type": "plugin",
+   "fn": "sun_scale",
+   "to": "L18-0.1",
+   "label": "TRUE SCALE",
+   "credit": "Sun: NASA/SDO \u00b7 Earth: NASA",
+   "args": {
+    "t109": 3.5
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "sun_surface",
+   "to": "L19-0.1",
+   "label": "REAL IMAGE \u00b7 THE SUN",
+   "credit": "NASA/SDO"
+  },
+  {
+   "type": "still",
+   "file": "sdo-sun-aia304-4096.jpg",
+   "zoom": [
+    1.0,
+    1.18
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.42
+    ]
+   ],
+   "to": "L20-0.1",
+   "label": "REAL IMAGE \u00b7 THE SUN",
+   "credit": "NASA/SDO"
+  },
+  {
+   "type": "plugin",
+   "fn": "redshift",
+   "to": "L21-0.1",
+   "credit": "Sun: NASA/SDO \u00b7 Moon: NASA",
+   "args": {
+    "tm": {
+     "rel": "W20:Moon"
+    },
+    "numbers": [
+     "MEASURED 639 \u00b1 14 M/S",
+     "PREDICTED 633 M/S"
+    ],
+    "nsub": "SUNLIGHT REFLECTED BY THE MOON \u00b7 2020"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "crush",
+   "to": "L22-0.1",
+   "label": "ILLUSTRATION",
+   "args": {
+    "star": "sun"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "sirius_sky",
+   "to": "L23-0.1"
+  },
+  {
+   "type": "still",
+   "file": "esa-hubble-heic0516a-sirius-ab.jpg",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "fit": "contain",
+   "to": "W23:A white",
+   "label": "REAL PHOTO \u00b7 HUBBLE",
+   "credit": "NASA, ESA, H. Bond (STScI), M. Barstow (U. Leicester)"
+  },
+  {
+   "type": "plugin",
+   "fn": "sirius_b",
+   "to": "L24-0.1",
+   "label": "TRUE SCALE",
+   "credit": "Earth: NASA"
+  },
+  {
+   "type": "plugin",
+   "fn": "teaspoon",
+   "to": "L25-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "wd_glow",
+   "to": "L26-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "redshift",
+   "to": "L27-0.1",
+   "label": "ILLUSTRATION",
+   "args": {
+    "star": "wd"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "crush",
+   "to": "L28-0.1",
+   "label": "ILLUSTRATION",
+   "args": {
+    "star": "wd"
+   }
+  },
+  {
+   "type": "clip",
+   "file": "nasa-pulsar-simulation-GSFC_20181010_m13058.mp4",
+   "start": 4.0,
+   "speed": 0.8,
+   "to": "L29-0.1",
+   "label": "SIMULATION \u00b7 A NEUTRON STAR",
+   "credit": "NASA's Goddard Space Flight Center"
+  },
+  {
+   "type": "plugin",
+   "fn": "ns_city",
+   "to": "L30-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "ns_compare",
+   "to": "L31-0.1",
+   "args": {
+    "ton": {
+     "rel": "W30:more than"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "ns_full",
+   "to": "L32-0.1",
+   "label": "OUR RENDER \u00b7 REAL LIGHT BENDING"
+  },
+  {
+   "type": "still",
+   "file": "nasa-iss069e020459.jpg",
+   "zoom": [
+    1.0,
+    1.18
+   ],
+   "centre": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "to": "W32:watching",
+   "label": "REAL PHOTO \u00b7 NICER ON THE SPACE STATION",
+   "credit": "NASA (ISS069-E-20459)"
+  },
+  {
+   "type": "plugin",
+   "fn": "ns_full",
+   "to": "L33-0.1",
+   "label": "OUR RENDER \u00b7 HOT SPOTS AT THE POLES"
+  },
+  {
+   "type": "plugin",
+   "fn": "black",
+   "to": "L34-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "capsule",
+   "to": "L35-0.1",
+   "label": "ILLUSTRATION",
+   "args": {
+    "name": "bhA.mp4",
+    "start": 0.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "bh_orbit",
+   "to": "L37-0.1",
+   "args": {
+    "name": "bhA.mp4",
+    "start": 6.0,
+    "to": {
+     "rel": "W36:your orbit"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "bh_plain",
+   "to": "L39-0.1",
+   "args": {
+    "name": "bhB.mp4",
+    "start": 0.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "capsule",
+   "to": "L40-0.05",
+   "label": "ILLUSTRATION",
+   "args": {
+    "name": "bhB.mp4",
+    "start": 21.0,
+    "dim_from": {
+     "rel": "W39:asleep"
+    },
+    "dim_to": {
+     "rel": "W39:asleep+1.6"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "fifty_six",
+   "to": "L41-0.1",
+   "xf": 0.05
+  },
+  {
+   "type": "plugin",
+   "fn": "capsule",
+   "to": "W41:friends-0.2",
+   "label": "ILLUSTRATION",
+   "args": {
+    "name": "bhA.mp4",
+    "start": 12.0,
+    "push": 0.15
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "rooftop",
+   "to": "W41:eighties+0.3",
+   "credit": "Pexels",
+   "label": "STOCK FOOTAGE",
+   "args": {
+    "start": 2.0
+   }
+  },
+  {
+   "type": "clip",
+   "file": "elderly-couple-walking_pexels-5642849.mp4",
+   "start": 0.5,
+   "to": "W41:phone-0.1",
+   "credit": "Pexels",
+   "label": "STOCK FOOTAGE"
+  },
+  {
+   "type": "plugin",
+   "fn": "capsule",
+   "to": "L42-0.1",
+   "label": "ILLUSTRATION",
+   "args": {
+    "name": "bhA.mp4",
+    "start": 17.0,
+    "push": 0.25
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "answer_card",
+   "to": "L43-0.1",
+   "args": {
+    "t1": {
+     "rel": "W42:One"
+    }
+   }
+  },
+  {
+   "type": "still",
+   "file": "eso2208-eht-mwa.tif",
+   "zoom": [
+    0.95,
+    1.08
+   ],
+   "fit": "contain",
+   "to": "L44-0.1",
+   "label": "REAL IMAGE \u00b7 EVENT HORIZON TELESCOPE, 2022",
+   "credit": "EHT Collaboration; ESO (CC BY 4.0)"
+  },
+  {
+   "type": "plugin",
+   "fn": "dark_stars",
+   "to": "L45-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "black",
+   "to": "L46-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "particle_hit",
+   "to": "L47-0.1",
+   "args": {
+    "thit": {
+     "rel": "W46:caught"
+    },
+    "tball": {
+     "rel": "W46:cricket"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "ball_to_point",
+   "to": "L48-0.1",
+   "label": "ILLUSTRATION"
+  },
+  {
+   "type": "plugin",
+   "fn": "void_sky",
+   "to": "L49-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "nines",
+   "to": "L50-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "ride",
+   "to": "L51-0.1",
+   "args": {
+    "b0": 0.0,
+    "b1": 0.99
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "ride",
+   "to": "L52-0.05",
+   "args": {
+    "b0": 0.99,
+    "b1": 0.9999999,
+    "fov": 90
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "black",
+   "to": "L53-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "history",
+   "to": "L54-0.1",
+   "label": "ILLUSTRATION"
+  },
+  {
+   "type": "plugin",
+   "fn": "summary",
+   "to": "L55-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "rooftop",
+   "to": "L56-0.1",
+   "credit": "Pexels",
+   "label": "STOCK FOOTAGE",
+   "args": {
+    "start": 8.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "earth_core",
+   "to": "L57-0.1",
+   "args": {
+    "tc": {
+     "rel": "W56:Earth's"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "earth_core",
+   "to": "L58-0.1",
+   "args": {
+    "tc": 0.0,
+    "younger": {
+     "rel": "W57:two and"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "three_clocks",
+   "to": "L59-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "two_clocks",
+   "to": "E60+0.8",
+   "args": {
+    "q": {
+     "rel": "W60:would"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "end_screen",
+   "to": "total",
+   "hud": false
+  }
+ ],
+ "devices": {
+  "dualclock": {
+   "windows": [
+    [
+     0.7,
+     1.1,
+     "L1-0.6",
+     "L1-0.2"
+    ],
+    [
+     "L3+6.0",
+     "L3+6.5",
+     "L5-0.4",
+     "L5"
+    ],
+    [
+     "L12+0.6",
+     "L12+1.1",
+     "E16+0.2",
+     "E16+0.6"
+    ],
+    [
+     "L18",
+     "L18+0.5",
+     "E21",
+     "E21+0.4"
+    ],
+    [
+     "L23",
+     "L23+0.5",
+     "E27",
+     "E27+0.4"
+    ],
+    [
+     "L30",
+     "L30+0.5",
+     "E33+1.0",
+     "E33+1.4"
+    ],
+    [
+     "L35",
+     "L35+0.5",
+     "E40+1.5",
+     "E40+2.0"
+    ],
+    [
+     "L49",
+     "L49+0.5",
+     "E53+0.5",
+     "E53+0.9"
+    ]
+   ],
+   "keys": [
+    [
+     0.9,
+     0,
+     0,
+     "reset"
+    ],
+    [
+     "E0-0.2",
+     1,
+     315576000000.0
+    ],
+    [
+     "L3+6.0",
+     0,
+     0,
+     "reset"
+    ],
+    [
+     "L12+0.6",
+     0,
+     0,
+     "reset"
+    ],
+    [
+     "L14+1.0",
+     31557600.0,
+     31557600.01
+    ],
+    [
+     "L17",
+     0,
+     0,
+     "reset"
+    ],
+    [
+     "E19-0.2",
+     2629800,
+     2629805.5
+    ],
+    [
+     "L22",
+     0,
+     0,
+     "reset"
+    ],
+    [
+     "E25-0.2",
+     604800,
+     604962
+    ],
+    [
+     "L28",
+     0,
+     0,
+     "reset"
+    ],
+    [
+     "E31-0.2",
+     86400,
+     121863
+    ],
+    [
+     "L34",
+     0,
+     0,
+     "reset"
+    ],
+    [
+     "L39",
+     0,
+     0
+    ],
+    [
+     "L40-0.05",
+     28800,
+     1767254400.0
+    ],
+    [
+     "L45",
+     0,
+     0,
+     "reset"
+    ],
+    [
+     "W52:second",
+     0,
+     0
+    ],
+    [
+     "W52:second+0.3",
+     1,
+     1
+    ],
+    [
+     "E53-0.8",
+     1,
+     315576000000.0
+    ]
+   ],
+   "labels": [
+    "YOU",
+    "EARTH"
+   ],
+   "y": 96,
+   "r": 48,
+   "gap": 440,
+   "tiles": []
+  },
+  "steps": [
+   {
+    "at": "L12-0.05",
+    "n": 1,
+    "title": "ONE YEAR",
+    "sub": "THE SPACE STATION \u00b7 400 KM UP",
+    "word": "TRIP"
+   },
+   {
+    "at": "L17-0.05",
+    "n": 2,
+    "title": "ONE MONTH",
+    "sub": "THE SUN \u00b7 333,000 \u00d7 EARTH'S MASS",
+    "word": "TRIP"
+   },
+   {
+    "at": "L22-0.05",
+    "n": 3,
+    "title": "ONE WEEK",
+    "sub": "SIRIUS B \u00b7 A WHITE DWARF",
+    "word": "TRIP"
+   },
+   {
+    "at": "L28-0.05",
+    "n": 4,
+    "title": "ONE DAY",
+    "sub": "A NEUTRON STAR",
+    "word": "TRIP"
+   },
+   {
+    "at": "L34-0.05",
+    "n": 5,
+    "title": "ONE NIGHT'S SLEEP",
+    "sub": "A BLACK HOLE",
+    "word": "TRIP"
+   },
+   {
+    "at": "L45-0.05",
+    "n": 6,
+    "title": "ONE STEP",
+    "sub": "THE FASTEST PARTICLE EVER SEEN",
+    "word": "TRIP"
+   }
+  ],
+  "checklist": {
+   "questions": [
+    "HOW SHORT A TRIP?",
+    "CAN ANYTHING BEAT IT?",
+    "WHERE IS TIME SLOWEST?"
+   ],
+   "windows": [
+    [
+     "L5",
+     "E5+0.5",
+     null
+    ],
+    [
+     "L42-0.2",
+     "E42+1.0",
+     0
+    ],
+    [
+     "L44",
+     "E44+0.8",
+     1
+    ],
+    [
+     "L55",
+     "E55+0.6",
+     2
+    ]
+   ],
+   "ans_x": 560,
+   "ans_align": "l",
+   "answers": [
+    {
+     "q": 0,
+     "text": "1 NIGHT",
+     "from": "W42:One",
+     "tick": [
+      "W42:One",
+      "W42:One+0.3"
+     ]
+    },
+    {
+     "q": 1,
+     "text": "YES",
+     "from": "E54",
+     "tick": [
+      "E54",
+      "E54+0.3"
+     ]
+    },
+    {
+     "q": 2,
+     "text": "CORE",
+     "from": "W57:centre",
+     "tick": [
+      "W57:centre",
+      "W57:centre+0.3"
+     ]
+    }
+   ]
+  },
+  "callouts": [
+   {
+    "text": "SLOW BY 2 PARTS IN A MILLION",
+    "from": "W19:two parts",
+    "to": "W19:After",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W19:two parts",
+     "W19:two parts+0.35"
+    ],
+    "out": [
+     "W19:After-0.3",
+     "W19:After"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "SIRIUS B: THE TINY DOT, LOWER LEFT",
+    "from": "W23:hidden",
+    "to": "W23:A white",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W23:hidden",
+     "W23:hidden+0.35"
+    ],
+    "out": [
+     "W23:A white-0.3",
+     "W23:A white"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 56,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "MEASURED BY HUBBLE \u00b7 80.65 KM/S",
+    "from": "L26+1.0",
+    "to": "E26+0.4",
+    "x": "50%",
+    "y": 880,
+    "in": [
+     "L26+1.0",
+     "L26+1.0+0.35"
+    ],
+    "out": [
+     "E26+0.4-0.3",
+     "E26+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 70,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "YOUR CLOCK \u2248 70% OF EARTH'S",
+    "from": "W31:seventy",
+    "to": "E31+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W31:seventy",
+     "W31:seventy+0.35"
+    ],
+    "out": [
+     "E31+0.4-0.3",
+     "E31+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 66,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "1 HOUR = 7 YEARS",
+    "from": "W37:one hour",
+    "to": "E37+0.4",
+    "x": "50%",
+    "y": 760,
+    "in": [
+     "W37:one hour",
+     "W37:one hour+0.35"
+    ],
+    "out": [
+     "E37+0.4-0.3",
+     "E37+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 130,
+     "weight": null,
+     "color": [
+      255,
+      255,
+      255
+     ]
+    }
+   },
+   {
+    "text": "KIP THORNE'S CALCULATION",
+    "from": "W37:one hour+0.4",
+    "to": "E37+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W37:one hour+0.4",
+     "W37:one hour+0.4+0.35"
+    ],
+    "out": [
+     "E37+0.4-0.3",
+     "E37+0.4"
+    ],
+    "style": {
+     "name": "oswald",
+     "size": 34,
+     "weight": 600,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "THE LIMIT PHYSICS ALLOWS",
+    "from": "L38",
+    "to": "E38+0.4",
+    "x": "50%",
+    "y": 780,
+    "in": [
+     "L38",
+     "L38+0.35"
+    ],
+    "out": [
+     "E38+0.4-0.3",
+     "E38+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 90,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "NO SUCH BLACK HOLE FOUND YET",
+    "from": "L38+0.4",
+    "to": "E38+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "L38+0.4",
+     "L38+0.4+0.35"
+    ],
+    "out": [
+     "E38+0.4-0.3",
+     "E38+0.4"
+    ],
+    "style": {
+     "name": "oswald",
+     "size": 34,
+     "weight": 600,
+     "color": [
+      255,
+      255,
+      255
+     ]
+    }
+   },
+   {
+    "text": "YOU +1 SECOND",
+    "from": "W52:second",
+    "to": "E52+0.25",
+    "x": "50%",
+    "y": 480,
+    "in": [
+     "W52:second",
+     "W52:second+0.35"
+    ],
+    "out": [
+     "E52+0.25-0.3",
+     "E52+0.25"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 140,
+     "weight": null,
+     "color": [
+      150,
+      214,
+      255
+     ]
+    }
+   }
+  ]
+ },
+ "sound": {
+  "sr": 48000,
+  "lead": 0.4,
+  "voice_peak": 0.5,
+  "title": "E5+0.3",
+  "seed": 11,
+  "tracks": {
+   "lark": "assets/music/12-lv2-lark-in-the-dark.mp3",
+   "fifth": "assets/music/12-lv2-fifth-quadrant.mp3",
+   "rud": "assets/music/7-space-rapid-unscheduled-disassembly.mp3",
+   "batt": "assets/music/11-danger-in-battery.mp3",
+   "haunt": "assets/music/12-lv2-haunted-forest.mp3",
+   "stb": "assets/music/12-lv2-spacetime-blues.mp3",
+   "cmd": "assets/music/12-lv2-commander-impulse.mp3",
+   "rip": "assets/music/12-lv2-ripples-in-time.mp3"
+  },
+  "music": {
+   "xfade": 1.2,
+   "cues": [
+    {
+     "track": "lark",
+     "from": "L1-0.8",
+     "to": "S:ch1-0.6",
+     "gain": -2,
+     "anchor": [
+      2.0,
+      "L1-0.8"
+     ],
+     "why": "curious D-minor pulse under the setup and the question"
+    },
+    {
+     "track": "fifth",
+     "from": "S:ch1-0.6",
+     "to": "L16+1.6",
+     "gain": -3,
+     "anchor": [
+      8.0,
+      "S:ch1"
+     ],
+     "why": "same key, more drive: GPS, then the station"
+    },
+    {
+     "track": "rud",
+     "from": "L16+1.6",
+     "to": "S:ch5-0.6",
+     "gain": 1,
+     "anchor": [
+      100.0,
+      "L16+1.7"
+     ],
+     "why": "slow, heavy build across the Sun and Sirius B"
+    },
+    {
+     "track": "batt",
+     "from": "S:ch5-0.6",
+     "to": "E33+0.1",
+     "gain": -1,
+     "anchor": [
+      20.0,
+      "S:ch5"
+     ],
+     "why": "darker drive for the neutron star; drops out on \"Now it stops being a number\""
+    },
+    {
+     "track": "haunt",
+     "from": "L35-1.0",
+     "to": "E39+0.2",
+     "gain": -2,
+     "anchor": [
+      12.0,
+      "L35-1.0"
+     ],
+     "why": "deep drone under the black hole and the Thorne card"
+    },
+    {
+     "track": "stb",
+     "from": "L41-0.4",
+     "to": "E44+0.4",
+     "gain": -3,
+     "anchor": [
+      28.0,
+      "L41"
+     ],
+     "why": "sad, soft: the friends in their eighties, the answer, the real image"
+    },
+    {
+     "track": "cmd",
+     "from": "L46-0.6",
+     "to": "E51+0.15",
+     "gain": 0,
+     "anchor": [
+      118.0,
+      "L51"
+     ],
+     "why": "mystery dip under the particle, peak on \"At its full speed\""
+    },
+    {
+     "track": "rip",
+     "from": "L53-0.3",
+     "to": "total",
+     "gain": 0,
+     "anchor": [
+      150.0,
+      "L58"
+     ],
+     "why": "warm resolve; lift on \"everything keeps its own time\""
+    }
+   ]
+  },
+  "silences": [],
+  "duck": {
+   "bed_db": -7,
+   "floor": 0.32,
+   "knee": 0.02,
+   "power": 1.3,
+   "window": 0.3
+  },
+  "breaths": {
+   "marks": [
+    "breath",
+    "end"
+   ],
+   "gain": 1.6,
+   "ramp": 0.4,
+   "after": 0.15,
+   "before": 0.25
+  },
+  "end_fade": {
+   "seconds": 4,
+   "power": 1.5
+  },
+  "ambience": {
+   "file": "assets/sfx/outdoor-suburb-ambience.mp3",
+   "offset": 39.0,
+   "dur": 53,
+   "beds": [
+    {
+     "from": "L6-0.3",
+     "to": "L7",
+     "gain": -30
+    },
+    {
+     "from": "L55-0.3",
+     "to": "L56+0.5",
+     "gain": -28
+    }
+   ]
+  },
+  "samples": {},
+  "sfx": [
+   {
+    "sfx": "riser",
+    "args": [
+     2.6
+    ],
+    "at": "title-2.6",
+    "gain": -12
+   },
+   {
+    "sfx": "impact",
+    "args": [
+     2.6
+    ],
+    "at": "title",
+    "gain": -8
+   },
+   {
+    "marks": {
+     "step": [
+      {
+       "sfx": "riser",
+       "args": [
+        2.0
+       ],
+       "rel": "start",
+       "off": -2.2,
+       "gain": -15
+      },
+      {
+       "sfx": "impact",
+       "args": [
+        2.2
+       ],
+       "rel": "start",
+       "off": -0.05,
+       "gain": -11
+      }
+     ]
+    }
+   },
+   {
+    "sfx": "whoosh",
+    "args": [
+     1.6,
+     0.8
+    ],
+    "at": [
+     "L21+3.0",
+     "L27+3.0"
+    ],
+    "gain": -12
+   },
+   {
+    "sfx": "whoosh",
+    "args": [
+     1.0,
+     0.6
+    ],
+    "at": [
+     "L4-0.4",
+     "W30:Gravity-0.5",
+     "L50-0.3"
+    ],
+    "gain": -16
+   },
+   {
+    "sfx": "riser",
+    "args": [
+     5.0
+    ],
+    "at": "L51-5.0",
+    "gain": -11
+   },
+   {
+    "pulse": {
+     "sfx": "thump",
+     "from": "W37:Physicist",
+     "to": "E38",
+     "every": 1.0,
+     "gain": -15,
+     "ramp": [
+      5,
+      3
+     ],
+     "second": {
+      "sfx": "thump",
+      "args": [
+       50
+      ],
+      "delay": 0.28,
+      "gain": -19
+     },
+     "why": "heartbeat under the Thorne card"
+    }
+   },
+   {
+    "plugin": "clock_sfx"
+   }
+  ]
+ },
+ "notes": {
+  "hook": "Take one step and ten thousand years pass on Earth. No trick, no wormhole: just Einstein, and a particle that really hit us in 1991. We leave Earth six times, each trip shorter than the last, and count how much of Earth's time is gone when we come back. Guess in the comments: how short can a trip be before everyone you know is gone?",
+  "chapters": [
+   [
+    0,
+    "One step, ten thousand years"
+   ],
+   [
+    "L6",
+    "It's already happening to you (GPS)"
+   ],
+   [
+    "L12",
+    "Trip 1: a year on the space station"
+   ],
+   [
+    "L17",
+    "Trip 2: a month at the Sun"
+   ],
+   [
+    "L22",
+    "Trip 3: a week at Sirius B"
+   ],
+   [
+    "L28",
+    "Trip 4: a day on a neutron star"
+   ],
+   [
+    "L34",
+    "Trip 5: one night's sleep by a black hole"
+   ],
+   [
+    "L45",
+    "Trip 6: one step on the fastest particle"
+   ],
+   [
+    "L55",
+    "Where on Earth time runs slowest"
+   ]
+  ],
+  "sources": [
+   "Chou et al. 2010, \"Optical clocks and relativity\", Science 329, 1630 (NIST, 33 cm)",
+   "Ashby 2003, \"Relativity in the Global Positioning System\", Living Reviews in Relativity 6, 1; NTS-2 (1977): arXiv gr-qc/0507121",
+   "Gonz\u00e1lez Hern\u00e1ndez et al. 2020, solar gravitational redshift from HARPS sunlight reflected by the Moon, A&A 643, A146",
+   "Joyce et al. 2018, gravitational redshift of Sirius B (Hubble STIS), MNRAS 481, 2361",
+   "Fonseca et al. 2021 and Riley et al. 2021 (NICER), PSR J0740+6620: 2.08 solar masses, ~12.4 km radius",
+   "Thorne 2014, \"The Science of Interstellar\" (1 hour = 7 years near a near-maximally spinning black hole)",
+   "Bird et al. 1995, the Fly's Eye \"Oh-My-God\" particle (3.2 \u00d7 10^20 eV); Telescope Array Collaboration 2023, Science 382, 903 (Amaterasu)",
+   "Uggerh\u00f8j, Mikkelsen & Faye 2016, \"The young centre of the Earth\", Eur. J. Phys. 37, 035602",
+   "EHT Collaboration 2022, first image of Sagittarius A*, ApJL 930"
+  ],
+  "credits_title": "Image and video credits (CC BY items are modified: zoomed, graded, cropped)",
+  "credits": [
+   "Space station footage and the pulsar simulation: NASA's Goddard Space Flight Center",
+   "Space station photos (ISS068-E-68975, ISS066-E-86970, ISS069-E-20459): NASA",
+   "Sun: NASA/SDO (AIA and HMI)",
+   "Sirius A and B: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester)",
+   "Sagittarius A*: EHT Collaboration; ESO (CC BY 4.0)",
+   "Earth and Moon: NASA",
+   "Stock footage: Pexels",
+   "Stars in our sky views: Yale Bright Star Catalogue (Hoffleit & Warren); Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)",
+   "Black hole, neutron star and relativistic star field: our own renders (ray-traced light paths in real gravity)",
+   "Music: YouTube Audio Library (Lebo Lebowitz & Tone Seeker, The Grey Room / Density & Time, TrackTribe, Loopop, DivKid, Asher Fulero)"
+  ],
+  "hashtags": "#space #relativity #blackhole"
+ },
+ "audit": {
+  "0": {
+   "ten thousand years": "dualclock"
+  },
+  "3": {
+   "six times": "trip_tiles"
+  },
+  "7": {
+   "2010": "atomic_clocks",
+   "a third of a metre": "atomic_clocks"
+  },
+  "8": {
+   "twenty thousand kilometres": "gps",
+   "thirty-eight millionths": "gps"
+  },
+  "9": {
+   "eleven kilometres": "map_drift"
+  },
+  "10": {
+   "1977": "drift_graph",
+   "twenty days": "drift_graph"
+  },
+  "12": {
+   "four hundred kilometres": "step"
+  },
+  "13": {
+   "eight kilometres a second": "iss"
+  },
+  "14": {
+   "a hundredth of a second": "dualclock"
+  },
+  "17": {
+   "three hundred and thirty thousand": "sun_scale"
+  },
+  "19": {
+   "two parts in a million": "callout:SLOW BY",
+   "five and a half seconds": "dualclock"
+  },
+  "20": {
+   "2020": "redshift"
+  },
+  "21": {
+   "five seconds": "dualclock"
+  },
+  "24": {
+   "twelve tonnes": "teaspoon"
+  },
+  "25": {
+   "three minutes": "dualclock"
+  },
+  "27": {
+   "three minutes": "dualclock"
+  },
+  "28": {
+   "one day": "step"
+  },
+  "29": {
+   "twenty-five kilometres": "ns_city"
+  },
+  "31": {
+   "ten hours": "dualclock",
+   "seventy percent": "callout:YOUR CLOCK"
+  },
+  "33": {
+   "ten hours": "dualclock"
+  },
+  "34": {
+   "eight hours": "step"
+  },
+  "37": {
+   "one hour": "callout:1 HOUR",
+   "seven years": "callout:1 HOUR"
+  },
+  "39": {
+   "Eight hours": "dualclock"
+  },
+  "40": {
+   "fifty-six years": "fifty_six"
+  },
+  "41": {
+   "twenty-five": {
+    "none": "spoken example"
+   },
+   "eighties": {
+    "none": "stock footage of an elderly couple"
+   }
+  },
+  "43": {
+   "2022": "eso2208-eht-mwa.tif"
+  },
+  "45": {
+   "one second": "step"
+  },
+  "46": {
+   "1991": "particle_hit",
+   "ninety kilometres an hour": "particle_hit"
+  },
+  "48": {
+   "2021": "void_sky"
+  },
+  "49": {
+   "five parts in a million billion billion": "nines"
+  },
+  "52": {
+   "One second": "callout:YOU +1"
+  },
+  "53": {
+   "ten thousand years": "history"
+  },
+  "54": {
+   "a hundredth of a second": "summary",
+   "ten thousand years": "summary"
+  },
+  "56": {
+   "four and a half billion years": {
+    "none": "spoken"
+   }
+  },
+  "57": {
+   "two and a half years": "earth_core"
+  },
+  "60": {
+   "fifty-six years": {
+    "none": "spoken in the final question"
+   }
+  }
+ },
+ "version": "v1 (14 Dec 2026): first full build from script v3 and the paid take lv2-eleven-1"
+}

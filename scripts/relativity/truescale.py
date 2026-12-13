@@ -197,7 +197,7 @@ def sirius_b(t=6.0):
     fr = text(fr, '1 SUN OF MASS', xb, cy + R_EARTH * ppk + 106, 34, (255, 255, 255), align='center', a=a1)
     fr = text(fr, 'EARTH', xe, cy + R_EARTH * ppk + 40, 52, AMBER, align='center', weight=600, a=a2)
     fr = text(fr, 'SAME SIZE · 333,000× LIGHTER', xe, cy + R_EARTH * ppk + 106, 34, (255, 255, 255), align='center', a=a2)
-    fr = text(fr, 'TRUE SCALE · SIRIUS B IS OUR DRAWING', W / 2, 60, 28, (200, 200, 200), align='center', a=a2)
+    fr = text(fr, 'TRUE SCALE · SIRIUS B IS OUR DRAWING', W / 2, H - 70, 28, (200, 200, 200), align='center', a=a2)
     return fr
 
 

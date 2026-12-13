@@ -6,7 +6,7 @@
   callouts   timed text (number cards, "what this animation shows")
   clock      a running clock with a caption that changes (cold open: "8:00 PM ... AND STILL NO NIGHT")
   sting      the brand sting inside the title card
-  dualclock  two clocks side by side (e.g. YOU / EARTH) whose elapsed times follow keyframes, with the gap and a row
+  dualclock  (windows [[on_a, on_b, off_a, off_b], ...] or on/off) two clocks side by side (e.g. YOU / EARTH) whose elapsed times follow keyframes, with the gap and a row
              of chapter tiles (YEAR · MONTH · ... · STEP) that light up and keep each chapter's result
 Each draw function takes (img, t) and returns the frame; all text goes through api.put (dark halo, readable).
 """
@@ -53,7 +53,9 @@ class Devices:
         self.pointer = d.get('pointer')
         q = d.get('dualclock'); self.dual = None
         if q:
-            self.dual = dict(q, on=[at(x) for x in q['on']], off=[at(x) for x in q['off']] if 'off' in q else None,
+            wins = q.get('windows') or [list(q['on']) + (list(q['off']) if 'off' in q else [])]
+            self.dual = dict(q, wins=[[at(x) for x in w] for w in wins],
+                             on=[at(x) for x in wins[0][:2]], off=[at(x) for x in wins[0][2:]] if len(wins[0]) > 2 else None,
                              keys=[(at(k[0]), float(k[1]), float(k[2]), len(k) > 3 and k[3] == 'reset') for k in q['keys']],
                              tiles=[dict(c, t0=at(c['at']), tr=at(c['reveal']) if 'reveal' in c else None) for c in q.get('tiles', [])])
         s = d.get('sting'); self.sting = None
@@ -113,7 +115,7 @@ class Devices:
                     cv2.line(ov, p1, p2, amber, 6, cv2.LINE_AA); cv2.line(ov, p2, p3, amber, 6, cv2.LINE_AA)
             img[:] = cv2.addWeighted(ov, oi, img, 1 - oi, 0)
             put(img, q, x0 + 70 + dx, y + 4, op=oi, name='bebas', size=50, weight=None, track=0.04, color=(255, 214, 150) if hl_i else (255, 255, 255))
-            if i in ans: put(img, ans[i]['text'], x0 + 500 + dx, y + 4, align='r', op=oi, name='bebas', size=50, weight=None, track=0.04, color=(255, 196, 92))
+            if i in ans: put(img, ans[i]['text'], x0 + c.get('ans_x', 500) + dx, y + 4, align=c.get('ans_align', 'r'), op=oi, name='bebas', size=50, weight=None, track=0.04, color=(255, 196, 92))
         return img
 
     # ---------------------------------------------------------------- step cards, verdicts, questions, callouts
@@ -121,7 +123,7 @@ class Devices:
         for s in self.steps:
             t0 = s['t0']; dur = s.get('dur', 3.6); out = s.get('out', 3.1)
             if t0 <= t < t0 + dur:
-                return K.step_card(img, s['n'], s['title'], s['sub'], t - t0, out_t=(t - t0 - out) if t > t0 + out else None)
+                return K.step_card(img, s['n'], s['title'], s['sub'], t - t0, out_t=(t - t0 - out) if t > t0 + out else None, word=s.get('word', 'STEP'))
         return img
 
     def verdict(self, img, t):
@@ -214,8 +216,8 @@ class Devices:
 
     def dual_draw(self, img, t):
         q = self.dual
-        if not q or t < q['on'][0]: return img
-        op = ramp(t, *q['on']) * ((1 - ramp(t, *q['off'])) if q['off'] else 1.0)
+        if not q or t < q['wins'][0][0]: return img
+        op = max(ramp(t, w[0], w[1]) * ((1 - ramp(t, w[2], w[3])) if len(w) > 2 else 1.0) for w in q['wins'])   # one or more on-screen windows
         if op <= 0: return img
         you, earth = self.dual_values(t); y1, e1 = self.dual_values(t + 1 / 30)
         W = A.W; cy = q.get('y', 120); gap = q.get('gap', 430); r = q.get('r', 54); cx = _xy(q.get('x', '50%'), W)

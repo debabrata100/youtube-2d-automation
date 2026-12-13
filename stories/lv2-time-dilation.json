@@ -1,0 +1,1211 @@
+{
+ "schemaVersion": "1.0",
+ "id": "lv2-time-dilation",
+ "title": "One Second Here = 10,000 Years on Earth",
+ "topic": "Long video 2: time dilation ladder (year, month, week, day, sleep, step); script v3 (fact-checked, Claude Doc PQj1pUSxL1Gqm84ag1BQTm).",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+ "durationSeconds": 560.8,
+ "storyboard": "storyboards/lv2-time-dilation.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "lv2-b1",
+   "intent": "hook",
+   "narration": "Take one step here, and about ten thousand years pass on Earth.",
+   "phrases": [
+    "Take one step here, and",
+    "about ten thousand years pass",
+    "on Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "lv2-b2",
+   "intent": "payoff",
+   "narration": "No trick. No wormhole. Just Einstein, and something that really happened.",
+   "phrases": [
+    "No trick. No wormhole. Just",
+    "Einstein, and something that really",
+    "happened."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 5.83
+  },
+  {
+   "id": "b3",
+   "sceneId": "lv2-b3",
+   "intent": "payoff",
+   "narration": "So here's the deal. You're indestructible. Everything else is real physics.",
+   "phrases": [
+    "So here's the deal. You're",
+    "indestructible. Everything else is real",
+    "physics."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 12.47
+  },
+  {
+   "id": "b4",
+   "sceneId": "lv2-b4",
+   "intent": "payoff",
+   "narration": "You're going to leave Earth six times, each trip shorter than the last. And every time you come home, more of Earth's time will be gone.",
+   "phrases": [
+    "You're going to leave Earth",
+    "six times, each trip shorter",
+    "than the last. And every",
+    "time you come home, more",
+    "of Earth's time will be",
+    "gone."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 19.27
+  },
+  {
+   "id": "b5",
+   "sceneId": "lv2-b5",
+   "intent": "payoff",
+   "narration": "So how short can a trip be before everyone you know is gone? A month? A week? A day? One night's sleep? Pick one in the comments. You'll find out on trip five.",
+   "phrases": [
+    "So how short can a",
+    "trip be before everyone you",
+    "know is gone? A month?",
+    "A week? A day? One",
+    "night's sleep? Pick one in",
+    "the comments. You'll find out",
+    "on trip five."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 30.93
+  },
+  {
+   "id": "b6",
+   "sceneId": "lv2-b6",
+   "intent": "payoff",
+   "narration": "Two more on the way: can anything beat that? And where on Earth does time run slowest?",
+   "phrases": [
+    "Two more on the way:",
+    "can anything beat that? And",
+    "where on Earth does time",
+    "run slowest?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 44.47
+  },
+  {
+   "id": "b7",
+   "sceneId": "lv2-b7",
+   "intent": "payoff",
+   "narration": "You've probably heard time slows down near black holes, or at light speed. But it's happening to you right now: your head is ageing faster than your feet.",
+   "phrases": [
+    "You've probably heard time slows",
+    "down near black holes, or",
+    "at light speed. But it's",
+    "happening to you right now:",
+    "your head is ageing faster",
+    "than your feet."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 52.13
+  },
+  {
+   "id": "b8",
+   "sceneId": "lv2-b8",
+   "intent": "payoff",
+   "narration": "In 2010, physicists lifted one atomic clock just a third of a metre above another, and it ran faster. Gravity slows time. So does speed.",
+   "phrases": [
+    "In 2010, physicists lifted one",
+    "atomic clock just a third",
+    "of a metre above another,",
+    "and it ran faster. Gravity",
+    "slows time. So does speed."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 65.27
+  },
+  {
+   "id": "b9",
+   "sceneId": "lv2-b9",
+   "intent": "payoff",
+   "narration": "Your phone proves it every day. GPS satellites orbit twenty thousand kilometres up, and their clocks run fast by thirty-eight millionths of a second a day.",
+   "phrases": [
+    "Your phone proves it every",
+    "day. GPS satellites orbit twenty",
+    "thousand kilometres up, and their",
+    "clocks run fast by thirty-eight",
+    "millionths of a second a",
+    "day."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 76.93
+  },
+  {
+   "id": "b10",
+   "sceneId": "lv2-b10",
+   "intent": "payoff",
+   "narration": "Left alone for one day, the dot on your map would drift about eleven kilometres.",
+   "phrases": [
+    "Left alone for one day,",
+    "the dot on your map",
+    "would drift about eleven kilometres."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 90.13
+  },
+  {
+   "id": "b11",
+   "sceneId": "lv2-b11",
+   "intent": "payoff",
+   "narration": "In 1977, the first GPS test satellite with a caesium clock flew for twenty days with that correction switched off. Its clock drifted exactly as Einstein predicted.",
+   "phrases": [
+    "In 1977, the first GPS",
+    "test satellite with a caesium",
+    "clock flew for twenty days",
+    "with that correction switched off.",
+    "Its clock drifted exactly as",
+    "Einstein predicted."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 97.33
+  },
+  {
+   "id": "b12",
+   "sceneId": "lv2-b12",
+   "intent": "payoff",
+   "narration": "Now let's push it.",
+   "phrases": [
+    "Now let's push it."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 111.17
+  },
+  {
+   "id": "b13",
+   "sceneId": "lv2-b13",
+   "intent": "payoff",
+   "narration": "Trip one: a whole year on the space station, four hundred kilometres up.",
+   "phrases": [
+    "Trip one: a whole year",
+    "on the space station, four",
+    "hundred kilometres up."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 113.4
+  },
+  {
+   "id": "b14",
+   "sceneId": "lv2-b14",
+   "intent": "payoff",
+   "narration": "Up here, weaker gravity speeds your clock up. But you're racing around Earth at almost eight kilometres a second, and speed wins.",
+   "phrases": [
+    "Up here, weaker gravity speeds",
+    "your clock up. But you're",
+    "racing around Earth at almost",
+    "eight kilometres a second, and",
+    "speed wins."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 119.97
+  },
+  {
+   "id": "b15",
+   "sceneId": "lv2-b15",
+   "intent": "payoff",
+   "narration": "After a year, you come home about a hundredth of a second younger than if you'd stayed.",
+   "phrases": [
+    "After a year, you come",
+    "home about a hundredth of",
+    "a second younger than if",
+    "you'd stayed."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 131.1
+  },
+  {
+   "id": "b16",
+   "sceneId": "lv2-b16",
+   "intent": "payoff",
+   "narration": "A whole year away, for a hundredth of a second. Not much of a time machine.",
+   "phrases": [
+    "A whole year away, for",
+    "a hundredth of a second.",
+    "Not much of a time",
+    "machine."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 138.87
+  },
+  {
+   "id": "b17",
+   "sceneId": "lv2-b17",
+   "intent": "payoff",
+   "narration": "To slow time properly, we need something much heavier than Earth.",
+   "phrases": [
+    "To slow time properly, we",
+    "need something much heavier than",
+    "Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 145.67
+  },
+  {
+   "id": "b18",
+   "sceneId": "lv2-b18",
+   "intent": "payoff",
+   "narration": "Trip two is shorter: one month. But we go somewhere three hundred and thirty thousand times heavier than Earth.",
+   "phrases": [
+    "Trip two is shorter: one",
+    "month. But we go somewhere",
+    "three hundred and thirty thousand",
+    "times heavier than Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 151.67
+  },
+  {
+   "id": "b19",
+   "sceneId": "lv2-b19",
+   "intent": "payoff",
+   "narration": "You hover just above the Sun's boiling surface. The rule keeps you alive.",
+   "phrases": [
+    "You hover just above the",
+    "Sun's boiling surface. The rule",
+    "keeps you alive."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 161.33
+  },
+  {
+   "id": "b20",
+   "sceneId": "lv2-b20",
+   "intent": "payoff",
+   "narration": "Here, your time runs slow by about two parts in a million. After one month, Earth's clock is five and a half seconds ahead of yours.",
+   "phrases": [
+    "Here, your time runs slow",
+    "by about two parts in",
+    "a million. After one month,",
+    "Earth's clock is five and",
+    "a half seconds ahead of",
+    "yours."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 167.97
+  },
+  {
+   "id": "b21",
+   "sceneId": "lv2-b21",
+   "intent": "payoff",
+   "narration": "And the Sun's own light carries the proof. Climbing out of all that gravity, sunlight gets stretched, just a little redder. In 2020, astronomers caught it in sunlight bounced off the Moon, and the stretch matched Einstein.",
+   "phrases": [
+    "And the Sun's own light",
+    "carries the proof. Climbing out",
+    "of all that gravity, sunlight",
+    "gets stretched, just a little",
+    "redder. In 2020, astronomers caught",
+    "it in sunlight bounced off",
+    "the Moon, and the stretch",
+    "matched Einstein."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 179.33
+  },
+  {
+   "id": "b22",
+   "sceneId": "lv2-b22",
+   "intent": "payoff",
+   "narration": "Five seconds. Better. But the Sun is huge and fluffy. For more, you need weight crushed into a tiny space.",
+   "phrases": [
+    "Five seconds. Better. But the",
+    "Sun is huge and fluffy.",
+    "For more, you need weight",
+    "crushed into a tiny space."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 197.9
+  },
+  {
+   "id": "b23",
+   "sceneId": "lv2-b23",
+   "intent": "payoff",
+   "narration": "Trip three: one week. Look for the brightest star in our night sky, Sirius.",
+   "phrases": [
+    "Trip three: one week. Look",
+    "for the brightest star in",
+    "our night sky, Sirius."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 207.17
+  },
+  {
+   "id": "b24",
+   "sceneId": "lv2-b24",
+   "intent": "payoff",
+   "narration": "It has a tiny, hidden companion: Sirius B. A white dwarf, about as heavy as the Sun, crushed down to roughly the size of Earth.",
+   "phrases": [
+    "It has a tiny, hidden",
+    "companion: Sirius B. A white",
+    "dwarf, about as heavy as",
+    "the Sun, crushed down to",
+    "roughly the size of Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 213.97
+  },
+  {
+   "id": "b25",
+   "sceneId": "lv2-b25",
+   "intent": "payoff",
+   "narration": "A single teaspoon of it would weigh about twelve tonnes.",
+   "phrases": [
+    "A single teaspoon of it",
+    "would weigh about twelve tonnes."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 224.93
+  },
+  {
+   "id": "b26",
+   "sceneId": "lv2-b26",
+   "intent": "payoff",
+   "narration": "Spend one week here, and Earth gets almost three minutes ahead of you.",
+   "phrases": [
+    "Spend one week here, and",
+    "Earth gets almost three minutes",
+    "ahead of you."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 230.2
+  },
+  {
+   "id": "b27",
+   "sceneId": "lv2-b27",
+   "intent": "payoff",
+   "narration": "Hubble measured its light stretching too, by exactly the amount its gravity predicts.",
+   "phrases": [
+    "Hubble measured its light stretching",
+    "too, by exactly the amount",
+    "its gravity predicts."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 236.6
+  },
+  {
+   "id": "b28",
+   "sceneId": "lv2-b28",
+   "intent": "payoff",
+   "narration": "Three minutes in a week. We're getting somewhere. Now, squeeze harder.",
+   "phrases": [
+    "Three minutes in a week.",
+    "We're getting somewhere. Now, squeeze",
+    "harder."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 244.2
+  },
+  {
+   "id": "b29",
+   "sceneId": "lv2-b29",
+   "intent": "payoff",
+   "narration": "Trip four: one day. When a giant star dies, its core can collapse into something far stranger than a white dwarf. A neutron star.",
+   "phrases": [
+    "Trip four: one day. When",
+    "a giant star dies, its",
+    "core can collapse into something",
+    "far stranger than a white",
+    "dwarf. A neutron star."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 250.6
+  },
+  {
+   "id": "b30",
+   "sceneId": "lv2-b30",
+   "intent": "payoff",
+   "narration": "We're going to the heaviest one ever measured reliably. More than two Suns, squeezed into a ball about twenty-five kilometres across. The size of a city.",
+   "phrases": [
+    "We're going to the heaviest",
+    "one ever measured reliably. More",
+    "than two Suns, squeezed into",
+    "a ball about twenty-five kilometres",
+    "across. The size of a",
+    "city."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 261.73
+  },
+  {
+   "id": "b31",
+   "sceneId": "lv2-b31",
+   "intent": "payoff",
+   "narration": "Gravity here bends light so hard that, from its surface, you could see more than half of the star at once.",
+   "phrases": [
+    "Gravity here bends light so",
+    "hard that, from its surface,",
+    "you could see more than",
+    "half of the star at",
+    "once."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 274.77
+  },
+  {
+   "id": "b32",
+   "sceneId": "lv2-b32",
+   "intent": "payoff",
+   "narration": "Spend one day here, and Earth races about ten hours ahead. Your clock runs at around seventy percent of Earth's speed.",
+   "phrases": [
+    "Spend one day here, and",
+    "Earth races about ten hours",
+    "ahead. Your clock runs at",
+    "around seventy percent of Earth's",
+    "speed."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 284.03
+  },
+  {
+   "id": "b33",
+   "sceneId": "lv2-b33",
+   "intent": "payoff",
+   "narration": "And this isn't a guess. NASA's NICER telescope, on that same space station, measured this star by watching hot spots spin across its surface, their light bent by exactly this gravity.",
+   "phrases": [
+    "And this isn't a guess.",
+    "NASA's NICER telescope, on that",
+    "same space station, measured this",
+    "star by watching hot spots",
+    "spin across its surface, their",
+    "light bent by exactly this",
+    "gravity."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 294.27
+  },
+  {
+   "id": "b34",
+   "sceneId": "lv2-b34",
+   "intent": "payoff",
+   "narration": "Ten hours for one day. Now it stops being a number.",
+   "phrases": [
+    "Ten hours for one day.",
+    "Now it stops being a",
+    "number."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 309.7
+  },
+  {
+   "id": "b35",
+   "sceneId": "lv2-b35",
+   "intent": "payoff",
+   "narration": "Trip five. You don't even need to stay awake. One night's sleep. Eight hours.",
+   "phrases": [
+    "Trip five. You don't even",
+    "need to stay awake. One",
+    "night's sleep. Eight hours."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 314.57
+  },
+  {
+   "id": "b36",
+   "sceneId": "lv2-b36",
+   "intent": "payoff",
+   "narration": "Only one kind of place can do what comes next: a black hole. But not just any black hole.",
+   "phrases": [
+    "Only one kind of place",
+    "can do what comes next:",
+    "a black hole. But not",
+    "just any black hole."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 321.53
+  },
+  {
+   "id": "b37",
+   "sceneId": "lv2-b37",
+   "intent": "payoff",
+   "narration": "It has to be enormous, spinning almost as fast as nature allows, and your orbit has to hug it as tightly as physics permits.",
+   "phrases": [
+    "It has to be enormous,",
+    "spinning almost as fast as",
+    "nature allows, and your orbit",
+    "has to hug it as",
+    "tightly as physics permits."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 329.47
+  },
+  {
+   "id": "b38",
+   "sceneId": "lv2-b38",
+   "intent": "payoff",
+   "narration": "Physicist Kip Thorne, who later won a Nobel Prize, worked out exactly this case. With a black hole spinning that fast, one hour in the tightest orbit is seven years on Earth.",
+   "phrases": [
+    "Physicist Kip Thorne, who later",
+    "won a Nobel Prize, worked",
+    "out exactly this case. With",
+    "a black hole spinning that",
+    "fast, one hour in the",
+    "tightest orbit is seven years",
+    "on Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 340.2
+  },
+  {
+   "id": "b39",
+   "sceneId": "lv2-b39",
+   "intent": "payoff",
+   "narration": "We've never found a black hole spinning quite that fast, so this is the limit of what physics allows, not a place we've been.",
+   "phrases": [
+    "We've never found a black",
+    "hole spinning quite that fast,",
+    "so this is the limit",
+    "of what physics allows, not",
+    "a place we've been."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 354.93
+  },
+  {
+   "id": "b40",
+   "sceneId": "lv2-b40",
+   "intent": "payoff",
+   "narration": "You fall asleep. Eight hours later, you wake up.",
+   "phrases": [
+    "You fall asleep. Eight hours",
+    "later, you wake up."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 365.73
+  },
+  {
+   "id": "b41",
+   "sceneId": "lv2-b41",
+   "intent": "payoff",
+   "narration": "On Earth, fifty-six years have passed.",
+   "phrases": [
+    "On Earth, fifty-six years have",
+    "passed."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 370.37
+  },
+  {
+   "id": "b42",
+   "sceneId": "lv2-b42",
+   "intent": "payoff",
+   "narration": "If you left at twenty-five, your friends are now in their eighties. The phone in your pocket is a museum piece. Most of the people who waved you off are gone.",
+   "phrases": [
+    "If you left at twenty-five,",
+    "your friends are now in",
+    "their eighties. The phone in",
+    "your pocket is a museum",
+    "piece. Most of the people",
+    "who waved you off are",
+    "gone."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 374.2
+  },
+  {
+   "id": "b43",
+   "sceneId": "lv2-b43",
+   "intent": "payoff",
+   "narration": "That's the answer to our question. One night's sleep.",
+   "phrases": [
+    "That's the answer to our",
+    "question. One night's sleep."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 387.63
+  },
+  {
+   "id": "b44",
+   "sceneId": "lv2-b44",
+   "intent": "payoff",
+   "narration": "And black holes are real. This is the one at the centre of our galaxy, photographed by the Event Horizon Telescope in 2022.",
+   "phrases": [
+    "And black holes are real.",
+    "This is the one at",
+    "the centre of our galaxy,",
+    "photographed by the Event Horizon",
+    "Telescope in 2022."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 392.67
+  },
+  {
+   "id": "b45",
+   "sceneId": "lv2-b45",
+   "intent": "payoff",
+   "narration": "But question two is still open: can anything beat that? There's one trip left, and it doesn't need gravity at all.",
+   "phrases": [
+    "But question two is still",
+    "open: can anything beat that?",
+    "There's one trip left, and",
+    "it doesn't need gravity at",
+    "all."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 403.3
+  },
+  {
+   "id": "b46",
+   "sceneId": "lv2-b46",
+   "intent": "payoff",
+   "narration": "Trip six: one step. One second.",
+   "phrases": [
+    "Trip six: one step. One",
+    "second."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 413.23
+  },
+  {
+   "id": "b47",
+   "sceneId": "lv2-b47",
+   "intent": "payoff",
+   "narration": "On the fifteenth of October 1991, a detector in the Utah desert caught a single particle from space carrying as much energy as a cricket ball bowled at ninety kilometres an hour.",
+   "phrases": [
+    "On the fifteenth of October",
+    "1991, a detector in the",
+    "Utah desert caught a single",
+    "particle from space carrying as",
+    "much energy as a cricket",
+    "ball bowled at ninety kilometres",
+    "an hour."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 416.5
+  },
+  {
+   "id": "b48",
+   "sceneId": "lv2-b48",
+   "intent": "payoff",
+   "narration": "All of that, packed into one particle smaller than an atom. Physicists called it the Oh-My-God particle.",
+   "phrases": [
+    "All of that, packed into",
+    "one particle smaller than an",
+    "atom. Physicists called it the",
+    "Oh-My-God particle."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 431.53
+  },
+  {
+   "id": "b49",
+   "sceneId": "lv2-b49",
+   "intent": "payoff",
+   "narration": "And nobody knows what launched it. In 2021, a detector in the same desert caught another one, nicknamed Amaterasu, and it seemed to come from an almost empty patch of space.",
+   "phrases": [
+    "And nobody knows what launched",
+    "it. In 2021, a detector",
+    "in the same desert caught",
+    "another one, nicknamed Amaterasu, and",
+    "it seemed to come from",
+    "an almost empty patch of",
+    "space."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 440.67
+  },
+  {
+   "id": "b50",
+   "sceneId": "lv2-b50",
+   "intent": "payoff",
+   "narration": "It was travelling so close to the speed of light that it fell short by just five parts in a million billion billion.",
+   "phrases": [
+    "It was travelling so close",
+    "to the speed of light",
+    "that it fell short by",
+    "just five parts in a",
+    "million billion billion."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 455.3
+  },
+  {
+   "id": "b51",
+   "sceneId": "lv2-b51",
+   "intent": "payoff",
+   "narration": "Now ride it. As you speed up, the stars ahead crowd together and turn blue, and the sky behind you goes dark.",
+   "phrases": [
+    "Now ride it. As you",
+    "speed up, the stars ahead",
+    "crowd together and turn blue,",
+    "and the sky behind you",
+    "goes dark."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 465.37
+  },
+  {
+   "id": "b52",
+   "sceneId": "lv2-b52",
+   "intent": "payoff",
+   "narration": "At its full speed, the whole universe is squeezed into one blazing point straight ahead.",
+   "phrases": [
+    "At its full speed, the",
+    "whole universe is squeezed into",
+    "one blazing point straight ahead."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 474.9
+  },
+  {
+   "id": "b53",
+   "sceneId": "lv2-b53",
+   "intent": "payoff",
+   "narration": "One second passes for you.",
+   "phrases": [
+    "One second passes for you."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 482.73
+  },
+  {
+   "id": "b54",
+   "sceneId": "lv2-b54",
+   "intent": "payoff",
+   "narration": "On Earth, about ten thousand years go by. Twice as long as all of written history. Give or take a few thousand: nobody could measure its energy exactly.",
+   "phrases": [
+    "On Earth, about ten thousand",
+    "years go by. Twice as",
+    "long as all of written",
+    "history. Give or take a",
+    "few thousand: nobody could measure",
+    "its energy exactly."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 485.6
+  },
+  {
+   "id": "b55",
+   "sceneId": "lv2-b55",
+   "intent": "payoff",
+   "narration": "A year cost you a hundredth of a second. A single step cost ten thousand years.",
+   "phrases": [
+    "A year cost you a",
+    "hundredth of a second. A",
+    "single step cost ten thousand",
+    "years."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 498.57
+  },
+  {
+   "id": "b56",
+   "sceneId": "lv2-b56",
+   "intent": "payoff",
+   "narration": "Last question: where on Earth does time run slowest? Here's the strangest part. You never needed to leave to find out.",
+   "phrases": [
+    "Last question: where on Earth",
+    "does time run slowest? Here's",
+    "the strangest part. You never",
+    "needed to leave to find",
+    "out."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 505.7
+  },
+  {
+   "id": "b57",
+   "sceneId": "lv2-b57",
+   "intent": "payoff",
+   "narration": "Time runs slower deeper down, even inside our own planet. Earth's core has been ticking slower than its surface for four and a half billion years.",
+   "phrases": [
+    "Time runs slower deeper down,",
+    "even inside our own planet.",
+    "Earth's core has been ticking",
+    "slower than its surface for",
+    "four and a half billion",
+    "years."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 515.93
+  },
+  {
+   "id": "b58",
+   "sceneId": "lv2-b58",
+   "intent": "payoff",
+   "narration": "Add it all up, and the centre of the Earth is about two and a half years younger than the ground you're standing on.",
+   "phrases": [
+    "Add it all up, and",
+    "the centre of the Earth",
+    "is about two and a",
+    "half years younger than the",
+    "ground you're standing on."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 528.4
+  },
+  {
+   "id": "b59",
+   "sceneId": "lv2-b59",
+   "intent": "payoff",
+   "narration": "Your feet, your head, the heart of the planet: everything keeps its own time.",
+   "phrases": [
+    "Your feet, your head, the",
+    "heart of the planet: everything",
+    "keeps its own time."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 538.47
+  },
+  {
+   "id": "b60",
+   "sceneId": "lv2-b60",
+   "intent": "payoff",
+   "narration": "Einstein's clocks don't care how long you meant to be away. Only where you were, and how fast you went.",
+   "phrases": [
+    "Einstein's clocks don't care how",
+    "long you meant to be",
+    "away. Only where you were,",
+    "and how fast you went."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 545.43
+  },
+  {
+   "id": "b61",
+   "sceneId": "lv2-b61",
+   "intent": "closing",
+   "narration": "So if one night's sleep cost you fifty-six years\u2026 would you still go?",
+   "phrases": [
+    "So if one night's sleep",
+    "cost you fifty-six years\u2026 would",
+    "you still go?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 554.47
+  }
+ ]
+}

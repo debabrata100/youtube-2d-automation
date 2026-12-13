@@ -69,6 +69,13 @@ Measured on 13 Dec 2026 (key, pulse clarity 0–1, bass share below 120 Hz). Rul
 | 9-drone-aether.mp3 | AETHER (Density & Time) | D minor | 0.24 | 0.04 | Drone bed |
 | 7-space-rapid-unscheduled-disassembly.mp3 | Rapid Unscheduled Disassembly (The Grey Room / Density & Time) | D minor | 0.39 | 0.04 | Slow tension |
 | Other files (1-curious-*, 2-playful-*, 3-eerie-*, 4-tense-b-standoff, 5-uplifting-*, 9-space-pulsar, 9-home-b-kayak) | Earlier Shorts picks | – | – | – | Not measured yet |
+| 12-lv2-lark-in-the-dark.mp3 | Lark in the Dark (Dan "Lebo" Lebowitz, Tone Seeker) | D minor | 117 bpm, strong (perc 0.34) | 0.79 | Curious pulse: LV2 cold open |
+| 12-lv2-fifth-quadrant.mp3 | The Fifth Quadrant (Dan "Lebo" Lebowitz, Tone Seeker) | D minor | 129 bpm | 0.64 | Driving, same key as Lark: LV2 GPS + space station |
+| 12-lv2-haunted-forest.mp3 | Haunted Forest (TrackTribe) | dark ambient | 103 bpm, weak | 0.66 | Deep drone: LV2 black hole |
+| 12-lv2-spacetime-blues.mp3 | Spacetime Blues (Loopop) | C minor | slow | 0.23 | Sad, soft: LV2 "your friends are in their eighties" |
+| 12-lv2-commander-impulse.mp3 | Commander Impulse (DivKid) | G minor | 99 bpm | 0.78 | Dip at 80-100 s, loud 110-130 s: LV2 particle ride build |
+| 12-lv2-ripples-in-time.mp3 | Ripples In Time (Asher Fulero) | E minor | builds slowly | 0.18 | Warm resolve: LV2 ending |
+| 12-lv2-from-whence-we-came.mp3 | From Whence We Came (Dan "Lebo" Lebowitz, Tone Seeker) | B-flat major | steady | 0.43 | Inspirational: spare |
 
 ## Sound effects: `assets/sfx/` (YouTube Audio Library unless noted)
 | File | Sound | Notes | Used in |
@@ -94,3 +101,19 @@ Earlier Shorts' NASA/JPL/Apollo photos (public domain). The originals from `Down
 |---|---|---|---|---|
 | moon-photos/nasa-not-so-super-moon.webp | Full Moon, NASA's "not-so-super" side of the supermoon comparison (630 px web copy, disc cropped) | https://science.nasa.gov/moon/what-is-a-supermoon/ | NASA (public domain) | Short 32 research only: measures ~8% smaller than the supermoon image, not the 14% extreme |
 | moon-photos/nasa-supermoon.webp | Full Moon, NASA's supermoon side of the same comparison (630 px web copy) | https://science.nasa.gov/moon/what-is-a-supermoon/ | NASA (public domain) | Short 32 research only |
+
+## Long video 2 (time dilation): `assets/nasa/lv2/`, `assets/footage/lv2/` (downloaded 14 Dec 2026)
+| File | What it shows | Source | Licence / on-screen credit | Used in |
+|---|---|---|---|---|
+| nasa/lv2/sdo-sun-hmi-visible-4096.jpg | The Sun in visible light (HMI intensitygram), 14 Dec 2026 | https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_HMIIC.jpg | NASA/SDO (public domain) | LV2 Sun true scale, redshift |
+| nasa/lv2/sdo-sun-aia304-4096.jpg | The Sun at 304 Å (red, the chromosphere), 14 Dec 2026 | https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_0304.jpg | NASA/SDO | LV2 "hover above the surface" |
+| nasa/lv2/sdo-sun-aia171-4096.jpg | The Sun at 171 Å (gold corona loops), 14 Dec 2026 | https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_0171.jpg | NASA/SDO | LV2 2:13 |
+| nasa/lv2/esa-hubble-heic0516a-sirius-ab.jpg | Sirius A with tiny Sirius B lower left (Hubble, 2005) | https://esahubble.org/images/heic0516a/ | NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester) | LV2 Sirius B |
+| nasa/lv2/nasa-iss069e020459.jpg | NICER on the space station (13 Jun 2023) | https://images.nasa.gov/details/iss069e020459 | NASA | LV2 NICER |
+| nasa/lv2/nasa-iss068e068975.jpg | Space station over the Atlantic (6 Mar 2023) | https://images.nasa.gov/details/iss068e068975 | NASA | LV2 trip 1 |
+| footage/lv2/nasa-iss-airglow-GSFC_20180124_m12825.mp4 | Time-lapse from the space station: city lights and airglow | https://images.nasa.gov/details/GSFC_20180124_m12825_ISS_Airglow | NASA's Goddard Space Flight Center | LV2 trip 1 |
+| footage/lv2/nasa-pulsar-simulation-GSFC_20181010_m13058.mp4 | Pulsar animation and simulation (first ~30 s: a pulsar with beams) | https://images.nasa.gov/details/GSFC_20181010_FERMI_m13058_Pulsar4K | NASA's Goddard Space Flight Center | LV2 trip 4 |
+| footage/lv2/desert-stars-timelapse_pexels-29408930.mp4 | Desert dusk-to-night time-lapse (looks rendered in the middle; use 18-26 s) | https://www.pexels.com/video/29408930/ | Pexels | LV2 cold open, particle |
+| footage/lv2/elderly-couple-walking_pexels-5642849.mp4 | Elderly couple walking, seen from behind | https://www.pexels.com/video/5642849/ | Pexels | LV2 "friends in their eighties" |
+
+Our renders for LV2 (not in git; remake with `scripts/relativity`): bhA.mp4 / bhB.mp4 (`bh` + `bhshade`), ns_off/ns_on/ns_full.ppm (`bh` with a star).
