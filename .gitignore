@@ -1,8 +1,8 @@
 node_modules/
 dist/
 .DS_Store
-jobs/*
-!jobs/.gitkeep
+# jobs/ is a link to the Gahanarka SSD (renders and narration takes)
+/jobs
 *.log
 
 # Rendered media and local scratch outputs (approved PNG assets remain tracked).
@@ -40,7 +40,7 @@ __pycache__/
 /assets/nasa/
 /assets/music/
 /assets/lv1/
-/assets/footage/
+/assets/footage
 /storyboards/scratch/
 
 # Files Claude stages for transfer (sync bundles, copies)

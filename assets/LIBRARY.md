@@ -2,6 +2,8 @@
 
 Downloaded media lives here so it never has to be downloaded again. **The media files are git-ignored** (licences, size); only this sheet is committed. When you add a download, add a row here: file, what it shows, source page, licence and credit line, and where it was used.
 
+**Where the files are (since 14 Dec 2026):** `assets/footage/` is a link to the 1 TB SSD, `/Volumes/Gahanarka-SSD/footage/`. The same goes for `jobs/` (renders, narration takes), `~/Downloads/gahanarka-upload/` and `~/Documents/sample-videos/`. Paths in this sheet are unchanged, but **the SSD must be plugged in** to render, upload or open any footage. `assets/music`, `assets/sfx`, `assets/nasa` and the other folders stay on the Mac. Gaia Sky saves frames to `/Volumes/Gahanarka-SSD/gaia-frames/`.
+
 Licence quick rules:
 - **NASA** (svs.gsfc.nasa.gov, science.nasa.gov, earthobservatory): public domain. Credit on screen anyway.
 - **ESO / ESA / Webb (esawebb)**: CC BY 4.0. A visible on-screen credit is required, plus "modified (zoomed/graded)" in the description. ESO videos carry music that is **not** covered: always mute it.
