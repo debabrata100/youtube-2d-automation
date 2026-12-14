@@ -1,0 +1,10 @@
+{
+ "note": "14 Dec 2026: does Eleven v4 (or another narrator) beat Gahanarka R1 on Multilingual v2? Same text, one request each; listened blind after the same voice_fx and loudness match.",
+ "text": "Take one step here, and about ten thousand years pass on Earth. No trick. No wormhole. Just Einstein, and something that really happened. Eight hours later, you wake up. On Earth, fifty-six years have passed.",
+ "variants": [
+  {"label": "r1-v2", "voice": "q80kpsDmnu4IR4Zm7jWZ", "model": "eleven_multilingual_v2", "voiceSettings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0, "use_speaker_boost": true, "speed": 1}, "seed": 232},
+  {"label": "r1-v4", "voice": "q80kpsDmnu4IR4Zm7jWZ", "model": "eleven_v4", "voiceSettings": {"stability": 0.5, "similarity_boost": 0.75}},
+  {"label": "brian-v4", "voice": "nPczCjzI2devNBz1zQrb", "model": "eleven_v4", "voiceSettings": {"stability": 0.5, "similarity_boost": 0.75}},
+  {"label": "george-v4", "voice": "JBFqnCBsd6RMkjVDRZzb", "model": "eleven_v4", "voiceSettings": {"stability": 0.5, "similarity_boost": 0.75}}
+ ]
+}
