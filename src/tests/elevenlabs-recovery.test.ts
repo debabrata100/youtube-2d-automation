@@ -7,7 +7,7 @@ import configs from '../../config/narration.json';
 import {ttsConfigSchema} from '../audio/tts/provider';
 import {ElevenLabsTTSProvider, decodeTimestampedResponse, elevenRequestHash, repairAlignment} from '../audio/tts/elevenlabs';
 
-const config = ttsConfigSchema.parse(configs.elevenlabs);
+const config = ttsConfigSchema.parse(configs.elevenlabs_v2);
 const text = 'In 1966 NASA. So...';
 const pcmBase64 = (seconds: number) => Buffer.alloc(Math.round(seconds * 48000)).toString('base64');
 const overlapping = () => {

@@ -18,7 +18,7 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {storyScriptSchema, words} from '../src/storytelling/schema';
 import {validateStory} from '../src/storytelling/validate';
 import {parseAnchoredStoryboard} from '../src/storytelling/timing/anchors';
-import {ttsConfigSchema} from '../src/audio/tts/provider';
+import {ttsConfigSchema,elevenProfile} from '../src/audio/tts/provider';
 import {ElevenLabsTTSProvider, decodeTimestampedResponse, elevenRequestHash} from '../src/audio/tts/elevenlabs';
 import {measureAudio} from '../src/audio/metadata';
 import {estimateAlignment} from '../src/storytelling/timing/estimate';
@@ -35,7 +35,7 @@ if (!o.script) throw Error('Usage: narration:synthesize -- --script stories/<id>
 const input = storyScriptSchema.parse(JSON.parse(await readFile(o.script, 'utf8')));
 const story = validateStory(input, parseAnchoredStoryboard(JSON.parse(await readFile(input.storyboard, 'utf8'))));
 const configs = JSON.parse(await readFile(o.config!, 'utf8'));
-const elevenBase = configs.elevenlabs as Record<string, unknown>, speakerConfigs = (configs.speakers ?? {}) as Record<string, Record<string, unknown>>;
+const elevenBase = elevenProfile(configs, process.env.ELEVENLABS_MODEL_ID?.trim()), speakerConfigs = (configs.speakers ?? {}) as Record<string, Record<string, unknown>>;
 const config = ttsConfigSchema.parse({...elevenBase, voice: process.env.ELEVENLABS_VOICE_ID?.trim() || elevenBase.voice, model: process.env.ELEVENLABS_MODEL_ID?.trim() || elevenBase.model});
 const speakers = storySpeakers(story.beats), multi = speakers.length > 1 || speakers[0] !== NARRATOR;
 const scripts = speakerScripts(speakerRuns(story.beats));

@@ -8,7 +8,7 @@ import {getCompositions,renderMedia} from '@remotion/renderer';
 import {storyScriptSchema,words} from '../src/storytelling/schema';
 import {validateStory} from '../src/storytelling/validate';
 import {parseStoryboard} from '../src/engine/storyboard/schema';
-import {ttsConfigSchema} from '../src/audio/tts/provider';
+import {ttsConfigSchema,elevenProfile} from '../src/audio/tts/provider';
 import {MockTTSProvider} from '../src/audio/tts/mock';
 import {OpenAITTSProvider,paidSpeechEstimate} from '../src/audio/tts/openai';
 import {BudgetedTTSProvider,reserveEstimate} from '../src/audio/tts/budget';
@@ -27,7 +27,7 @@ const main=async()=>{
  if(!['mock','openai','elevenlabs'].includes(o.tts!))throw Error('TTS provider must be mock, openai or elevenlabs');
  const storyInput=storyScriptSchema.parse(JSON.parse(await readFile(path.resolve(o.script!),'utf8')));
  const storyboard=parseStoryboard(JSON.parse(await readFile(path.resolve(storyInput.storyboard),'utf8'))),story=validateStory(storyInput,storyboard);
- const configs=JSON.parse(await readFile(o.config!,'utf8')),config=ttsConfigSchema.parse({...configs[o.tts!],...(o.tts==='elevenlabs'?{voice:process.env.ELEVENLABS_VOICE_ID?.trim()||configs.elevenlabs.voice,model:process.env.ELEVENLABS_MODEL_ID?.trim()||configs.elevenlabs.model}:{}),...(o.voice?{voice:o.voice}:{}),...(o.model?{model:o.model}:{}),...(o['speaking-rate']?{speakingRate:Number(o['speaking-rate'])}:{})});
+ const configs=JSON.parse(await readFile(o.config!,'utf8')),eleven=elevenProfile(configs,o.model||process.env.ELEVENLABS_MODEL_ID?.trim()),config=ttsConfigSchema.parse({...(o.tts==='elevenlabs'?eleven:configs[o.tts!]),...(o.tts==='elevenlabs'?{voice:process.env.ELEVENLABS_VOICE_ID?.trim()||eleven.voice,model:process.env.ELEVENLABS_MODEL_ID?.trim()||eleven.model}:{}),...(o.voice?{voice:o.voice}:{}),...(o.model?{model:o.model}:{}),...(o['speaking-rate']?{speakingRate:Number(o['speaking-rate'])}:{})});
  if(config.provider!==o.tts||config.language!==story.language)throw Error('Selected provider/language does not match configuration');
  if(action==='auth'){if(config.provider!=='elevenlabs')throw Error('Auth check requires --tts elevenlabs');const result=await checkElevenLabsVoiceAccess(config.voice);console.log(JSON.stringify(result,null,2));if(!result.verified)process.exitCode=2;return;}
  const maxPause=Number(o['max-pause']),tolerance=Number(o['timing-tolerance']);if(!Number.isFinite(maxPause)||maxPause<0||maxPause>2||!Number.isFinite(tolerance)||tolerance<0||tolerance>.1)throw Error('Invalid timing tolerance or intentional pause limit');

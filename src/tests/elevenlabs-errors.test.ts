@@ -6,7 +6,7 @@ import configs from '../../config/narration.json';
 import pkg from '../../package.json';
 import {ttsConfigSchema} from '../audio/tts/provider';
 import {ElevenLabsTTSProvider,ElevenLabsHTTPError,checkElevenLabsVoiceAccess,checkElevenLabsModelAccess,validateElevenLabs,elevenRequestHash,sanitizeElevenLabsDiagnostic} from '../audio/tts/elevenlabs';
-const parsed=ttsConfigSchema.parse(configs.elevenlabs);if(parsed.provider!=='elevenlabs')throw Error('Invalid test fixture');const config=parsed,request={text:'Approved fixture text.',config};
+const parsed=ttsConfigSchema.parse(configs.elevenlabs_v2);if(parsed.provider!=='elevenlabs')throw Error('Invalid test fixture');const config=parsed,request={text:'Approved fixture text.',config};
 const cases=[
  [401,'invalid_api_key','authentication','The API key is invalid.'],
  [402,'payment_required','billing','Free users cannot use library voices via the API. Please upgrade your subscription to use this voice.'],

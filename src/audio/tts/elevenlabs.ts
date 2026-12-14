@@ -49,6 +49,10 @@ export class ElevenLabsHTTPError extends SafeProviderError {
  toJSON(){return{httpStatus:this.httpStatus,category:this.category,providerCode:this.providerCode,providerMessage:this.providerMessage,...(this.providerStatus?{providerStatus:this.providerStatus}:{}),...(this.providerType?{providerType:this.providerType}:{}),message:this.message};}
 }
 export type ElevenConfig=Extract<ReturnType<typeof ttsConfigSchema.parse>,{provider:'elevenlabs'}>;
+/** Style and speaker boost exist only in the Multilingual v2 settings. */
+const v2Setting=<K extends 'style'|'use_speaker_boost'>(c:ElevenConfig,k:K,fallback:K extends 'style'?number:boolean)=>('style' in c.voiceSettings?c.voiceSettings[k]:fallback) as K extends 'style'?number:boolean;
+/** The synthesis body: Multilingual v2 sends seed and normalization as before; v4 sends only what it accepts. */
+export const elevenRequestBody=(text:string,c:ElevenConfig)=>({text,model_id:c.model,voice_settings:c.voiceSettings,...('seed' in c?{seed:c.seed,apply_text_normalization:c.applyTextNormalization}:{})});
 const keyOrThrow=(value?:string)=>{const key=value??process.env.ELEVENLABS_API_KEY;if(!key?.trim())throw Error('ELEVENLABS_API_KEY is required; no request was made');return key;};
 // Synthesis of a long take (and downloading its base64 audio) can exceed a minute; the timeout covers the body read too.
 const safeFetch=async(transport:typeof fetch,url:string,init:RequestInit,timeoutMs=60000)=>{try{return await transport(url,{...init,redirect:'error',signal:AbortSignal.timeout(timeoutMs)});}catch{throw new SafeProviderError('ElevenLabs transport failed or timed out; no automatic retry. Any paid attempt remains counted.');}};
@@ -91,7 +95,7 @@ export const checkElevenLabsModelAccess=async(config:ElevenConfig,options:{apiKe
   await checkResponse(response,'model access',[key]);
   const models=z.array(z.object({model_id:z.string(),can_do_text_to_speech:z.boolean(),can_use_style:z.boolean().optional(),can_use_speaker_boost:z.boolean().optional(),requires_alpha_access:z.boolean().optional(),languages:z.array(z.object({language_id:z.string()})).optional()})).parse(await response.json());
   const model=models.find(m=>m.model_id===config.model);
-  const verified=Boolean(model?.can_do_text_to_speech&&!model.requires_alpha_access&&(!config.voiceSettings.use_speaker_boost||model.can_use_speaker_boost)&&(config.voiceSettings.style===0||model.can_use_style)&&model.languages?.some(l=>l.language_id==='en'));
+  const verified=Boolean(model?.can_do_text_to_speech&&!model.requires_alpha_access&&(!v2Setting(config,'use_speaker_boost',false)||model.can_use_speaker_boost)&&(v2Setting(config,'style',0)===0||model.can_use_style)&&model.languages?.some(l=>l.language_id==='en'));
   return{verified,httpStatus:response.status,modelId:config.model,canDoTextToSpeech:model?.can_do_text_to_speech===true,requestedSettingsSupported:verified,metadataRequests:1,paidRequests:0,message:verified?'Selected model and requested settings are available. Synthesis entitlement has not been tested.':'Selected model or requested capabilities could not be verified.'};
  }catch(error){
   if(error instanceof ElevenLabsHTTPError)return{verified:false,...error.toJSON(),modelId:config.model,metadataRequests:1,paidRequests:0};
@@ -112,8 +116,8 @@ export const validateElevenLabs=async(config:ElevenConfig,options:{apiKey?:strin
  if(voice.voice_id!==config.voice)restrictions.push('Returned voice ID does not match selected voice');
  if(!model?.can_do_text_to_speech)restrictions.push('Selected model is unavailable for TTS');
  if(model?.requires_alpha_access)restrictions.push('Model requires alpha access; confirm entitlement');
- if(config.voiceSettings.style>0&&!model?.can_use_style)restrictions.push('Model does not support style');
- if(config.voiceSettings.use_speaker_boost&&!model?.can_use_speaker_boost)restrictions.push('Model does not support speaker boost');
+ if(v2Setting(config,'style',0)>0&&!model?.can_use_style)restrictions.push('Model does not support style');
+ if(v2Setting(config,'use_speaker_boost',false)&&!model?.can_use_speaker_boost)restrictions.push('Model does not support speaker boost');
  if(model?.languages&&!model.languages.some(l=>l.language_id==='en'))restrictions.push('Model does not list English support');
  // Exact completed voice/model registration is stronger evidence than the broad model flag.
  const voiceModelRegistered=voice.high_quality_base_model_ids?.includes(config.model)===true&&voice.fine_tuning?.state[config.model]==='fine_tuned';
@@ -149,7 +153,7 @@ export class ElevenLabsTTSProvider implements TTSProvider{
    const save=async()=>{await writeFile(file+'.tmp',JSON.stringify(ledger,null,2));await rename(file+'.tmp',file);};
    const attempt:{status:string;characters:number;requestId?:string;error?:ReturnType<ElevenLabsHTTPError['toJSON']>}={status:'reserved-before-request',characters:count};ledger.attempts.push(attempt);await save();
    try{
-    const response=await safeFetch(this.options.fetchImpl??fetch,`${base}/text-to-speech/${config.voice}/with-timestamps?output_format=${config.outputFormat}`,{method:'POST',headers:{'xi-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({text:request.text,model_id:config.model,voice_settings:config.voiceSettings,seed:config.seed,apply_text_normalization:config.applyTextNormalization})},300000);
+    const response=await safeFetch(this.options.fetchImpl??fetch,`${base}/text-to-speech/${config.voice}/with-timestamps?output_format=${config.outputFormat}`,{method:'POST',headers:{'xi-api-key':key,'Content-Type':'application/json'},body:JSON.stringify(elevenRequestBody(request.text,config))},300000);
     await checkResponse(response,'synthesis',[key]);
     attempt.status='response-received';await save();
     // Save the paid response before any validation, so a parsing problem can be recovered offline without paying again.

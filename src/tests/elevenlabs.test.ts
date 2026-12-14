@@ -6,13 +6,13 @@ import {execFileSync} from 'node:child_process';
 import configs from '../../config/narration.json';
 import rawStory from '../../stories/volcano-elevenlabs-a.json';
 import {ttsConfigSchema,type CharacterAlignment} from '../audio/tts/provider';
-import {validateElevenLabs,checkElevenLabsVoiceAccess,ElevenLabsTTSProvider,elevenRequestHash,pcm24kToWav,type ElevenConfig} from '../audio/tts/elevenlabs';
+import {validateElevenLabs,checkElevenLabsVoiceAccess,ElevenLabsTTSProvider,elevenRequestHash,elevenRequestBody,pcm24kToWav,type ElevenConfig} from '../audio/tts/elevenlabs';
 import {cacheKey,cachedSpeech,inspectSpeechCache} from '../audio/cache';
 import {measureAudio} from '../audio/metadata';
 import {captionsFromProviderTiming} from '../captions/provider-timing';
 import {storyScriptSchema} from '../storytelling/schema';
 import {continuousNarrationText,estimateNaturalDuration} from '../../scripts/lib/prepare-elevenlabs';
-const config=ttsConfigSchema.parse(configs.elevenlabs) as ElevenConfig,story=storyScriptSchema.parse(rawStory),text=continuousNarrationText(story),request={text,config};
+const config=ttsConfigSchema.parse(configs.elevenlabs_v2) as Extract<ElevenConfig,{model:'eleven_multilingual_v2'}>,story=storyScriptSchema.parse(rawStory),text=continuousNarrationText(story),request={text,config};
 const alignment=(value=text):CharacterAlignment=>({characters:Array.from(value),character_start_times_seconds:Array.from(value,(_,i)=>i*.04),character_end_times_seconds:Array.from(value,(_,i)=>(i+1)*.04)});
 const authorization={maxRequests:1,maxCharacters:Array.from(text).length,requestHash:elevenRequestHash(request)};
 const audio=Buffer.alloc(24000*2*12);
@@ -60,4 +60,12 @@ describe('ElevenLabs exact-text cache and continuous caption timing',()=>{
  }));
  it('uses provider timestamps without leading captions or spanning sentence pauses',()=>{const a=alignment(),boundary=story.beats[0].narration.length+1;for(let i=boundary;i<a.characters.length;i++){a.character_start_times_seconds[i]+=.6;a.character_end_times_seconds[i]+=.6;}const r=captionsFromProviderTiming(story,a,12);expect(r.cues).toHaveLength(5);for(const c of r.cues)expect(c.endFrame).toBeLessThanOrEqual(450);expect(r.cues[1].startFrame-r.cues[0].endFrame).toBeGreaterThanOrEqual(18);expect(r.timingReport.speechSpeedAdjustment).toBe(1);expect(captionsFromProviderTiming(story,a,12)).toEqual(r);});
  it('rejects overflow, unmatched words and invalid or overlapping character timing',()=>{expect(()=>captionsFromProviderTiming(story,alignment(),14.9)).toThrow('never accelerate');expect(()=>captionsFromProviderTiming(story,alignment('Unrelated words'),12)).toThrow('differs');const bad=alignment();bad.character_start_times_seconds[1]=-1;expect(()=>captionsFromProviderTiming(story,bad,12)).toThrow();});
+});
+
+describe('Eleven v4 narrator profile',()=>{
+ const v4=ttsConfigSchema.parse(configs.elevenlabs);
+ it('is Gahanarka R1 on eleven_v4 with only stability and similarity',()=>{expect(v4).toMatchObject({provider:'elevenlabs',model:'eleven_v4',voice:configs.elevenlabs_v2.voice});expect(Object.keys((v4 as ElevenConfig).voiceSettings).sort()).toEqual(['similarity_boost','stability']);});
+ it('sends no style, speaker boost, speed, seed or normalization to v4',()=>{const body=elevenRequestBody('Hello there.',v4 as ElevenConfig);expect(body).toEqual({text:'Hello there.',model_id:'eleven_v4',voice_settings:{stability:.5,similarity_boost:.75}});});
+ it('keeps the v2 body unchanged',()=>{expect(elevenRequestBody('Hi.',config)).toEqual({text:'Hi.',model_id:'eleven_multilingual_v2',voice_settings:config.voiceSettings,seed:config.seed,apply_text_normalization:'auto'});});
+ it('rejects v2-only settings on v4',()=>{expect(()=>ttsConfigSchema.parse({...configs.elevenlabs,voiceSettings:{stability:.5,similarity_boost:.75,style:0}})).toThrow();expect(()=>ttsConfigSchema.parse({...configs.elevenlabs,seed:1})).toThrow();});
 });

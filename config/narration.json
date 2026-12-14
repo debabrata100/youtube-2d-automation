@@ -20,6 +20,20 @@
   },
   "elevenlabs": {
     "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "q80kpsDmnu4IR4Zm7jWZ",
+    "language": "en-US",
+    "speakingRate": 1,
+    "format": "wav",
+    "instructions": "",
+    "outputFormat": "pcm_24000",
+    "voiceSettings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "elevenlabs_v2": {
+    "provider": "elevenlabs",
     "model": "eleven_multilingual_v2",
     "voice": "q80kpsDmnu4IR4Zm7jWZ",
     "language": "en-US",
@@ -38,7 +52,7 @@
     "applyTextNormalization": "auto"
   },
   "speakers": {
-    "_note": "Extra ElevenLabs voices for multi-voice stories (phraseSpeakers). The narrator uses elevenlabs.voice: Gahanarka R1 (designed for the channel with Voice Design, chosen in a blind test 2026-11-20) from Ep 5 on; Eps 1-4 and their Shorts used Bill L. Oxley (iiidtqDt9FBdT1vfBluA) and keep their cached audio. arka = Arka E3 (cZLjGmrtLimQNbJ9cosF), designed with Voice Design 2026-11-22 and chosen by Debabrata in a blind test on E7's 15 Arka lines against Arka D2 (TL9f5lGrdeX5wHMushRC, kept on the account) on 2026-11-22, from E7 on. Eps 2-5 and their Shorts used Jessica (cgSgspJ2msm6clMCkdW9, ElevenLabs Default voice) and keep their cached audio.",
+    "_note": "Extra ElevenLabs voices for multi-voice stories (phraseSpeakers). The narrator uses elevenlabs.voice: Gahanarka R1 (designed for the channel with Voice Design, chosen in a blind test 2026-11-20) from Ep 5 on; Eps 1-4 and their Shorts used Bill L. Oxley (iiidtqDt9FBdT1vfBluA) and keep their cached audio. arka = Arka E3 (cZLjGmrtLimQNbJ9cosF), designed with Voice Design 2026-11-22 and chosen by Debabrata in a blind test on E7's 15 Arka lines against Arka D2 (TL9f5lGrdeX5wHMushRC, kept on the account) on 2026-11-22, from E7 on. Eps 2-5 and their Shorts used Jessica (cgSgspJ2msm6clMCkdW9, ElevenLabs Default voice) and keep their cached audio. From 14 Dec 2026 the narrator is Gahanarka R1 on Eleven v4 (elevenlabs), chosen by Debabrata in a blind test against R1 on Multilingual v2 and 9 new Voice Design voices (claude/voice-test-2026-12-14.md). The earlier R1 settings on Multilingual v2 stay as elevenlabs_v2; every video before then used them and keeps its audio.",
     "arka": {
       "voice": "cZLjGmrtLimQNbJ9cosF"
     }
