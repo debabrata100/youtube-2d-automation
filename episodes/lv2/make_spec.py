@@ -151,7 +151,8 @@ S['sound'] = dict(
         {'track': 'rip', 'from': 'L53-0.3', 'to': 'total', 'gain': 0, 'anchor': [150.0, 'L58'], 'why': 'warm resolve; lift on "everything keeps its own time"'},
     ]),
     silences=[],
-    duck=dict(bed_db=-7, floor=0.32, knee=0.02, power=1.3, window=0.3),
+    voice_fx=dict(hp=80, mud=[250, -3, 1.0], presence=[3000, 5, 0.9], air=[8000, 2], comp=dict(thr_db=-18, ratio=3, window=0.012)),   # carry on phone/laptop speakers
+    duck=dict(bed_db=-12, floor=0.25, knee=0.02, power=1.3, window=0.3, mid_dip_db=-6),
     breaths=dict(marks=['breath', 'end'], gain=1.6, ramp=0.4, after=0.15, before=0.25),
     end_fade=dict(seconds=4, power=1.5),
     ambience=dict(file='assets/sfx/outdoor-suburb-ambience.mp3', offset=39.0, dur=53, beds=[{'from': 'L6-0.3', 'to': 'L7', 'gain': -30}, {'from': 'L55-0.3', 'to': 'L56+0.5', 'gain': -28}]),

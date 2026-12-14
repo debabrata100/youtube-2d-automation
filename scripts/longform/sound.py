@@ -2,7 +2,7 @@
 music-only breaths, silences, ambience and sound effects; writes the mix (WAV) and the timing JSON the picture uses.
 
   python3 scripts/longform/build.py sound SPEC NARRATION_META.json MIX.wav TIMING.json
-  env VOICE_OUT=voice.wav writes the voice-only stem on the same timeline (for cutting Shorts)
+  env VOICE_OUT=voice.wav writes the voice-only stem on the same timeline (for cutting Shorts); BED_OUT=bed.wav the rest
 
 The paid narration is one continuous take with per-character alignment (ElevenLabs metadata). Each script line is
 found in the take and cut out, then the planned pauses are re-inserted, so every anchor re-fits to the real voice.
@@ -10,7 +10,8 @@ found in the take and cut out, then the planned pauses are re-inserted, so every
 Spec "sound" section (episodes/lv1/spec.json has a full example):
   sr, lead (silence before line 0), voice_peak, title (anchor; the title hit)
   tracks {key: file}               music {xfade, cues [{track, from, to, gain, anchor: [track_time, story_anchor]}]}
-  duck {bed_db, floor, knee, power, window}      breaths {marks, gain, ramp, after, before}
+  voice_fx {hp, mud, presence, air, comp} (see voice_fx)
+  duck {bed_db, floor, knee, power, window, mid_dip_db}      breaths {marks, gain, ramp, after, before}
   silences [{from, to, floor, ease_in, swell}]    end_fade {seconds, power}
   ambience {file, offset, dur, beds [{from, to, gain}]}
   samples {name: {file, dur, offset, fade: [in, out]}}
@@ -40,6 +41,38 @@ def write_wav(path, x, sr=SR):
     with wave.open(path, 'wb') as w:
         ch = 1 if x.ndim == 1 else x.shape[1]
         w.setnchannels(ch); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
+
+
+def _biquad(kind, f0, sr, db=0.0, q=0.707):
+    """RBJ cookbook biquad (b, a): 'hp', 'peak', 'hshelf'."""
+    A = 10 ** (db / 40); w = 2 * np.pi * f0 / sr; cw, sw = np.cos(w), np.sin(w); al = sw / (2 * q)
+    if kind == 'hp':
+        b = [(1 + cw) / 2, -(1 + cw), (1 + cw) / 2]; a = [1 + al, -2 * cw, 1 - al]
+    elif kind == 'peak':
+        b = [1 + al * A, -2 * cw, 1 - al * A]; a = [1 + al / A, -2 * cw, 1 - al / A]
+    else:   # high shelf, slope 1
+        sa = 2 * np.sqrt(A) * al
+        b = [A * ((A + 1) + (A - 1) * cw + sa), -2 * A * ((A - 1) + (A + 1) * cw), A * ((A + 1) + (A - 1) * cw - sa)]
+        a = [(A + 1) - (A - 1) * cw + sa, 2 * ((A - 1) - (A + 1) * cw), (A + 1) - (A - 1) * cw - sa]
+    return np.array(b) / a[0], np.array(a) / a[0]
+
+
+def voice_fx(x, sr, F):
+    """Make the narration carry on small speakers: cut rumble and mud, lift presence (2-4 kHz, where words are
+    understood), then gently compress so quiet syllables aren't buried. F = {hp, mud: [f, dB, Q], presence: [f, dB, Q],
+    air: [f, dB], comp: {thr_db, ratio, window}}"""
+    from scipy.signal import lfilter
+    y = x.astype(np.float64)
+    if F.get('hp'): y = lfilter(*_biquad('hp', F['hp'], sr), y)
+    for k in ('mud', 'presence'):
+        if F.get(k): f, db, q = F[k]; y = lfilter(*_biquad('peak', f, sr, db, q), y)
+    if F.get('air'): y = lfilter(*_biquad('hshelf', F['air'][0], sr, F['air'][1]), y)
+    c = F.get('comp')
+    if c:
+        w = int(c.get('window', .012) * sr); env = np.sqrt(np.convolve(y * y, np.ones(w) / w, 'same')) + 1e-9
+        thr = np.abs(y).max() * 10 ** (c['thr_db'] / 20)
+        y *= np.minimum(1.0, (env / thr) ** (1 / c['ratio'] - 1))
+    return y.astype(np.float32)
 
 
 def place(buf, clip, at, gain_db, sr=SR):
@@ -169,6 +202,7 @@ def build(spec_path, meta_path, out_wav, out_timing):
     for c, x in zip(clips, T):
         up = np.interp(np.arange(0, len(c), VR / sr), np.arange(len(c)), c).astype(np.float32)
         i = int(x['start'] * sr); voice[i:i + len(up)] += up[:N - i]
+    if C.get('voice_fx'): voice = voice_fx(voice, sr, C['voice_fx'])
     voice = voice / np.abs(voice).max() * C.get('voice_peak', .5)
     v = np.stack([voice, voice], 1)
     starts = {}
@@ -205,6 +239,11 @@ def build(spec_path, meta_path, out_wav, out_timing):
     env = np.convolve(np.abs(voice), np.ones(win) / win, 'same')
     fl = D.get('floor', .32); duck = fl + (1 - fl) / (1 + (env / D.get('knee', .02)) ** D.get('power', 1.3))
     m *= 10 ** (D.get('bed_db', -7) / 20) * duck[:, None]
+    if D.get('mid_dip_db'):              # under speech, also carve the music's 0.4-5 kHz out of the voice's way
+        from scipy.signal import butter, sosfiltfilt
+        mid = sosfiltfilt(butter(2, [400, 5000], 'bandpass', fs=sr, output='sos'), m, axis=0).astype(np.float32)
+        talk = np.clip((1 - duck) / (1 - fl), 0, 1)[:, None]
+        m += mid * (10 ** (D['mid_dip_db'] / 20) - 1) * talk
     B = C.get('breaths')                  # music-only breaths open up between lines
     if B:
         for x in T:
@@ -262,6 +301,7 @@ def build(spec_path, meta_path, out_wav, out_timing):
 
     mix = v + m + sfx
     if os.environ.get('VOICE_OUT'): write_wav(os.environ['VOICE_OUT'], v[:, 0], sr)
+    if os.environ.get('BED_OUT'): write_wav(os.environ['BED_OUT'], np.clip(m + sfx, -1, 1), sr)   # music + effects, same scale as VOICE_OUT
     mix /= max(1.0, np.abs(mix).max() / .95)
     write_wav(out_wav, mix, sr)
     timing['title'] = round(title, 3)
