@@ -165,6 +165,7 @@ class Film:
             img = D.dual_draw(img, t)
             img = A.label(img, lab, 1.0)
             img = A.credit(img, cr)
+            img = D.sting_draw(img, t)                    # the brand under a title card that is not in a cold open
         img = D.checklist(img, t)
         if cold:
             img = D.clock_draw(img, t)

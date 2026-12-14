@@ -451,14 +451,45 @@
   },
   {
    "type": "plugin",
-   "fn": "dark_stars",
-   "to": "title"
+   "fn": "big_questions",
+   "to": "title",
+   "args": {
+    "head": "TWO MORE ON THE WAY",
+    "q1": "CAN ANYTHING BEAT THAT?",
+    "t1": {
+     "rel": "W5:can"
+    },
+    "q2": "WHERE DOES TIME RUN SLOWEST?",
+    "t2": {
+     "rel": "W5:where"
+    }
+   }
   },
   {
    "type": "plugin",
    "fn": "title_card",
    "to": "L6-0.2",
    "hud": false
+  },
+  {
+   "type": "plugin",
+   "fn": "bh_plain",
+   "to": "W6:or at-0.1",
+   "args": {
+    "name": "bhA.mp4",
+    "start": 2.0,
+    "quiet": true
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "ride",
+   "to": "W6:But-0.15",
+   "args": {
+    "b0": 0.9,
+    "b1": 0.9999,
+    "quiet": true
+   }
   },
   {
    "type": "plugin",
@@ -504,6 +535,13 @@
   },
   {
    "type": "plugin",
+   "fn": "nts2",
+   "to": "W10:twenty-0.3",
+   "label": "REAL PHOTO \u00b7 NTS-2, 1977",
+   "credit": "U.S. Navy (NRL) photo, public domain"
+  },
+  {
+   "type": "plugin",
    "fn": "drift_graph",
    "to": "L11-0.05",
    "args": {
@@ -514,8 +552,12 @@
   },
   {
    "type": "plugin",
-   "fn": "dark_stars",
-   "to": "L12-0.1"
+   "fn": "trip_tiles",
+   "to": "L12-0.1",
+   "args": {
+    "every": 0.0,
+    "hi": 0
+   }
   },
   {
    "type": "plugin",
@@ -752,7 +794,10 @@
    "type": "plugin",
    "fn": "ns_full",
    "to": "L33-0.1",
-   "label": "OUR RENDER \u00b7 HOT SPOTS AT THE POLES"
+   "label": "OUR RENDER \u00b7 HOT SPOTS AT THE MAGNETIC POLES",
+   "args": {
+    "t0": 8.0
+   }
   },
   {
    "type": "plugin",
@@ -803,6 +848,9 @@
     },
     "dim_to": {
      "rel": "W39:asleep+1.6"
+    },
+    "wake": {
+     "rel": "W39:wake"
     }
    }
   },
@@ -863,21 +911,32 @@
    }
   },
   {
-   "type": "still",
-   "file": "eso2208-eht-mwa.tif",
-   "zoom": [
-    0.95,
-    1.08
-   ],
-   "fit": "contain",
+   "type": "plugin",
+   "fn": "eht",
    "to": "L44-0.1",
    "label": "REAL IMAGE \u00b7 EVENT HORIZON TELESCOPE, 2022",
    "credit": "EHT Collaboration; ESO (CC BY 4.0)"
   },
   {
    "type": "plugin",
-   "fn": "dark_stars",
-   "to": "L45-0.1"
+   "fn": "big_questions",
+   "to": "W44:There-0.1",
+   "args": {
+    "head": "QUESTION 2 \u00b7 STILL OPEN",
+    "q1": "CAN ANYTHING BEAT THAT?",
+    "t1": {
+     "rel": "W44:can"
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "trip_tiles",
+   "to": "L45-0.1",
+   "args": {
+    "every": 0.0,
+    "hi": 5
+   }
   },
   {
    "type": "plugin",
@@ -929,7 +988,10 @@
    "args": {
     "b0": 0.99,
     "b1": 0.9999999,
-    "fov": 90
+    "fov": 90,
+    "blaze": {
+     "rel": "W51:blazing-0.6"
+    }
    }
   },
   {
@@ -976,7 +1038,8 @@
     "tc": 0.0,
     "younger": {
      "rel": "W57:two and"
-    }
+    },
+    "opened": true
    }
   },
   {
@@ -991,7 +1054,8 @@
    "args": {
     "q": {
      "rel": "W60:would"
-    }
+    },
+    "bh": "bhA.mp4"
    }
   },
   {
@@ -1041,8 +1105,8 @@
      "E33+1.4"
     ],
     [
-     "L35",
-     "L35+0.5",
+     "L39-0.5",
+     "L39",
      "E40+1.5",
      "E40+2.0"
     ],
@@ -1214,19 +1278,9 @@
    ],
    "windows": [
     [
-     "L5",
-     "E5+0.5",
-     null
-    ],
-    [
      "L42-0.2",
      "E42+1.0",
      0
-    ],
-    [
-     "L44",
-     "E44+0.8",
-     1
     ],
     [
      "L55",
@@ -1265,6 +1319,19 @@
      ]
     }
    ]
+  },
+  "sting": {
+   "from": "title+0.6",
+   "to": "L6-0.2",
+   "out": [
+    "L6-0.7",
+    "L6-0.2"
+   ],
+   "wipe": "title+1.8",
+   "text": "GAHANARKA",
+   "y": 752,
+   "half": 380,
+   "rule": 150
   },
   "callouts": [
    {
@@ -1802,6 +1869,7 @@
    "Sun: NASA/SDO (AIA and HMI)",
    "Sirius A and B: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester)",
    "Sagittarius A*: EHT Collaboration; ESO (CC BY 4.0)",
+   "NTS-2 satellite photo: U.S. Navy (NRL), public domain",
    "Earth and Moon: NASA",
    "Stock footage: Pexels",
    "Stars in our sky views: Yale Bright Star Catalogue (Hoffleit & Warren); Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)",
@@ -1898,7 +1966,7 @@
    }
   },
   "43": {
-   "2022": "eso2208-eht-mwa.tif"
+   "2022": "eht"
   },
   "45": {
    "one second": "step"
@@ -1937,5 +2005,5 @@
    }
   }
  },
- "version": "v1 (14 Dec 2026): first full build from script v3 and the paid take lv2-eleven-1"
+ "version": "v2 (14 Dec 2026): review fixes (moving black hole, spinning neutron star, brand, big questions, real NTS-2 photo, clock colours)"
 }

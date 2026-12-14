@@ -8,7 +8,7 @@ from longform import kinetic as K
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'relativity'))
-import truescale as TS, footstep as FS, starfield as SF
+import truescale as TS, footstep as FS, starfield as SF, nsmap as NM
 
 AMBER = (255, 196, 92); PEACH = (255, 214, 150); ICE = (150, 214, 255); WHITE = (255, 255, 255); GREY = (215, 215, 222)
 Y = 365.25 * 86400
@@ -90,31 +90,39 @@ def _trip_thumbs():
     out.append(load('nasa-iss068e068975.jpg'))
     out.append(load('sdo-sun-aia304-4096.jpg', (.08, .08, .92, .92)))
     wd = TS.white_dwarf(150); bg = np.zeros((600, 600, 3), np.uint8); out.append(_alpha_paste(bg, wd, 0, 0))
-    ns = cv2.imread(_r('ns_full.ppm')); out.append(ns if ns is not None else np.zeros((540, 960, 3), np.uint8))
+    out.append(_ns('ns_full', 1.0))
     cap = cv2.VideoCapture(_r('bhA.mp4')); ok, fr = cap.read(); out.append(fr if ok else np.zeros((540, 960, 3), np.uint8))
     st = FS.frame(3.5); out.append(st)
     return out
 
 
-def trip_tiles(t, d, every=0.95):
+def trip_tiles(t, d, every=0.95, hi=None):
     """Six trips as tiles, each smaller than the last (each trip is shorter)."""
     img = stars(7, .5).copy()
     names = [('1 YEAR', 'SPACE STATION'), ('1 MONTH', 'THE SUN'), ('1 WEEK', 'SIRIUS B'), ('1 DAY', 'NEUTRON STAR'), ('1 NIGHT', 'BLACK HOLE'), ('1 STEP', 'FASTEST PARTICLE')]
     sizes = [300, 268, 238, 212, 190, 170]; gap = 22; tot = sum(sizes) + gap * 5; x = (W - tot) / 2
     thumbs = _trip_thumbs()
     for i, s in enumerate(sizes):
-        u = eo(ramp(t, i * every, i * every + .45))
+        u = eo(ramp(t, i * every, i * every + .45)) if every > 0 else eo(ramp(t, 0, .35))
+        if hi is not None and i != hi: u *= .55
         if u <= 0: x += s + gap; continue
         th = thumbs[i]; h, w = th.shape[:2]; c = min(h, w)
         sq = cv2.resize(th[(h - c) // 2:(h + c) // 2, (w - c) // 2:(w + c) // 2], (s, s), interpolation=cv2.INTER_AREA)
         yt = int(520 - s / 2 + (1 - u) * 60)
         a0, a1 = max(0, yt), min(H, yt + s)
         img[a0:a1, int(x):int(x) + s] = cv2.addWeighted(img[a0:a1, int(x):int(x) + s], 1 - u, sq[a0 - yt:a1 - yt], u, 0)
-        cv2.rectangle(img, (int(x), yt), (int(x) + s, yt + s), (150, 196, 255) if i == min(5, int(t / every)) else (90, 90, 96), 2, cv2.LINE_AA)
+        cv2.rectangle(img, (int(x), yt), (int(x) + s, yt + s), (150, 196, 255) if i == (hi if hi is not None else min(5, int(t / every))) else (90, 90, 96), 4 if i == hi else 2, cv2.LINE_AA)
         put(img, names[i][0], x + s / 2, 520 + 300 / 2 + 22, align='c', op=u, name='bebas', size=46, weight=None, color=PEACH)
         put(img, names[i][1], x + s / 2, 520 + 300 / 2 + 70, align='c', op=u * .85, size=20, weight=500, track=0.12, color=GREY)
         x += s + gap
     return img
+
+
+@functools.lru_cache(16)
+def _fit(txt, width, sz=58, name='bebas'):
+    """Largest size (<= sz) at which the text fits the width."""
+    while sz > 30 and A.sprite(txt, name=name, size=sz, weight=None)[0].shape[1] > width: sz -= 2
+    return sz
 
 
 def predict(t, d, tq=0.0, tm=None, tw=None, tdy=None, ts=None, tp=None):
@@ -123,18 +131,30 @@ def predict(t, d, tq=0.0, tm=None, tw=None, tdy=None, ts=None, tp=None):
     e = TS.disc('earth'); TS.paste_disc(img, e, W * .5, 250, 60)
     img = K.draw_line(img, 'HOW SHORT A TRIP COSTS EVERYONE YOU KNOW?', t - tq, size=82, y=360, glow=0.4, accent=('EVERYONE',))
     cards = [('A', 'A MONTH', tm), ('B', 'A WEEK', tw), ('C', 'A DAY', tdy), ('D', "ONE NIGHT'S SLEEP", ts)]
-    cw, ch, gap = 390, 150, 28; x0 = (W - (4 * cw + 3 * gap)) / 2
+    ws, ch, gap = [340, 340, 340, 560], 150, 28; x0 = (W - (sum(ws) + 3 * gap)) / 2      # the long answer gets the wide card
     for i, (k, txt, t0) in enumerate(cards):
         if t0 is None: continue
         u = eo(ramp(t, t0, t0 + .3))
         if u <= 0: continue
-        x = x0 + i * (cw + gap); y = 560 + (1 - u) * 40
+        cw = ws[i]; x = x0 + sum(ws[:i]) + i * gap; y = 560 + (1 - u) * 40
         ov = img.copy(); cv2.rectangle(ov, (int(x), int(y)), (int(x + cw), int(y + ch)), (40, 30, 24), -1); img = cv2.addWeighted(ov, .7 * u, img, 1 - .7 * u, 0)
         cv2.rectangle(img, (int(x), int(y)), (int(x + cw), int(y + ch)), (92, 196, 255) if i == 3 else (200, 200, 205), 2, cv2.LINE_AA)
         put(img, k, x + 36, y + 30, op=u, name='bebas', size=80, weight=None, color=AMBER)
-        put(img, txt, x + 100, y + 48, op=u, name='bebas', size=58 if len(txt) < 12 else 46, weight=None, color=WHITE)
+        sz = _fit(txt, cw - 110)
+        put(img, txt, x + 100, y + 75 - sz * .45, op=u, name='bebas', size=sz, weight=None, color=WHITE)
     if tp is not None:
         img = K.draw_line(img, 'PICK ONE IN THE COMMENTS', t - tp, name='oswald', size=44, y=800, weight=500, track=0.16, glow=0.2, accent=('COMMENTS',))
+    return img
+
+
+def big_questions(t, d, q1=None, t1=0.0, q2=None, t2=0.0, head=None):
+    """One or two big centred questions, each appearing as it is spoken (the last word in amber)."""
+    qs = [(q, t0, (q.split()[-1].rstrip('?'),)) for q, t0 in ((q1, t1), (q2, t2)) if q]
+    img = stars(7, .55).copy(); n = len(qs)
+    if head: put(img, head, W / 2, 250 if n > 1 else 340, align='c', op=ramp(t, .1, .5), size=34, weight=600, track=0.3, color=AMBER)
+    for i, (txt, t0, acc) in enumerate(qs):
+        y = (360 + 230 * i) if n > 1 else 440
+        img = K.draw_line(img, txt, t - t0, size=120 if len(txt) < 26 else 96, y=y, glow=0.5, accent=tuple(acc))
     return img
 
 
@@ -212,6 +232,11 @@ def atomic_clocks(t, d, tg=7.0, ts=9.5):
     return img
 
 
+def phone(t, d, name='phone-maps.mp4'):
+    """Debabrata's own phone with the map open (filmed for this video)."""
+    return A.clip(name, t, start=0.5)
+
+
 def gps(t, d, tn=6.0):
     img = TS.gps(t + 2.5)
     u = ramp(t, tn, tn + .4)
@@ -253,6 +278,20 @@ def map_drift(t, d, km=11.0, span=30.0):
     put(img, f'DOT DRIFTS {km * u:4.1f} KM', 100, 130, name='bebas', size=86, weight=None, color=WHITE)
     bx = 90; ov = img.copy(); cv2.rectangle(ov, (bx - 30, H - 120), (bx + 30 + int(5 * ppk), H - 30), (30, 24, 20), -1); img = cv2.addWeighted(ov, .8, img, .2, 0)
     cv2.line(img, (bx, H - 95), (bx + int(5 * ppk), H - 95), (255, 255, 255), 4); put(img, '5 KM', bx + 2.5 * ppk, H - 82, align='c', size=24, weight=600, color=WHITE)
+    return img
+
+
+def nts2(t, d):
+    """The real NTS-2 satellite (US Navy photo, 1977) beside its name; the photo is portrait, so it sits left on a dark fill."""
+    im = A.still('usnavy-nts2-satellite-1977.jpg', 2700)
+    img = np.zeros((H, W, 3), np.uint8); img[:] = (20, 16, 14)
+    s = 1.0 + .05 * ease(t / max(d, .1)); h = int(H * .9 * s); w = int(im.shape[1] * h / im.shape[0])
+    ph = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA); x0, y0 = int(W * .32 - w / 2), int(H / 2 - h / 2)
+    a0, a1 = max(0, y0), min(H, y0 + h); img[a0:a1, x0:x0 + w] = ph[a0 - y0:a1 - y0]
+    u = ramp(t, .3, .8)
+    put(img, '1977', W * .58, 330, op=u, name='bebas', size=150, weight=None, color=AMBER)
+    put(img, 'NTS-2: THE FIRST GPS TEST SATELLITE', W * .58, 500, op=u, size=34, weight=600, track=0.08, color=WHITE)
+    put(img, 'CARRYING A CAESIUM ATOMIC CLOCK', W * .58, 556, op=ramp(t, .8, 1.3), size=30, weight=500, track=0.08, color=GREY)
     return img
 
 
@@ -439,15 +478,27 @@ def ns_city(t, d):
     return TS.ns_city(t + 0.4, push=0.1 * ease(t / max(d, .1)))
 
 
+SPIN = 0.9          # rad per film second (the real star turns 346 times a second; slowed right down to be seen)
+
+
+def _ns(name, t):
+    p = _r(name + '.map')
+    if os.path.exists(p): return NM.frame(p, SPIN * t, expo=.8 * (.5 if name == 'ns_off' else 1))   # no bending: no redshift dimming either
+    im = cv2.imread(_r(name + '.ppm'));  return im if im is not None else np.zeros((1080, 960 if name != 'ns_full' else 1920, 3), np.uint8)
+
+
 @functools.lru_cache(1)
-def _ns_pair():
-    a = cv2.imread(_r('ns_off.ppm')); b = cv2.imread(_r('ns_on.ppm'))
-    if a is None or b is None: a = b = np.zeros((1080, 960, 3), np.uint8)
-    return np.hstack([a, b])
+def _top_shade():
+    y = np.arange(H, dtype=np.float32)[:, None, None]; return (.2 + .8 * np.clip((y - 140) / 150, 0, 1)).astype(np.float32)
+
+
+def _shade_top(img):
+    """Darken the strip under the clocks so their text stays readable over a bright star."""
+    img[:290] = (img[:290].astype(np.float32) * _top_shade()[:290]).astype(np.uint8); return img
 
 
 def ns_compare(t, d, ton=2.0):
-    pair = _ns_pair(); img = A.kb(pair, t, d, 1.0, 1.06, (.5, .5), (.5, .5))
+    pair = np.hstack([_ns('ns_off', t), _ns('ns_on', t)]); img = _shade_top(A.kb(pair, t, d, 1.0, 1.06, (.5, .5), (.5, .5)))
     put(img, 'IF LIGHT WENT STRAIGHT', W * .25, 940, align='c', op=ramp(t, .3, .8), name='bebas', size=58, weight=None, color=WHITE)
     put(img, 'YOU SEE HALF', W * .25, 1005, align='c', op=ramp(t, .3, .8), size=28, weight=600, track=0.12, color=ICE)
     put(img, 'REAL GRAVITY BENDS IT', W * .75, 940, align='c', op=ramp(t, ton, ton + .5), name='bebas', size=58, weight=None, color=WHITE)
@@ -457,10 +508,9 @@ def ns_compare(t, d, ton=2.0):
     return img
 
 
-def ns_full(t, d):
-    im = cv2.imread(_r('ns_full.ppm'))
-    if im is None: im = np.zeros((H, W, 3), np.uint8)
-    img = A.kb(im, t, d, 1.0, 1.12, (.5, .5), (.5, .48))
+def ns_full(t, d, t0=0.0):
+    img = _shade_top(A.kb(_ns('ns_full', t + t0), t, d, .72, .80, (.5, .47), (.5, .47)))     # dark sky under the star for the text
+    put(img, 'SPIN SLOWED DOWN: THE REAL STAR TURNS 346 TIMES A SECOND', W - 60, H - 90, align='r', size=20, weight=500, track=0.06, color=GREY)
     return img
 
 
@@ -471,7 +521,7 @@ def _bh(name, t, start=0.0):
     return A.clip(p, t, start=start)
 
 
-def capsule(t, d, name='bhA.mp4', start=0.0, dim_from=None, dim_to=None, push=0.0):
+def capsule(t, d, name='bhA.mp4', start=0.0, dim_from=None, dim_to=None, push=0.0, wake=None):
     """Inside a small capsule: a round window onto the black hole; the window dims while you sleep."""
     sc = 1 + push * ease(t / max(d, .1))
     view = _bh(name, t, start)
@@ -480,6 +530,7 @@ def capsule(t, d, name='bhA.mp4', start=0.0, dim_from=None, dim_to=None, push=0.
     mask = np.zeros((H, W), np.uint8); cv2.circle(mask, (cx, cy), R, 255, -1, cv2.LINE_AA)
     k = 1.0
     if dim_from is not None: k = 1 - .85 * ramp(t, dim_from, dim_to)
+    if wake is not None: k = min(1.0, k + .85 * ease(ramp(t, wake, wake + .8)))
     v = cv2.resize(view, None, fx=sc * .9, fy=sc * .9); vh, vw = v.shape[:2]
     canvas = np.zeros_like(img); y0, x0 = cy - vh // 2, cx - vw // 2
     a0, b0 = max(0, y0), max(0, x0); a1, b1 = min(H, y0 + vh), min(W, x0 + vw)
@@ -508,8 +559,9 @@ def bh_orbit(t, d, name='bhA.mp4', start=0.0, to=1.0):
     return img
 
 
-def bh_plain(t, d, name='bhB.mp4', start=0.0):
+def bh_plain(t, d, name='bhB.mp4', start=0.0, quiet=False):
     img = _bh(name, t, start)
+    if quiet: return img
     put(img, 'OUR RENDER · REAL LIGHT BENDING', 60, 60, size=22, weight=500, track=0.1, color=GREY)
     return img
 
@@ -518,6 +570,11 @@ def fifty_six(t, d):
     img = np.zeros((H, W, 3), np.uint8)
     img = K.draw_line(img, '56 YEARS', t - .05, size=300, y=420, glow=0.7, stagger=0.05, accent=('56',))
     put(img, 'HAVE PASSED ON EARTH', W / 2, 760, align='c', op=ramp(t, .8, 1.4), size=40, weight=600, track=0.2, color=GREY)
+    return img
+
+
+def eht(t, d):
+    im = A.still('eso2208-eht-mwa.tif', 4096); img = A.kb(im, t, d, .58, .64, fit='contain')
     return img
 
 
@@ -596,10 +653,22 @@ def nines(t, d):
     return img
 
 
-def ride(t, d, b0=0.0, b1=0.99, fov=100):
+@functools.lru_cache(1)
+def _flare():
+    yy, xx = np.ogrid[:H, :W]; r2 = ((xx - W / 2) ** 2 + (yy - H / 2) ** 2).astype(np.float32)
+    return np.exp(-r2 / (2 * 14 ** 2)) * 1.0 + np.exp(-r2 / (2 * 70 ** 2)) * .55 + np.exp(-r2 / (2 * 260 ** 2)) * .22
+
+
+def ride(t, d, b0=0.0, b1=0.99, fov=100, quiet=False, blaze=None):
     u = ease(ramp(t, .3, d - .3)); g0, g1 = math.log10(1 - b0 + 1e-12), math.log10(1 - b1)
     beta = 1 - 10 ** lerp(g0, g1, u) if b0 > 0 else (b1 * u if b1 < .9 else 1 - 10 ** lerp(0, g1, u))
     img = SF.render(beta, W, H, fov, fwd=(0.0, 0.0), glow_gain=0.35)
+    if blaze is not None:                                    # the squeezed universe blazes as one point
+        k = ease(ramp(t, blaze, blaze + 1.2)) * (1 + .06 * math.sin(t * 9))
+        if k > 0:
+            f = _flare() * k; col = np.array([255, 235, 215], np.float32)
+            img = np.clip(img.astype(np.float32) + f[..., None] * col, 0, 255).astype(np.uint8)
+    if quiet: return img
     put(img, f'SPEED {beta:.6f} × LIGHT' if beta < .9999995 else 'SPEED 0.999999… × LIGHT', 60, H - 100, size=30, weight=600, track=0.1, color=PEACH)
     put(img, 'REAL STARS, SHOWN AS YOU WOULD SEE THEM AT THIS SPEED · OUR RENDER', W - 60, H - 100, align='r', size=20, weight=500, track=0.06, color=GREY)
     return img
@@ -643,16 +712,16 @@ def rooftop(t, d, start=8.0):
     return A.clip('rooftop-gathering_pexels-32284758.mp4', t, start=start, zoom=1.1, zoom1=1.18, cx=.5, cy=.5)
 
 
-def earth_core(t, d, tc=None, younger=None):
+def earth_core(t, d, tc=None, younger=None, opened=False):
     img = stars(2, .5).copy(); cx, cy, R = W * .36, H * .52, 400
     TS.paste_disc(img, TS.disc('earth'), cx, cy, R)
-    u = ease(ramp(t, .5, 1.8)); ang = 90 * u
+    u = 1.0 if opened else ease(ramp(t, .5, 1.8)); ang = 90 * u
     ov = img.copy()
     for rr, col in ((1.0, (60, 110, 200)), (.9, (40, 80, 170)), (.55, (40, 150, 240)), (.19, (120, 220, 255))):
         cv2.ellipse(ov, (int(cx), int(cy)), (int(R * rr), int(R * rr)), 0, -ang, 0, col, -1, cv2.LINE_AA)
     img = cv2.addWeighted(ov, 1, img, 0, 0)
     for lab, rr, yo in (('CRUST & MANTLE', .95, -160), ('OUTER CORE', .45, -90), ('INNER CORE', .12, -30)):
-        put(img, lab, cx + R * rr * .5 + 10, cy + yo, op=ramp(t, 1.6, 2.2), size=20, weight=600, track=0.1, color=WHITE)
+        put(img, lab, cx + R * rr * .5 + 10, cy + yo, op=1.0 if opened else ramp(t, 1.6, 2.2), size=20, weight=600, track=0.1, color=WHITE)
     if tc is not None:
         v = ramp(t, tc, tc + .5); sp = 2 * np.pi / 5
         _dial(img, W * .78, 330, 80, sp * t, ICE, v, 'SURFACE')
@@ -674,17 +743,19 @@ def three_clocks(t, d):
     return img
 
 
-def two_clocks(t, d, q=None):
-    img = stars(3, .4).copy(); sep = 300 + 200 * ease(ramp(t, 0, d)); sp = 2 * np.pi / 5
+def two_clocks(t, d, q=None, bh=None):
+    img = stars(3, .4).copy() if bh is None else A.darken(_bh(bh, t, 20.0), .38)
+    sep = 300 + 200 * ease(ramp(t, 0, d)); sp = 2 * np.pi / 5
     _dial(img, W / 2 - sep, 430, 170, sp * t * .8, ICE, 1, 'YOU')
     _dial(img, W / 2 + sep, 430, 170, sp * t * 2.5, PEACH, 1, 'EARTH')
-    if q is not None: img = K.question(img, 'WOULD YOU STILL GO?', t - q, y=820, accent=('STILL',))
+    if q is not None: img = K.draw_line(img, 'WOULD YOU STILL GO?', t - q, size=150, y=740, glow=0.6, accent=('STILL',))
     return img
 
 
 def end_screen(t, d):
     img = stars(9, .4).copy()
-    put(img, 'SPACE, MADE REAL', W / 2, 140, align='c', op=ramp(t, .3, .8), size=30, weight=600, track=0.3, color=ICE)
+    put(img, 'GAHANARKA', W / 2, 92, align='c', op=ramp(t, .2, .7), name='bebas', size=64, weight=None, track=0.42, color=ICE)
+    put(img, 'SPACE, MADE REAL', W / 2, 176, align='c', op=ramp(t, .4, .9), size=26, weight=600, track=0.3, color=GREY)
     for x in (W * .28, W * .72):
         ov = img.copy(); cv2.rectangle(ov, (int(x - 380), 300), (int(x + 380), 728), (60, 50, 44), 2, cv2.LINE_AA); img = cv2.addWeighted(ov, ramp(t, .5, 1), img, 1 - ramp(t, .5, 1), 0)
     put(img, 'WATCH NEXT', W / 2, 820, align='c', op=ramp(t, .8, 1.3), name='bebas', size=70, weight=None, color=WHITE)

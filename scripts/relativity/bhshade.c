@@ -23,6 +23,12 @@ static double fbm(double lr, double ang) {
   for (int o = 0; o < 4; o++) { int P = (int)(8 * fr); t += amp * nz(lr * 14 * fr + 37 * o, a * P, P); amp *= 0.5; fr *= 2; }
   return t;
 }
+/* Orbiting clumps: short in angle, so they visibly travel round (the streaky fbm alone slides along itself). */
+static double clumps(double lr, double ang) {
+  double a = ang / (2 * M_PI); a -= floor(a);
+  double c = nz(lr * 5 + 11, a * 18, 18) * 0.65 + nz(lr * 11 + 23, a * 36, 36) * 0.35;
+  c = fmax(0, c - 0.48) / 0.52; return c * c * 2.2;
+}
 static unsigned char tone(double c) { c *= 0.6; c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); c = pow(fmin(1, fmax(0, c)), 1 / 2.2); return (unsigned char)(c * 255 + .5); }
 int main(int argc, char **argv) {
   if (argc < 7) { fprintf(stderr, "usage: bhshade cache exposure t0 dt n out\n"); return 1; }
@@ -46,7 +52,7 @@ int main(int argc, char **argv) {
     for (int j = 0; j < H; j++) for (int i = 0; i < W; i++) {
       size_t q = (size_t)j * W + i; double c[3] = { base[q * 3], base[q * 3 + 1], base[q * 3 + 2] };
       for (size_t k = off[q]; k < off[q + 1]; k++) {
-        double tex = (0.35 + 1.3 * fbm(lr[k], cr[k].ang + om[k] * t)) * ex;
+        double an = cr[k].ang + om[k] * t; double tex = (0.30 + 1.1 * fbm(lr[k], an) + clumps(lr[k], an)) * ex;
         c[0] += cr[k].c[0] * tex; c[1] += cr[k].c[1] * tex; c[2] += cr[k].c[2] * tex;
       }
       for (int k = 0; k < 3; k++) img[q * 3 + k] = tone(c[k]);

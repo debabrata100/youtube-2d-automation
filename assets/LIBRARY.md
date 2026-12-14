@@ -115,5 +115,6 @@ Earlier Shorts' NASA/JPL/Apollo photos (public domain). The originals from `Down
 | footage/lv2/nasa-pulsar-simulation-GSFC_20181010_m13058.mp4 | Pulsar animation and simulation (first ~30 s: a pulsar with beams) | https://images.nasa.gov/details/GSFC_20181010_FERMI_m13058_Pulsar4K | NASA's Goddard Space Flight Center | LV2 trip 4 |
 | footage/lv2/desert-stars-timelapse_pexels-29408930.mp4 | Desert dusk-to-night time-lapse (looks rendered in the middle; use 18-26 s) | https://www.pexels.com/video/29408930/ | Pexels | LV2 cold open, particle |
 | footage/lv2/elderly-couple-walking_pexels-5642849.mp4 | Elderly couple walking, seen from behind | https://www.pexels.com/video/5642849/ | Pexels | LV2 "friends in their eighties" |
+| nasa/lv2/usnavy-nts2-satellite-1977.jpg | NTS-2 (Timation IV), the first GPS test satellite, 1977, in the lab | https://commons.wikimedia.org/wiki/File:Navigation_Technology_Satellite_%E2%80%93_II.jpg | U.S. Navy (Naval Research Laboratory), public domain | LV2 "In 1977" |
 
 Our renders for LV2 (not in git; remake with `scripts/relativity`): bhA.mp4 / bhB.mp4 (`bh` + `bhshade`), ns_off/ns_on/ns_full.ppm (`bh` with a star).

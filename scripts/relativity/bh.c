@@ -64,6 +64,9 @@ int main(int argc, char **argv) {
   double tf = tan(fov / 2); double cdir[3] = { cp[0] / R0, cp[1] / R0, cp[2] / R0 };
   float *out = calloc((size_t)W * H * 3, sizeof(float));
   const char *cache = getenv("BH_CACHE");
+  const char *nsmap = getenv("NS_MAP");            /* star surface map: the star is left out of the picture and its
+                                                    surface coordinates are written instead, so a script can spin it */
+  float *smap = nsmap ? calloc((size_t)W * H * 5, sizeof(float)) : 0;
   CrossBuf *rows = cache ? calloc(H, sizeof(CrossBuf)) : 0; unsigned short *cnt = cache ? calloc((size_t)W * H, sizeof(unsigned short)) : 0;
   #pragma omp parallel for schedule(dynamic, 4)
   for (int j = 0; j < H; j++) for (int i = 0; i < W; i++) {
@@ -123,6 +126,10 @@ int main(int argc, char **argv) {
           double pole = exp(-pow((M_PI / 2 - fabs(lat)) / 0.22, 2)) * 2.5;              /* hot spots at the poles */
           double rsh = bend ? sqrt(1 - 1.0 / Rstar) : 1.0;                               /* gravitational redshift dims the light */
           double lam = 0.55 + 0.45 * fabs(v[0] * nn[0] + v[1] * nn[1] + v[2] * nn[2]) / sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);
+          if (smap) {
+            float *m = smap + ((size_t)j * W + i) * 5;
+            m[0] = lat; m[1] = lon - spin; m[2] += (facing >= 0 ? 1.f : -1.f) / (SS * SS); m[3] = lam; m[4] += trans * 0.9 * rsh * rsh * expo / (SS * SS);
+          } else
           for (int k = 0; k < 3; k++) col[k] += trans * (base[k] * gtex * line * lam + pole) * 0.9 * rsh * rsh * expo;
           done = 1;
         }
@@ -147,6 +154,10 @@ int main(int argc, char **argv) {
     fwrite(out, sizeof(float), (size_t)W * H * 3, fc); fwrite(cnt, sizeof(unsigned short), (size_t)W * H, fc);
     for (int j = 0; j < H; j++) fwrite(rows[j].v, sizeof(Cross), rows[j].n, fc);
     fclose(fc);
+  }
+  if (smap) {   /* header, background (linear float RGB, star left out), then lat, lon, facing, lambert, weight per pixel */
+    FILE *fm = fopen(nsmap, "wb"); int hdr[4] = { 0x4E534D31, W, H, 5 };
+    fwrite(hdr, sizeof hdr, 1, fm); fwrite(out, sizeof(float), (size_t)W * H * 3, fm); fwrite(smap, sizeof(float), (size_t)W * H * 5, fm); fclose(fm);
   }
   FILE *fo = fopen(argv[8], "wb"); fprintf(fo, "P6\n%d %d\n255\n", W, H);
   for (size_t q = 0; q < (size_t)W * H * 3; q++) {

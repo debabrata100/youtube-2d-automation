@@ -202,6 +202,7 @@ class Devices:
         ang = 2 * np.pi * (a % per) / per - np.pi / 2
         ov = img.copy()
         cv2.circle(ov, (int(cx), int(cy)), int(r), (20, 16, 14), -1, cv2.LINE_AA)
+        col = tuple(col[::-1])                                     # colours are given as RGB, like the labels; cv2 draws BGR
         cv2.circle(ov, (int(cx), int(cy)), int(r), col, 3, cv2.LINE_AA)
         for k in range(12):
             q = 2 * np.pi * k / 12; cv2.line(ov, (int(cx + .82 * r * np.cos(q)), int(cy + .82 * r * np.sin(q))),
