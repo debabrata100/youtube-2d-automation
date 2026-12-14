@@ -17,7 +17,7 @@ Usage (Gaia Sky open, FULL SCREEN, star catalogue Gaia DR4 1M enabled):
 """
 import math, os, sys, json
 from py4j.clientserver import ClientServer, JavaParameters
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "gaiasky-lv1-test"); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get('GAIA_FRAMES', '/Volumes/Gahanarka-SSD/gaia-frames'), "gaiasky-lv1-test")); os.makedirs(OUT, exist_ok=True)
 W, H, FPS, FOV = 1920, 1080, 30, 60.0
 KM_PER_LY = 9.4607e12
 R0_LY = 26_700

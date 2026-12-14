@@ -27,7 +27,7 @@ import time
 
 from py4j.clientserver import ClientServer, JavaParameters
 
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "gaiasky-frames")
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get('GAIA_FRAMES', '/Volumes/Gahanarka-SSD/gaia-frames'), "gaiasky-frames"))
 os.makedirs(OUT, exist_ok=True)
 FPS = 30
 W, H = 3072, 1920  # landscape like the screen; cropped to 1080x1920 later

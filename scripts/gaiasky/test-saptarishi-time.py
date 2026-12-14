@@ -10,7 +10,7 @@ Usage (Gaia Sky open, FULL SCREEN):
 import math, os, sys, json
 from py4j.clientserver import ClientServer, JavaParameters
 
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "gaiasky-saptarishi-test")
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get('GAIA_FRAMES', '/Volumes/Gahanarka-SSD/gaia-frames'), "gaiasky-saptarishi-test"))
 os.makedirs(OUT, exist_ok=True)
 W, H = 1536, 960
 FOV = 40.0

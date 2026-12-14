@@ -17,7 +17,7 @@ import json, math, os, sys, time
 from py4j.clientserver import ClientServer, JavaParameters
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-OUT = os.path.abspath(args[0] if args else "gaiasky-saptarishi")
+OUT = os.path.abspath(args[0] if args else os.path.join(os.environ.get('GAIA_FRAMES', '/Volumes/Gahanarka-SSD/gaia-frames'), "gaiasky-saptarishi"))
 PREVIEW = "--preview" in sys.argv
 ONLY = None
 for a in sys.argv:

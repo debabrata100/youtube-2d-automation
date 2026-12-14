@@ -26,7 +26,7 @@ import time
 
 from py4j.clientserver import ClientServer, JavaParameters
 
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else "gaiasky-small-world")
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else os.path.join(os.environ.get('GAIA_FRAMES', '/Volumes/Gahanarka-SSD/gaia-frames'), "gaiasky-small-world"))
 PREVIEW = "--preview" in sys.argv
 os.makedirs(OUT, exist_ok=True)
 FPS = 30
