@@ -16,7 +16,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-type Variant = { label: string; voice: string; model: string; voiceSettings: Record<string, number | boolean>; seed?: number };
+type Variant = { label: string; voice: string; model: string; voiceSettings: Record<string, number | boolean>; seed?: number; timestamps?: boolean };
 type Design = { label: string; description: string; model: string; seed?: number; guidance_scale?: number; loudness?: number };
 type Plan = { text: string; variants: Variant[]; designs?: Design[]; note?: string };
 
@@ -63,15 +63,22 @@ async function main() {
   const save = () => writeFileSync(path.join(out, 'ledger.json'), JSON.stringify({ planPath, characters: plan.text.length, variants: ledger }, null, 1) + '\n');
   for (const v of plan.variants) {
     const body = { text: plan.text, model_id: v.model, voice_settings: v.voiceSettings, ...(v.seed !== undefined ? { seed: v.seed } : {}) };
-    const r = await fetch(`${API}/text-to-speech/${v.voice}?output_format=pcm_24000`, {
-      method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/pcm' }, body: JSON.stringify(body), redirect: 'error',
+    const r = await fetch(`${API}/text-to-speech/${v.voice}${v.timestamps ? '/with-timestamps' : ''}?output_format=pcm_24000`, {
+      method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json', ...(v.timestamps ? {} : { accept: 'audio/pcm' }) }, body: JSON.stringify(body), redirect: 'error',
     });
     const rid = r.headers.get('request-id') ?? undefined;
     if (!r.ok) { ledger.push({ label: v.label, model: v.model, voice: v.voice, status: r.status, requestId: rid, error: safe(await r.text()) }); save(); throw Error(`${v.label}: HTTP ${r.status} (stopped; no retry)`); }
-    const pcm = new Uint8Array(await r.arrayBuffer());
+    let pcm: Uint8Array, aligned: number | undefined;
+    if (v.timestamps) {                                                  // JSON: base64 audio + per-character alignment
+      const raw = await r.text(); writeFileSync(path.join(out, `${v.label}.response.json`), raw);
+      const j = JSON.parse(raw) as { audio_base64?: string; alignment?: { characters?: string[]; character_start_times_seconds?: number[] } | null };
+      pcm = new Uint8Array(Buffer.from(j.audio_base64 ?? '', 'base64'));
+      aligned = j.alignment?.characters?.length ?? 0;
+      writeFileSync(path.join(out, `${v.label}.alignment.json`), JSON.stringify(j.alignment ?? null));
+    } else pcm = new Uint8Array(await r.arrayBuffer());
     writeFileSync(path.join(out, `${v.label}.wav`), wav(pcm));
-    ledger.push({ label: v.label, model: v.model, voice: v.voice, status: r.status, requestId: rid, seconds: +(pcm.length / 48000).toFixed(2) });
-    save(); console.log(`  ${v.label}: ${(pcm.length / 48000).toFixed(1)} s, request ${rid ?? '?'}`);
+    ledger.push({ label: v.label, model: v.model, voice: v.voice, status: r.status, requestId: rid, seconds: +(pcm.length / 48000).toFixed(2), ...(v.timestamps ? { alignedCharacters: aligned, textCharacters: plan.text.length } : {}) });
+    save(); console.log(`  ${v.label}: ${(pcm.length / 48000).toFixed(1)} s, request ${rid ?? '?'}${v.timestamps ? `, timestamps for ${aligned} of ${plan.text.length} characters` : ''}`);
   }
   for (const d of designs) {
     const body = { voice_description: d.description, text: plan.text, model_id: d.model, ...(d.seed !== undefined ? { seed: d.seed } : {}),

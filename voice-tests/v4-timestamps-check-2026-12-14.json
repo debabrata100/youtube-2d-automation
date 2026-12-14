@@ -1,0 +1,7 @@
+{
+ "note": "14 Dec 2026: does Eleven v4 return per-character timestamps from /with-timestamps? The toolkit needs them for captions and timing before LV2 (video 34) is re-voiced on v4.",
+ "text": "Take one step here, and about ten thousand years pass on Earth. No trick. No wormhole. Just Einstein.",
+ "variants": [
+  {"label": "r1-v4-ts", "voice": "q80kpsDmnu4IR4Zm7jWZ", "model": "eleven_v4", "voiceSettings": {"stability": 0.5, "similarity_boost": 0.75}, "timestamps": true}
+ ]
+}
