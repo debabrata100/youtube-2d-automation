@@ -62,7 +62,7 @@ shots = [
     P('ns_full', 'L32-0.1', label='OUR RENDER · REAL LIGHT BENDING'),
     dict(type='still', file='nasa-iss069e020459.jpg', zoom=[1.0, 1.18], centre=[[.5, .5], [.5, .45]], to='W32:watching', label='REAL PHOTO · NICER ON THE SPACE STATION', credit='NASA (ISS069-E-20459)'),
     P('ns_full', 'L33-0.1', args=dict(t0=8.0), label='OUR RENDER · HOT SPOTS AT THE MAGNETIC POLES'),
-    P('black', 'L34-0.1'),
+    P('trip_tiles', 'L34-0.1', args=dict(every=0.0, hi=3)),                     # trip 4 done: the progress, not 3 s of black
     # 6 - one night's sleep: a black hole
     P('capsule', 'L35-0.1', args=dict(name='bhA.mp4', start=0.0), label='ILLUSTRATION'),
     P('bh_orbit', 'L37-0.1', args=dict(name='bhA.mp4', start=6.0, to='W36:your orbit')),

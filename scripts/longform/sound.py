@@ -185,13 +185,50 @@ def cut_take(meta_path, lines, pre=0.04, post=0.12):
     with wave.open(wavp) as w:
         r = w.getframerate(); raw = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32768
         if w.getnchannels() == 2: raw = raw.reshape(-1, 2).mean(1)
-    out, cofs, pos = [], [], 0
+    spans, pos = [], 0
     for ln in lines:
         txt = ln['text']; k = text.find(txt[:25], pos); assert k >= 0, f'line not found in take: {txt[:40]}'
         e = k + len(txt) - 1; pos = e
-        a, b = max(0, st[k] - pre), en[e] + post
+        spans.append((k, e))
+    # The alignment is not the audio: Eleven v4 gives a sentence's final '.' the whole pause that follows it, so
+    # en[e] lands on the next line's first sound, and onsets run ~0.1 s late. Cutting on it puts the start of each
+    # next line at the end of this one (heard twice) and keeps the take's own pause on top of the planned one.
+    # So every cut is placed in the real silence between lines, found in the audio itself.
+    hop = int(.01 * r); env = np.sqrt(np.convolve(raw ** 2, np.ones(hop) / hop, 'same')[::hop]); db = 20 * np.log10(env + 1e-9)
+    loud = db > (np.percentile(db[db > -80], 90) - 38)               # speech frames, relative to this take's level
+
+    def gap(t0, t1):
+        """Longest silent run in [t0, t1] (s): returns (speech end, next speech start) in seconds, or None."""
+        f0, f1 = max(0, int(t0 * 100)), min(len(loud), int(t1 * 100)); best, run = None, None
+        for f in range(f0, f1):
+            if not loud[f]: run = f if run is None else run
+            if (loud[f] or f == f1 - 1) and run is not None:
+                stop = f if loud[f] else f + 1
+                if stop - run >= 6 and (best is None or stop - run > best[1] - best[0]): best = (run, stop)
+                run = None
+        return None if best is None else (best[0] / 100, best[1] / 100)
+
+    def last_letter(k, e):
+        while e > k and not text[e].isalnum(): e -= 1
+        return e
+    total = len(raw) / r; cuts = []
+    for i, (k, e) in enumerate(spans):
+        le = last_letter(k, e)
+        nxt = st[spans[i + 1][0]] if i + 1 < len(spans) else total
+        g = gap(st[le] + .03, nxt + .25)                               # silence after the last word, before the next line
+        if g is None: g = (en[le], en[le])                              # run-on: fall back to the alignment
+        cuts.append(g)
+    out, cofs = [], []
+    for i, (k, e) in enumerate(spans):
+        if i == 0:
+            g0 = gap(max(0, st[k] - 1.0), st[k] + .3); start = g0[1] if g0 else st[k]
+        else:
+            start = cuts[i - 1][1]
+        a = max(0, start - pre, cuts[i - 1][0] + .02 if i else 0)       # never reach back into the previous line
+        b = min(cuts[i][0] + post, cuts[i][1] - .02)                     # a short natural tail, never into the next line
         cofs.append([round(st[j] - a, 3) for j in range(k, e + 1)])
-        c = raw[int(a * r):int(b * r)]
+        c = raw[int(a * r):int(b * r)].copy()
+        nf = min(len(c), int(.015 * r)); c[:nf] *= np.linspace(0, 1, nf); c[len(c) - nf:] *= np.linspace(1, 0, nf)
         out.append(np.interp(np.arange(0, len(c), r / VR), np.arange(len(c)), c).astype(np.float32))
     return out, cofs
 

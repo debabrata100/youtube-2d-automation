@@ -32,6 +32,21 @@ def black(t, d):
     return np.zeros((H, W, 3), np.uint8)
 
 
+def _zoom(t, d, rate=0.014):
+    """Scale of a slow push-in for a held card: about 1.4% a second, never more than 4.5% in all."""
+    D = max(d, 3.0); return 1.0 + min(rate * D, .045) * min(max(t / D, 0.0), 1.0)
+
+
+def _zimg(img, z):
+    return cv2.warpAffine(img, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR)
+
+
+def _zp(x, y, z):
+    """Where a point of the card lands after the push-in. Text is drawn after the push at these points, so it moves
+    with the picture but stays sharp, and the contrast check measures it where it really is."""
+    return W / 2 + (x - W / 2) * z, H / 2 + (y - H / 2) * z
+
+
 def _alpha_paste(img, rgba, x, y, op=1.0):
     """Paste an RGBA (BGR+A) sprite with its top-left at (x, y)."""
     h, w = rgba.shape[:2]; x, y = int(x), int(y)
@@ -97,8 +112,8 @@ def _trip_thumbs():
 
 
 def trip_tiles(t, d, every=0.95, hi=None):
-    """Six trips as tiles, each smaller than the last (each trip is shorter)."""
-    img = stars(7, .5).copy()
+    """Six trips as tiles, each smaller than the last (each trip is shorter). A slow push-in keeps a held card alive."""
+    img = stars(7, .5).copy(); z = _zoom(t, d); labels = []
     names = [('1 YEAR', 'SPACE STATION'), ('1 MONTH', 'THE SUN'), ('1 WEEK', 'SIRIUS B'), ('1 DAY', 'NEUTRON STAR'), ('1 NIGHT', 'BLACK HOLE'), ('1 STEP', 'FASTEST PARTICLE')]
     sizes = [300, 268, 238, 212, 190, 170]; gap = 22; tot = sum(sizes) + gap * 5; x = (W - tot) / 2
     thumbs = _trip_thumbs()
@@ -112,9 +127,12 @@ def trip_tiles(t, d, every=0.95, hi=None):
         a0, a1 = max(0, yt), min(H, yt + s)
         img[a0:a1, int(x):int(x) + s] = cv2.addWeighted(img[a0:a1, int(x):int(x) + s], 1 - u, sq[a0 - yt:a1 - yt], u, 0)
         cv2.rectangle(img, (int(x), yt), (int(x) + s, yt + s), (150, 196, 255) if i == (hi if hi is not None else min(5, int(t / every))) else (90, 90, 96), 4 if i == hi else 2, cv2.LINE_AA)
-        put(img, names[i][0], x + s / 2, 520 + 300 / 2 + 22, align='c', op=u, name='bebas', size=46, weight=None, color=PEACH)
-        put(img, names[i][1], x + s / 2, 520 + 300 / 2 + 70, align='c', op=u * .85, size=20, weight=500, track=0.12, color=GREY)
+        labels.append((names[i], x + s / 2, u))
         x += s + gap
+    img = _zimg(img, z)
+    for (n0, n1), cx, u in labels:
+        px, py = _zp(cx, 520 + 300 / 2 + 22, z); put(img, n0, px, py, align='c', op=u, name='bebas', size=46, weight=None, color=PEACH)
+        px, py = _zp(cx, 520 + 300 / 2 + 70, z); put(img, n1, px, py, align='c', op=u * .85, size=20, weight=500, track=0.12, color=GREY)
     return img
 
 
@@ -126,10 +144,11 @@ def _fit(txt, width, sz=58, name='bebas'):
 
 
 def predict(t, d, tq=0.0, tm=None, tw=None, tdy=None, ts=None, tp=None):
-    """Earth far away; the question builds, then answer cards A-D pop as each option is spoken."""
-    img = stars(5, .7).copy()
+    """Earth far away; the question builds, then answer cards A-D pop as each option is spoken. Slow push-in."""
+    z = _zoom(t, d); img = stars(5, .7).copy()
     e = TS.disc('earth'); TS.paste_disc(img, e, W * .5, 250, 60)
-    img = K.draw_line(img, 'HOW SHORT A TRIP COSTS EVERYONE YOU KNOW?', t - tq, size=82, y=360, glow=0.4, accent=('EVERYONE',))
+    img = _zimg(img, z)
+    img = K.draw_line(img, 'HOW SHORT A TRIP COSTS EVERYONE YOU KNOW?', t - tq, size=82, y=int(_zp(0, 360, z)[1]), glow=0.4, accent=('EVERYONE',))
     cards = [('A', 'A MONTH', tm), ('B', 'A WEEK', tw), ('C', 'A DAY', tdy), ('D', "ONE NIGHT'S SLEEP", ts)]
     ws, ch, gap = [340, 340, 340, 560], 150, 28; x0 = (W - (sum(ws) + 3 * gap)) / 2      # the long answer gets the wide card
     for i, (k, txt, t0) in enumerate(cards):
@@ -137,13 +156,14 @@ def predict(t, d, tq=0.0, tm=None, tw=None, tdy=None, ts=None, tp=None):
         u = eo(ramp(t, t0, t0 + .3))
         if u <= 0: continue
         cw = ws[i]; x = x0 + sum(ws[:i]) + i * gap; y = 560 + (1 - u) * 40
-        ov = img.copy(); cv2.rectangle(ov, (int(x), int(y)), (int(x + cw), int(y + ch)), (40, 30, 24), -1); img = cv2.addWeighted(ov, .7 * u, img, 1 - .7 * u, 0)
-        cv2.rectangle(img, (int(x), int(y)), (int(x + cw), int(y + ch)), (92, 196, 255) if i == 3 else (200, 200, 205), 2, cv2.LINE_AA)
-        put(img, k, x + 36, y + 30, op=u, name='bebas', size=80, weight=None, color=AMBER)
+        (xa, ya), (xb, yb) = _zp(x, y, z), _zp(x + cw, y + ch, z)
+        ov = img.copy(); cv2.rectangle(ov, (int(xa), int(ya)), (int(xb), int(yb)), (40, 30, 24), -1); img = cv2.addWeighted(ov, .7 * u, img, 1 - .7 * u, 0)
+        cv2.rectangle(img, (int(xa), int(ya)), (int(xb), int(yb)), (92, 196, 255) if i == 3 else (200, 200, 205), 2, cv2.LINE_AA)
+        put(img, k, *_zp(x + 36, y + 30, z), op=u, name='bebas', size=80, weight=None, color=AMBER)
         sz = _fit(txt, cw - 110)
-        put(img, txt, x + 100, y + 75 - sz * .45, op=u, name='bebas', size=sz, weight=None, color=WHITE)
+        put(img, txt, *_zp(x + 100, y + 75 - sz * .45, z), op=u, name='bebas', size=sz, weight=None, color=WHITE)
     if tp is not None:
-        img = K.draw_line(img, 'PICK ONE IN THE COMMENTS', t - tp, name='oswald', size=44, y=800, weight=500, track=0.16, glow=0.2, accent=('COMMENTS',))
+        img = K.draw_line(img, 'PICK ONE IN THE COMMENTS', t - tp, name='oswald', size=44, y=int(_zp(0, 800, z)[1]), weight=500, track=0.16, glow=0.2, accent=('COMMENTS',))
     return img
 
 
@@ -651,7 +671,7 @@ def _void_sky():
 
 
 def void_sky(t, d):
-    img = A.kb(_void_sky(), t, d, 1.0, 1.08)
+    img = A.kb(_void_sky(), t, d, 1.0, 1.0 + .03 * max(d, 3.0), (.5, .5), (.44, .53))      # a slow drift across the void
     u = ramp(t, 1.0, 2.5); ov = TS.Overlay()
     ov.line(W * .2, H * .85, lerp(W * .2, W / 2 - 40, u), lerp(H * .85, H / 2 + 30, u), (255, 196, 92), 1.0, 4)
     if u > .9: ov.circle(W / 2, H / 2, 90, (255, 255, 255), .8, 2, dash=[10, 8])
@@ -710,17 +730,17 @@ def history(t, d):
 
 
 def summary(t, d, every=0.55):
-    img = stars(7, .45).copy()
+    z = _zoom(t, d); img = _zimg(stars(7, .45), z)
     rows = [('1 YEAR', 'SPACE STATION', '0.01 S'), ('1 MONTH', 'THE SUN', '5.5 S'), ('1 WEEK', 'SIRIUS B', '2.7 MIN'),
             ('1 DAY', 'NEUTRON STAR', '10 H'), ('1 NIGHT', 'BLACK HOLE', '56 YEARS'), ('1 STEP', 'THE PARTICLE', '10,000 YEARS')]
-    put(img, 'YOU WERE AWAY', 360, 210, align='c', size=26, weight=600, track=0.2, color=ICE)
-    put(img, 'EARTH GOT AHEAD BY', W - 520, 210, align='c', size=26, weight=600, track=0.2, color=PEACH)
+    put(img, 'YOU WERE AWAY', *_zp(500, 210, z), align='c', size=26, weight=600, track=0.2, color=ICE)
+    put(img, 'EARTH GOT AHEAD BY', *_zp(W - 470, 210, z), align='c', size=26, weight=600, track=0.2, color=PEACH)
     for i, (a, b, c) in enumerate(rows):
         u = eo(ramp(t, .3 + i * every, .7 + i * every)); y = 270 + i * 112
-        put(img, a, 300, y, align='r', op=u, name='bebas', size=72, weight=None, color=WHITE)
-        put(img, b, 330, y + 26, op=u * .85, size=24, weight=600, track=0.12, color=GREY)
+        put(img, a, *_zp(520, y, z), align='r', op=u, name='bebas', size=72, weight=None, color=WHITE)
+        put(img, b, *_zp(550, y + 26, z), op=u * .85, size=24, weight=600, track=0.12, color=GREY)
         sz = 60 + i * 10
-        put(img, c, W - 520, y + 4 - (sz - 60) * .4, align='c', op=u, name='bebas', size=sz, weight=None, color=AMBER if i >= 4 else WHITE)
+        put(img, c, *_zp(W - 470, y + 4 - (sz - 60) * .4, z), align='c', op=u, name='bebas', size=sz, weight=None, color=AMBER if i >= 4 else WHITE)
     return img
 
 

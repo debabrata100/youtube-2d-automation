@@ -122,6 +122,6 @@ Earlier Shorts' NASA/JPL/Apollo photos (public domain). The originals from `Down
 | footage/lv2/phone-maps.mp4 | Debabrata's phone with Google Maps open, 2 s, cut from VID-20261214-WA0008 (account picture blurred, ends before the zoom into the town), phone centred on a darkened blur | own footage | Debabrata (own) | Long video 34 (1:17) |
 | footage/lv2/phone/VID-20261214-WA0008.mp4 | Original of the phone-map clip (shows the account picture and zooms to the home town: never use unedited) | own footage | Debabrata (own) | source only |
 | footage/lv2/phone/VID20261214103719.mp4 | Debabrata's foot taking a step (tested for 34's opening, not used: floor and second leg in shot) | own footage | Debabrata (own) | spare |
-| footage/lv2/phone/VID20261214174141.mp4 | Debabrata pointing at the night sky, filmed for Short 33 (not for 34) | own footage | Debabrata (own) | Short 33 |
+| footage/s33-closest-moon/VID20261214174141.mp4 | Debabrata pointing at the night sky, filmed for Short 33 (not for 34) | own footage | Debabrata (own) | Short 33 |
 
 Our renders for LV2 (not in git; remake with `scripts/relativity`): bhA.mp4 / bhB.mp4 (`bh` + `bhshade`), ns_off/ns_on/ns_full.ppm (`bh` with a star).

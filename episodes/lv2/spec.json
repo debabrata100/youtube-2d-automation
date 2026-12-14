@@ -810,8 +810,12 @@
   },
   {
    "type": "plugin",
-   "fn": "black",
-   "to": "L34-0.1"
+   "fn": "trip_tiles",
+   "to": "L34-0.1",
+   "args": {
+    "every": 0.0,
+    "hi": 3
+   }
   },
   {
    "type": "plugin",
