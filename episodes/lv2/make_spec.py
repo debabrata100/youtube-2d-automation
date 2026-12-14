@@ -58,7 +58,7 @@ shots = [
     # 5 - one day: a neutron star
     dict(type='clip', file='nasa-pulsar-simulation-GSFC_20181010_m13058.mp4', start=4.0, speed=0.8, to='L29-0.1', label='SIMULATION · A NEUTRON STAR', credit="NASA's Goddard Space Flight Center"),
     P('ns_city', 'L30-0.1'),
-    P('ns_compare', 'L31-0.1', args=dict(ton='W30:more than')),
+    P('ns_compare', 'L31-0.1', args=dict(tb='W30:bends', ton='W30:more than')),
     P('ns_full', 'L32-0.1', label='OUR RENDER · REAL LIGHT BENDING'),
     dict(type='still', file='nasa-iss069e020459.jpg', zoom=[1.0, 1.18], centre=[[.5, .5], [.5, .45]], to='W32:watching', label='REAL PHOTO · NICER ON THE SPACE STATION', credit='NASA (ISS069-E-20459)'),
     P('ns_full', 'L33-0.1', args=dict(t0=8.0), label='OUR RENDER · HOT SPOTS AT THE MAGNETIC POLES'),
@@ -185,7 +185,7 @@ S['notes'] = dict(
     credits_title='Image and video credits (CC BY items are modified: zoomed, graded, cropped)',
     credits=['Space station footage and the pulsar simulation: NASA\'s Goddard Space Flight Center', 'Space station photos (ISS068-E-68975, ISS066-E-86970, ISS069-E-20459): NASA',
              'Sun: NASA/SDO (AIA and HMI)', 'Sirius A and B: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester)',
-             'Sagittarius A*: EHT Collaboration; ESO (CC BY 4.0)', 'NTS-2 satellite photo: U.S. Navy (NRL), public domain', 'Earth and Moon: NASA', 'Stock footage: Pexels',
+             'Sagittarius A*: EHT Collaboration; ESO (CC BY 4.0)', 'Phone shot: Filmed for Gahanarka', 'NTS-2 satellite photo: U.S. Navy (NRL), public domain', 'Earth and Moon: NASA', 'Stock footage: Pexels',
              'Stars in our sky views: Yale Bright Star Catalogue (Hoffleit & Warren); Milky Way glow: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)',
              'Black hole, neutron star and relativistic star field: our own renders (ray-traced light paths in real gravity)',
              'Music: YouTube Audio Library (Lebo Lebowitz & Tone Seeker, The Grey Room / Density & Time, TrackTribe, Loopop, DivKid, Asher Fulero)'],
@@ -208,6 +208,6 @@ S['audit'] = {
     '53': {'ten thousand years': 'history'}, '54': {'a hundredth of a second': 'summary', 'ten thousand years': 'summary'},
     '56': {'four and a half billion years': {'none': 'spoken'}}, '57': {'two and a half years': 'earth_core'},
     '60': {'fifty-six years': {'none': 'spoken in the final question'}}}
-S['version'] = 'v2 (14 Dec 2026): review fixes (moving black hole, spinning neutron star, brand, big questions, real NTS-2 photo, clock colours)'
+S['version'] = 'v3 (14 Dec 2026): narration re-voiced with Gahanarka R1 on Eleven v4 (take lv2-eleven-v4-1); own phone footage; the more-than-half star shot made clearer; v2 review fixes and the clearer voice mix'
 json.dump(S, open('episodes/lv2/spec.json', 'w'), indent=1)
 print('shots', len(shots))

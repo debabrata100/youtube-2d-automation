@@ -233,8 +233,8 @@ def atomic_clocks(t, d, tg=7.0, ts=9.5):
 
 
 def phone(t, d, name='phone-maps.mp4'):
-    """Debabrata's own phone with the map open (filmed for this video)."""
-    return A.clip(name, t, start=0.5)
+    """Debabrata's own phone with the map open (filmed for this video; account picture blurred, cut before it zooms to a town)."""
+    return A.clip(name, t, start=0.0, speed=min(1.0, 1.9 / max(d, .1)))   # 2 s of footage, never frozen at the end
 
 
 def gps(t, d, tn=6.0):
@@ -416,7 +416,7 @@ def crush(t, d, star='sun'):
     yy, xx = np.ogrid[:H, :W]; fl = math.exp(-((t - (d - .6)) / .25) ** 2) if t > d - 1.2 else 0
     g = np.exp(-((xx - W / 2) ** 2 + (yy - H / 2) ** 2) / (2 * (30 + 200 * fl) ** 2)).astype(np.float32)
     img = np.clip(img + (g * (120 * u + 255 * fl))[..., None], 0, 255).astype(np.uint8)
-    return img
+    return _shade_top(img)                                   # the clocks' text sits above the Sun's top edge
 
 
 # ------------------------------------------------------------------ chapter 4 (Sirius B)
@@ -481,9 +481,9 @@ def ns_city(t, d):
 SPIN = 0.9          # rad per film second (the real star turns 346 times a second; slowed right down to be seen)
 
 
-def _ns(name, t):
+def _ns(name, t, far_gain=1.0):
     p = _r(name + '.map')
-    if os.path.exists(p): return NM.frame(p, SPIN * t, expo=.8 * (.5 if name == 'ns_off' else 1))   # no bending: no redshift dimming either
+    if os.path.exists(p): return NM.frame(p, SPIN * t, expo=.8 * (.5 if name == 'ns_off' else 1), far_gain=far_gain)   # no bending: no redshift dimming either
     im = cv2.imread(_r(name + '.ppm'));  return im if im is not None else np.zeros((1080, 960 if name != 'ns_full' else 1920, 3), np.uint8)
 
 
@@ -497,14 +497,31 @@ def _shade_top(img):
     img[:290] = (img[:290].astype(np.float32) * _top_shade()[:290]).astype(np.uint8); return img
 
 
-def ns_compare(t, d, ton=2.0):
-    pair = np.hstack([_ns('ns_off', t), _ns('ns_on', t)]); img = _shade_top(A.kb(pair, t, d, 1.0, 1.06, (.5, .5), (.5, .5)))
-    put(img, 'IF LIGHT WENT STRAIGHT', W * .25, 940, align='c', op=ramp(t, .3, .8), name='bebas', size=58, weight=None, color=WHITE)
-    put(img, 'YOU SEE HALF', W * .25, 1005, align='c', op=ramp(t, .3, .8), size=28, weight=600, track=0.12, color=ICE)
-    put(img, 'REAL GRAVITY BENDS IT', W * .75, 940, align='c', op=ramp(t, ton, ton + .5), name='bebas', size=58, weight=None, color=WHITE)
-    put(img, 'YOU SEE MORE THAN HALF', W * .75, 1005, align='c', op=ramp(t, ton, ton + .5), size=28, weight=600, track=0.12, color=AMBER)
-    cv2.line(img, (W // 2, 0), (W // 2, H), (40, 40, 44), 3)
-    put(img, 'OUR RENDER · NEAR SIDE BLUE, FAR SIDE ORANGE', W / 2, 860, align='c', size=22, weight=500, track=0.1, color=GREY)
+def ns_compare(t, d, ton=2.0, tb=None):
+    """Light straight vs bent by the star's gravity, both stars whole in their panels. With gravity the far side
+    (orange) wraps into view as a ring; at `ton` it lights up and is pointed out: you see more than half."""
+    tb = ton - 1.5 if tb is None else tb
+    k = ease(ramp(t, ton, ton + .6)); img = stars(5, .5).copy(); sc = .72; cy = 480
+    for i, name in enumerate(('ns_off', 'ns_on')):
+        pan = _ns(name, t, far_gain=1 + 1.2 * k * (i == 1))
+        pan = cv2.resize(pan, (int(960 * sc), int(1080 * sc)), interpolation=cv2.INTER_AREA)
+        x0, y0 = i * 960 + (960 - pan.shape[1]) // 2, cy - pan.shape[0] // 2
+        reg = img[y0:y0 + pan.shape[0], x0:x0 + pan.shape[1]]
+        yy, xx = np.ogrid[:pan.shape[0], :pan.shape[1]]; rr = np.hypot(xx - pan.shape[1] / 2, yy - pan.shape[0] / 2) / (pan.shape[1] / 2)
+        m = np.clip((1.0 - rr) / .06, 0, 1)[..., None]                  # soft round edge: no panel box
+        img[y0:y0 + pan.shape[0], x0:x0 + pan.shape[1]] = np.maximum(reg, (pan * m).astype(np.uint8))
+    img = _shade_top(img)
+    cv2.line(img, (W // 2, 160), (W // 2, H - 40), (40, 40, 44), 2)
+    put(img, 'IF LIGHT WENT STRAIGHT', W * .25, 900, align='c', op=ramp(t, .3, .8), name='bebas', size=58, weight=None, color=WHITE)
+    put(img, 'YOU SEE HALF', W * .25, 965, align='c', op=ramp(t, .3, .8), size=28, weight=600, track=0.12, color=ICE)
+    put(img, 'REAL GRAVITY BENDS IT', W * .75, 900, align='c', op=ramp(t, tb, tb + .5), name='bebas', size=58, weight=None, color=WHITE)
+    put(img, 'YOU SEE MORE THAN HALF', W * .75, 965, align='c', op=ramp(t, ton, ton + .5), size=28, weight=600, track=0.12, color=AMBER)
+    if k > 0:                                                # point at the ring: that's the back of the star
+        R = 470 * sc; a = math.radians(-38); px, py = int(1440 + .94 * R * math.cos(a)), int(cy + .94 * R * math.sin(a))
+        lx, ly = 1880, 175; col = tuple(int(c * k) for c in (90, 170, 255))
+        cv2.line(img, (lx - 150, ly + 22), (px, py), col, 3, cv2.LINE_AA); cv2.circle(img, (px, py), 7, col, -1, cv2.LINE_AA)
+        put(img, 'THE BACK OF THE STAR', lx, ly - 18, align='r', op=k, name='bebas', size=40, weight=None, color=AMBER)
+    put(img, 'OUR RENDER · NEAR SIDE BLUE, FAR SIDE ORANGE', W / 2, 1040, align='c', size=22, weight=500, track=0.1, color=GREY)
     return img
 
 

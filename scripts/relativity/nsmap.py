@@ -52,14 +52,14 @@ def _aces(x):
     return np.clip(x, 0, 1) ** (1 / 2.2)
 
 
-def frame(path, spin, expo=0.8):
+def frame(path, spin, expo=0.8, far_gain=1.0):
     """BGR uint8 picture of the star turned by `spin` radians."""
     M = load(path); tex, hot = texture()
     u = (((M['lon'] + spin) / (2 * np.pi) + .5) % 1.0 * TW).astype(np.float32)
     T = cv2.remap(tex, u, M['v'], cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)[..., None]
     S = cv2.remap(hot, u, M['v'], cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)[..., None]
     near = np.array([.52, .76, 1.0], np.float32); far = np.array([1.0, .58, .22], np.float32)
-    base = far + (near - far) * M['face']
+    base = far * far_gain + (near - far * far_gain) * M['face']           # far_gain > 1 picks out the far side
     star = (base * T * (.45 + .55 * M['lam']) + S * np.array([1.0, .95, .9], np.float32)) * M['w'] * expo
     lin = M['bg'] + star
     img = (_aces(lin) * 255).astype(np.uint8)[..., ::-1]

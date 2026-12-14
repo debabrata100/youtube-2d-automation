@@ -518,6 +518,12 @@
   },
   {
    "type": "plugin",
+   "fn": "phone",
+   "to": "W8:GPS-0.1",
+   "credit": "Filmed for Gahanarka"
+  },
+  {
+   "type": "plugin",
    "fn": "gps",
    "to": "L9-0.1",
    "credit": "Earth: NASA",
@@ -758,6 +764,9 @@
    "fn": "ns_compare",
    "to": "L31-0.1",
    "args": {
+    "tb": {
+     "rel": "W30:bends"
+    },
     "ton": {
      "rel": "W30:more than"
     }
@@ -1892,6 +1901,7 @@
    "Sun: NASA/SDO (AIA and HMI)",
    "Sirius A and B: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester)",
    "Sagittarius A*: EHT Collaboration; ESO (CC BY 4.0)",
+   "Phone shot: Filmed for Gahanarka",
    "NTS-2 satellite photo: U.S. Navy (NRL), public domain",
    "Earth and Moon: NASA",
    "Stock footage: Pexels",
@@ -2028,5 +2038,5 @@
    }
   }
  },
- "version": "v2 (14 Dec 2026): review fixes (moving black hole, spinning neutron star, brand, big questions, real NTS-2 photo, clock colours)"
+ "version": "v3 (14 Dec 2026): narration re-voiced with Gahanarka R1 on Eleven v4 (take lv2-eleven-v4-1); own phone footage; the more-than-half star shot made clearer; v2 review fixes and the clearer voice mix"
 }
