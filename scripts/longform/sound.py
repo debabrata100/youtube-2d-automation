@@ -75,6 +75,20 @@ def voice_fx(x, sr, F):
     return y.astype(np.float32)
 
 
+def duck_bed(m, voice, D, sr=SR):
+    """Music bed level, ducked under the voice; with mid_dip_db the music's 0.4-5 kHz is also carved out while
+    the voice speaks, so words stay clear on phone and laptop speakers. Returns (bed, duck curve)."""
+    win = int(D.get('window', .3) * sr)
+    env = np.convolve(np.abs(voice), np.ones(win) / win, 'same')
+    fl = D.get('floor', .32); duck = fl + (1 - fl) / (1 + (env / D.get('knee', .02)) ** D.get('power', 1.3))
+    m = m * (10 ** (D.get('bed_db', -7) / 20) * duck[:, None])
+    if D.get('mid_dip_db'):
+        from scipy.signal import butter, sosfiltfilt
+        mid = sosfiltfilt(butter(2, [400, 5000], 'bandpass', fs=sr, output='sos'), m, axis=0).astype(np.float32)
+        m += mid * (10 ** (D['mid_dip_db'] / 20) - 1) * np.clip((1 - duck) / (1 - fl), 0, 1)[:, None]
+    return m.astype(np.float32), duck
+
+
 def place(buf, clip, at, gain_db, sr=SR):
     i = int(at * sr); j = min(len(buf), i + len(clip))
     if i < len(buf): buf[i:j] += clip[:j - i] * 10 ** (gain_db / 20)
@@ -234,16 +248,8 @@ def build(spec_path, meta_path, out_wav, out_timing):
         s0, s1 = int(at(s['from']) * sr), int(at(s['to']) * sr)
         gs = np.ones(N, np.float32); r0, r1 = int(s.get('ease_in', .25) * sr), int(s.get('swell', 1.6) * sr); fl = s.get('floor', .06)
         gs[s0 - r0:s0] = np.linspace(1, fl, r0); gs[s0:s1] = fl; gs[s1:s1 + r1] = np.linspace(fl, 1, r1) ** 2; m *= gs[:, None]
-    D = C.get('duck', {})                 # music bed level + follow the voice down
-    win = int(D.get('window', .3) * sr)
-    env = np.convolve(np.abs(voice), np.ones(win) / win, 'same')
-    fl = D.get('floor', .32); duck = fl + (1 - fl) / (1 + (env / D.get('knee', .02)) ** D.get('power', 1.3))
-    m *= 10 ** (D.get('bed_db', -7) / 20) * duck[:, None]
-    if D.get('mid_dip_db'):              # under speech, also carve the music's 0.4-5 kHz out of the voice's way
-        from scipy.signal import butter, sosfiltfilt
-        mid = sosfiltfilt(butter(2, [400, 5000], 'bandpass', fs=sr, output='sos'), m, axis=0).astype(np.float32)
-        talk = np.clip((1 - duck) / (1 - fl), 0, 1)[:, None]
-        m += mid * (10 ** (D['mid_dip_db'] / 20) - 1) * talk
+    D = C.get('duck', {})                 # music bed level + follow the voice down (and clear the voice's band)
+    m, duck = duck_bed(m, voice, D, sr)
     B = C.get('breaths')                  # music-only breaths open up between lines
     if B:
         for x in T:
@@ -351,9 +357,9 @@ def build_short(spec_path, voice_wav, out_wav, timing=None):
         if q.get('fade_in'): k = int(q['fade_in'] * sr); seg[:k] *= np.linspace(0, 1, k)[:, None]
         if q.get('fade_out'): k = int(q['fade_out'] * sr); seg[-k:] *= np.linspace(1, 0, k)[:, None]
         i = int(a * sr); m[i:i + n] += seg[:N - i]
-    D = C.get('duck', {}); win = int(D.get('window', .3) * sr)
-    env = np.convolve(np.abs(v), np.ones(win) / win, 'same')
-    fl = D.get('floor', .32); m *= 10 ** (D.get('bed_db', -7) / 20) * (fl + (1 - fl) / (1 + (env / D.get('knee', .02)) ** D.get('power', 1.3)))[:, None]
+    if C.get("voice_fx"):                 # the stem or own take is unprocessed; never set this when the long spec has voice_fx too
+        pk = np.abs(v).max(); v = voice_fx(v, sr, C['voice_fx']); v *= pk / max(np.abs(v).max(), 1e-9)
+    m, _ = duck_bed(m, v, C.get('duck', {}), sr)
     es = C.get('end_soften')
     if es: m[-int(es[0] * sr):] *= np.linspace(1, es[1], int(es[0] * sr))[:, None]
     for h in C.get('hits', []):
