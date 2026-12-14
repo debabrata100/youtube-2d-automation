@@ -1,16 +1,48 @@
 {
- "note": "14 Dec 2026, brand-safe voice test. (1) Gahanarka R1 on Multilingual v2 (control) vs on Eleven v4. (2) Three new channel voices from Voice Design, written for clarity on phone speakers (3 previews each). Same text throughout; listened blind after the same voice EQ and loudness match. Library voices (Brian, George) dropped: used by many channels.",
+ "note": "14 Dec 2026, brand-safe voice test. (1) Gahanarka R1 on Multilingual v2 (control) vs on Eleven v4. (2) Three new channel voices from Voice Design aimed at what Debabrata liked in Mysterious Space's narrator (deep male, neutral accent, warm storyteller, confident authority, calm pace, clear on any speaker), described in words only: no reference audio of their narrator, so the result is our own voice. 3 previews each; listened blind after the same voice EQ and loudness match.",
  "text": "Take one step here, and about ten thousand years pass on Earth. No trick. No wormhole. Just Einstein, and something that really happened. Eight hours later, you wake up. On Earth, fifty-six years have passed.",
  "variants": [
-  {"label": "r1-v2", "voice": "q80kpsDmnu4IR4Zm7jWZ", "model": "eleven_multilingual_v2", "voiceSettings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0, "use_speaker_boost": true, "speed": 1}, "seed": 232},
-  {"label": "r1-v4", "voice": "q80kpsDmnu4IR4Zm7jWZ", "model": "eleven_v4", "voiceSettings": {"stability": 0.5, "similarity_boost": 0.75}}
+  {
+   "label": "r1-v2",
+   "voice": "q80kpsDmnu4IR4Zm7jWZ",
+   "model": "eleven_multilingual_v2",
+   "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "use_speaker_boost": true,
+    "speed": 1
+   },
+   "seed": 232
+  },
+  {
+   "label": "r1-v4",
+   "voice": "q80kpsDmnu4IR4Zm7jWZ",
+   "model": "eleven_v4",
+   "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   }
+  }
  ],
  "designs": [
-  {"label": "new-male", "model": "eleven_ttv_v3", "seed": 1401,
-   "description": "Calm, curious male documentary narrator in his mid-thirties with a neutral international English accent. Clear, bright mid-range voice with crisp consonants that carries well on phone speakers; warm, but not deep or booming. Measured pace, quiet wonder, confident and intimate, like telling one friend something astonishing under a night sky. Clean studio recording, close microphone, no reverb."},
-  {"label": "new-female", "model": "eleven_ttv_v3", "seed": 1402,
-   "description": "Calm, curious female documentary narrator in her thirties with a neutral international English accent. Clear, warm mid-range voice with crisp diction that carries well on phone speakers; not breathy, not dramatic. Measured pace, quiet wonder, confident and intimate, like telling one friend something astonishing under a night sky. Clean studio recording, close microphone, no reverb."},
-  {"label": "new-indian", "model": "eleven_ttv_v3", "seed": 1403,
-   "description": "Calm, curious male science narrator in his thirties with a light, educated Indian English accent. Clear, bright mid-range voice with crisp consonants that carries well on phone speakers; warm, not deep or booming. Measured pace, quiet wonder, confident and intimate, like telling one friend something astonishing under a night sky. Clean studio recording, close microphone, no reverb."}
+  {
+   "label": "deep-a",
+   "model": "eleven_ttv_v3",
+   "seed": 1401,
+   "description": "Deep, warm male narrator in his forties with a resonant baritone, neutral, hard-to-place international English accent. Warm storyteller who sounds like a confident documentary presenter: calm and unhurried, with quiet wonder, speaking to one listener. Crisp, precise articulation so every word stays clear even on a small phone speaker. Clean studio recording, close microphone, no reverb, no music."
+  },
+  {
+   "label": "deep-b",
+   "model": "eleven_ttv_v3",
+   "seed": 1402,
+   "description": "Deep male narrator in his late thirties, rich and smooth but not booming, with a slightly brighter edge to the tone; neutral, hard-to-place international English accent. Warm storyteller who sounds like a confident documentary presenter: calm and unhurried, with quiet wonder, speaking to one listener. Crisp, precise articulation so every word stays clear even on a small phone speaker. Clean studio recording, close microphone, no reverb, no music."
+  },
+  {
+   "label": "deep-c",
+   "model": "eleven_ttv_v3",
+   "seed": 1403,
+   "description": "Low, velvety male narrator in his fifties with gentle gravitas and a hint of a smile in the voice; neutral, hard-to-place international English accent. Warm storyteller who sounds like a confident documentary presenter: calm and unhurried, with quiet wonder, speaking to one listener. Crisp, precise articulation so every word stays clear even on a small phone speaker. Clean studio recording, close microphone, no reverb, no music."
+  }
  ]
 }
