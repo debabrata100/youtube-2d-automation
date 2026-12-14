@@ -436,7 +436,7 @@ def wd_glow(t, d):
 
 # ------------------------------------------------------------------ chapter 5 (neutron star)
 def ns_city(t, d):
-    return A.kb(TS.ns_city(t + 0.4), t, d, 1.0, 1.1, (.47, .52), (.47, .52))
+    return TS.ns_city(t + 0.4, push=0.1 * ease(t / max(d, .1)))
 
 
 @functools.lru_cache(1)

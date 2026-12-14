@@ -489,7 +489,6 @@
    "type": "plugin",
    "fn": "gps",
    "to": "L9-0.1",
-   "label": "TRUE SCALE",
    "credit": "Earth: NASA",
    "args": {
     "tn": {

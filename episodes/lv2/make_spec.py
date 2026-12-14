@@ -27,7 +27,7 @@ shots = [
     # 1 - it's already happening to you
     P('head_feet', 'L7-0.1', args=dict(th='W6:head'), credit=PEX),
     P('atomic_clocks', 'L8-0.1', args=dict(tg='W7:Gravity', ts='W7:So does'), label='ILLUSTRATION'),
-    P('gps', 'L9-0.1', args=dict(tn='W8:thirty-eight'), label='TRUE SCALE', credit='Earth: NASA'),
+    P('gps', 'L9-0.1', args=dict(tn='W8:thirty-eight'), credit='Earth: NASA'),
     P('map_drift', 'L10-0.1', label='ILLUSTRATION · NOT A REAL CITY'),
     P('drift_graph', 'L11-0.05', args=dict(tm='W10:drifted')),
     P('dark_stars', 'L12-0.1'),

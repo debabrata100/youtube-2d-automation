@@ -142,7 +142,7 @@ def gps(t=6.0):
             ex, ey = rs * math.cos(th), rs * 0.42 * math.sin(th)
             x = cx + ex * math.cos(rot) - ey * math.sin(rot); y = cy + ex * math.sin(rot) + ey * math.cos(rot)
             ov.circle(x, y, 5.5, (255, 235, 200), 0.95 * a_gps, fill=True)
-    post.append(scale_bar(ov, fr, 80, H - 90, 10000, ppk, '10,000 KM', a=a_gps))
+    post.append(scale_bar(ov, fr, 80, H - 170, 10000, ppk, '10,000 KM', a=a_gps))
     fr = ov.onto(fr)
     for p in post: fr = p(fr)
     fr = text(fr, 'ISS · 400 KM UP', cx + (R_EARTH + ISS_ALT) * ppk * 0.72 + 18, cy - (R_EARTH + ISS_ALT) * ppk * 0.72 - 40, 30, (255, 235, 180), a=a_iss)
@@ -244,8 +244,13 @@ def night_city(span_km=80.0, seed=3):
     return np.clip(fr + np.array([12, 7, 5], np.float32), 0, 255).astype(np.uint8), ppk
 
 
-def ns_city(t=6.0):
-    city, ppk = night_city(); fr = city.copy(); cx, cy = W * 0.47, H * 0.52
+def ns_city(t=6.0, push=0.0):
+    """push > 0 zooms the city (and the star with it) around the star, keeping all text sharp and in frame."""
+    city, ppk = night_city(); cx, cy = W * 0.47, H * 0.52
+    if push > 0:
+        z = 1 + push; M = np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]])
+        city = cv2.warpAffine(city, M, (W, H), flags=cv2.INTER_LINEAR); ppk *= z
+    fr = city.copy()
     a1 = ease((t - 0.5) / 1.0); r = R_NS * ppk
     # the star itself: a blinding blue-white ball with a soft halo; the city dims around it
     yy, xx = np.mgrid[:H, :W].astype(np.float32); d = np.hypot(xx - cx, yy - cy) / r
@@ -258,7 +263,7 @@ def ns_city(t=6.0):
     ov.circle(cx, cy, r + 6, (255, 255, 255), 0.85 * a1, 2.5, dash=[12, 8])
     ov.line(cx - r, cy + r + 34, cx + r, cy + r + 34, AMBER, a1, 3)
     for x in (cx - r, cx + r): ov.line(x, cy + r + 24, x, cy + r + 44, AMBER, a1, 3)
-    post = [scale_bar(ov, fr, 80, H - 90, 10, ppk, '10 KM', a=1.0)]
+    post = [scale_bar(ov, fr, 80, H - 170, 10, ppk, '10 KM', a=1.0)]
     fr = ov.onto(fr)
     for p in post: fr = p(fr)
     fr = text(fr, '~25 KM ACROSS', cx, cy + r + 58, 40, AMBER, align='center', weight=600, a=a1)
