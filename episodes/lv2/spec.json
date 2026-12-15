@@ -20,7 +20,7 @@
   {
    "section": "cold",
    "text": "Take one step here, and about ten thousand years pass on Earth.",
-   "pause": 1.3,
+   "pause": 0.5,
    "mark": null
   },
   {
@@ -1138,7 +1138,7 @@
      "reset"
     ],
     [
-     "E0-0.2",
+     "W0:years",
      1,
      315576000000.0
     ],
@@ -1595,14 +1595,25 @@
    "cues": [
     {
      "track": "lark",
+     "from": "L0-0.4",
+     "to": "L1-2.0",
+     "gain": -12,
+     "anchor": [
+      0.45,
+      "L0-0.4"
+     ],
+     "why": "a quiet bed from the first frame: never total silence in the hook"
+    },
+    {
+     "track": "lark",
      "from": "L1-0.8",
      "to": "S:ch1-0.6",
      "gain": -2,
      "anchor": [
-      2.0,
-      "L1-0.8"
+      0.45,
+      "L0-0.4"
      ],
-     "why": "curious D-minor pulse under the setup and the question"
+     "why": "the same bed rises (same alignment, so the crossfade is seamless): curious D-minor pulse under the setup and the question"
     },
     {
      "track": "fifth",

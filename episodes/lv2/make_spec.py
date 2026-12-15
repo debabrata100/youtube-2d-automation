@@ -104,7 +104,7 @@ S['devices'] = dict(
         windows=[[0.7, 1.1, 'L1-0.6', 'L1-0.2'], ['L3+6.0', 'L3+6.5', 'L5-0.4', 'L5'], ['L12+0.6', 'L12+1.1', 'E16+0.2', 'E16+0.6'],
                  ['L18', 'L18+0.5', 'E21', 'E21+0.4'], ['L23', 'L23+0.5', 'E27', 'E27+0.4'], ['L30', 'L30+0.5', 'E33+1.0', 'E33+1.4'],
                  ['L39-0.5', 'L39', 'E40+1.5', 'E40+2.0'], ['L49', 'L49+0.5', 'E53+0.5', 'E53+0.9']],
-        keys=[[0.9, 0, 0, 'reset'], ['E0-0.2', 1, 1e4 * Y], ['L3+6.0', 0, 0, 'reset'],
+        keys=[[0.9, 0, 0, 'reset'], ['W0:years', 1, 1e4 * Y], ['L3+6.0', 0, 0, 'reset'],   # 10,000 Y lands on 'years' and holds while the line ends
               ['L12+0.6', 0, 0, 'reset'], ['L14+1.0', Y, Y + 0.01],
               ['L17', 0, 0, 'reset'], ['E19-0.2', 2629800, 2629805.5],
               ['L22', 0, 0, 'reset'], ['E25-0.2', 604800, 604962],
@@ -141,7 +141,8 @@ S['sound'] = dict(
                 haunt='assets/music/12-lv2-haunted-forest.mp3', stb='assets/music/12-lv2-spacetime-blues.mp3',
                 cmd='assets/music/12-lv2-commander-impulse.mp3', rip='assets/music/12-lv2-ripples-in-time.mp3'),
     music=dict(xfade=1.2, cues=[
-        {'track': 'lark', 'from': 'L1-0.8', 'to': 'S:ch1-0.6', 'gain': -2, 'anchor': [2.0, 'L1-0.8'], 'why': 'curious D-minor pulse under the setup and the question'},
+        {'track': 'lark', 'from': 'L0-0.4', 'to': 'L1-2.0', 'gain': -12, 'anchor': [0.45, 'L0-0.4'], 'why': 'a quiet bed from the first frame: never total silence in the hook'},
+        {'track': 'lark', 'from': 'L1-0.8', 'to': 'S:ch1-0.6', 'gain': -2, 'anchor': [0.45, 'L0-0.4'], 'why': 'the same bed rises (same alignment, so the crossfade is seamless): curious D-minor pulse under the setup and the question'},
         {'track': 'fifth', 'from': 'S:ch1-0.6', 'to': 'L16+1.6', 'gain': -3, 'anchor': [8.0, 'S:ch1'], 'why': 'same key, more drive: GPS, then the station'},
         {'track': 'rud', 'from': 'L16+1.6', 'to': 'S:ch5-0.6', 'gain': 1, 'anchor': [100.0, 'L16+1.7'], 'why': 'slow, heavy build across the Sun and Sirius B'},
         {'track': 'batt', 'from': 'S:ch5-0.6', 'to': 'E33+0.1', 'gain': -1, 'anchor': [20.0, 'S:ch5'], 'why': 'darker drive for the neutron star; drops out on "Now it stops being a number"'},

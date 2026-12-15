@@ -806,7 +806,7 @@ def clock_sfx(ctx):
     def tock(t, g=-6): place(ctx.sfx, S.tock(), t, g, sr)
     def race(t, dur, r0, r1, g=-8, settle=0.0): place(ctx.sfx, S.race(dur, r0, r1, settle=settle), t, g, sr)
     # scene 1: the footfall, then Earth's clock races to 10,000 years while yours ticks
-    tock(1.25, -2); place(ctx.sfx, S.impact(2.0), 1.25, -12, sr); race(1.3, 3.2, 3, 160, -9, settle=1.0)
+    tock(1.25, -2); place(ctx.sfx, S.impact(2.0), 1.25, -12, sr); race(1.3, at('W0:years') - 1.3, 3, 160, -9, settle=1.0)   # lands with the clock on 'years'
     for k in range(1, 4): tock(1.25 + k, -9)
     # trip results, escalating
     tock(at('L14+1.0'), -8); place(ctx.sfx, S.glass(), at('L14+1.02'), -10, sr)
