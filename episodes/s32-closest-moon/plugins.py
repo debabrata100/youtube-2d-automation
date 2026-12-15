@@ -216,10 +216,35 @@ def hand_tease(t, d):
     return hand_scene(.7 * ease(min(1.0, (api.NOW + .25) / (d + .25))), api.NOW, idx)
 
 
+# ---- Debabrata's over-the-shoulder clip (S33_SHOULDER = folder from prep_shoulder.py) on "Hold out your little
+# finger": he raises his little finger toward the Moon; the cut to the close-up then finishes the move on "The nail".
+SHOULDER = os.environ.get('S33_SHOULDER')
+SHT = _json.load(open(os.path.join(SHOULDER, 'track.json'))) if SHOULDER else None
+PAYOFF_FROM = 'W5:The-0.1' if SHOULDER else 'L5-0.1'
+SH_MOON = (660, 478, 16)              # Moon centre in the background's frame (frame 236) and its true-size diameter
+# Phone main camera, 4K vertical: ~67 deg across the 1920-px height = ~29 px per degree, so the 0.557-deg Moon is ~16-18 px.
+# Parallax: the camera is behind and left of his eye, so the Moon his nail covers appears just above-left of the tip.
+
+
+def shoulder(t, d):
+    """Over his shoulder: the little finger rises toward the true-size Moon, which stays fixed to the sky."""
+    n = SHT['last'] - SHT['first']; idx = SHT['first'] + min(int(round(t * 30)), n)
+    im = cv2.imread(os.path.join(SHOULDER, f'f_{idx:04d}.jpg'))
+    lut = np.clip(255 * (np.arange(256) / 255) ** 1.1 * .88, 0, 255).astype(np.uint8); im = cv2.LUT(im, lut)
+    im = cv2.transform(im, np.array([[1.03, .02, 0], [0, .98, .01], [0, .02, .92]], np.float32))
+    bx, by = SHT['bg'][str(idx)]; x, y, dm = SH_MOON; x, y = x + bx, y + by
+    sky = im.copy(); sky = glow(sky, x, y, dm * 6, .7, (90, 80, 70)); sky = glow(sky, x, y, dm * 1.6, .45, (150, 145, 140))
+    m = moon(dm).copy(); m[..., :3] = np.clip(175 + .35 * m[..., :3].astype(np.float32), 0, 255).astype(np.uint8)
+    sky = paste(sky, m, x, y)                                              # a phone sees the full Moon nearly white
+    g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)                                   # keep the hand in front of the Moon
+    front = cv2.GaussianBlur((g > 60).astype(np.float32), (5, 5), 0)[..., None]
+    return (im * front + sky * (1 - front)).astype(np.uint8)
+
+
 def hand_payoff(t, d):
     """The end: the same shot finishes, the nail covers the Moon on "covers", holds, then the arm lowers back to the
     frame-0 pose in the last half second so the replay is seamless."""
-    tc = at('W5:covers') - at('L5-0.1'); u = ease(ramp(t, d - .55, d - 1 / 30))
+    tc = at('W5:covers') - at(PAYOFF_FROM); u = ease(ramp(t, d - .55, d - 1 / 30))
     f0 = .7 * ease(.25 / (at('W0:since-0.2') + .25))                       # hand_tease's lift at frame 0
     lift = lerp(.7 + .3 * ease(min(1.0, t / max(.3, tc))), f0, u)
     idx = HC['first'] + pingpong(int(round((d - t) * 30)), HC['last'] - HC['first'] + 1) if HC else None   # ends on frame 0's frame
