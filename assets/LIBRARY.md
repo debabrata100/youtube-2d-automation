@@ -124,4 +124,4 @@ Earlier Shorts' NASA/JPL/Apollo photos (public domain). The originals from `Down
 | footage/lv2/phone/VID20261214103719.mp4 | Debabrata's foot taking a step (tested for 34's opening, not used: floor and second leg in shot) | own footage | Debabrata (own) | spare |
 | footage/s33-closest-moon/VID20261214174141.mp4 | Debabrata pointing at the night sky, filmed for Short 33 (not for 34) | own footage | Debabrata (own) | Short 33 |
 
-Our renders for LV2 (not in git; remake with `scripts/relativity`): bhA.mp4 / bhB.mp4 (`bh` + `bhshade`), ns_off/ns_on/ns_full.ppm (`bh` with a star).
+Our renders for LV2 (not in git; remake with `scripts/relativity`): bhA.mp4 / bhB.mp4 (`bh` + `bhshade`), ns_off/ns_on/ns_full.ppm (`bh` with a star). For the LV2 Shorts: bhV.mp4, the black hole upright for phones (`BH_CACHE=v.cache bhr 1080 1920 16 84 58 25 sky4k.ppm v.ppm 3 12 1.0 1 4300 0`, then `bhshade v.cache 0.7 0 0.5 1080 -` piped to ffmpeg at 30 fps).

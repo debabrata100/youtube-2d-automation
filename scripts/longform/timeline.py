@@ -61,14 +61,22 @@ class Timeline:
 
 
 def cut_from(src_timing, src_lines, segments, pre=.06, lead=.04, post=.08):
-    """A Short's narration as pieces of a long video's take. segments: [[line, from_word or null, pause after], ...].
+    """A Short's narration as pieces of a long video's take. segments: [[line, from_word or null, pause after], ...]
+    or [line, from_word, pause, until_word]: the piece then stops just before until_word (its text is cut there too).
     Returns (timing, lines, plan): the Short's own timing (lines renumbered 0..n-1) and the cut list for the sound."""
     src = Timeline(src_timing, src_lines); t = 0.0; out, lines, plan = [], [], []
-    for k, (i, w, pause) in enumerate(segments):
-        L = src.L[i]; a = (src.word(i, w) - pre) if w else L['start'] - lead; b = L['end'] + post
-        out.append(dict(i=k, src=i, t0=t, a=a, b=b, src_start=L['start'], src_end=L['end'], cofs=L.get('cofs'), word=w,
-                        start=t + (L['start'] - a), end=t + (L['end'] - a)))
-        lines.append(src_lines[i]); plan.append(dict(line=i, a=a, b=b, t0=t, word=w)); t += (b - a) + pause
+    for k, seg in enumerate(segments):
+        i, w, pause = seg[:3]; w2 = seg[3] if len(seg) > 3 else None
+        sh = 0.0
+        if w and '@' in w: w, sh = w.split('@')[0], float(w.split('@')[1])      # 'word@-0.1': start that much earlier/later
+        L = src.L[i]; a = (src.word(i, w) - pre + sh) if w else L['start'] - lead
+        ln = src_lines[i]; end = L['end']
+        if w2:                                            # stop before a word: cut in the pause before it (alignment
+            ci = ln['text'].index(w2); end = src.word(i, w2) - .3; ln = dict(ln, text=ln['text'][:ci].rstrip())   # onsets can run early)
+        b = end + (post if not w2 else 0.0)
+        out.append(dict(i=k, src=i, t0=t, a=a, b=b, src_start=L['start'], src_end=end, cofs=L.get('cofs'), word=w,
+                        start=t + (L['start'] - a), end=t + (end - a)))
+        lines.append(ln); plan.append(dict(line=i, a=a, b=b, t0=t, word=w)); t += (b - a) + pause
     return dict(total=t, title=0.0, lines=out, sections={}), lines, plan
 
 

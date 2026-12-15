@@ -1,0 +1,195 @@
+{
+ "title": "One Step Here = 10,000 Years on Earth",
+ "layout": "short",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "assets": [
+  "assets/footage/lv2",
+  "assets/footage/lv1",
+  "assets/nasa/lv2"
+ ],
+ "plugins": "episodes/lv2/shorts/plugins.py",
+ "text": {
+  "adaptive": true
+ },
+ "source": {
+  "spec": "episodes/lv2/spec.json",
+  "segments": [
+   [
+    0,
+    null,
+    0.4
+   ],
+   [
+    46,
+    null,
+    0.35
+   ],
+   [
+    49,
+    null,
+    0.45
+   ],
+   [
+    50,
+    null,
+    0.2
+   ],
+   [
+    51,
+    null,
+    0.3
+   ],
+   [
+    52,
+    null,
+    0.4
+   ],
+   [
+    53,
+    null,
+    1.6,
+    "Give"
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "type": "plugin",
+   "fn": "b_step",
+   "to": "L1-0.1",
+   "label": "ILLUSTRATION",
+   "from": 0
+  },
+  {
+   "type": "plugin",
+   "fn": "b_hit",
+   "to": "L2-0.1",
+   "label": "ILLUSTRATION · REAL STAR POSITIONS",
+   "uses": [
+    "Star background: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)",
+    "Stars: Yale Bright Star Catalogue"
+   ]
+  },
+  {
+   "type": "plugin",
+   "fn": "b_nines",
+   "to": "L3-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "b_ride",
+   "to": "L5-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "b_second",
+   "to": "L6-0.1"
+  },
+  {
+   "type": "plugin",
+   "fn": "b_end",
+   "to": "total",
+   "label": "ILLUSTRATION"
+  }
+ ],
+ "devices": {
+  "overlays": [
+   {
+    "fn": "b_clocks"
+   }
+  ],
+  "captions": {
+   "keys": [
+    "step",
+    "thousand",
+    "years",
+    "1991",
+    "particle",
+    "cricket",
+    "five",
+    "billion",
+    "ride",
+    "blue",
+    "dark.",
+    "blazing",
+    "second",
+    "history."
+   ],
+   "y": 1330,
+   "size": 104
+  },
+  "pointer": {
+   "text": "FULL VIDEO",
+   "seconds": 2.0
+  }
+ },
+ "audit": {
+  "0": {
+   "ten thousand years": "overlay:b_clocks"
+  },
+  "1": {
+   "1991": "b_hit",
+   "ninety kilometres an hour": "b_hit"
+  },
+  "2": {
+   "five parts in a million billion billion": "b_nines"
+  },
+  "5": {
+   "One second": "b_second"
+  },
+  "6": {
+   "ten thousand years": "overlay:b_clocks",
+   "Twice as long": "b_end"
+  }
+ },
+ "sound": {
+  "cues": [
+   {
+    "track": "assets/music/12-lv2-lark-in-the-dark.mp3",
+    "track_at": 0.45,
+    "from": 0.0,
+    "to": "L1-0.3",
+    "gain": -5,
+    "fade_out": 0.5
+   },
+   {
+    "track": "assets/music/12-lv2-commander-impulse.mp3",
+    "anchor": [
+     118.0,
+     "L4"
+    ],
+    "from": "L1-0.6",
+    "to": "total",
+    "gain": 0,
+    "fade_in": 0.6
+   }
+  ],
+  "duck": {
+   "bed_db": -12,
+   "floor": 0.25,
+   "knee": 0.02,
+   "power": 1.3,
+   "window": 0.3,
+   "mid_dip_db": -6
+  },
+  "end_soften": [
+   0.6,
+   0.5
+  ],
+  "plugin": "b_sound"
+ },
+ "notes": {
+  "hook": "Take one step here, and about ten thousand years pass on Earth.",
+  "credits": [
+   "Footstep, particle and star ride: our illustrations and render (real star positions)",
+   "Star background: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO)",
+   "Stars: Yale Bright Star Catalogue (Hoffleit & Warren)",
+   "Music: \"Lark in the Dark\" and \"Commander Impulse\" (YouTube Audio Library)",
+   "Science: Bird et al. 1995 (Fly's Eye, the \"Oh-My-God\" particle)"
+  ]
+ }
+}

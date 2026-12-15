@@ -73,6 +73,8 @@ def _on_screen(F, ref, a, b):
     if ref == 'clock': return bool(D.clock) and a < D.clock['b']
     if ref == 'dualclock': return bool(D.dual) and any(w[0] < b and (len(w) < 4 or w[3] > a) for w in D.dual['wins'])
     if ref == 'cold': return a < F.cold_until
+    if ref.startswith('overlay:'):                      # a plug-in overlay drawn over the shots (e.g. a Short's clocks)
+        return any(getattr(f, '__name__', '') == ref[8:] for f in F.overlay_fns)
     return any((_name(s) == ref or (s['lab'] or '') == ref) and s['a'] < b and s['b'] > a for s in F.shots + F.inserts)
 
 
