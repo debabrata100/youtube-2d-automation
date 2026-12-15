@@ -1,0 +1,908 @@
+{
+ "schemaVersion": "1.0",
+ "id": "lv3-moon-impact",
+ "title": "What Happens When an Asteroid Hits Our Moon",
+ "topic": "Long video 3: six impacts on our Moon, from NASA's filmed 2013 flash to Theia; script v3 (fact-checked, Claude Doc 523398d4-79d1-4446-907f-56aa0f267d7c).",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, global",
+ "durationSeconds": 382.8666666666667,
+ "storyboard": "storyboards/lv3-moon-impact.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "lv3-b1",
+   "intent": "hook",
+   "narration": "You're watching a real explosion on the Moon.",
+   "phrases": [
+    "You're watching a real explosion on the Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "lv3-b2",
+   "intent": "explanation",
+   "narration": "A rock about thirty centimetres wide made it, and anyone looking up could have seen the flash.",
+   "phrases": [
+    "A rock about thirty centimetres wide made it,",
+    "and anyone looking up could have seen the flash."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 3.6
+  },
+  {
+   "id": "b3",
+   "sceneId": "lv3-b3",
+   "intent": "explanation",
+   "narration": "And a rock the size of a building could have made a far bigger one: asteroid 2024 YR4, once given a real chance of hitting our Moon.",
+   "phrases": [
+    "And a rock the size of a building could have made a far bigger one:",
+    "asteroid 2024 YR4,",
+    "once given a real chance of hitting our Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 10.7667
+  },
+  {
+   "id": "b4",
+   "sceneId": "lv3-b4",
+   "intent": "payoff",
+   "narration": "It won't. NASA checked again with the Webb telescope, and it misses.",
+   "phrases": [
+    "It won't.",
+    "NASA checked again with the Webb telescope,",
+    "and it misses."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 20.6667
+  },
+  {
+   "id": "b5",
+   "sceneId": "lv3-b5",
+   "intent": "setup",
+   "narration": "But it left a better question: what does an asteroid really do to our Moon, and what would you see from here?",
+   "phrases": [
+    "But it left a better question:",
+    "what does an asteroid really do to our Moon,",
+    "and what would you see from here?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 25.9333
+  },
+  {
+   "id": "b6",
+   "sceneId": "lv3-b6",
+   "intent": "setup",
+   "narration": "So let's hit it six times, each rock bigger than the last.",
+   "phrases": [
+    "So let's hit it six times,",
+    "each rock bigger than the last."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 34.1667
+  },
+  {
+   "id": "b7",
+   "sceneId": "lv3-b7",
+   "intent": "setup",
+   "narration": "The last one is the reason the Moon exists at all.",
+   "phrases": [
+    "The last one is the reason the Moon exists at all."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 38.7333
+  },
+  {
+   "id": "b8",
+   "sceneId": "lv3-b8",
+   "intent": "setup",
+   "narration": "Rock one: thirty centimetres, forty kilograms.",
+   "phrases": [
+    "Rock one:",
+    "thirty centimetres,",
+    "forty kilograms."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 42.7
+  },
+  {
+   "id": "b9",
+   "sceneId": "lv3-b9",
+   "intent": "explanation",
+   "narration": "It hits at twenty-five kilometres a second, about twenty-five times faster than a rifle bullet.",
+   "phrases": [
+    "It hits at twenty-five kilometres a second,",
+    "about twenty-five times faster than a rifle bullet."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 46.3667
+  },
+  {
+   "id": "b10",
+   "sceneId": "lv3-b10",
+   "intent": "explanation",
+   "narration": "There's no air to slow it down, so all that speed turns into heat at once: about five tonnes of TNT.",
+   "phrases": [
+    "There's no air to slow it down,",
+    "so all that speed turns into heat at once:",
+    "about five tonnes of TNT."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 53.6
+  },
+  {
+   "id": "b11",
+   "sceneId": "lv3-b11",
+   "intent": "explanation",
+   "narration": "For one second, a new star shines on the Moon's night side.",
+   "phrases": [
+    "For one second,",
+    "a new star shines on the Moon's night side."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 61.2
+  },
+  {
+   "id": "b12",
+   "sceneId": "lv3-b12",
+   "intent": "explanation",
+   "narration": "Months later, a NASA orbiter found the hole it left: eighteen metres wide.",
+   "phrases": [
+    "Months later,",
+    "a NASA orbiter found the hole it left:",
+    "eighteen metres wide."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 65.8333
+  },
+  {
+   "id": "b13",
+   "sceneId": "lv3-b13",
+   "intent": "explanation",
+   "narration": "And it isn't rare. NASA has filmed more than three hundred flashes like it.",
+   "phrases": [
+    "And it isn't rare.",
+    "NASA has filmed more than three hundred flashes like it."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 71.5333
+  },
+  {
+   "id": "b14",
+   "sceneId": "lv3-b14",
+   "intent": "setup",
+   "narration": "Our Moon is hit every day. Most rocks are too small to see. So what happens when one isn't?",
+   "phrases": [
+    "Our Moon is hit every day.",
+    "Most rocks are too small to see.",
+    "So what happens when one isn't?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 77.3333
+  },
+  {
+   "id": "b15",
+   "sceneId": "lv3-b15",
+   "intent": "setup",
+   "narration": "Rock two: sixty metres, as tall as a twenty-storey building. The size of 2024 YR4.",
+   "phrases": [
+    "Rock two:",
+    "sixty metres,",
+    "as tall as a twenty-storey building.",
+    "The size of 2024 YR4."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 84.2667
+  },
+  {
+   "id": "b16",
+   "sceneId": "lv3-b16",
+   "intent": "explanation",
+   "narration": "It hits with the energy of six and a half million tonnes of TNT.",
+   "phrases": [
+    "It hits with the energy of six and a half million tonnes of TNT."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 90.5667
+  },
+  {
+   "id": "b17",
+   "sceneId": "lv3-b17",
+   "intent": "explanation",
+   "narration": "From Earth, you'd see a flash brighter than any star in the night sky, lasting for minutes.",
+   "phrases": [
+    "From Earth,",
+    "you'd see a flash brighter than any star in the night sky,",
+    "lasting for minutes."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 95.5667
+  },
+  {
+   "id": "b18",
+   "sceneId": "lv3-b18",
+   "intent": "explanation",
+   "narration": "It digs a crater a kilometre wide and shakes the whole Moon: the most powerful hit there in thousands of years.",
+   "phrases": [
+    "It digs a crater a kilometre wide and shakes the whole Moon:",
+    "the most powerful hit there in thousands of years."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 102.5
+  },
+  {
+   "id": "b19",
+   "sceneId": "lv3-b19",
+   "intent": "explanation",
+   "narration": "Up to a hundred thousand tonnes of rock escape, and up to a tenth reaches Earth within days.",
+   "phrases": [
+    "Up to a hundred thousand tonnes of rock escape,",
+    "and up to a tenth reaches Earth within days."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 110.9
+  },
+  {
+   "id": "b20",
+   "sceneId": "lv3-b20",
+   "intent": "explanation",
+   "narration": "Our air burns it up: a meteor shower made of the Moon.",
+   "phrases": [
+    "Our air burns it up:",
+    "a meteor shower made of the Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 117.9
+  },
+  {
+   "id": "b21",
+   "sceneId": "lv3-b21",
+   "intent": "explanation",
+   "narration": "Nothing reaches the ground. But satellites have no air to hide behind: the ones behind your weather, TV and phone maps would take up to ten years' worth of space dust in days.",
+   "phrases": [
+    "Nothing reaches the ground.",
+    "But satellites have no air to hide behind:",
+    "the ones behind your weather,",
+    "TV and phone maps would take up to ten years' worth of space dust in days."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 122.1667
+  },
+  {
+   "id": "b22",
+   "sceneId": "lv3-b22",
+   "intent": "explanation",
+   "narration": "If it had hit, the best seats were in East Asia, Australia and across the Pacific.",
+   "phrases": [
+    "If it had hit,",
+    "the best seats were in East Asia,",
+    "Australia and across the Pacific."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 135.2
+  },
+  {
+   "id": "b23",
+   "sceneId": "lv3-b23",
+   "intent": "setup",
+   "narration": "But sixty metres is small. Has the Moon ever taken a bigger hit while people were watching?",
+   "phrases": [
+    "But sixty metres is small.",
+    "Has the Moon ever taken a bigger hit while people were watching?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 141.5
+  },
+  {
+   "id": "b24",
+   "sceneId": "lv3-b24",
+   "intent": "setup",
+   "narration": "Rock three: about two kilometres wide, the size of a small town.",
+   "phrases": [
+    "Rock three:",
+    "about two kilometres wide,",
+    "the size of a small town."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 148.4333
+  },
+  {
+   "id": "b25",
+   "sceneId": "lv3-b25",
+   "intent": "explanation",
+   "narration": "In 1178, five monks in England watched a thin crescent Moon.",
+   "phrases": [
+    "In 1178,",
+    "five monks in England watched a thin crescent Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 153.4333
+  },
+  {
+   "id": "b26",
+   "sceneId": "lv3-b26",
+   "intent": "explanation",
+   "narration": "They said its upper horn split in two, and fire and sparks sprang out.",
+   "phrases": [
+    "They said its upper horn split in two,",
+    "and fire and sparks sprang out."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 158.1333
+  },
+  {
+   "id": "b27",
+   "sceneId": "lv3-b27",
+   "intent": "explanation",
+   "narration": "For years, people said they'd watched a crater being born: Giordano Bruno, twenty-two kilometres wide.",
+   "phrases": [
+    "For years,",
+    "people said they'd watched a crater being born:",
+    "Giordano Bruno,",
+    "twenty-two kilometres wide."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 163.5667
+  },
+  {
+   "id": "b28",
+   "sceneId": "lv3-b28",
+   "intent": "explanation",
+   "narration": "But a hit that big would throw about ten million tonnes of rock at Earth: a week-long meteor storm the whole world would see.",
+   "phrases": [
+    "But a hit that big would throw about ten million tonnes of rock at Earth:",
+    "a week-long meteor storm the whole world would see."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 171.3
+  },
+  {
+   "id": "b29",
+   "sceneId": "lv3-b29",
+   "intent": "explanation",
+   "narration": "Not one record of it exists, anywhere in the world.",
+   "phrases": [
+    "Not one record of it exists,",
+    "anywhere in the world."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 180.7
+  },
+  {
+   "id": "b30",
+   "sceneId": "lv3-b30",
+   "intent": "explanation",
+   "narration": "And the crater turned out to be between one and ten million years old.",
+   "phrases": [
+    "And the crater turned out to be between one and ten million years old."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 184.7333
+  },
+  {
+   "id": "b31",
+   "sceneId": "lv3-b31",
+   "intent": "explanation",
+   "narration": "The monks most likely saw the Moon shimmering through rough air.",
+   "phrases": [
+    "The monks most likely saw the Moon shimmering through rough air."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 190.1667
+  },
+  {
+   "id": "b32",
+   "sceneId": "lv3-b32",
+   "intent": "payoff",
+   "narration": "But if a rock that size hit tonight, that storm would fill your sky too. And for most of a year, big fireballs would cross it a thousand times more often than now.",
+   "phrases": [
+    "But if a rock that size hit tonight,",
+    "that storm would fill your sky too.",
+    "And for most of a year,",
+    "big fireballs would cross it a thousand times more often than now."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 195.1667
+  },
+  {
+   "id": "b33",
+   "sceneId": "lv3-b33",
+   "intent": "explanation",
+   "narration": "So the big hits we can see are old ones. And one of them, you've already seen.",
+   "phrases": [
+    "So the big hits we can see are old ones.",
+    "And one of them,",
+    "you've already seen."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 207.3333
+  },
+  {
+   "id": "b34",
+   "sceneId": "lv3-b34",
+   "intent": "setup",
+   "narration": "Rock four: about six kilometres wide, as tall as Mount Kilimanjaro.",
+   "phrases": [
+    "Rock four:",
+    "about six kilometres wide,",
+    "as tall as Mount Kilimanjaro."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 213.3333
+  },
+  {
+   "id": "b35",
+   "sceneId": "lv3-b35",
+   "intent": "explanation",
+   "narration": "This one really hit, a hundred and eight million years ago, while dinosaurs still walked on Earth.",
+   "phrases": [
+    "This one really hit,",
+    "a hundred and eight million years ago,",
+    "while dinosaurs still walked on Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 218.5333
+  },
+  {
+   "id": "b36",
+   "sceneId": "lv3-b36",
+   "intent": "explanation",
+   "narration": "It dug a crater eighty-five kilometres wide and almost five kilometres deep.",
+   "phrases": [
+    "It dug a crater eighty-five kilometres wide and almost five kilometres deep."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 226.0
+  },
+  {
+   "id": "b37",
+   "sceneId": "lv3-b37",
+   "intent": "explanation",
+   "narration": "It sprayed bright rock in streaks up to fifteen hundred kilometres long.",
+   "phrases": [
+    "It sprayed bright rock in streaks up to fifteen hundred kilometres long."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 231.8667
+  },
+  {
+   "id": "b38",
+   "sceneId": "lv3-b38",
+   "intent": "explanation",
+   "narration": "Look at the next full Moon. Near the bottom, there's one bright spot with lines running out of it, like cracks around a stone chip in a windscreen.",
+   "phrases": [
+    "Look at the next full Moon.",
+    "Near the bottom,",
+    "there's one bright spot with lines running out of it,",
+    "like cracks around a stone chip in a windscreen."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 237.4333
+  },
+  {
+   "id": "b39",
+   "sceneId": "lv3-b39",
+   "intent": "explanation",
+   "narration": "That's Tycho, still bright enough to see from your roof. The Moon you see tonight watched the dinosaurs, and it still wears a mark from their time.",
+   "phrases": [
+    "That's Tycho,",
+    "still bright enough to see from your roof.",
+    "The Moon you see tonight watched the dinosaurs,",
+    "and it still wears a mark from their time."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 248.4333
+  },
+  {
+   "id": "b40",
+   "sceneId": "lv3-b40",
+   "intent": "payoff",
+   "narration": "Now imagine it hitting tonight. A new Tycho opens in front of you, and within days, rock three's storm comes back, dozens of times bigger.",
+   "phrases": [
+    "Now imagine it hitting tonight.",
+    "A new Tycho opens in front of you,",
+    "and within days,",
+    "rock three's storm comes back,",
+    "dozens of times bigger."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 259.4333
+  },
+  {
+   "id": "b41",
+   "sceneId": "lv3-b41",
+   "intent": "explanation",
+   "narration": "But Tycho isn't the biggest scar. That one is on the side we never see.",
+   "phrases": [
+    "But Tycho isn't the biggest scar.",
+    "That one is on the side we never see."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 269.7667
+  },
+  {
+   "id": "b42",
+   "sceneId": "lv3-b42",
+   "intent": "setup",
+   "narration": "Rock five: perhaps two hundred and sixty kilometres wide, wider than Sri Lanka.",
+   "phrases": [
+    "Rock five:",
+    "perhaps two hundred and sixty kilometres wide,",
+    "wider than Sri Lanka."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 275.2667
+  },
+  {
+   "id": "b43",
+   "sceneId": "lv3-b43",
+   "intent": "explanation",
+   "narration": "About four and a quarter billion years ago, one hit the far side of the Moon.",
+   "phrases": [
+    "About four and a quarter billion years ago,",
+    "one hit the far side of the Moon."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 281.3333
+  },
+  {
+   "id": "b44",
+   "sceneId": "lv3-b44",
+   "intent": "explanation",
+   "narration": "It left a basin two and a half thousand kilometres across, almost a quarter of the way around the Moon, and eight kilometres deep.",
+   "phrases": [
+    "It left a basin two and a half thousand kilometres across,",
+    "almost a quarter of the way around the Moon,",
+    "and eight kilometres deep."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 287.2667
+  },
+  {
+   "id": "b45",
+   "sceneId": "lv3-b45",
+   "intent": "explanation",
+   "narration": "In 2024, China's Chang'e-6 brought back the first rocks from inside it, and in 2025 scientists used them to date the hit.",
+   "phrases": [
+    "In 2024,",
+    "China's Chang'e-6 brought back the first rocks from inside it,",
+    "and in 2025 scientists used them to date the hit."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 297.0333
+  },
+  {
+   "id": "b46",
+   "sceneId": "lv3-b46",
+   "intent": "explanation",
+   "narration": "The Moon didn't break. It just carries a scar a quarter of its size.",
+   "phrases": [
+    "The Moon didn't break.",
+    "It just carries a scar a quarter of its size."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 306.1667
+  },
+  {
+   "id": "b47",
+   "sceneId": "lv3-b47",
+   "intent": "explanation",
+   "narration": "From your roof, you'd see nothing change on the Moon's face. But we'd be catching its rocks for thousands of years: about one in five pieces that escape the Moon ends up hitting Earth.",
+   "phrases": [
+    "From your roof,",
+    "you'd see nothing change on the Moon's face.",
+    "But we'd be catching its rocks for thousands of years:",
+    "about one in five pieces that escape the Moon ends up hitting Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 311.4333
+  },
+  {
+   "id": "b48",
+   "sceneId": "lv3-b48",
+   "intent": "explanation",
+   "narration": "So what would it take to break a world? Something far bigger. And it happened.",
+   "phrases": [
+    "So what would it take to break a world?",
+    "Something far bigger.",
+    "And it happened."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 325.1
+  },
+  {
+   "id": "b49",
+   "sceneId": "lv3-b49",
+   "intent": "explanation",
+   "narration": "Rock six isn't a rock. It's a planet the size of Mars, and it hit the young Earth.",
+   "phrases": [
+    "Rock six isn't a rock.",
+    "It's a planet the size of Mars,",
+    "and it hit the young Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 331.1
+  },
+  {
+   "id": "b50",
+   "sceneId": "lv3-b50",
+   "intent": "explanation",
+   "narration": "About four and a half billion years ago, the collision melted both worlds and threw molten rock into space.",
+   "phrases": [
+    "About four and a half billion years ago,",
+    "the collision melted both worlds and threw molten rock into space."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 337.4
+  },
+  {
+   "id": "b51",
+   "sceneId": "lv3-b51",
+   "intent": "explanation",
+   "narration": "Out of that debris came our Moon. One NASA simulation even suggests it may have formed in just a few hours.",
+   "phrases": [
+    "Out of that debris came our Moon.",
+    "One NASA simulation even suggests it may have formed in just a few hours."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 345.5
+  },
+  {
+   "id": "b52",
+   "sceneId": "lv3-b52",
+   "intent": "payoff",
+   "narration": "So the biggest hit in the Moon's story isn't one it survived. It's the one that made it.",
+   "phrases": [
+    "So the biggest hit in the Moon's story isn't one it survived.",
+    "It's the one that made it."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 353.6
+  },
+  {
+   "id": "b53",
+   "sceneId": "lv3-b53",
+   "intent": "closing",
+   "narration": "Our Moon is still being hit, every single day.",
+   "phrases": [
+    "Our Moon is still being hit,",
+    "every single day."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 360.3333
+  },
+  {
+   "id": "b54",
+   "sceneId": "lv3-b54",
+   "intent": "closing",
+   "narration": "Every crater you can see up there was once a flash like the one at the start of this video.",
+   "phrases": [
+    "Every crater you can see up there was once a flash like the one at the start of this video."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 364.0
+  },
+  {
+   "id": "b55",
+   "sceneId": "lv3-b55",
+   "intent": "closing",
+   "narration": "And the biggest flash of all made the Moon itself.",
+   "phrases": [
+    "And the biggest flash of all made the Moon itself."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 370.9333
+  },
+  {
+   "id": "b56",
+   "sceneId": "lv3-b56",
+   "intent": "closing",
+   "narration": "The Moon began with a flash. Our Sun will end without one, and you can already see how, in tonight's sky.",
+   "phrases": [
+    "The Moon began with a flash.",
+    "Our Sun will end without one,",
+    "and you can already see how,",
+    "in tonight's sky."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 374.9
+  }
+ ]
+}
