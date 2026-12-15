@@ -1,0 +1,1710 @@
+{
+ "title": "What Happens When an Asteroid Hits Our Moon",
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "timing": "episodes/lv3/timing.json",
+ "assets": [
+  "assets/nasa/lv3",
+  "assets/footage/lv3",
+  "assets/nasa",
+  "assets/nasa/moon-photos"
+ ],
+ "plugins": "episodes/lv3/plugins.py",
+ "text": {
+  "adaptive": true
+ },
+ "lines": [
+  {
+   "section": "cold",
+   "text": "You're watching a real explosion on the Moon.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "A rock about thirty centimetres wide made it, and anyone looking up could have seen the flash.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "And a rock the size of a building could have made a far bigger one: asteroid 2024 YR4, once given a real chance of hitting our Moon.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "It won't. NASA checked again with the Webb telescope, and it misses.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "But it left a better question: what does an asteroid really do to our Moon, and what would you see from here?",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "So let's hit it six times, each rock bigger than the last.",
+   "pause": 0.4,
+   "mark": null
+  },
+  {
+   "section": "cold",
+   "text": "The last one is the reason the Moon exists at all.",
+   "pause": 3.4,
+   "mark": "title"
+  },
+  {
+   "section": "r1",
+   "text": "Rock one: thirty centimetres, forty kilograms.",
+   "pause": 0.5,
+   "mark": "step"
+  },
+  {
+   "section": "r1",
+   "text": "It hits at twenty-five kilometres a second, about twenty-five times faster than a rifle bullet.",
+   "pause": 0.45,
+   "mark": null
+  },
+  {
+   "section": "r1",
+   "text": "There's no air to slow it down, so all that speed turns into heat at once: about five tonnes of TNT.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "r1",
+   "text": "For one second, a new star shines on the Moon's night side.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "r1",
+   "text": "Months later, a NASA orbiter found the hole it left: eighteen metres wide.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r1",
+   "text": "And it isn't rare. NASA has filmed more than three hundred flashes like it.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "r1",
+   "text": "Our Moon is hit every day. Most rocks are too small to see. So what happens when one isn't?",
+   "pause": 1.3,
+   "mark": null
+  },
+  {
+   "section": "r2",
+   "text": "Rock two: sixty metres, as tall as a twenty-storey building. The size of 2024 YR4.",
+   "pause": 0.5,
+   "mark": "step"
+  },
+  {
+   "section": "r2",
+   "text": "It hits with the energy of six and a half million tonnes of TNT.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r2",
+   "text": "From Earth, you'd see a flash brighter than any star in the night sky, lasting for minutes.",
+   "pause": 2.4,
+   "mark": "breath"
+  },
+  {
+   "section": "r2",
+   "text": "It digs a crater a kilometre wide and shakes the whole Moon: the most powerful hit there in thousands of years.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r2",
+   "text": "Up to a hundred thousand tonnes of rock escape, and up to a tenth reaches Earth within days.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "r2",
+   "text": "Our air burns it up: a meteor shower made of the Moon.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r2",
+   "text": "Nothing reaches the ground. But satellites have no air to hide behind: the ones behind your weather, TV and phone maps would take up to ten years' worth of space dust in days.",
+   "pause": 0.7,
+   "mark": null
+  },
+  {
+   "section": "r2",
+   "text": "If it had hit, the best seats were in East Asia, Australia and across the Pacific.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r2",
+   "text": "But sixty metres is small. Has the Moon ever taken a bigger hit while people were watching?",
+   "pause": 1.3,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "Rock three: about two kilometres wide, the size of a small town.",
+   "pause": 0.5,
+   "mark": "step"
+  },
+  {
+   "section": "r3",
+   "text": "In 1178, five monks in England watched a thin crescent Moon.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "They said its upper horn split in two, and fire and sparks sprang out.",
+   "pause": 0.8,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "Centuries later, people said they'd watched this crater being born: twenty-two kilometres wide.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "But a hit that big would throw about ten million tonnes of rock at Earth: a week-long meteor storm the whole world would see.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "Not one record of it exists, anywhere in the world.",
+   "pause": 0.7,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "And the crater turned out to be between one and ten million years old.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "The monks most likely saw the Moon shimmering through rough air.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "But if a rock that size hit tonight, that storm would fill your sky too. And for most of a year, big fireballs would cross it a thousand times more often than now.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "r3",
+   "text": "So the big hits we can see are old ones. And one of them, you've already seen.",
+   "pause": 1.3,
+   "mark": null
+  },
+  {
+   "section": "r4",
+   "text": "Rock four: about six kilometres wide, as tall as Mount Kilimanjaro.",
+   "pause": 0.5,
+   "mark": "step"
+  },
+  {
+   "section": "r4",
+   "text": "This one really hit, a hundred and eight million years ago, while dinosaurs still walked on Earth.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r4",
+   "text": "It dug a crater eighty-five kilometres wide and almost five kilometres deep.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "r4",
+   "text": "It sprayed bright rock in streaks up to fifteen hundred kilometres long.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r4",
+   "text": "Look at the next full Moon. Near the bottom, there's one bright spot with lines running out of it, like cracks around a stone chip in a windscreen.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r4",
+   "text": "That's Tycho, still bright enough to see from your roof. The Moon you see tonight watched the dinosaurs, and it still wears a mark from their time.",
+   "pause": 0.9,
+   "mark": null
+  },
+  {
+   "section": "r4",
+   "text": "Now imagine it hitting tonight. A new Tycho opens in front of you, and within days, rock three's storm comes back, dozens of times bigger.",
+   "pause": 1.3,
+   "mark": null
+  },
+  {
+   "section": "r5",
+   "text": "But Tycho isn't the biggest scar. That one is on the side we never see.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r5",
+   "text": "Rock five: perhaps two hundred and sixty kilometres wide, wider than Sri Lanka.",
+   "pause": 0.5,
+   "mark": "step"
+  },
+  {
+   "section": "r5",
+   "text": "About four and a quarter billion years ago, one hit the far side of the Moon.",
+   "pause": 0.5,
+   "mark": null
+  },
+  {
+   "section": "r5",
+   "text": "It left a basin two and a half thousand kilometres across, almost a quarter of the way around the Moon, and eight kilometres deep.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r5",
+   "text": "In 2024, China's Chang'e-6 brought back the first rocks from inside it, and in 2025 scientists used them to date the hit.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r5",
+   "text": "The Moon didn't break. It just carries a scar a quarter of its size.",
+   "pause": 0.8,
+   "mark": null
+  },
+  {
+   "section": "r5",
+   "text": "From your roof, you'd see nothing change on the Moon's face. But we'd be catching its rocks for thousands of years: about one in five pieces that escape the Moon ends up hitting Earth.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r5",
+   "text": "So what would it take to break a world? Something far bigger. And it happened.",
+   "pause": 2.6,
+   "mark": "breath"
+  },
+  {
+   "section": "r6",
+   "text": "Rock six isn't a rock. It's a planet the size of Mars, and it hit the young Earth.",
+   "pause": 0.6,
+   "mark": "step"
+  },
+  {
+   "section": "r6",
+   "text": "About four and a half billion years ago, the collision melted both worlds and threw molten rock into space.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r6",
+   "text": "Out of that debris came our Moon. One NASA simulation even suggests it may have formed in just a few hours.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "r6",
+   "text": "So the biggest hit in the Moon's story isn't one it survived. It's the one that made it.",
+   "pause": 1.6,
+   "mark": "breath"
+  },
+  {
+   "section": "end",
+   "text": "Our Moon is still being hit, every single day.",
+   "pause": 0.6,
+   "mark": null
+  },
+  {
+   "section": "end",
+   "text": "Every crater you can see up there was once a flash like the one at the start of this video.",
+   "pause": 0.7,
+   "mark": null
+  },
+  {
+   "section": "end",
+   "text": "And the biggest flash of all made the Moon itself.",
+   "pause": 1.0,
+   "mark": null
+  },
+  {
+   "section": "end",
+   "text": "Our Sun will end without one, and you can already see how, in tonight's sky.",
+   "pause": 14.0,
+   "mark": "end"
+  }
+ ],
+ "shots": [
+  {
+   "type": "plugin",
+   "fn": "real",
+   "to": "L1+0.4",
+   "label": "REAL FOOTAGE \u00b7 SLOWED 3\u00d7",
+   "credit": "NASA Marshall Space Flight Center (Meteoroid Environment Office)",
+   "from": 0,
+   "args": {
+    "name": "video_composite_1080p10.mp4",
+    "what": "NASA's real video of the 17 March 2013 flash",
+    "start": 0.0,
+    "speed": 0.333,
+    "zoom": [
+     1.0,
+     1.25
+    ],
+    "fallback": "flash_sim"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "moon",
+   "to": "L2+0.2",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
+   "credit": "Moon: NASA",
+   "args": {
+    "R0": 1250,
+    "R1": 330,
+    "c0": [
+     1500,
+     540
+    ],
+    "c1": [
+     960,
+     540
+    ],
+    "phase": 100,
+    "phase1": 80,
+    "earthshine": 0.16,
+    "flashes": [
+     [
+      -24.33,
+      20.71,
+      0.3,
+      6,
+      1.2
+     ]
+    ],
+    "marks": [
+     [
+      -24.33,
+      20.71,
+      1.8,
+      30,
+      "MARE IMBRIUM \u00b7 17 MAR 2013"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "yr4_plot",
+   "to": "L3",
+   "label": "ILLUSTRATION \u00b7 NASA / ESA DATA",
+   "args": {
+    "mode": "cloud"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "yr4_plot",
+   "to": "L4-0.2",
+   "label": "ILLUSTRATION \u00b7 NASA / ESA DATA",
+   "args": {
+    "mode": "miss",
+    "t_shrink": 0.3
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L5",
+   "label": "THE REAL SKY \u00b7 EVENING",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "q": [
+     [
+      "WHAT DOES IT DO?",
+      2.3
+     ],
+     [
+      "WHAT WOULD YOU SEE FROM HERE?",
+      4.3
+     ]
+    ]
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "six_slots",
+   "to": "L6+0.2",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+  },
+  {
+   "type": "plugin",
+   "fn": "theia",
+   "to": "W6:Moon exists",
+   "label": "ILLUSTRATION",
+   "args": {
+    "start": 2.4
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "title_card",
+   "to": "L7-0.2",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+  },
+  {
+   "type": "plugin",
+   "fn": "compare",
+   "to": "L8",
+   "args": {
+    "kind": "beachball",
+    "label": "ROCK 1 \u00b7 ABOUT THE SIZE OF A BEACH BALL"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "impact",
+   "to": "L9",
+   "label": "ILLUSTRATION",
+   "args": {
+    "timp": 4.6,
+    "scale": 1.4,
+    "speed": 0.7
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "impact",
+   "to": "L10",
+   "label": "ILLUSTRATION",
+   "args": {
+    "timp": 1.4,
+    "scale": 1.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "real",
+   "to": "L11",
+   "label": "REAL FOOTAGE \u00b7 FRAME BY FRAME",
+   "credit": "NASA Marshall Space Flight Center (Meteoroid Environment Office)",
+   "args": {
+    "name": "video_composite_1080p10.mp4",
+    "what": "NASA's real flash, frame by frame",
+    "start": 0.0,
+    "speed": 0.2,
+    "zoom": [
+     1.3,
+     1.6
+    ],
+    "fallback": "flash_sim",
+    "fargs": {
+     "tflash": 0.8
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "real_still",
+   "to": "L12",
+   "label": "REAL PHOTOS \u00b7 LRO, 2012 AND 2013",
+   "credit": "NASA/GSFC/Arizona State University",
+   "args": {
+    "names": [
+     "March_17_crater_before.png",
+     "March_17_crater_after.png"
+    ],
+    "what": "LRO before / after photos of the new 18 m crater",
+    "fallback": "moon",
+    "fargs": {
+     "R0": 2600,
+     "R1": 3000,
+     "c0": [
+      1922.0,
+      1450.0
+     ],
+     "phase": 60
+    }
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "flashes300",
+   "to": "L13",
+   "label": "ILLUSTRATION \u00b7 POSITIONS NOT TO SCALE"
+  },
+  {
+   "type": "plugin",
+   "fn": "shadow_approach",
+   "to": "L14-0.3",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+  },
+  {
+   "type": "plugin",
+   "fn": "compare",
+   "to": "L15",
+   "args": {
+    "kind": "building",
+    "label": "ROCK 2 \u00b7 THE SIZE OF 2024 YR4"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "impact",
+   "to": "L16",
+   "label": "ILLUSTRATION \u00b7 WHAT IF",
+   "args": {
+    "timp": 1.8,
+    "scale": 1.6,
+    "speed": 1.2,
+    "crater_r": 60
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "E16+2.2",
+   "label": "ILLUSTRATION \u00b7 ONE STUDY",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "flash": [
+     1.0,
+     7.5
+    ],
+    "sirius": true
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "seismo",
+   "to": "L18",
+   "label": "ILLUSTRATION"
+  },
+  {
+   "type": "plugin",
+   "fn": "earth",
+   "to": "L19",
+   "label": "ILLUSTRATION",
+   "credit": "Earth: NASA (DSCOVR EPIC)",
+   "args": {
+    "mode": "stream"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "W20:But-0.1",
+   "label": "ILLUSTRATION \u00b7 WHAT IF",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "meteors": 6.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "earth",
+   "to": "W20:phone-0.6",
+   "label": "ILLUSTRATION",
+   "credit": "Earth: NASA (DSCOVR EPIC)",
+   "args": {
+    "mode": "sats"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "phone_glitch",
+   "to": "L21",
+   "label": "ILLUSTRATION"
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L22",
+   "label": "THE REAL SKY",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "pills": [
+     [
+      "BEST SEATS ON 22 DEC 2032, 15:19 UTC",
+      0.3
+     ],
+     [
+      "EAST ASIA \u00b7 AUSTRALIA \u00b7 THE PACIFIC",
+      1.2
+     ]
+    ]
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "moon",
+   "to": "L23-0.3",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
+   "args": {
+    "R0": 330,
+    "R1": 360,
+    "phase": 30
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "compare",
+   "to": "L24",
+   "args": {
+    "kind": "town",
+    "label": "ROCK 3 \u00b7 THE SIZE OF A SMALL TOWN"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "monks",
+   "to": "L25",
+   "label": "ILLUSTRATION \u00b7 AFTER GERVASE OF CANTERBURY'S CHRONICLE"
+  },
+  {
+   "type": "plugin",
+   "fn": "monks",
+   "to": "L26",
+   "label": "ILLUSTRATION \u00b7 AFTER GERVASE OF CANTERBURY'S CHRONICLE",
+   "args": {
+    "split": 0.6
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "gb_limb",
+   "to": "L27",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+  },
+  {
+   "type": "plugin",
+   "fn": "earth",
+   "to": "L28",
+   "label": "ILLUSTRATION \u00b7 WHAT IT WOULD HAVE MEANT",
+   "credit": "Earth: NASA (DSCOVR EPIC)",
+   "args": {
+    "mode": "storm"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "archives",
+   "to": "L29",
+   "label": "ILLUSTRATION"
+  },
+  {
+   "type": "plugin",
+   "fn": "agebar",
+   "to": "L30",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L31",
+   "label": "ILLUSTRATION",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "west",
+    "mx": 1500,
+    "my": 740,
+    "mR": 48,
+    "phase": 150,
+    "tilt": -40,
+    "haze": 2.2
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L32",
+   "label": "ROOF TONIGHT \u00b7 WHAT IF",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "meteors": 10.0,
+    "storm": 4.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L33-0.3",
+   "label": "THE REAL SKY",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "mx": 1100,
+    "my": 760,
+    "mR": 60,
+    "phase": 0,
+    "z": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "compare",
+   "to": "L34",
+   "args": {
+    "kind": "mountain",
+    "label": "ROCK 4 \u00b7 OUR ESTIMATE: 4\u20137 KM"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "dino",
+   "to": "L35",
+   "label": "ILLUSTRATION \u00b7 TYCHO'S FLASH, 108 MILLION YEARS AGO"
+  },
+  {
+   "type": "plugin",
+   "fn": "tycho_zoom",
+   "to": "L36",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
+   "credit": "Moon: NASA",
+   "args": {
+    "z0": 1.0,
+    "z1": 2.6
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "tycho_zoom",
+   "to": "L37",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
+   "credit": "Moon: NASA",
+   "args": {
+    "z0": 1.0,
+    "z1": 1.0,
+    "rays": true
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "tycho_zoom",
+   "to": "L38",
+   "label": "YOUR NEXT FULL MOON",
+   "credit": "Moon: NASA",
+   "args": {
+    "z0": 1.0,
+    "z1": 1.6,
+    "chip": true
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "W38:The Moon you",
+   "label": "THE REAL SKY",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "mx": 1240,
+    "my": 430,
+    "mR": 90,
+    "phase": 0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "dino",
+   "to": "L39",
+   "label": "ILLUSTRATION"
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L40-0.3",
+   "label": "ROOF TONIGHT \u00b7 WHAT IF",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "mx": 1240,
+    "my": 430,
+    "mR": 90,
+    "phase": 0,
+    "newcrater": 0.8,
+    "storm": 5.0,
+    "meteors": 8.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "far_turn",
+   "to": "L41",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE \u00b7 FAR SIDE: NASA LRO"
+  },
+  {
+   "type": "plugin",
+   "fn": "compare",
+   "to": "L42",
+   "args": {
+    "kind": "island",
+    "label": "ROCK 5 \u00b7 PERHAPS 260 KM"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "far_impact",
+   "to": "L43",
+   "label": "ILLUSTRATION"
+  },
+  {
+   "type": "plugin",
+   "fn": "far_side",
+   "to": "L44",
+   "label": "THE FAR SIDE \u00b7 NASA LRO",
+   "credit": "NASA/GSFC/Arizona State University",
+   "args": {
+    "basin": true
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "far_side",
+   "to": "L45",
+   "label": "THE FAR SIDE \u00b7 NASA LRO",
+   "credit": "NASA/GSFC/Arizona State University",
+   "args": {
+    "basin": true,
+    "ce6": true
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "far_side",
+   "to": "L46",
+   "label": "THE FAR SIDE \u00b7 NASA LRO",
+   "credit": "NASA/GSFC/Arizona State University",
+   "args": {
+    "wedge": true
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L47",
+   "label": "ROOF TONIGHT \u00b7 WHAT IF",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "mx": 1240,
+    "my": 430,
+    "mR": 90,
+    "phase": 10,
+    "meteors": 1.5,
+    "years": [
+     4.0,
+     "STILL CATCHING ITS ROCKS"
+    ]
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "moon",
+   "to": "L48-0.3",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
+   "args": {
+    "R0": 300,
+    "R1": 200,
+    "phase": 40
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "compare",
+   "to": "L49",
+   "args": {
+    "kind": "planet",
+    "label": "ROCK 6 \u00b7 A WHOLE PLANET"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "theia",
+   "to": "L50",
+   "label": "ILLUSTRATION \u00b7 THE LEADING THEORY"
+  },
+  {
+   "type": "plugin",
+   "fn": "theia",
+   "to": "L51",
+   "label": "ILLUSTRATION \u00b7 ONE SIMULATION: IT MAY HAVE TAKEN HOURS",
+   "args": {
+    "start": 6.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L52-0.3",
+   "label": "ILLUSTRATION",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "empty": true,
+    "noroof": true,
+    "pills": [
+     [
+      "NO MOON, NO ROOF \u00b7 4.5 BILLION YEARS AGO",
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L53",
+   "label": "THE REAL SKY",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "mx": 1240,
+    "my": 430,
+    "mR": 80,
+    "phase": 25,
+    "spark": 1.2
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "crater_flashes",
+   "to": "L54",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+  },
+  {
+   "type": "plugin",
+   "fn": "moon_glow_behind",
+   "to": "L55",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "E55+3.0",
+   "label": "THE REAL SKY \u00b7 DUSK",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "dusk",
+    "empty": true,
+    "redstar": [
+     700,
+     380,
+     1.0
+    ],
+    "nextcard": 2.5
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "end_screen",
+   "to": "total"
+  }
+ ],
+ "devices": {
+  "overlays": [
+   {
+    "fn": "size_bar"
+   }
+  ],
+  "steps": [
+   {
+    "at": "L7-0.05",
+    "n": 1,
+    "title": "30 CENTIMETRES",
+    "sub": "REAL \u00b7 17 MARCH 2013",
+    "word": "ROCK"
+   },
+   {
+    "at": "L14-0.05",
+    "n": 2,
+    "title": "60 METRES",
+    "sub": "WHAT IF \u00b7 THE SIZE OF 2024 YR4",
+    "word": "ROCK"
+   },
+   {
+    "at": "L23-0.05",
+    "n": 3,
+    "title": "2 KILOMETRES",
+    "sub": "THE MONKS OF 1178",
+    "word": "ROCK"
+   },
+   {
+    "at": "L33-0.05",
+    "n": 4,
+    "title": "ABOUT 6 KILOMETRES",
+    "sub": "REAL \u00b7 TYCHO, 108 MILLION YEARS AGO",
+    "word": "ROCK"
+   },
+   {
+    "at": "L41-0.05",
+    "n": 5,
+    "title": "ABOUT 260 KILOMETRES",
+    "sub": "REAL \u00b7 THE FAR SIDE, 4.25 BILLION YEARS AGO",
+    "word": "ROCK"
+   },
+   {
+    "at": "L48-0.05",
+    "n": 6,
+    "title": "A PLANET",
+    "sub": "THEIA \u00b7 THE LEADING THEORY",
+    "word": "ROCK"
+   }
+  ],
+  "sting": {
+   "from": "title+0.6",
+   "to": "L7-0.4",
+   "out": [
+    "L7-0.9",
+    "L7-0.4"
+   ],
+   "wipe": "title+1.8",
+   "text": "GAHANARKA",
+   "y": 752,
+   "half": 380,
+   "rule": 150
+  },
+  "callouts": [
+   {
+    "text": "25 KM/S \u00b7 \u00d725 A RIFLE BULLET",
+    "from": "W8:twenty-five",
+    "to": "E8+0.3",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W8:twenty-five",
+     "W8:twenty-five+0.35"
+    ],
+    "out": [
+     "E8+0.3-0.3",
+     "E8+0.3"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "ABOUT 5 TONNES OF TNT",
+    "from": "W9:five tonnes",
+    "to": "E9+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W9:five tonnes",
+     "W9:five tonnes+0.35"
+    ],
+    "out": [
+     "E9+0.4-0.3",
+     "E9+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 72,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "6.5 MILLION TONNES OF TNT",
+    "from": "W15:six and",
+    "to": "E15+0.5",
+    "x": "50%",
+    "y": 880,
+    "in": [
+     "W15:six and",
+     "W15:six and+0.35"
+    ],
+    "out": [
+     "E15+0.5-0.3",
+     "E15+0.5"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 80,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "ONE STUDY (PREPRINT, 2026)",
+    "from": "W16:brighter",
+    "to": "E16+0.6",
+    "x": "50%",
+    "y": 960,
+    "in": [
+     "W16:brighter",
+     "W16:brighter+0.35"
+    ],
+    "out": [
+     "E16+0.6-0.3",
+     "E16+0.6"
+    ],
+    "style": {
+     "name": "oswald",
+     "size": 34,
+     "weight": 600,
+     "color": [
+      255,
+      255,
+      255
+     ]
+    }
+   },
+   {
+    "text": "UP TO 100,000 TONNES ESCAPE",
+    "from": "W18:hundred",
+    "to": "W18:tenth-0.1",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W18:hundred",
+     "W18:hundred+0.35"
+    ],
+    "out": [
+     "W18:tenth-0.1-0.3",
+     "W18:tenth-0.1"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "UP TO 10% REACHES EARTH",
+    "from": "W18:tenth",
+    "to": "E18+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W18:tenth",
+     "W18:tenth+0.35"
+    ],
+    "out": [
+     "E18+0.4-0.3",
+     "E18+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "10,000,000 TONNES TOWARD EARTH",
+    "from": "W27:ten million",
+    "to": "E27+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W27:ten million",
+     "W27:ten million+0.35"
+    ],
+    "out": [
+     "E27+0.4-0.3",
+     "E27+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "85 KM WIDE \u00b7 4.7 KM DEEP",
+    "from": "W35:eighty-five",
+    "to": "E35+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W35:eighty-five",
+     "W35:eighty-five+0.35"
+    ],
+    "out": [
+     "E35+0.4-0.3",
+     "E35+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "RAYS UP TO 1,500 KM",
+    "from": "W36:fifteen",
+    "to": "E36+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W36:fifteen",
+     "W36:fifteen+0.35"
+    ],
+    "out": [
+     "E36+0.4-0.3",
+     "E36+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "2,500 KM ACROSS \u00b7 8 KM DEEP",
+    "from": "W43:two and",
+    "to": "E43+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W43:two and",
+     "W43:two and+0.35"
+    ],
+    "out": [
+     "E43+0.4-0.3",
+     "E43+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "1 IN 5 PIECES HITS EARTH",
+    "from": "W46:one in five",
+    "to": "E46+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W46:one in five",
+     "W46:one in five+0.35"
+    ],
+    "out": [
+     "E46+0.4-0.3",
+     "E46+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   }
+  ]
+ },
+ "sound": {
+  "sr": 48000,
+  "lead": 0.4,
+  "voice_peak": 0.5,
+  "title": "E6+0.3",
+  "seed": 31,
+  "tracks": {
+   "drag": "assets/music/1-curious-b-frame-dragging.mp3",
+   "vac": "assets/music/4-tense-a-false-vacuum-decay.mp3",
+   "eh": "assets/music/6-space-event-horizon.mp3",
+   "som": "assets/music/3-eerie-b-surface-of-the-moon.mp3",
+   "lan": "assets/music/8-space-laniakea.mp3",
+   "rud": "assets/music/7-space-rapid-unscheduled-disassembly.mp3",
+   "spag": "assets/music/8-space-spaghettification.mp3",
+   "defy": "assets/music/5-uplifting-b-defying-gravity.mp3"
+  },
+  "music": {
+   "xfade": 1.2,
+   "cues": [
+    {
+     "track": "drag",
+     "from": "L0-0.4",
+     "to": "E6+0.2",
+     "gain": -4,
+     "anchor": [
+      6.0,
+      "L0-0.4"
+     ],
+     "why": "curious pulse under the real flash and the YR4 near miss"
+    },
+    {
+     "track": "vac",
+     "from": "L7-0.6",
+     "to": "W16:minutes+0.3",
+     "gain": -3,
+     "anchor": [
+      20.0,
+      "L7-0.6"
+     ],
+     "why": "tension builds through rocks 1 and 2; drops out on the flash"
+    },
+    {
+     "track": "eh",
+     "from": "E16+1.4",
+     "to": "S:r3-0.6",
+     "gain": -4,
+     "anchor": [
+      30.0,
+      "E16+1.4"
+     ],
+     "why": "after the breath: ejecta, meteors, satellites"
+    },
+    {
+     "track": "som",
+     "from": "S:r3-0.6",
+     "to": "E31+0.4",
+     "gain": -3,
+     "anchor": [
+      10.0,
+      "S:r3-0.6"
+     ],
+     "why": "eerie, old: the monks and the missing storm"
+    },
+    {
+     "track": "lan",
+     "from": "L32-0.6",
+     "to": "S:r5-0.6",
+     "gain": -3,
+     "anchor": [
+      20.0,
+      "L32-0.6"
+     ],
+     "why": "wonder: Tycho in your own sky, the dinosaurs"
+    },
+    {
+     "track": "rud",
+     "from": "S:r5-0.6",
+     "to": "E47+0.2",
+     "gain": -3,
+     "anchor": [
+      60.0,
+      "S:r5-0.6"
+     ],
+     "why": "slow heavy build across the far side"
+    },
+    {
+     "track": "spag",
+     "from": "L48-0.8",
+     "to": "E51+0.5",
+     "gain": -2,
+     "anchor": [
+      40.0,
+      "L48-0.8"
+     ],
+     "why": "the giant impact"
+    },
+    {
+     "track": "defy",
+     "from": "L52-0.6",
+     "to": "total",
+     "gain": -4,
+     "anchor": [
+      30.0,
+      "L52-0.6"
+     ],
+     "why": "warm resolve over the ending and the end screen"
+    }
+   ]
+  },
+  "silences": [],
+  "voice_fx": {
+   "hp": 80,
+   "mud": [
+    250,
+    -3,
+    1.0
+   ],
+   "presence": [
+    3000,
+    5,
+    0.9
+   ],
+   "air": [
+    8000,
+    2
+   ],
+   "comp": {
+    "thr_db": -18,
+    "ratio": 3,
+    "window": 0.012
+   }
+  },
+  "duck": {
+   "bed_db": -12,
+   "floor": 0.25,
+   "knee": 0.02,
+   "power": 1.3,
+   "window": 0.3,
+   "mid_dip_db": -6
+  },
+  "breaths": {
+   "marks": [
+    "breath",
+    "title",
+    "end"
+   ],
+   "gain": 1.6,
+   "ramp": 0.4,
+   "after": 0.15,
+   "before": 0.25
+  },
+  "end_fade": {
+   "seconds": 4,
+   "power": 1.5
+  },
+  "ambience": {
+   "file": "assets/sfx/outdoor-summer-ambience.mp3",
+   "offset": 20.0,
+   "dur": 60,
+   "beds": [
+    {
+     "from": "L4-0.2",
+     "to": "E4+0.4",
+     "gain": -30
+    },
+    {
+     "from": "L19-0.2",
+     "to": "E19+0.3",
+     "gain": -30
+    },
+    {
+     "from": "L37-0.2",
+     "to": "E38+0.3",
+     "gain": -30
+    },
+    {
+     "from": "L55-0.3",
+     "to": "E55+2.0",
+     "gain": -28
+    }
+   ]
+  },
+  "samples": {
+   "boom": {
+    "file": "assets/sfx/big-explosion-distant.mp3",
+    "fade": [
+     0.01,
+     0.6
+    ]
+   },
+   "rumble": {
+    "file": "assets/sfx/rolling-thunder.mp3",
+    "dur": 6.0,
+    "fade": [
+     0.3,
+     1.5
+    ]
+   }
+  },
+  "sfx": [
+   {
+    "sfx": "riser",
+    "args": [
+     2.6
+    ],
+    "at": "title-2.6",
+    "gain": -12
+   },
+   {
+    "sfx": "impact",
+    "args": [
+     2.6
+    ],
+    "at": "title",
+    "gain": -8
+   },
+   {
+    "marks": {
+     "step": [
+      {
+       "sfx": "riser",
+       "args": [
+        1.8
+       ],
+       "rel": "start",
+       "off": -2.0,
+       "gain": -16
+      },
+      {
+       "sfx": "impact",
+       "args": [
+        2.0
+       ],
+       "rel": "start",
+       "off": -0.05,
+       "gain": -12
+      }
+     ]
+    }
+   },
+   {
+    "sample": "boom",
+    "at": [
+     "W10:new star-0.1",
+     "W16:flash-0.15"
+    ],
+    "gain": -14
+   },
+   {
+    "sample": "rumble",
+    "at": [
+     "W17:shakes-0.2",
+     "W39:opens-0.2",
+     "W49:collision-0.2"
+    ],
+    "gain": -14
+   },
+   {
+    "sfx": "whoosh",
+    "args": [
+     1.4,
+     0.7
+    ],
+    "at": [
+     "W2:far bigger-0.4",
+     "L40-0.3",
+     "W50:debris-0.4"
+    ],
+    "gain": -15
+   }
+  ]
+ },
+ "notes": {
+  "hook": "A rock the size of a beach ball hit the Moon in 2013, and NASA filmed the flash. So what happens when bigger ones hit? We hit our Moon six times, each rock bigger than the last, and look at each one from your own roof. The last one is the reason the Moon exists at all.",
+  "chapters": [
+   [
+    0,
+    "A real explosion on the Moon"
+   ],
+   [
+    "L7",
+    "Rock 1: 30 cm (real, 2013)"
+   ],
+   [
+    "L14",
+    "Rock 2: 60 m, the size of 2024 YR4"
+   ],
+   [
+    "L23",
+    "Rock 3: 2 km, and the monks of 1178"
+   ],
+   [
+    "L33",
+    "Rock 4: Tycho, the one you've already seen"
+   ],
+   [
+    "L40",
+    "Rock 5: the scar on the far side"
+   ],
+   [
+    "L47",
+    "Rock 6: the hit that made the Moon"
+   ],
+   [
+    "L52",
+    "Our Moon is still being hit"
+   ]
+  ],
+  "sources": [
+   "NASA SVS 4242 and NASA Marshall Meteoroid Environment Office: the 17 March 2013 lunar impact flash (30-40 cm, 40 kg, 25 km/s, ~5 t TNT); LROC: the new 18 m crater",
+   "NASA Planetary Defense, 5 March 2026: Webb observations rule out a 2024 YR4 lunar impact in 2032",
+   "Wiegert et al. 2025, arXiv 2506.11217: lunar ejecta from a possible 2024 YR4 impact and satellites",
+   "He et al. 2026, arXiv 2601.10666 (preprint): flash brightness and moonquake from a possible YR4 impact",
+   "Withers 2001, Meteoritics & Planetary Science 36, 525: the 1178 Canterbury account and Giordano Bruno",
+   "Jedicke et al. 2025, arXiv 2504.17985: Earth impact rate after a lunar impact",
+   "Kreslavsky & Asphaug 2014 (LPSC 45): direct delivery of lunar ejecta to Earth",
+   "Castro-Cisneros, Malhotra & Rosengren 2025, Icarus (arXiv 2504.15502): 22.6% of lunar ejecta reach Earth",
+   "Wakita et al. 2026, Science Advances: the South Pole-Aitken impactor; Chang'e-6 samples date the basin (2025)",
+   "Kegerreis et al. 2022, ApJL 937, L40 (NASA Ames / Durham): the Moon may have formed within hours of the giant impact",
+   "Collins, Melosh & Marcus 2005, Meteoritics & Planetary Science 40, 817: crater scaling (our Tycho impactor estimate, 4-7 km)"
+  ],
+  "credits_title": "Image and video credits (CC BY items are modified: zoomed, graded, cropped)",
+  "credits": [
+   "2013 lunar impact flash: NASA Marshall Space Flight Center; visualization: NASA's Scientific Visualization Studio",
+   "Lunar Reconnaissance Orbiter images: NASA/GSFC/Arizona State University",
+   "Moon colour and height maps: NASA's Scientific Visualization Studio (CGI Moon Kit)",
+   "Full Moon and far side mosaics: NASA",
+   "Earth: NASA",
+   "Stars in our sky views: Yale Bright Star Catalogue (Hoffleit & Warren)",
+   "Impacts, meteors, the 1178 scene and the giant impact: our own illustrations",
+   "Music: YouTube Audio Library (The Grey Room / Density & Time, John Patitucci)"
+  ],
+  "hashtags": "#space #moon #asteroid"
+ },
+ "audit": {},
+ "version": "v1 (16 Dec 2026): first full build from take lv3-narration-v1 (request NBHou0KALVhAWd32BFIR)"
+}

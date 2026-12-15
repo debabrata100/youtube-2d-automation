@@ -163,6 +163,7 @@ class Film:
             img = D.question(img, t)
             img = D.callout(img, t)
             img = D.dual_draw(img, t)
+            for f in self.overlay_fns: img = f(img, t)     # plug-in overlays (e.g. a size bar), landscape too
             img = A.label(img, lab, 1.0)
             img = A.credit(img, cr)
             img = D.sting_draw(img, t)                    # the brand under a title card that is not in a cold open
