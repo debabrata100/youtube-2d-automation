@@ -5,7 +5,7 @@
  "topic": "Long video 3: six impacts on our Moon, from NASA's filmed 2013 flash to Theia; script v3 (fact-checked, Claude Doc 523398d4-79d1-4446-907f-56aa0f267d7c).",
  "language": "en-US",
  "targetAudience": "Curious adults 25-44, global",
- "durationSeconds": 382.8666666666667,
+ "durationSeconds": 380.26666666666665,
  "storyboard": "storyboards/lv3-moon-impact.json",
  "beats": [
   {
@@ -424,15 +424,13 @@
    "id": "b27",
    "sceneId": "lv3-b27",
    "intent": "explanation",
-   "narration": "For years, people said they'd watched a crater being born: Giordano Bruno, twenty-two kilometres wide.",
+   "narration": "Centuries later, people said they'd watched this crater being born: twenty-two kilometres wide.",
    "phrases": [
-    "For years,",
-    "people said they'd watched a crater being born:",
-    "Giordano Bruno,",
+    "Centuries later,",
+    "people said they'd watched this crater being born:",
     "twenty-two kilometres wide."
    ],
    "phraseSpeakers": [
-    "narrator",
     "narrator",
     "narrator",
     "narrator"
@@ -452,7 +450,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 171.3
+   "startSeconds": 170.8
   },
   {
    "id": "b29",
@@ -467,7 +465,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 180.7
+   "startSeconds": 180.2
   },
   {
    "id": "b30",
@@ -480,7 +478,7 @@
    "phraseSpeakers": [
     "narrator"
    ],
-   "startSeconds": 184.7333
+   "startSeconds": 184.2333
   },
   {
    "id": "b31",
@@ -493,7 +491,7 @@
    "phraseSpeakers": [
     "narrator"
    ],
-   "startSeconds": 190.1667
+   "startSeconds": 189.6667
   },
   {
    "id": "b32",
@@ -512,7 +510,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 195.1667
+   "startSeconds": 194.6667
   },
   {
    "id": "b33",
@@ -529,7 +527,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 207.3333
+   "startSeconds": 206.8333
   },
   {
    "id": "b34",
@@ -546,7 +544,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 213.3333
+   "startSeconds": 212.8333
   },
   {
    "id": "b35",
@@ -563,7 +561,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 218.5333
+   "startSeconds": 218.0333
   },
   {
    "id": "b36",
@@ -576,7 +574,7 @@
    "phraseSpeakers": [
     "narrator"
    ],
-   "startSeconds": 226.0
+   "startSeconds": 225.5
   },
   {
    "id": "b37",
@@ -589,7 +587,7 @@
    "phraseSpeakers": [
     "narrator"
    ],
-   "startSeconds": 231.8667
+   "startSeconds": 231.3667
   },
   {
    "id": "b38",
@@ -608,7 +606,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 237.4333
+   "startSeconds": 236.9333
   },
   {
    "id": "b39",
@@ -627,7 +625,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 248.4333
+   "startSeconds": 247.9333
   },
   {
    "id": "b40",
@@ -648,7 +646,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 259.4333
+   "startSeconds": 258.9333
   },
   {
    "id": "b41",
@@ -663,7 +661,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 269.7667
+   "startSeconds": 269.2667
   },
   {
    "id": "b42",
@@ -680,7 +678,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 275.2667
+   "startSeconds": 274.7667
   },
   {
    "id": "b43",
@@ -695,7 +693,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 281.3333
+   "startSeconds": 280.8333
   },
   {
    "id": "b44",
@@ -712,7 +710,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 287.2667
+   "startSeconds": 286.7667
   },
   {
    "id": "b45",
@@ -729,7 +727,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 297.0333
+   "startSeconds": 296.5333
   },
   {
    "id": "b46",
@@ -744,7 +742,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 306.1667
+   "startSeconds": 305.6667
   },
   {
    "id": "b47",
@@ -763,7 +761,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 311.4333
+   "startSeconds": 310.9333
   },
   {
    "id": "b48",
@@ -780,7 +778,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 325.1
+   "startSeconds": 324.6
   },
   {
    "id": "b49",
@@ -797,7 +795,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 331.1
+   "startSeconds": 330.6
   },
   {
    "id": "b50",
@@ -812,7 +810,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 337.4
+   "startSeconds": 336.9
   },
   {
    "id": "b51",
@@ -827,7 +825,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 345.5
+   "startSeconds": 345.0
   },
   {
    "id": "b52",
@@ -842,7 +840,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 353.6
+   "startSeconds": 353.1
   },
   {
    "id": "b53",
@@ -857,7 +855,7 @@
     "narrator",
     "narrator"
    ],
-   "startSeconds": 360.3333
+   "startSeconds": 359.8333
   },
   {
    "id": "b54",
@@ -870,7 +868,7 @@
    "phraseSpeakers": [
     "narrator"
    ],
-   "startSeconds": 364.0
+   "startSeconds": 363.5
   },
   {
    "id": "b55",
@@ -883,15 +881,14 @@
    "phraseSpeakers": [
     "narrator"
    ],
-   "startSeconds": 370.9333
+   "startSeconds": 370.4333
   },
   {
    "id": "b56",
    "sceneId": "lv3-b56",
    "intent": "closing",
-   "narration": "The Moon began with a flash. Our Sun will end without one, and you can already see how, in tonight's sky.",
+   "narration": "Our Sun will end without one, and you can already see how, in tonight's sky.",
    "phrases": [
-    "The Moon began with a flash.",
     "Our Sun will end without one,",
     "and you can already see how,",
     "in tonight's sky."
@@ -899,10 +896,9 @@
    "phraseSpeakers": [
     "narrator",
     "narrator",
-    "narrator",
     "narrator"
    ],
-   "startSeconds": 374.9
+   "startSeconds": 374.4
   }
  ]
 }

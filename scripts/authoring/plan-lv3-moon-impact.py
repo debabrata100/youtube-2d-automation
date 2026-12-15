@@ -1,6 +1,6 @@
 """Long video 3 "What Happens When an Asteroid Hits Our Moon": story + storyboard for the paid narration (script v3, locked 16 Dec 2026).
 
-Script and fact checks: Claude Doc 523398d4-79d1-4446-907f-56aa0f267d7c (rev 215). Narration-only layout copied from
+Script and fact checks: Claude Doc 523398d4-79d1-4446-907f-56aa0f267d7c (rev 217). Narration-only layout copied from
 storyboards/trailer-v2.json (one scene per line, hold groups); the picture is built later with scripts/longform.
 Times are estimates at 13.8 characters/s (R1 on Eleven v4) plus a short pause per line."""
 import copy, json, re
@@ -32,7 +32,7 @@ LINES = [
  "Rock three: about two kilometres wide, the size of a small town.",
  "In 1178, five monks in England watched a thin crescent Moon.",
  "They said its upper horn split in two, and fire and sparks sprang out.",
- "For years, people said they'd watched a crater being born: Giordano Bruno, twenty-two kilometres wide.",
+ "Centuries later, people said they'd watched this crater being born: twenty-two kilometres wide.",
  "But a hit that big would throw about ten million tonnes of rock at Earth: a week-long meteor storm the whole world would see.",
  "Not one record of it exists, anywhere in the world.",
  "And the crater turned out to be between one and ten million years old.",
@@ -61,7 +61,7 @@ LINES = [
  "Our Moon is still being hit, every single day.",
  "Every crater you can see up there was once a flash like the one at the start of this video.",
  "And the biggest flash of all made the Moon itself.",
- "The Moon began with a flash. Our Sun will end without one, and you can already see how, in tonight's sky."
+ "Our Sun will end without one, and you can already see how, in tonight's sky."
 ]
 INTENTS = ["hook", "explanation", "explanation", "payoff", "setup", "setup", "setup", "setup", "explanation", "explanation", "explanation", "explanation", "explanation", "setup", "setup", "explanation", "explanation", "explanation", "explanation", "explanation", "explanation", "explanation", "setup", "setup", "explanation", "explanation", "explanation", "explanation", "explanation", "explanation", "explanation", "payoff", "explanation", "setup", "explanation", "explanation", "explanation", "explanation", "explanation", "payoff", "explanation", "setup", "explanation", "explanation", "explanation", "explanation", "explanation", "explanation", "explanation", "explanation", "explanation", "payoff", "closing", "closing", "closing", "closing"]
 FPS, CPS, PAUSE = 30, 13.8, 0.35

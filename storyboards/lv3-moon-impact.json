@@ -2406,8 +2406,8 @@
   {
    "id": "lv3-b27",
    "template": "hero-reveal",
-   "durationFrames": 232,
-   "animationDurationFrames": 232,
+   "durationFrames": 217,
+   "animationDurationFrames": 217,
    "caption": {
     "text": "lv3-b27",
     "preset": "body"
@@ -3392,8 +3392,8 @@
   {
    "id": "lv3-b56",
    "template": "hero-reveal",
-   "durationFrames": 239,
-   "animationDurationFrames": 239,
+   "durationFrames": 176,
+   "animationDurationFrames": 176,
    "caption": {
     "text": "lv3-b56",
     "preset": "body"
