@@ -1,0 +1,123 @@
+{
+ "schemaVersion": "1.0",
+ "id": "trailer-v2",
+ "title": "This Is Gahanarka: Space, Made Real",
+ "topic": "Channel trailer v2 (15 Dec 2026): what Gahanarka makes, shown with LV1, video 34, Andromeda Parts 1-3 and the Moon Shorts. Facts from those videos' tables (claude/channel-trailer-v2-plan.md).",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+ "durationSeconds": 44.03333333333333,
+ "storyboard": "storyboards/trailer-v2.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "tr-b1",
+   "intent": "hook",
+   "narration": "If Earth sat at the centre of our galaxy, your night would never get dark.",
+   "phrases": [
+    "If Earth sat at the centre of our galaxy,",
+    "your night would never get dark."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0
+  },
+  {
+   "id": "b2",
+   "sceneId": "tr-b2",
+   "intent": "payoff",
+   "narration": "This is Gahanarka: big what-ifs about space, answered with real data.",
+   "phrases": [
+    "This is Gahanarka:",
+    "big what-ifs about space,",
+    "answered with real data."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 5.9667
+  },
+  {
+   "id": "b3",
+   "sceneId": "tr-b3",
+   "intent": "payoff",
+   "narration": "One second for you. Ten thousand years on Earth.",
+   "phrases": [
+    "One second for you.",
+    "Ten thousand years on Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 11.5667
+  },
+  {
+   "id": "b4",
+   "sceneId": "tr-b4",
+   "intent": "payoff",
+   "narration": "Right now, a trillion stars are falling toward us.",
+   "phrases": [
+    "Right now,",
+    "a trillion stars are falling toward us."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 15.6333
+  },
+  {
+   "id": "b5",
+   "sceneId": "tr-b5",
+   "intent": "payoff",
+   "narration": "Our Moon drifts almost four centimetres away every year. But your little fingernail still covers it.",
+   "phrases": [
+    "Our Moon drifts almost four centimetres",
+    "away every year.",
+    "But your little fingernail still covers it."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 19.8333
+  },
+  {
+   "id": "b6",
+   "sceneId": "tr-b6",
+   "intent": "payoff",
+   "narration": "Real photos, real star data, and true-scale drawings where no camera can go.",
+   "phrases": [
+    "Real photos, real star data,",
+    "and true-scale drawings",
+    "where no camera can go."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 27.7667
+  },
+  {
+   "id": "b7",
+   "sceneId": "tr-b7",
+   "intent": "closing",
+   "narration": "New videos every week. Subscribe, and see the sky as it really is.",
+   "phrases": [
+    "New videos every week.",
+    "Subscribe, and see the sky as it really is."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 33.8667
+  }
+ ]
+}
