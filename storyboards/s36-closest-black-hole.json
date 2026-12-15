@@ -1,0 +1,607 @@
+{
+ "schemaVersion": "2.1",
+ "projectId": "s36-closest-black-hole",
+ "title": "The Closest Black Hole Is Right There",
+ "themeId": "photo-night",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "styleId": "cinematic-illustrated",
+ "background": "#000000",
+ "accent": "@text.accent",
+ "assets": [],
+ "backdrop": {
+  "group": "backdrop"
+ },
+ "narrationTiming": {
+  "minimumSceneFrames": 30,
+  "maximumDeviationSeconds": 0.3
+ },
+ "audio": {
+  "music": "cues",
+  "musicGainDb": -8.0,
+  "duckRatio": 3.0,
+  "targetLufs": -14,
+  "crossfadeSeconds": 1.5,
+  "dropoutFloorDb": -24,
+  "musicEndFadeSeconds": 0.2,
+  "musicCues": [
+   {
+    "source": "assets/music/6-space-singularity.mp3",
+    "scene": "s36-b1",
+    "offsetSeconds": 0
+   }
+  ]
+ },
+ "groups": [
+  {
+   "id": "backdrop",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "picture",
+     "footage": {
+      "dir": "footage/andromeda-part2",
+      "prefix": "f_",
+      "digits": 5,
+      "ext": "jpg",
+      "count": 774,
+      "start": 0
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b1",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b1",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b2",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b2",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b3",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b3",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b4",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b4",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b5",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b5",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b6",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b6",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b7",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b7",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b8",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b8",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b9",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b9",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s36-b1",
+   "template": "hero-reveal",
+   "durationFrames": 103,
+   "animationDurationFrames": 103,
+   "caption": {
+    "text": "s36-b1",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3600,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b1",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b1",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "s36-b2",
+   "template": "hero-reveal",
+   "durationFrames": 77,
+   "animationDurationFrames": 77,
+   "caption": {
+    "text": "s36-b2",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3601,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b2",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b2",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "s36-b3",
+   "template": "hero-reveal",
+   "durationFrames": 55,
+   "animationDurationFrames": 55,
+   "caption": {
+    "text": "s36-b3",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3602,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b3",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b3",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "s36-b4",
+   "template": "hero-reveal",
+   "durationFrames": 49,
+   "animationDurationFrames": 49,
+   "caption": {
+    "text": "s36-b4",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3603,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b4",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b4",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "s36-b5",
+   "template": "hero-reveal",
+   "durationFrames": 138,
+   "animationDurationFrames": 138,
+   "caption": {
+    "text": "s36-b5",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3604,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b5",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b5",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "s36-b6",
+   "template": "hero-reveal",
+   "durationFrames": 190,
+   "animationDurationFrames": 190,
+   "caption": {
+    "text": "s36-b6",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3605,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b6",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b6",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "s36-b7",
+   "template": "hero-reveal",
+   "durationFrames": 164,
+   "animationDurationFrames": 164,
+   "caption": {
+    "text": "s36-b7",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3606,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b7",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b7",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "s36-b8",
+   "template": "hero-reveal",
+   "durationFrames": 112,
+   "animationDurationFrames": 112,
+   "caption": {
+    "text": "s36-b8",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3607,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b8",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b8",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "s36-b9",
+   "template": "hero-reveal",
+   "durationFrames": 202,
+   "animationDurationFrames": 202,
+   "caption": {
+    "text": "s36-b9",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 3608,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b9",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b9",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  }
+ ]
+}
