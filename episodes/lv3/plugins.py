@@ -784,9 +784,14 @@ def size_bar(img, t):
     a = ramp(t, T['on'], T['on'] + .5) * (1 - ramp(t, T['off'] - .5, T['off']))
     cur = sum(1 for s in T['steps'] if t >= s) - 1
     if t < T['steps'][0]: cur = 0
+    pulse, togo = 0.0, ''
+    for e, l_, n_ in ((A.at('E22'), A.at('L23-0.1'), '4 TO GO · EACH ONE BIGGER'), (A.at('E39'), A.at('L40'), '2 TO GO')):
+        if e <= t < l_: pulse = ramp(t, e, e + .3) * (1 - ramp(t, l_ - .25, l_)); togo = n_
     def fn(c):
         x0, x1, y = 610, 1310, 64
-        c.set_source_rgba(0, 0, 0, .35 * a); c.rectangle(x0 - 40, y - 46, x1 - x0 + 80, 66); c.fill()
+        if pulse > 0:
+            c.save(); c.translate(960, 64 + 26 * pulse); c.scale(1 + .35 * pulse, 1 + .35 * pulse); c.translate(-960, -64)
+        c.set_source_rgba(0, 0, 0, .35 * a + .3 * pulse); c.rectangle(x0 - 40, y - 46, x1 - x0 + 80, 66); c.fill()
         c.set_source_rgba(1, 1, 1, .35 * a); c.set_line_width(2); c.move_to(x0, y); c.line_to(x1, y); c.stroke()
         for k, (lab, m, tag) in enumerate(SIZES):
             x = x0 + (x1 - x0) * k / 5
@@ -801,4 +806,11 @@ def size_bar(img, t):
             if done or k == cur: txt(c, lab, x, y - 26, 20, col, a)
         if 0 <= cur < 6:
             txt(c, SIZES[cur][2], x1 + 52, y + 7, 20, G1, a * .9, align='l')
+        if pulse > 0:
+            c.restore(); txt(c, togo, 960, 172, 40, G1, pulse, font='Bebas Neue')
     return draw(img, fn)
+
+
+# ------------------------------------------------------------------ v2 shots (16 Dec 2026): loaded into this namespace
+exec(open(os.path.join(HERE, 'v2.py')).read())
+exec(open(os.path.join(HERE, 'v2b.py')).read())

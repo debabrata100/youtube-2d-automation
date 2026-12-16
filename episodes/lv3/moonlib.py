@@ -78,9 +78,10 @@ def lonlat_to_view(lon, lat, lon0, lat0, roll=0.0):
     return rot(lon0, lat0, roll).T @ b
 
 
-def render(w, h, cx, cy, R, lon0=0.0, lat0=0.0, sun=(0, 0, 1), roll=0.0, earthshine=0.05, ss=1, gain=1.3, bg=None):
+def render(w, h, cx, cy, R, lon0=0.0, lat0=0.0, sun=(0, 0, 1), roll=0.0, earthshine=0.05, ss=1, gain=1.3, bg=None, tex=None, soil=True, spec=0.0, bump=None):
     """BGR uint8 frame (w x h) with the Moon of radius R px centred at (cx, cy). sun: unit vector in view space."""
-    tex, _ = texture()
+    tex = texture()[0] if tex is None else tex
+    TH_, TW_ = tex.shape[:2]
     x0, x1 = int(max(0, cx - R - 2)), int(min(w, cx + R + 3)); y0, y1 = int(max(0, cy - R - 2)), int(min(h, cy + R + 3))
     out = np.zeros((h, w, 3), np.float32) if bg is None else bg.astype(np.float32) / 255
     if x1 <= x0 or y1 <= y0: return (out * 255).astype(np.uint8)
@@ -90,13 +91,22 @@ def render(w, h, cx, cy, R, lon0=0.0, lat0=0.0, sun=(0, 0, 1), roll=0.0, earthsh
     Rm = rot(lon0, lat0, roll)
     bx = Rm[0, 0] * X + Rm[0, 1] * Y + Rm[0, 2] * Z; by = Rm[1, 0] * X + Rm[1, 1] * Y + Rm[1, 2] * Z; bz = Rm[2, 0] * X + Rm[2, 1] * Y + Rm[2, 2] * Z
     lon = np.arctan2(bx, bz); lat = np.arcsin(np.clip(by, -1, 1))
-    mx = ((np.degrees(lon) + 180) / 360 * TW - .5).astype(np.float32); my = ((90 - np.degrees(lat)) / 180 * TH - .5).astype(np.float32)
+    mx = ((np.degrees(lon) + 180) / 360 * TW_ - .5).astype(np.float32); my = ((90 - np.degrees(lat)) / 180 * TH_ - .5).astype(np.float32)
     col = cv2.remap(tex, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
     s = np.array(sun, np.float32); s = s / np.linalg.norm(s)
     ndl = X * s[0] + Y * s[1] + Z * s[2]
-    u_ = np.clip((ndl + 0.04) / 0.16, 0, 1); lit = (u_ * u_ * (3 - 2 * u_)) * np.clip(ndl + 0.04, 0, 1) ** 0.25          # Moon soil: nearly flat-lit, soft terminator
+    if bump is not None:                       # (TH, TW) height texture: tilt the light by its slope for relief
+        bh = cv2.remap(bump, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        ndl = ndl + (cv2.Sobel(bh, cv2.CV_32F, 1, 0, ksize=3) * s[0] - cv2.Sobel(bh, cv2.CV_32F, 0, 1, ksize=3) * s[1]) * 0.5
+    if soil:
+        u_ = np.clip((ndl + 0.04) / 0.16, 0, 1); lit = (u_ * u_ * (3 - 2 * u_)) * np.clip(ndl + 0.04, 0, 1) ** 0.25          # Moon soil: nearly flat-lit, soft terminator
+    else:
+        u_ = np.clip((ndl + 0.08) / 0.2, 0, 1); lit = (u_ * u_ * (3 - 2 * u_)) * (0.15 + 0.85 * np.clip(ndl, 0, 1))
+    if spec > 0:
+        hv = np.array([s[0], s[1], s[2] + 1.0]); hv /= np.linalg.norm(hv)
+        lit = lit + spec * np.clip(X * hv[0] + Y * hv[1] + Z * hv[2], 0, 1) ** 40
     lit = lit + earthshine * (1 - np.clip(ndl * 8 + .5, 0, 1))
-    shade = (col * (lit * gain)[..., None])[..., ::-1]
+    shade = (col[..., :3] * (lit * gain)[..., None])[..., ::-1]
     edge = np.clip((1 - np.sqrt(rr)) * R / 1.2, 0, 1)[..., None]   # antialiased limb
     reg = out[y0:y1, x0:x1]
     out[y0:y1, x0:x1] = np.where(inside[..., None], reg * (1 - edge) + shade * edge, reg)

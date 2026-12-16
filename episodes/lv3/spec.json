@@ -357,68 +357,67 @@
  "shots": [
   {
    "type": "plugin",
-   "fn": "real",
-   "to": "L1+0.4",
-   "label": "REAL FOOTAGE \u00b7 SLOWED 3\u00d7",
+   "fn": "footage",
+   "to": "L1+0.1",
    "credit": "NASA Marshall Space Flight Center (Meteoroid Environment Office)",
    "from": 0,
    "args": {
-    "name": "video_composite_1080p10.mp4",
-    "what": "NASA's real video of the 17 March 2013 flash",
-    "start": 0.0,
-    "speed": 0.333,
-    "zoom": [
-     1.0,
-     1.25
-    ],
-    "fallback": "flash_sim"
+    "mode": "open",
+    "start": 0.6,
+    "speed": 0.3333333333333333,
+    "z0": 1.0,
+    "z1": 1.35
    }
   },
   {
    "type": "plugin",
-   "fn": "moon",
-   "to": "L2+0.2",
+   "fn": "pullback",
+   "to": "W1:anyone-0.15",
    "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
    "credit": "Moon: NASA",
    "args": {
-    "R0": 1250,
-    "R1": 330,
-    "c0": [
-     1500,
-     540
+    "tag_at": 0.9
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "L2",
+   "label": "THE REAL SKY \u00b7 EVENING",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "flash": [
+     1.4,
+     2.0
     ],
-    "c1": [
-     960,
-     540
-    ],
-    "phase": 100,
-    "phase1": 80,
-    "earthshine": 0.16,
-    "flashes": [
-     [
-      -24.33,
-      20.71,
-      0.3,
-      6,
-      1.2
-     ]
-    ],
-    "marks": [
-     [
-      -24.33,
-      20.71,
-      1.8,
-      30,
-      "MARE IMBRIUM \u00b7 17 MAR 2013"
-     ]
+    "z": [
+     1.0,
+     1.06
     ]
    }
+  },
+  {
+   "type": "plugin",
+   "fn": "size_scene",
+   "to": "W2:asteroid-0.1",
+   "label": "ILLUSTRATION",
+   "args": {
+    "kind": "building"
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "webb",
+   "to": "W2:once-0.1",
+   "credit": "NASA, ESA, CSA, STScI, A. Rivkin (APL)"
   },
   {
    "type": "plugin",
    "fn": "yr4_plot",
    "to": "L3",
    "label": "ILLUSTRATION \u00b7 NASA / ESA DATA",
+   "credit": "Earth: NASA Earth Observatory",
    "args": {
     "mode": "cloud"
    }
@@ -428,9 +427,10 @@
    "fn": "yr4_plot",
    "to": "L4-0.2",
    "label": "ILLUSTRATION \u00b7 NASA / ESA DATA",
+   "credit": "Earth: NASA Earth Observatory",
    "args": {
     "mode": "miss",
-    "t_shrink": 0.3
+    "t_shrink": 1.6
    }
   },
   {
@@ -455,9 +455,9 @@
   },
   {
    "type": "plugin",
-   "fn": "six_slots",
+   "fn": "teaser",
    "to": "L6+0.2",
-   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+   "label": "ILLUSTRATION \u00b7 THE SIX ROCKS AHEAD"
   },
   {
    "type": "plugin",
@@ -476,110 +476,96 @@
   },
   {
    "type": "plugin",
-   "fn": "compare",
-   "to": "L8",
+   "fn": "size_scene",
+   "to": "L8+0.6",
+   "label": "ILLUSTRATION",
    "args": {
     "kind": "beachball",
-    "label": "ROCK 1 \u00b7 ABOUT THE SIZE OF A BEACH BALL"
+    "t_in": 1.6
    }
   },
   {
    "type": "plugin",
-   "fn": "impact",
+   "fn": "race",
    "to": "L9",
-   "label": "ILLUSTRATION",
+   "label": "ILLUSTRATION \u00b7 REAL SPEEDS",
    "args": {
-    "timp": 4.6,
-    "scale": 1.4,
-    "speed": 0.7
+    "t0": 0.3
    }
   },
   {
    "type": "plugin",
-   "fn": "impact",
+   "fn": "no_air",
+   "to": "W9:heat-0.3",
+   "label": "ILLUSTRATION",
+   "args": {
+    "thit": 2.6
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "impact3d",
    "to": "L10",
-   "label": "ILLUSTRATION",
+   "label": "ILLUSTRATION \u00b7 SLOW MOTION \u00b7 THE NIGHT SIDE",
    "args": {
-    "timp": 1.4,
-    "scale": 1.0
+    "thit": 0.7,
+    "tnt": 2.06
    }
   },
   {
    "type": "plugin",
-   "fn": "real",
+   "fn": "footage",
    "to": "L11",
-   "label": "REAL FOOTAGE \u00b7 FRAME BY FRAME",
    "credit": "NASA Marshall Space Flight Center (Meteoroid Environment Office)",
    "args": {
-    "name": "video_composite_1080p10.mp4",
-    "what": "NASA's real flash, frame by frame",
-    "start": 0.0,
-    "speed": 0.2,
-    "zoom": [
-     1.3,
-     1.6
-    ],
-    "fallback": "flash_sim",
-    "fargs": {
-     "tflash": 0.8
-    }
+    "mode": "frames",
+    "start": 0.5,
+    "speed": 0.25,
+    "z0": 1.5,
+    "z1": 1.75,
+    "timer": true
    }
   },
   {
    "type": "plugin",
-   "fn": "real_still",
+   "fn": "lro_pair",
    "to": "L12",
    "label": "REAL PHOTOS \u00b7 LRO, 2012 AND 2013",
-   "credit": "NASA/GSFC/Arizona State University",
+   "credit": "NASA/GSFC/Arizona State University"
+  },
+  {
+   "type": "plugin",
+   "fn": "flash_map",
+   "to": "L13",
+   "label": "REAL DATA \u00b7 NASA'S MEASURED FLASH POSITIONS",
+   "credit": "NASA Marshall Space Flight Center (Meteoroid Environment Office)"
+  },
+  {
+   "type": "plugin",
+   "fn": "daily_hits",
+   "to": "L14-0.3",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
    "args": {
-    "names": [
-     "March_17_crater_before.png",
-     "March_17_crater_after.png"
-    ],
-    "what": "LRO before / after photos of the new 18 m crater",
-    "fallback": "moon",
-    "fargs": {
-     "R0": 2600,
-     "R1": 3000,
-     "c0": [
-      1922.0,
-      1450.0
-     ],
-     "phase": 60
-    }
+    "rock_at": 5.3
    }
   },
   {
    "type": "plugin",
-   "fn": "flashes300",
-   "to": "L13",
-   "label": "ILLUSTRATION \u00b7 POSITIONS NOT TO SCALE"
-  },
-  {
-   "type": "plugin",
-   "fn": "shadow_approach",
-   "to": "L14-0.3",
-   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
-  },
-  {
-   "type": "plugin",
-   "fn": "compare",
+   "fn": "size_scene",
    "to": "L15",
+   "label": "ILLUSTRATION",
    "args": {
     "kind": "building",
-    "label": "ROCK 2 \u00b7 THE SIZE OF 2024 YR4"
+    "t_in": 1.6
    }
   },
   {
    "type": "plugin",
-   "fn": "impact",
+   "fn": "impact_r2",
    "to": "L16",
-   "label": "ILLUSTRATION \u00b7 WHAT IF",
+   "label": "ILLUSTRATION \u00b7 WHAT IF \u00b7 SLOW MOTION",
    "args": {
-    "timp": 1.8,
-    "scale": 1.6,
-    "speed": 1.2,
-    "crater_r": 60
+    "thit": 0.7
    }
   },
   {
@@ -599,245 +585,209 @@
   },
   {
    "type": "plugin",
-   "fn": "seismo",
-   "to": "L18",
-   "label": "ILLUSTRATION"
-  },
-  {
-   "type": "plugin",
-   "fn": "earth",
-   "to": "L19",
-   "label": "ILLUSTRATION",
-   "credit": "Earth: NASA (DSCOVR EPIC)",
-   "args": {
-    "mode": "stream"
-   }
-  },
-  {
-   "type": "plugin",
-   "fn": "roof",
-   "to": "W20:But-0.1",
+   "fn": "impact_r2",
+   "to": "W17:shakes-0.2",
    "label": "ILLUSTRATION \u00b7 WHAT IF",
-   "credit": "Stars: Yale Bright Star Catalogue",
    "args": {
-    "kind": "east",
-    "meteors": 6.0
+    "toff": 3.6,
+    "scalebar": 3.9
    }
   },
   {
    "type": "plugin",
-   "fn": "earth",
-   "to": "W20:phone-0.6",
-   "label": "ILLUSTRATION",
-   "credit": "Earth: NASA (DSCOVR EPIC)",
-   "args": {
-    "mode": "sats"
-   }
-  },
-  {
-   "type": "plugin",
-   "fn": "phone_glitch",
-   "to": "L21",
-   "label": "ILLUSTRATION"
-  },
-  {
-   "type": "plugin",
-   "fn": "roof",
-   "to": "L22",
-   "label": "THE REAL SKY",
-   "credit": "Stars: Yale Bright Star Catalogue",
-   "args": {
-    "kind": "east",
-    "pills": [
-     [
-      "BEST SEATS ON 22 DEC 2032, 15:19 UTC",
-      0.3
-     ],
-     [
-      "EAST ASIA \u00b7 AUSTRALIA \u00b7 THE PACIFIC",
-      1.2
-     ]
-    ]
-   }
-  },
-  {
-   "type": "plugin",
-   "fn": "moon",
-   "to": "L23-0.3",
+   "fn": "moonquake",
+   "to": "L18",
    "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
    "args": {
-    "R0": 330,
-    "R1": 360,
-    "phase": 30
+    "t0": 0.4
    }
   },
   {
    "type": "plugin",
-   "fn": "compare",
+   "fn": "earth_moon_stream",
+   "to": "L19",
+   "label": "ILLUSTRATION",
+   "credit": "Earth: NASA Earth Observatory"
+  },
+  {
+   "type": "plugin",
+   "fn": "roof",
+   "to": "W20:But satellites-0.1",
+   "label": "ILLUSTRATION \u00b7 A MOON-MADE METEOR SHOWER",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "kind": "east",
+    "meteors": 9.0
+   }
+  },
+  {
+   "type": "plugin",
+   "fn": "satellites",
+   "to": "W20:phone-0.6",
+   "label": "ILLUSTRATION",
+   "credit": "Earth: NASA Earth Observatory"
+  },
+  {
+   "type": "plugin",
+   "fn": "phone_map",
+   "to": "L21",
+   "label": "ILLUSTRATION",
+   "credit": "Earth: NASA Earth Observatory"
+  },
+  {
+   "type": "plugin",
+   "fn": "best_seats",
+   "to": "L22",
+   "label": "OUR GLOBE \u00b7 NASA EARTH MAP \u00b7 OUR EPHEMERIS",
+   "credit": "Earth: NASA Earth Observatory"
+  },
+  {
+   "type": "plugin",
+   "fn": "crescent_hook",
+   "to": "L23-0.3",
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+  },
+  {
+   "type": "plugin",
+   "fn": "size_scene2",
    "to": "L24",
+   "label": "ILLUSTRATION",
    "args": {
     "kind": "town",
-    "label": "ROCK 3 \u00b7 THE SIZE OF A SMALL TOWN"
+    "t_in": 1.6
    }
   },
   {
    "type": "plugin",
-   "fn": "monks",
+   "fn": "monks_scene",
    "to": "L25",
    "label": "ILLUSTRATION \u00b7 AFTER GERVASE OF CANTERBURY'S CHRONICLE"
   },
   {
    "type": "plugin",
-   "fn": "monks",
+   "fn": "horn_split",
    "to": "L26",
-   "label": "ILLUSTRATION \u00b7 AFTER GERVASE OF CANTERBURY'S CHRONICLE",
+   "label": "ILLUSTRATION \u00b7 AS THE MONKS DESCRIBED IT",
    "args": {
-    "split": 0.6
+    "t0": 1.5
    }
   },
   {
    "type": "plugin",
-   "fn": "gb_limb",
+   "fn": "gb_crater",
    "to": "L27",
-   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
+   "credit": "Moon: NASA"
   },
   {
    "type": "plugin",
-   "fn": "earth",
+   "fn": "earth_storm",
    "to": "L28",
    "label": "ILLUSTRATION \u00b7 WHAT IT WOULD HAVE MEANT",
-   "credit": "Earth: NASA (DSCOVR EPIC)",
-   "args": {
-    "mode": "storm"
-   }
+   "credit": "Earth: NASA Earth Observatory"
   },
   {
    "type": "plugin",
-   "fn": "archives",
+   "fn": "archives_map",
    "to": "L29",
-   "label": "ILLUSTRATION"
+   "label": "ILLUSTRATION",
+   "credit": "Map: NASA Earth Observatory"
   },
   {
    "type": "plugin",
-   "fn": "agebar",
+   "fn": "age_ruler",
    "to": "L30",
    "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE"
   },
   {
    "type": "plugin",
-   "fn": "roof",
+   "fn": "shimmer",
    "to": "L31",
-   "label": "ILLUSTRATION",
-   "credit": "Stars: Yale Bright Star Catalogue",
-   "args": {
-    "kind": "west",
-    "mx": 1500,
-    "my": 740,
-    "mR": 48,
-    "phase": 120,
-    "tilt": -40,
-    "haze": 2.2
-   }
+   "label": "ILLUSTRATION \u00b7 THE LIKELY ANSWER"
   },
   {
    "type": "plugin",
-   "fn": "roof",
+   "fn": "roof_fire",
    "to": "L32",
    "label": "ROOF TONIGHT \u00b7 WHAT IF",
    "credit": "Stars: Yale Bright Star Catalogue",
    "args": {
     "kind": "east",
     "meteors": 10.0,
-    "storm": 4.0
+    "storm": 1.5,
+    "fire_at": 5.2
    }
   },
   {
    "type": "plugin",
-   "fn": "roof",
+   "fn": "roof_tycho",
    "to": "L33-0.3",
    "label": "THE REAL SKY",
    "credit": "Stars: Yale Bright Star Catalogue",
    "args": {
-    "kind": "east",
-    "mx": 1100,
-    "my": 760,
-    "mR": 60,
-    "phase": 0,
-    "z": [
-     1.0,
-     1.08
-    ]
+    "at": 3.77
    }
   },
   {
    "type": "plugin",
-   "fn": "compare",
+   "fn": "size_scene2",
    "to": "L34",
+   "label": "ILLUSTRATION",
    "args": {
     "kind": "mountain",
-    "label": "ROCK 4 \u00b7 OUR ESTIMATE: 4\u20137 KM"
+    "t_in": 1.6
    }
   },
   {
    "type": "plugin",
-   "fn": "dino",
+   "fn": "dino_sky",
    "to": "L35",
-   "label": "ILLUSTRATION \u00b7 TYCHO'S FLASH, 108 MILLION YEARS AGO"
+   "label": "ILLUSTRATION \u00b7 TYCHO'S FLASH, 108 MILLION YEARS AGO",
+   "args": {
+    "flash_at": 0.8
+   }
   },
   {
    "type": "plugin",
-   "fn": "tycho_zoom",
+   "fn": "tycho_profile",
    "to": "L36",
    "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
-   "credit": "Moon: NASA",
-   "args": {
-    "z0": 1.0,
-    "z1": 2.6
-   }
+   "credit": "Moon: NASA LRO"
   },
   {
    "type": "plugin",
-   "fn": "tycho_zoom",
+   "fn": "tycho_rays2",
    "to": "L37",
    "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
-   "credit": "Moon: NASA",
-   "args": {
-    "z0": 1.0,
-    "z1": 1.0,
-    "rays": true
-   }
+   "credit": "Moon: NASA LRO"
   },
   {
    "type": "plugin",
-   "fn": "tycho_zoom",
+   "fn": "chip_scene",
    "to": "L38",
    "label": "YOUR NEXT FULL MOON",
-   "credit": "Moon: NASA",
-   "args": {
-    "z0": 1.0,
-    "z1": 1.6,
-    "chip": true
-   }
+   "credit": "Moon: NASA"
   },
   {
    "type": "plugin",
-   "fn": "roof",
+   "fn": "roof_tycho",
    "to": "W38:The Moon you",
    "label": "THE REAL SKY",
    "credit": "Stars: Yale Bright Star Catalogue",
    "args": {
-    "kind": "east",
-    "mx": 1240,
-    "my": 430,
-    "mR": 90,
-    "phase": 0
+    "at": 0.3
    }
   },
   {
    "type": "plugin",
-   "fn": "dino",
+   "fn": "roof_to_dino",
    "to": "L39",
-   "label": "ILLUSTRATION"
+   "label": "ILLUSTRATION",
+   "credit": "Stars: Yale Bright Star Catalogue",
+   "args": {
+    "at": 0.6,
+    "dur": 3.0
+   }
   },
   {
    "type": "plugin",
@@ -858,51 +808,53 @@
   },
   {
    "type": "plugin",
-   "fn": "far_turn",
+   "fn": "far_turn2",
    "to": "L41",
-   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE \u00b7 FAR SIDE: NASA LRO"
+   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE \u00b7 NASA LRO MAP"
   },
   {
    "type": "plugin",
-   "fn": "compare",
+   "fn": "size_scene2",
    "to": "L42",
+   "label": "ILLUSTRATION",
+   "credit": "Map: NASA Earth Observatory",
    "args": {
     "kind": "island",
-    "label": "ROCK 5 \u00b7 PERHAPS 260 KM"
+    "t_in": 1.6
    }
   },
   {
    "type": "plugin",
-   "fn": "far_impact",
+   "fn": "far_hit",
    "to": "L43",
-   "label": "ILLUSTRATION"
+   "label": "ILLUSTRATION",
+   "args": {
+    "thit": 2.7
+   }
   },
   {
    "type": "plugin",
-   "fn": "far_side",
+   "fn": "basin_lola",
    "to": "L44",
-   "label": "THE FAR SIDE \u00b7 NASA LRO",
-   "credit": "NASA/GSFC/Arizona State University",
-   "args": {
-    "basin": true
-   }
+   "label": "REAL DATA \u00b7 NASA LRO HEIGHTS",
+   "credit": "NASA/GSFC/Arizona State University"
   },
   {
    "type": "plugin",
-   "fn": "far_side",
+   "fn": "basin_lola",
    "to": "L45",
-   "label": "THE FAR SIDE \u00b7 NASA LRO",
+   "label": "REAL DATA \u00b7 NASA LRO HEIGHTS",
    "credit": "NASA/GSFC/Arizona State University",
    "args": {
-    "basin": true,
-    "ce6": true
+    "ce6": true,
+    "date_at": 5.9
    }
   },
   {
    "type": "plugin",
-   "fn": "far_side",
+   "fn": "basin_lola",
    "to": "L46",
-   "label": "THE FAR SIDE \u00b7 NASA LRO",
+   "label": "REAL DATA \u00b7 NASA LRO HEIGHTS",
    "credit": "NASA/GSFC/Arizona State University",
    "args": {
     "wedge": true
@@ -911,8 +863,8 @@
   {
    "type": "plugin",
    "fn": "roof",
-   "to": "L47",
-   "label": "ROOF TONIGHT \u00b7 WHAT IF",
+   "to": "W46:But we-0.1",
+   "label": "THE REAL SKY \u00b7 WHAT IF",
    "credit": "Stars: Yale Bright Star Catalogue",
    "args": {
     "kind": "east",
@@ -920,31 +872,38 @@
     "my": 430,
     "mR": 90,
     "phase": 10,
-    "meteors": 1.5,
-    "years": [
-     4.0,
-     "STILL CATCHING ITS ROCKS"
+    "pills": [
+     [
+      "NOTHING CHANGES ON ITS FACE",
+      1.0
+     ]
     ]
    }
   },
   {
    "type": "plugin",
-   "fn": "moon",
-   "to": "L48-0.3",
-   "label": "OUR GLOBE \u00b7 NASA PHOTOS ON A SPHERE",
+   "fn": "earth_moon_stream",
+   "to": "L47",
+   "label": "ILLUSTRATION",
+   "credit": "Earth: NASA Earth Observatory",
    "args": {
-    "R0": 300,
-    "R1": 200,
-    "phase": 40
+    "fifth": true
    }
   },
   {
    "type": "plugin",
-   "fn": "compare",
+   "fn": "pull_to_earth",
+   "to": "L48-0.3",
+   "label": "ILLUSTRATION"
+  },
+  {
+   "type": "plugin",
+   "fn": "size_scene2",
    "to": "L49",
+   "label": "ILLUSTRATION",
    "args": {
     "kind": "planet",
-    "label": "ROCK 6 \u00b7 A WHOLE PLANET"
+    "t_in": 1.6
    }
   },
   {
@@ -959,25 +918,17 @@
    "to": "L51",
    "label": "ILLUSTRATION \u00b7 ONE SIMULATION: IT MAY HAVE TAKEN HOURS",
    "args": {
-    "start": 6.0
+    "start": 6.0,
+    "clock": true
    }
   },
   {
    "type": "plugin",
-   "fn": "roof",
+   "fn": "theia",
    "to": "L52-0.3",
    "label": "ILLUSTRATION",
-   "credit": "Stars: Yale Bright Star Catalogue",
    "args": {
-    "kind": "east",
-    "empty": true,
-    "noroof": true,
-    "pills": [
-     [
-      "NO MOON, NO ROOF \u00b7 4.5 BILLION YEARS AGO",
-      1.0
-     ]
-    ]
+    "start": 14.5
    }
   },
   {
@@ -1042,42 +993,54 @@
     "n": 1,
     "title": "30 CENTIMETRES",
     "sub": "REAL \u00b7 17 MARCH 2013",
-    "word": "ROCK"
+    "word": "ROCK",
+    "dur": 1.8,
+    "out": 1.4
    },
    {
     "at": "L14-0.05",
     "n": 2,
     "title": "60 METRES",
     "sub": "WHAT IF \u00b7 THE SIZE OF 2024 YR4",
-    "word": "ROCK"
+    "word": "ROCK",
+    "dur": 1.8,
+    "out": 1.4
    },
    {
     "at": "L23-0.05",
     "n": 3,
     "title": "2 KILOMETRES",
     "sub": "THE MONKS OF 1178",
-    "word": "ROCK"
+    "word": "ROCK",
+    "dur": 1.8,
+    "out": 1.4
    },
    {
     "at": "L33-0.05",
     "n": 4,
     "title": "ABOUT 6 KILOMETRES",
     "sub": "REAL \u00b7 TYCHO, 108 MILLION YEARS AGO",
-    "word": "ROCK"
+    "word": "ROCK",
+    "dur": 1.8,
+    "out": 1.4
    },
    {
     "at": "L41-0.05",
     "n": 5,
     "title": "ABOUT 260 KILOMETRES",
     "sub": "REAL \u00b7 THE FAR SIDE, 4.25 BILLION YEARS AGO",
-    "word": "ROCK"
+    "word": "ROCK",
+    "dur": 1.8,
+    "out": 1.4
    },
    {
     "at": "L48-0.05",
     "n": 6,
     "title": "A PLANET",
     "sub": "THEIA \u00b7 THE LEADING THEORY",
-    "word": "ROCK"
+    "word": "ROCK",
+    "dur": 1.8,
+    "out": 1.4
    }
   ],
   "sting": {
@@ -1656,6 +1619,7 @@
   "samples": {
    "boom": {
     "file": "assets/sfx/big-explosion-distant.mp3",
+    "offset": 0.75,
     "fade": [
      0.01,
      0.6
@@ -1740,6 +1704,43 @@
      "W50:debris-0.4"
     ],
     "gain": -15
+   },
+   {
+    "sample": "boom",
+    "at": [
+     "W9:heat+0.38",
+     "L15+0.65",
+     "L43-2.6",
+     "L49+2.95"
+    ],
+    "gain": -13
+   },
+   {
+    "sfx": "impact",
+    "args": [
+     0.9
+    ],
+    "at": [
+     "L5",
+     "L5+0.81",
+     "L5+1.63",
+     "L5+2.44",
+     "L5+3.25",
+     "L5+4.07"
+    ],
+    "gain": -21
+   },
+   {
+    "sfx": "whoosh",
+    "args": [
+     0.9,
+     0.6
+    ],
+    "at": [
+     "E22+0.1",
+     "E39+0.1"
+    ],
+    "gain": -18
    }
   ]
  },
@@ -1790,17 +1791,20 @@
    "Castro-Cisneros, Malhotra & Rosengren 2025, Icarus (arXiv 2504.15502): 22.6% of lunar ejecta reach Earth",
    "Wakita et al. 2026, Science Advances: the South Pole-Aitken impactor; Chang'e-6 samples date the basin (2025)",
    "Kegerreis et al. 2022, ApJL 937, L40 (NASA Ames / Durham): the Moon may have formed within hours of the giant impact",
-   "Collins, Melosh & Marcus 2005, Meteoritics & Planetary Science 40, 817: crater scaling (our Tycho impactor estimate, 4-7 km)"
+   "Collins, Melosh & Marcus 2005, Meteoritics & Planetary Science 40, 817: crater scaling (our Tycho impactor estimate, 4-7 km)",
+   "Moser, Suggs et al. 2015, NASA/TM (NTRS 20150021386): positions of 300 lunar impact flashes, 2005-2014",
+   "NASA LRO LOLA topography (CGI Moon Kit height map): Tycho and South Pole-Aitken profiles"
   ],
   "credits_title": "Image and video credits (CC BY items are modified: zoomed, graded, cropped)",
   "credits": [
    "2013 lunar impact flash: NASA Marshall Space Flight Center; visualization: NASA's Scientific Visualization Studio",
    "Lunar Reconnaissance Orbiter images: NASA/GSFC/Arizona State University",
    "Moon colour and height maps: NASA's Scientific Visualization Studio (CGI Moon Kit)",
-   "Full Moon and far side mosaics: NASA",
-   "Earth: NASA",
+   "2024 YR4: NASA, ESA, CSA, STScI, Andrew Rivkin (APL)",
+   "Lunar impact flash positions: NASA Marshall Meteoroid Environment Office",
+   "Earth: NASA Earth Observatory (Blue Marble: Next Generation, Reto St\u00f6ckli)",
    "Stars in our sky views: Yale Bright Star Catalogue (Hoffleit & Warren)",
-   "Impacts, meteors, the 1178 scene and the giant impact: our own illustrations",
+   "Impacts, meteors, size comparisons, the 1178 scene, the dinosaur scene and the giant impact: our own illustrations",
    "Music: YouTube Audio Library (The Grey Room / Density & Time, John Patitucci)"
   ],
   "hashtags": "#space #moon #asteroid"
@@ -1810,11 +1814,11 @@
    "thirty centimetres": "step"
   },
   "5": {
-   "six times": "six_slots"
+   "six times": "teaser"
   },
   "7": {
    "thirty centimetres": "step",
-   "forty kilograms": "compare"
+   "forty kilograms": "size_scene"
   },
   "8": {
    "twenty-five kilometres": "callout:25 KM/S",
@@ -1824,27 +1828,23 @@
    "five tonnes": "callout:ABOUT 5 TONNES"
   },
   "10": {
-   "one second": {
-    "none": "spoken; the real flash lasts about a second on screen"
-   }
+   "one second": "footage"
   },
   "11": {
-   "eighteen metres": {
-    "none": "LRO photos (placeholder until downloaded)"
-   }
+   "eighteen metres": "lro_pair"
   },
   "12": {
-   "three hundred": "flashes300"
+   "three hundred": "flash_map"
   },
   "14": {
    "sixty metres": "step",
-   "twenty-storey": "compare"
+   "twenty-storey": "size_scene"
   },
   "15": {
    "six and a half million": "callout:6.5 MILLION"
   },
   "17": {
-   "a kilometre": "seismo"
+   "a kilometre": "impact_r2"
   },
   "18": {
    "hundred thousand": "callout:UP TO 100,000",
@@ -1857,19 +1857,17 @@
    "two kilometres": "step"
   },
   "24": {
-   "1178": "monks"
+   "1178": "monks_scene"
   },
   "26": {
-   "twenty-two kilometres": "gb_limb"
+   "twenty-two kilometres": "gb_crater"
   },
   "27": {
    "ten million": "callout:10,000,000",
-   "week-long": {
-    "none": "spoken"
-   }
+   "week-long": "earth_storm"
   },
   "29": {
-   "ten million years": "agebar"
+   "ten million years": "age_ruler"
   },
   "31": {
    "thousand times": "callout:\u00d71,000"
@@ -1878,7 +1876,7 @@
    "six kilometres": "step"
   },
   "34": {
-   "hundred and eight million": "dino"
+   "hundred and eight million": "dino_sky"
   },
   "35": {
    "eighty-five kilometres": "callout:85 KM",
@@ -1898,8 +1896,8 @@
    "eight kilometres": "callout:2,500 KM"
   },
   "44": {
-   "2024": "far_side",
-   "6": "far_side"
+   "2024": "basin_lola",
+   "6": "basin_lola"
   },
   "46": {
    "one in five": "callout:1 IN 5"
@@ -1908,5 +1906,5 @@
    "billion": "callout:4.5 BILLION"
   }
  },
- "version": "v1 (16 Dec 2026): first full build from take lv3-narration-v1 (request NBHou0KALVhAWd32BFIR)"
+ "version": "v2 (16 Dec 2026): every visual speaks; same take lv3-narration-v1 (request NBHou0KALVhAWd32BFIR)"
 }

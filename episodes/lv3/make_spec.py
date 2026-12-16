@@ -28,7 +28,7 @@ S['shots'] = shots
 C = lambda text, frm, to, y=880, size=86, color=(255, 214, 150), name='bebas', x='50%': dict(text=text, **{'from': frm}, to=to, x=x, y=y, **{'in': [frm, f'{frm}+0.35'], 'out': [f'{to}-0.3', to]}, style=dict(name=name, size=size, weight=None if name == 'bebas' else 600, color=list(color)))
 S['devices'] = dict(
     overlays=[dict(fn='size_bar')],
-    steps=[dict(at=a, n=n, title=t, sub=s, word='ROCK') for a, n, t, s in [
+    steps=[dict(at=a, n=n, title=t, sub=s, word='ROCK', dur=1.8, out=1.4) for a, n, t, s in [
         ('L7-0.05', 1, '30 CENTIMETRES', 'REAL · 17 MARCH 2013'), ('L14-0.05', 2, '60 METRES', 'WHAT IF · THE SIZE OF 2024 YR4'),
         ('L23-0.05', 3, '2 KILOMETRES', 'THE MONKS OF 1178'), ('L33-0.05', 4, 'ABOUT 6 KILOMETRES', 'REAL · TYCHO, 108 MILLION YEARS AGO'),
         ('L41-0.05', 5, 'ABOUT 260 KILOMETRES', 'REAL · THE FAR SIDE, 4.25 BILLION YEARS AGO'), ('L48-0.05', 6, 'A PLANET', 'THEIA · THE LEADING THEORY')]],
@@ -76,13 +76,17 @@ S['sound'] = dict(
     ambience=dict(file='assets/sfx/outdoor-summer-ambience.mp3', offset=20.0, dur=60, beds=[
         {'from': 'L4-0.2', 'to': 'E4+0.4', 'gain': -30}, {'from': 'L19-0.2', 'to': 'E19+0.3', 'gain': -30},
         {'from': 'L37-0.2', 'to': 'E38+0.3', 'gain': -30}, {'from': 'L55-0.3', 'to': 'E55+2.0', 'gain': -28}]),
-    samples={'boom': dict(file='assets/sfx/big-explosion-distant.mp3', fade=[0.01, 0.6]), 'rumble': dict(file='assets/sfx/rolling-thunder.mp3', dur=6.0, fade=[0.3, 1.5])},
+    samples={'boom': dict(file='assets/sfx/big-explosion-distant.mp3', offset=0.75, fade=[0.01, 0.6]), 'rumble': dict(file='assets/sfx/rolling-thunder.mp3', dur=6.0, fade=[0.3, 1.5])},
     sfx=[
         {'sfx': 'riser', 'args': [2.6], 'at': 'title-2.6', 'gain': -12}, {'sfx': 'impact', 'args': [2.6], 'at': 'title', 'gain': -8},
         {'marks': {'step': [{'sfx': 'riser', 'args': [1.8], 'rel': 'start', 'off': -2.0, 'gain': -16}, {'sfx': 'impact', 'args': [2.0], 'rel': 'start', 'off': -0.05, 'gain': -12}]}},
         {'sample': 'boom', 'at': ['W10:new star-0.1', 'W16:flash-0.15'], 'gain': -14},
         {'sample': 'rumble', 'at': ['W17:shakes-0.2', 'W39:opens-0.2', 'W49:collision-0.2'], 'gain': -14},
         {'sfx': 'whoosh', 'args': [1.4, 0.7], 'at': ['W2:far bigger-0.4', 'L40-0.3', 'W50:debris-0.4'], 'gain': -15},
+        # v2: hits on the new visual beats (impact flashes, teaser cuts, the far-side hit, Theia)
+        {'sample': 'boom', 'at': ['W9:heat+0.38', 'L15+0.65', 'L43-2.6', 'L49+2.95'], 'gain': -13},
+        {'sfx': 'impact', 'args': [0.9], 'at': ['L5', 'L5+0.81', 'L5+1.63', 'L5+2.44', 'L5+3.25', 'L5+4.07'], 'gain': -21},
+        {'sfx': 'whoosh', 'args': [0.9, 0.6], 'at': ['E22+0.1', 'E39+0.1'], 'gain': -18},
     ])
 
 S['notes'] = dict(
@@ -101,28 +105,31 @@ S['notes'] = dict(
              'Castro-Cisneros, Malhotra & Rosengren 2025, Icarus (arXiv 2504.15502): 22.6% of lunar ejecta reach Earth',
              'Wakita et al. 2026, Science Advances: the South Pole-Aitken impactor; Chang\'e-6 samples date the basin (2025)',
              'Kegerreis et al. 2022, ApJL 937, L40 (NASA Ames / Durham): the Moon may have formed within hours of the giant impact',
-             'Collins, Melosh & Marcus 2005, Meteoritics & Planetary Science 40, 817: crater scaling (our Tycho impactor estimate, 4-7 km)'],
+             'Collins, Melosh & Marcus 2005, Meteoritics & Planetary Science 40, 817: crater scaling (our Tycho impactor estimate, 4-7 km)',
+             'Moser, Suggs et al. 2015, NASA/TM (NTRS 20150021386): positions of 300 lunar impact flashes, 2005-2014',
+             'NASA LRO LOLA topography (CGI Moon Kit height map): Tycho and South Pole-Aitken profiles'],
     credits_title='Image and video credits (CC BY items are modified: zoomed, graded, cropped)',
     credits=['2013 lunar impact flash: NASA Marshall Space Flight Center; visualization: NASA\'s Scientific Visualization Studio',
              'Lunar Reconnaissance Orbiter images: NASA/GSFC/Arizona State University', 'Moon colour and height maps: NASA\'s Scientific Visualization Studio (CGI Moon Kit)',
-             'Full Moon and far side mosaics: NASA', 'Earth: NASA', 'Stars in our sky views: Yale Bright Star Catalogue (Hoffleit & Warren)',
-             'Impacts, meteors, the 1178 scene and the giant impact: our own illustrations',
+             '2024 YR4: NASA, ESA, CSA, STScI, Andrew Rivkin (APL)', 'Lunar impact flash positions: NASA Marshall Meteoroid Environment Office',
+             'Earth: NASA Earth Observatory (Blue Marble: Next Generation, Reto Stöckli)', 'Stars in our sky views: Yale Bright Star Catalogue (Hoffleit & Warren)',
+             'Impacts, meteors, size comparisons, the 1178 scene, the dinosaur scene and the giant impact: our own illustrations',
              'Music: YouTube Audio Library (The Grey Room / Density & Time, John Patitucci)'],
     hashtags='#space #moon #asteroid')
 S['devices']['callouts'] = [c for c in S['devices']['callouts'] if c]
 S['audit'] = {
-    '1': {'thirty centimetres': 'step'}, '5': {'six times': 'six_slots'}, '7': {'thirty centimetres': 'step', 'forty kilograms': 'compare'},
+    '1': {'thirty centimetres': 'step'}, '5': {'six times': 'teaser'}, '7': {'thirty centimetres': 'step', 'forty kilograms': 'size_scene'},
     '8': {'twenty-five kilometres': 'callout:25 KM/S', 'twenty-five times': 'callout:25 KM/S'}, '9': {'five tonnes': 'callout:ABOUT 5 TONNES'},
-    '10': {'one second': {'none': 'spoken; the real flash lasts about a second on screen'}}, '11': {'eighteen metres': {'none': 'LRO photos (placeholder until downloaded)'}},
-    '12': {'three hundred': 'flashes300'}, '14': {'sixty metres': 'step', 'twenty-storey': 'compare'},
-    '15': {'six and a half million': 'callout:6.5 MILLION'}, '17': {'a kilometre': 'seismo'},
+    '10': {'one second': 'footage'}, '11': {'eighteen metres': 'lro_pair'},
+    '12': {'three hundred': 'flash_map'}, '14': {'sixty metres': 'step', 'twenty-storey': 'size_scene'},
+    '15': {'six and a half million': 'callout:6.5 MILLION'}, '17': {'a kilometre': 'impact_r2'},
     '18': {'hundred thousand': 'callout:UP TO 100,000', 'a tenth': 'callout:UP TO 10%'}, '20': {'ten years': 'callout:UP TO 10 YEARS'},
-    '23': {'two kilometres': 'step'}, '24': {'1178': 'monks'}, '26': {'twenty-two kilometres': 'gb_limb'},
-    '27': {'ten million': 'callout:10,000,000', 'week-long': {'none': 'spoken'}}, '29': {'ten million years': 'agebar'},
-    '31': {'thousand times': 'callout:×1,000'}, '33': {'six kilometres': 'step'}, '34': {'hundred and eight million': 'dino'},
+    '23': {'two kilometres': 'step'}, '24': {'1178': 'monks_scene'}, '26': {'twenty-two kilometres': 'gb_crater'},
+    '27': {'ten million': 'callout:10,000,000', 'week-long': 'earth_storm'}, '29': {'ten million years': 'age_ruler'},
+    '31': {'thousand times': 'callout:×1,000'}, '33': {'six kilometres': 'step'}, '34': {'hundred and eight million': 'dino_sky'},
     '35': {'eighty-five kilometres': 'callout:85 KM', 'five kilometres': 'callout:85 KM'}, '36': {'fifteen hundred': 'callout:RAYS'},
     '41': {'two hundred and sixty': 'step'}, '42': {'billion': 'callout:4.25 BILLION'}, '43': {'thousand kilometres': 'callout:2,500 KM', 'eight kilometres': 'callout:2,500 KM'},
-    '44': {'2024': 'far_side', '6': 'far_side'}, '46': {'one in five': 'callout:1 IN 5'}, '49': {'billion': 'callout:4.5 BILLION'}}
-S['version'] = 'v1 (16 Dec 2026): first full build from take lv3-narration-v1 (request NBHou0KALVhAWd32BFIR)'
+    '44': {'2024': 'basin_lola', '6': 'basin_lola'}, '46': {'one in five': 'callout:1 IN 5'}, '49': {'billion': 'callout:4.5 BILLION'}}
+S['version'] = 'v2 (16 Dec 2026): every visual speaks; same take lv3-narration-v1 (request NBHou0KALVhAWd32BFIR)'
 json.dump(S, open('episodes/lv3/spec.json', 'w'), indent=1)
 print('shots', len(shots))
