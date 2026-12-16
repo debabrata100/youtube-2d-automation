@@ -43,7 +43,7 @@ shots = [
     P('earth', 'L28', args=dict(mode='storm'), label='ILLUSTRATION · WHAT IT WOULD HAVE MEANT', credit='Earth: NASA (DSCOVR EPIC)'),
     P('archives', 'L29', label=ILL),
     P('agebar', 'L30', label=OURS),
-    P('roof', 'L31', args=dict(kind='west', mx=1500, my=740, mR=48, phase=150, tilt=-40, haze=2.2), label='ILLUSTRATION', credit=SKY),
+    P('roof', 'L31', args=dict(kind='west', mx=1500, my=740, mR=48, phase=120, tilt=-40, haze=2.2), label='ILLUSTRATION', credit=SKY),
     P('roof', 'L32', args=dict(kind='east', meteors=10.0, storm=4.0), label='ROOF TONIGHT · WHAT IF', credit=SKY),
     P('roof', 'L33-0.3', args=dict(kind='east', mx=1100, my=760, mR=60, phase=0, z=[1.0, 1.08]), label='THE REAL SKY', credit=SKY),
     # ---- rock 4: Tycho (real)

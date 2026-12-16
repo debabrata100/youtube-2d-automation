@@ -734,7 +734,7 @@
     "mx": 1500,
     "my": 740,
     "mR": 48,
-    "phase": 150,
+    "phase": 120,
     "tilt": -40,
     "haze": 2.2
    }
@@ -1368,6 +1368,106 @@
       150
      ]
     }
+   },
+   {
+    "text": "UP TO 10 YEARS OF DUST IN DAYS",
+    "from": "W20:ten years",
+    "to": "E20+0.4",
+    "x": "50%",
+    "y": 960,
+    "in": [
+     "W20:ten years",
+     "W20:ten years+0.35"
+    ],
+    "out": [
+     "E20+0.4-0.3",
+     "E20+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 56,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "\u00d71,000 FIREBALLS \u00b7 FOR ABOUT 10 MONTHS",
+    "from": "W31:thousand",
+    "to": "E31+0.4",
+    "x": "50%",
+    "y": 960,
+    "in": [
+     "W31:thousand",
+     "W31:thousand+0.35"
+    ],
+    "out": [
+     "E31+0.4-0.3",
+     "E31+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 56,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "4.25 BILLION YEARS AGO",
+    "from": "W42:four and",
+    "to": "E42+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W42:four and",
+     "W42:four and+0.35"
+    ],
+    "out": [
+     "E42+0.4-0.3",
+     "E42+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
+   },
+   {
+    "text": "4.5 BILLION YEARS AGO",
+    "from": "W49:four and",
+    "to": "E49+0.4",
+    "x": "50%",
+    "y": 900,
+    "in": [
+     "W49:four and",
+     "W49:four and+0.35"
+    ],
+    "out": [
+     "E49+0.4-0.3",
+     "E49+0.4"
+    ],
+    "style": {
+     "name": "bebas",
+     "size": 64,
+     "weight": null,
+     "color": [
+      255,
+      214,
+      150
+     ]
+    }
    }
   ]
  },
@@ -1705,6 +1805,108 @@
   ],
   "hashtags": "#space #moon #asteroid"
  },
- "audit": {},
+ "audit": {
+  "1": {
+   "thirty centimetres": "step"
+  },
+  "5": {
+   "six times": "six_slots"
+  },
+  "7": {
+   "thirty centimetres": "step",
+   "forty kilograms": "compare"
+  },
+  "8": {
+   "twenty-five kilometres": "callout:25 KM/S",
+   "twenty-five times": "callout:25 KM/S"
+  },
+  "9": {
+   "five tonnes": "callout:ABOUT 5 TONNES"
+  },
+  "10": {
+   "one second": {
+    "none": "spoken; the real flash lasts about a second on screen"
+   }
+  },
+  "11": {
+   "eighteen metres": {
+    "none": "LRO photos (placeholder until downloaded)"
+   }
+  },
+  "12": {
+   "three hundred": "flashes300"
+  },
+  "14": {
+   "sixty metres": "step",
+   "twenty-storey": "compare"
+  },
+  "15": {
+   "six and a half million": "callout:6.5 MILLION"
+  },
+  "17": {
+   "a kilometre": "seismo"
+  },
+  "18": {
+   "hundred thousand": "callout:UP TO 100,000",
+   "a tenth": "callout:UP TO 10%"
+  },
+  "20": {
+   "ten years": "callout:UP TO 10 YEARS"
+  },
+  "23": {
+   "two kilometres": "step"
+  },
+  "24": {
+   "1178": "monks"
+  },
+  "26": {
+   "twenty-two kilometres": "gb_limb"
+  },
+  "27": {
+   "ten million": "callout:10,000,000",
+   "week-long": {
+    "none": "spoken"
+   }
+  },
+  "29": {
+   "ten million years": "agebar"
+  },
+  "31": {
+   "thousand times": "callout:\u00d71,000"
+  },
+  "33": {
+   "six kilometres": "step"
+  },
+  "34": {
+   "hundred and eight million": "dino"
+  },
+  "35": {
+   "eighty-five kilometres": "callout:85 KM",
+   "five kilometres": "callout:85 KM"
+  },
+  "36": {
+   "fifteen hundred": "callout:RAYS"
+  },
+  "41": {
+   "two hundred and sixty": "step"
+  },
+  "42": {
+   "billion": "callout:4.25 BILLION"
+  },
+  "43": {
+   "thousand kilometres": "callout:2,500 KM",
+   "eight kilometres": "callout:2,500 KM"
+  },
+  "44": {
+   "2024": "far_side",
+   "6": "far_side"
+  },
+  "46": {
+   "one in five": "callout:1 IN 5"
+  },
+  "49": {
+   "billion": "callout:4.5 BILLION"
+  }
+ },
  "version": "v1 (16 Dec 2026): first full build from take lv3-narration-v1 (request NBHou0KALVhAWd32BFIR)"
 }

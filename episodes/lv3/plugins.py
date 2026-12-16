@@ -241,7 +241,9 @@ def yr4_plot(t, d, mode='cloud', t_shrink=0.0):
                 c.set_source_rgba(.55, 1, .6, .8 * a); c.set_line_width(2); c.move_to(mx, my); c.line_to(*miss); c.stroke()
                 txt(c, '21,200 KM', (mx + miss[0]) / 2 + 70, (my + miss[1]) / 2, 22, (.55, 1, .6), a, align='l')
         txt(c, 'MOON', mx, my + 50, 22, W1, .85)
-    return draw(img, fn2)
+    img = draw(img, fn2)
+    z = 1.0 + 0.05 * eio(t / max(d, 1e-3))
+    return cv2.warpAffine(img, np.float32([[z, 0, (1 - z) * 960], [0, z, (1 - z) * 540]]), (W, H), flags=cv2.INTER_LINEAR)
 
 
 @functools.lru_cache(8)
@@ -516,7 +518,7 @@ def shadow_approach(t, d):
 
 
 def seismo(t, d):
-    img = moon(t, d, R0=360, R1=360, c0=(700, 540), phase=110, tilt=-5, shiver=(0.4, 6.0, 9.0), earthshine=.08)
+    img = moon(t, d, R0=340, R1=380, c0=(700, 540), phase=110, tilt=-5, shiver=(0.4, 6.0, 9.0), earthshine=.08)
     def fn(c):
         x0, y0, w_ = 1200, 540, 600; c.set_source_rgba(0, 0, 0, .55); c.rectangle(x0 - 20, y0 - 140, w_ + 40, 280); c.fill()
         c.set_source_rgba(.55, 1, .6, .95); c.set_line_width(2); c.move_to(x0, y0)
@@ -586,7 +588,7 @@ def phone_glitch(t, d):
 def monks(t, d, split=None):
     sky, _, _ = roof_sky('dusk')
     img = sky.copy(); mx, my, mR = 1250, 640, 46
-    img = M.render(W, H, mx, my, mR, 0, 0, M.sun_phase(138, -35), earthshine=0.10, gain=1.8, bg=img)
+    img = M.render(W, H, mx, my, mR, 0, 0, M.sun_phase(122, -35), earthshine=0.10, gain=1.8, bg=img)
     if split is not None and t > split:
         h = t - split; x, y = mx + mR * .05, my - mR * .95
         img = add_glow(img, x, y - 10, 8 + 6 * math.sin(h * 9) ** 2, (120, 190, 255), 1.6 * min(1, h / .3))

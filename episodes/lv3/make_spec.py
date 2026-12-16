@@ -45,6 +45,11 @@ S['devices'] = dict(
         C('RAYS UP TO 1,500 KM', 'W36:fifteen', 'E36+0.4', y=900, size=64),
         C('2,500 KM ACROSS · 8 KM DEEP', 'W43:two and', 'E43+0.4', y=900, size=64),
         C('1 IN 5 PIECES HITS EARTH', 'W46:one in five', 'E46+0.4', y=900, size=64),
+        C('UP TO 10 YEARS OF DUST IN DAYS', 'W20:ten years', 'E20+0.4', y=960, size=56),
+        C('×1,000 FIREBALLS · FOR ABOUT 10 MONTHS', 'W31:thousand', 'E31+0.4', y=960, size=56),
+        C('4.25 BILLION YEARS AGO', 'W42:four and', 'E42+0.4', y=900, size=64),
+        C('4.5 BILLION YEARS AGO', 'W49:four and', 'E49+0.4', y=900, size=64),
+        C('1 IN 5 PIECES HITS EARTH', 'W46:one in five', 'E46+0.4', y=900, size=64) if False else None,
     ])
 
 S['sound'] = dict(
@@ -104,7 +109,20 @@ S['notes'] = dict(
              'Impacts, meteors, the 1178 scene and the giant impact: our own illustrations',
              'Music: YouTube Audio Library (The Grey Room / Density & Time, John Patitucci)'],
     hashtags='#space #moon #asteroid')
-S['audit'] = {}
+S['devices']['callouts'] = [c for c in S['devices']['callouts'] if c]
+S['audit'] = {
+    '1': {'thirty centimetres': 'step'}, '5': {'six times': 'six_slots'}, '7': {'thirty centimetres': 'step', 'forty kilograms': 'compare'},
+    '8': {'twenty-five kilometres': 'callout:25 KM/S', 'twenty-five times': 'callout:25 KM/S'}, '9': {'five tonnes': 'callout:ABOUT 5 TONNES'},
+    '10': {'one second': {'none': 'spoken; the real flash lasts about a second on screen'}}, '11': {'eighteen metres': {'none': 'LRO photos (placeholder until downloaded)'}},
+    '12': {'three hundred': 'flashes300'}, '14': {'sixty metres': 'step', 'twenty-storey': 'compare'},
+    '15': {'six and a half million': 'callout:6.5 MILLION'}, '17': {'a kilometre': 'seismo'},
+    '18': {'hundred thousand': 'callout:UP TO 100,000', 'a tenth': 'callout:UP TO 10%'}, '20': {'ten years': 'callout:UP TO 10 YEARS'},
+    '23': {'two kilometres': 'step'}, '24': {'1178': 'monks'}, '26': {'twenty-two kilometres': 'gb_limb'},
+    '27': {'ten million': 'callout:10,000,000', 'week-long': {'none': 'spoken'}}, '29': {'ten million years': 'agebar'},
+    '31': {'thousand times': 'callout:×1,000'}, '33': {'six kilometres': 'step'}, '34': {'hundred and eight million': 'dino'},
+    '35': {'eighty-five kilometres': 'callout:85 KM', 'five kilometres': 'callout:85 KM'}, '36': {'fifteen hundred': 'callout:RAYS'},
+    '41': {'two hundred and sixty': 'step'}, '42': {'billion': 'callout:4.25 BILLION'}, '43': {'thousand kilometres': 'callout:2,500 KM', 'eight kilometres': 'callout:2,500 KM'},
+    '44': {'2024': 'far_side', '6': 'far_side'}, '46': {'one in five': 'callout:1 IN 5'}, '49': {'billion': 'callout:4.5 BILLION'}}
 S['version'] = 'v1 (16 Dec 2026): first full build from take lv3-narration-v1 (request NBHou0KALVhAWd32BFIR)'
 json.dump(S, open('episodes/lv3/spec.json', 'w'), indent=1)
 print('shots', len(shots))
