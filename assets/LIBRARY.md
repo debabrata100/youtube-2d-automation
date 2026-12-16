@@ -125,3 +125,13 @@ Earlier Shorts' NASA/JPL/Apollo photos (public domain). The originals from `Down
 | footage/s33-closest-moon/VID20261214174141.mp4 | Debabrata pointing at the night sky, filmed for Short 33 (not for 34) | own footage | Debabrata (own) | Short 33 |
 
 Our renders for LV2 (not in git; remake with `scripts/relativity`): bhA.mp4 / bhB.mp4 (`bh` + `bhshade`), ns_off/ns_on/ns_full.ppm (`bh` with a star). For the LV2 Shorts: bhV.mp4, the black hole upright for phones (`BH_CACHE=v.cache bhr 1080 1920 16 84 58 25 sky4k.ppm v.ppm 3 12 1.0 1 4300 0`, then `bhshade v.cache 0.7 0 0.5 1080 -` piped to ffmpeg at 30 fps).
+
+| lv3/video_composite_1080p10.mp4 | The real 17 Mar 2013 lunar impact flash (telescope video registered to a Moon visualization), 10 fps | https://svs.gsfc.nasa.gov/4242 | NASA Marshall Space Flight Center (Meteoroid Environment Office) / NASA's Scientific Visualization Studio (public domain) | LV3 0:00, 1:05 |
+| lv3/Lunar_Bright_Flash_March_17_2013.mov | The 2013 flash: NASA's video segment | https://svs.gsfc.nasa.gov/11806 | NASA/MSFC (public domain) | LV3 (spare) |
+| lv3/from_earth_1080p30.mp4 | Visualization of the 2013 impact as seen from Earth | https://svs.gsfc.nasa.gov/4242 | NASA's Scientific Visualization Studio (public domain) | LV3 (spare) |
+| lv3/March_17_crater_before.png | LRO image of the site before the 2013 impact | https://svs.gsfc.nasa.gov/11806 | NASA/GSFC/Arizona State University | LV3 1:10 |
+| lv3/March_17_crater_after.png | LRO image of the new 18 m crater after the 2013 impact | https://svs.gsfc.nasa.gov/11806 | NASA/GSFC/Arizona State University | LV3 1:10 |
+| lv3/March_17_crater_processed.png | LRO before/after ratio image of the 2013 crater and its ejecta | https://svs.gsfc.nasa.gov/11806 | NASA/GSFC/Arizona State University | LV3 (spare) |
+| lv3/March_17_Crater_LROC_mosaic_clean.jpg | LROC mosaic around the 2013 crater (no labels) | https://svs.gsfc.nasa.gov/11806 | NASA/GSFC/Arizona State University | LV3 (spare) |
+| lv3/lroc_color_16bit_srgb_4k.tif | CGI Moon Kit: LRO colour map of the whole Moon, 4096x2048 equirectangular | https://svs.gsfc.nasa.gov/4720 | NASA's Scientific Visualization Studio (public domain) | LV3 Moon globe (moonlib) |
+| lv3/ldem_16_uint.tif | CGI Moon Kit: LOLA height map, 16 px/degree | https://svs.gsfc.nasa.gov/4720 | NASA's Scientific Visualization Studio (public domain) | LV3 Moon globe relief |
