@@ -1,0 +1,34 @@
+[
+ {
+  "phrase": "That tiny flash is real. It's a rock hitting the Moon, and it moved the whole Moon.",
+  "t_in": 11.4,
+  "t_out": 18.145,
+  "dur": 6.745,
+  "head_db": -81.9000015258789,
+  "tail_db": -78.30000305175781
+ },
+ {
+  "phrase": "Months later, a NASA orbiter found the hole it left: eighteen metres wide.",
+  "t_in": 102.685,
+  "t_out": 108.075,
+  "dur": 5.39,
+  "head_db": -80.80000305175781,
+  "tail_db": -78.30000305175781
+ },
+ {
+  "phrase": "By how much? Less than the width of an atom. So, not much.",
+  "t_in": 111.48,
+  "t_out": 116.46,
+  "dur": 4.98,
+  "head_db": -81.9000015258789,
+  "tail_db": -76.30000305175781
+ },
+ {
+  "phrase": "NASA has filmed more than three hundred flashes like it, and the Moon kept drifting away through every one.",
+  "t_in": 116.83,
+  "t_out": 123.52,
+  "dur": 6.69,
+  "head_db": -78.30000305175781,
+  "tail_db": -74.69999694824219
+ }
+]

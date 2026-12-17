@@ -243,7 +243,7 @@ NUDGE = dict(atom=dict(shift_m=2e-11, gap_px=110, title='BY HOW MUCH?', obj='ONE
 def zoom_nudge(t, d, mode='hair', t_by=1.0, t_obj=3.0, t_after=6.0, t_since=None):
     P_ = NUDGE[mode]; D = 4.3; phi = math.radians(25); moon = np.array([D * math.cos(phi), D * math.sin(phi), 0.0])
     t_dive = max(.05, t_by - .25); t_end = max(t_dive + 1.2, t_obj - .1)
-    Lx = 1180.0; R0 = 470.0
+    Lx = globals().get('ZN_LX', 1180.0); R0 = 470.0          # ZN_LX: limb position (vertical Shorts set it)
     Rf = 1.737e6 / (P_['shift_m'] / P_['gap_px'])          # final Moon radius in px so the shift is gap_px wide
     # ---------- phase A: the real Earth-Moon system, a rock hits, the camera pushes toward the Moon
     if t < t_dive:

@@ -1,0 +1,42 @@
+[
+ {
+  "phrase": "the Moon is leaving us.",
+  "t_in": 25.645,
+  "t_out": 27.655,
+  "dur": 2.01,
+  "head_db": -80.80000305175781,
+  "tail_db": -78.30000305175781
+ },
+ {
+  "phrase": "Every year it drifts almost four centimetres farther away, about as fast as your fingernails grow.",
+  "t_in": 28.04,
+  "t_out": 34.51,
+  "dur": 6.47,
+  "head_db": -80.80000305175781,
+  "tail_db": -79.30000305175781
+ },
+ {
+  "phrase": "tides are the very reason the Moon is leaving: Earth's spin drags the tide ahead of the Moon, and that bulge keeps tugging it into a wider orbit.",
+  "t_in": 418.27,
+  "t_out": 428.1,
+  "dur": 9.83,
+  "head_db": -78.30000305175781,
+  "tail_db": -76.30000305175781
+ },
+ {
+  "phrase": "Picture it: the newborn Moon, probably more than ten times closer than today, a giant hanging over a young, fast-spinning Earth.",
+  "t_in": 491.915,
+  "t_out": 501.43,
+  "dur": 9.515,
+  "head_db": -78.9000015258789,
+  "tail_db": -80.80000305175781
+ },
+ {
+  "phrase": "And it has been leaving ever since.",
+  "t_in": 511.225,
+  "t_out": 513.745,
+  "dur": 2.52,
+  "head_db": -74.69999694824219,
+  "tail_db": -78.30000305175781
+ }
+]
