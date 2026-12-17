@@ -98,6 +98,13 @@
   },
   {
    "type": "plugin",
+   "fn": "shoulder",
+   "label": "REAL FOOTAGE · MOON PHOTO ADDED TO SCALE",
+   "credit": "Hand: filmed by Debabrata · Moon: NASA",
+   "to": "W5:The-0.1"
+  },
+  {
+   "type": "plugin",
    "fn": "hand_payoff",
    "label": "REAL HAND · MOON PHOTO ADDED TO SCALE",
    "credit": "Hand: filmed by Debabrata · Moon: NASA",
@@ -228,6 +235,9 @@
   },
   "3": {
    "until 2028": "years"
+  },
+  "5": {
+   "little finger": "shoulder"
   }
  },
  "notes": {
