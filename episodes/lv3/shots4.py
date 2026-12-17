@@ -92,7 +92,7 @@ shots = [
     P('fab_answer', 'L54', args=dict(mode='undone'), label=FAB),
     P('roof', 'W54:But the tides-0.1', args=dict(kind='east', mx=1240, my=400, mR=95, phase=10), label='THE REAL SKY · WHAT IF', credit=SKY),
     P('tide3d', 'L55', args=dict(t_reason='W54:very reason', t_spin='W54:spin drags', t_tug='W54:keeps tugging'),
-      label='ILLUSTRATION · TIDE HEIGHT AND DISTANCES HUGELY EXAGGERATED', credit='Earth: NASA Blue Marble · Moon: NASA LRO'),
+      label='ILLUSTRATION · TIDE HEIGHT, LAG ANGLE AND DISTANCES HUGELY EXAGGERATED', credit='Earth: NASA Blue Marble · Moon: NASA LRO'),
     P('fab_escape', 'W55:Only a world-0.1', args=dict(t0=0.6), label=FAB),
     P('ceres_scale', 'L56', label='TRUE RELATIVE SIZES · CERES, GANYMED: ILLUSTRATION', credit='Moon: NASA'),
     P('pull_to_earth', 'L57-0.3', args=dict(q='SOMETHING FAR BIGGER DID HIT ONCE', sub='NOT THE MOON. THE EARTH.'), label=ILL),

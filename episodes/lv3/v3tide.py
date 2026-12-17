@@ -91,7 +91,10 @@ def _tide_state(t, t_spin, t_tug, d):
     lag = math.radians(30) * eio((t - t_spin) / 1.6)                        # dragged ahead
     tug = eio((t - t_tug) / 3.0)
     D = 4.3 + .45 * tug                                                       # wider orbit (exaggerated)
-    phi = math.radians(-8) + .035 * t + .22 * max(0.0, t - t_tug) ** 1.5 * .35
+    # v3.5 physics fix: the Moon orbits at a steady rate, and once it is lifted into the wider orbit it goes round a
+    # little SLOWER (Kepler: angular speed ~ D^-1.5). v3.4 sped it up after the tug, which is backwards.
+    Ds = 4.3 + .45 * np.array([eio((x - t_tug) / 3.0) for x in steps])
+    phi = math.radians(-8) + (float(np.trapezoid(.06 * (4.3 / Ds) ** 1.5, steps)) if t > 0 else 0.0)
     moon = np.array([D * math.cos(phi), D * math.sin(phi), 0.0])
     bul = np.array([math.cos(phi + lag), math.sin(phi + lag), 0.0])
     return dict(spin=spin, amp=amp, lag=lag, tug=tug, D=D, phi=phi, moon=moon, bul=bul)
@@ -154,7 +157,7 @@ def tide3d(t, d, t_reason=3.0, t_spin=6.0, t_tug=9.0, ss=2):
         _poly3d(c, C, [bul * s for s in np.linspace(1.0, 2.6, 20)], BLUE, .85 * a4, 3)
         tipq = _proj(C, bul * a_tip)
         q = _proj(C, bul * 2.8)
-        if q: txt(c, 'THE BULGE RUNS AHEAD OF THE MOON', q[0] + 20, q[1] - 30, 32, BLUE, a4 * (1 - ramp(t, t_tug - .5, t_tug - .1)), align='l', font=BEBAS)
+        if q: txt(c, 'THE BULGE RUNS AHEAD OF THE MOON', q[0] + 26, q[1] + 44, 32, BLUE, a4 * (1 - ramp(t, t_tug - .5, t_tug - .1)), align='l', font=BEBAS)   # v3.5: clear of the Moon
         # 4. the bulge tugs the Moon forward, into a wider orbit
         a5 = ramp(t, t_tug, t_tug + .5)
         if a5 > 0 and tipq:

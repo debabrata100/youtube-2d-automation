@@ -1168,7 +1168,7 @@
    "type": "plugin",
    "fn": "tide3d",
    "to": "L55",
-   "label": "ILLUSTRATION \u00b7 TIDE HEIGHT AND DISTANCES HUGELY EXAGGERATED",
+   "label": "ILLUSTRATION \u00b7 TIDE HEIGHT, LAG ANGLE AND DISTANCES HUGELY EXAGGERATED",
    "credit": "Earth: NASA Blue Marble \u00b7 Moon: NASA LRO",
    "args": {
     "t_reason": {
