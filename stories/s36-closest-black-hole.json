@@ -1,0 +1,137 @@
+{
+ "schemaVersion": "1.0",
+ "id": "s36-closest-black-hole",
+ "title": "The Closest Black Hole Is Right There",
+ "topic": "Short 36 (Sun 20 Dec 2026): Gaia BH21, the closest known black hole (ESA Gaia DR4, 2 Dec 2026), and where it is in the sky; Gaia BH27 may be closer (El-Badry, arXiv 2612.05617). Facts: claude/short-closest-black-hole-script-v1.md.",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, global",
+ "durationSeconds": 36.333333333333336,
+ "storyboard": "storyboards/s36-closest-black-hole.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "s36-b1",
+   "intent": "hook",
+   "narration": "The closest known black hole is right there.",
+   "phrases": [
+    "The closest known black hole is right there."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "s36-b2",
+   "intent": "setup",
+   "narration": "It's been there your whole life.",
+   "phrases": [
+    "It's been there your whole life."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 3.4333
+  },
+  {
+   "id": "b3",
+   "sceneId": "s36-b3",
+   "intent": "setup",
+   "narration": "Face south after dark.",
+   "phrases": [
+    "Face south after dark."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 6.0
+  },
+  {
+   "id": "b4",
+   "sceneId": "s36-b4",
+   "intent": "payoff",
+   "narration": "You'll see nothing.",
+   "phrases": [
+    "You'll see nothing."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 7.8333
+  },
+  {
+   "id": "b5",
+   "sceneId": "s36-b5",
+   "intent": "explanation",
+   "narration": "We only know because a dead star keeps circling empty space.",
+   "phrases": [
+    "We only know because a dead star keeps circling empty space."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 9.4667
+  },
+  {
+   "id": "b6",
+   "sceneId": "s36-b6",
+   "intent": "payoff",
+   "narration": "That empty space weighs ten Suns, in a ball you could drive across in under an hour.",
+   "phrases": [
+    "That empty space weighs ten Suns,",
+    "in a ball you could drive across in under an hour."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 14.0667
+  },
+  {
+   "id": "b7",
+   "sceneId": "s36-b7",
+   "intent": "payoff",
+   "narration": "Six hundred and fifty light-years: harmless, and the closest ever found.",
+   "phrases": [
+    "Six hundred and fifty light-years:",
+    "harmless,",
+    "and the closest ever found."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 20.4
+  },
+  {
+   "id": "b8",
+   "sceneId": "s36-b8",
+   "intent": "setup",
+   "narration": "But a new study says another may be even closer.",
+   "phrases": [
+    "But a new study says another may be even closer."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 25.8667
+  },
+  {
+   "id": "b9",
+   "sceneId": "s36-b9",
+   "intent": "closing",
+   "narration": "And tonight, most of us would have to look through the ground.",
+   "phrases": [
+    "And tonight,",
+    "most of us would have to look through the ground."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 29.6
+  }
+ ]
+}
