@@ -49,3 +49,6 @@ Claude outputs/
 # Channel films: thumbnails and stills are rebuilt from their draw scripts
 /channels/*/films/*/thumbnails/*.svg
 /channels/*/films/*/thumbnails/*.png
+/assets/illustrations/lv3-dino/
+/assets/photos/
+/episodes/*/*.so

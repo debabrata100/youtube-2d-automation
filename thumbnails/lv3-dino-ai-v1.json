@@ -1,0 +1,21 @@
+{
+  "id": "lv3-dino-ai-v1",
+  "model": "gpt-image-2",
+  "size": "1536x1024",
+  "quality": "high",
+  "subject": "Earth about 108 million years ago, on a clear night. The upper-left part of the sky must stay completely empty apart from stars.",
+  "variants": [
+    {
+      "id": "herd",
+      "prompt": "A wide river floodplain under moonlight. A herd of five long-necked titanosaur-like sauropods walks slowly along the far bank from left to right, their backs and necks catching cool silver moonlight. Thin mist hangs over the dark water, a conifer forest stands behind them, dark ferns fill the foreground. Calm, vast, quiet."
+    },
+    {
+      "id": "hunter",
+      "prompt": "Medium shot of a large Acrocanthosaurus-like theropod with a low ridge along its back, standing among ferns at the edge of a conifer forest. Its head is raised and turned toward the upper left of the sky, as if something there caught its eye. Rim-lit by moonlight, its eye catching a small glint of light. Tense, alert, still."
+    },
+    {
+      "id": "drinkers",
+      "prompt": "Ground-level view across a still lake at night. A small group of Tenontosaurus-like plant-eating dinosaurs drinks at the water's edge on the right, moonlight reflected in rippled water, cycads and horsetails along the shore, low hills and conifers beyond. Peaceful and real, like a hidden camera shot."
+    }
+  ]
+}

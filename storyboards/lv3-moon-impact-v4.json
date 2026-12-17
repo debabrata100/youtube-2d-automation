@@ -1,0 +1,4147 @@
+{
+ "schemaVersion": "2.1",
+ "projectId": "lv3-moon-impact-v4",
+ "title": "Our Moon Is Leaving. Can an Asteroid Bring It Back?",
+ "themeId": "photo-night",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "styleId": "cinematic-illustrated",
+ "background": "#000000",
+ "accent": "@text.accent",
+ "assets": [],
+ "backdrop": {
+  "group": "backdrop"
+ },
+ "narrationTiming": {
+  "minimumSceneFrames": 30,
+  "maximumDeviationSeconds": 0.3
+ },
+ "audio": {
+  "music": "cues",
+  "musicGainDb": -8.0,
+  "duckRatio": 3.0,
+  "targetLufs": -14,
+  "crossfadeSeconds": 1.5,
+  "dropoutFloorDb": -24,
+  "musicEndFadeSeconds": 0.2,
+  "musicCues": [
+   {
+    "source": "assets/music/6-space-singularity.mp3",
+    "scene": "lv3v4-b1",
+    "offsetSeconds": 0
+   }
+  ]
+ },
+ "groups": [
+  {
+   "id": "backdrop",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "picture",
+     "footage": {
+      "dir": "footage/andromeda-part2",
+      "prefix": "f_",
+      "digits": 5,
+      "ext": "jpg",
+      "count": 774,
+      "start": 0
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b1",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b1",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b2",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b2",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b3",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b3",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b4",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b4",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b5",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b5",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b6",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b6",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b7",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b7",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b8",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b8",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b9",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b9",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b10",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b10",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b11",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b11",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b12",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b12",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b13",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b13",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b14",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b14",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b15",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b15",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b16",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b16",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b17",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b17",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b18",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b18",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b19",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b19",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b20",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b20",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b21",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b21",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b22",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b22",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b23",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b23",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b24",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b24",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b25",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b25",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b26",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b26",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b27",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b27",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b28",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b28",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b29",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b29",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b30",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b30",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b31",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b31",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b32",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b32",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b33",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b33",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b34",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b34",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b35",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b35",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b36",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b36",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b37",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b37",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b38",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b38",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b39",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b39",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b40",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b40",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b41",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b41",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b42",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b42",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b43",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b43",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b44",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b44",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b45",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b45",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b46",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b46",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b47",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b47",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b48",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b48",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b49",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b49",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b50",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b50",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b51",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b51",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b52",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b52",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b53",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b53",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b54",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b54",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b55",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b55",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b56",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b56",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b57",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b57",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b58",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b58",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b59",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b59",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b60",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b60",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b61",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b61",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b62",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b62",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b63",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b63",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b64",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b64",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b65",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b65",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b66",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b66",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b67",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b67",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "g-b68",
+   "width": 1080,
+   "height": 1920,
+   "layers": [
+    {
+     "id": "hold-b68",
+     "kit": {
+      "type": "prop",
+      "item": "bigword",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.01,
+      "text": ".",
+      "color": "#000000"
+     },
+     "opacity": [
+      {
+       "frame": 0,
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "annotations": []
+  }
+ ],
+ "scenes": [
+  {
+   "id": "lv3v4-b1",
+   "template": "hero-reveal",
+   "durationFrames": 300,
+   "animationDurationFrames": 300,
+   "caption": {
+    "text": "lv3v4-b1",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4400,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b1",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b1",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b2",
+   "template": "hero-reveal",
+   "durationFrames": 191,
+   "animationDurationFrames": 191,
+   "caption": {
+    "text": "lv3v4-b2",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4401,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b2",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b2",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b3",
+   "template": "hero-reveal",
+   "durationFrames": 208,
+   "animationDurationFrames": 208,
+   "caption": {
+    "text": "lv3v4-b3",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4402,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b3",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b3",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b4",
+   "template": "hero-reveal",
+   "durationFrames": 330,
+   "animationDurationFrames": 330,
+   "caption": {
+    "text": "lv3v4-b4",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4403,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b4",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b4",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b5",
+   "template": "hero-reveal",
+   "durationFrames": 171,
+   "animationDurationFrames": 171,
+   "caption": {
+    "text": "lv3v4-b5",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4404,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b5",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b5",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b6",
+   "template": "hero-reveal",
+   "durationFrames": 265,
+   "animationDurationFrames": 265,
+   "caption": {
+    "text": "lv3v4-b6",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4405,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b6",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b6",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b7",
+   "template": "hero-reveal",
+   "durationFrames": 230,
+   "animationDurationFrames": 230,
+   "caption": {
+    "text": "lv3v4-b7",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4406,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b7",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b7",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b8",
+   "template": "hero-reveal",
+   "durationFrames": 313,
+   "animationDurationFrames": 313,
+   "caption": {
+    "text": "lv3v4-b8",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4407,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b8",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b8",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b9",
+   "template": "hero-reveal",
+   "durationFrames": 332,
+   "animationDurationFrames": 332,
+   "caption": {
+    "text": "lv3v4-b9",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4408,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b9",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b9",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b10",
+   "template": "hero-reveal",
+   "durationFrames": 110,
+   "animationDurationFrames": 110,
+   "caption": {
+    "text": "lv3v4-b10",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4409,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b10",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b10",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b11",
+   "template": "hero-reveal",
+   "durationFrames": 217,
+   "animationDurationFrames": 217,
+   "caption": {
+    "text": "lv3v4-b11",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4410,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b11",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b11",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b12",
+   "template": "hero-reveal",
+   "durationFrames": 228,
+   "animationDurationFrames": 228,
+   "caption": {
+    "text": "lv3v4-b12",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4411,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b12",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b12",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b13",
+   "template": "hero-reveal",
+   "durationFrames": 139,
+   "animationDurationFrames": 139,
+   "caption": {
+    "text": "lv3v4-b13",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4412,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b13",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b13",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b14",
+   "template": "hero-reveal",
+   "durationFrames": 171,
+   "animationDurationFrames": 171,
+   "caption": {
+    "text": "lv3v4-b14",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4413,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b14",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b14",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b15",
+   "template": "hero-reveal",
+   "durationFrames": 213,
+   "animationDurationFrames": 213,
+   "caption": {
+    "text": "lv3v4-b15",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4414,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b15",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b15",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b16",
+   "template": "hero-reveal",
+   "durationFrames": 243,
+   "animationDurationFrames": 243,
+   "caption": {
+    "text": "lv3v4-b16",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4415,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b16",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b16",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b17",
+   "template": "hero-reveal",
+   "durationFrames": 132,
+   "animationDurationFrames": 132,
+   "caption": {
+    "text": "lv3v4-b17",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4416,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b17",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b17",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b18",
+   "template": "hero-reveal",
+   "durationFrames": 189,
+   "animationDurationFrames": 189,
+   "caption": {
+    "text": "lv3v4-b18",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4417,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b18",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b18",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b19",
+   "template": "hero-reveal",
+   "durationFrames": 287,
+   "animationDurationFrames": 287,
+   "caption": {
+    "text": "lv3v4-b19",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4418,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b19",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b19",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b20",
+   "template": "hero-reveal",
+   "durationFrames": 208,
+   "animationDurationFrames": 208,
+   "caption": {
+    "text": "lv3v4-b20",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4419,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b20",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b20",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b21",
+   "template": "hero-reveal",
+   "durationFrames": 252,
+   "animationDurationFrames": 252,
+   "caption": {
+    "text": "lv3v4-b21",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4420,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b21",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b21",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b22",
+   "template": "hero-reveal",
+   "durationFrames": 165,
+   "animationDurationFrames": 165,
+   "caption": {
+    "text": "lv3v4-b22",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4421,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b22",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b22",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b23",
+   "template": "hero-reveal",
+   "durationFrames": 339,
+   "animationDurationFrames": 339,
+   "caption": {
+    "text": "lv3v4-b23",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4422,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b23",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b23",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b24",
+   "template": "hero-reveal",
+   "durationFrames": 226,
+   "animationDurationFrames": 226,
+   "caption": {
+    "text": "lv3v4-b24",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4423,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b24",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b24",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b25",
+   "template": "hero-reveal",
+   "durationFrames": 280,
+   "animationDurationFrames": 280,
+   "caption": {
+    "text": "lv3v4-b25",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4424,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b25",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b25",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b26",
+   "template": "hero-reveal",
+   "durationFrames": 128,
+   "animationDurationFrames": 128,
+   "caption": {
+    "text": "lv3v4-b26",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4425,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b26",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b26",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b27",
+   "template": "hero-reveal",
+   "durationFrames": 295,
+   "animationDurationFrames": 295,
+   "caption": {
+    "text": "lv3v4-b27",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4426,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b27",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b27",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b28",
+   "template": "hero-reveal",
+   "durationFrames": 208,
+   "animationDurationFrames": 208,
+   "caption": {
+    "text": "lv3v4-b28",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4427,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b28",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b28",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b29",
+   "template": "hero-reveal",
+   "durationFrames": 150,
+   "animationDurationFrames": 150,
+   "caption": {
+    "text": "lv3v4-b29",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4428,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b29",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b29",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b30",
+   "template": "hero-reveal",
+   "durationFrames": 241,
+   "animationDurationFrames": 241,
+   "caption": {
+    "text": "lv3v4-b30",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4429,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b30",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b30",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b31",
+   "template": "hero-reveal",
+   "durationFrames": 319,
+   "animationDurationFrames": 319,
+   "caption": {
+    "text": "lv3v4-b31",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4430,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b31",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b31",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b32",
+   "template": "hero-reveal",
+   "durationFrames": 217,
+   "animationDurationFrames": 217,
+   "caption": {
+    "text": "lv3v4-b32",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4431,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b32",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b32",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b33",
+   "template": "hero-reveal",
+   "durationFrames": 282,
+   "animationDurationFrames": 282,
+   "caption": {
+    "text": "lv3v4-b33",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4432,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b33",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b33",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b34",
+   "template": "hero-reveal",
+   "durationFrames": 121,
+   "animationDurationFrames": 121,
+   "caption": {
+    "text": "lv3v4-b34",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4433,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b34",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b34",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b35",
+   "template": "hero-reveal",
+   "durationFrames": 200,
+   "animationDurationFrames": 200,
+   "caption": {
+    "text": "lv3v4-b35",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4434,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b35",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b35",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b36",
+   "template": "hero-reveal",
+   "durationFrames": 226,
+   "animationDurationFrames": 226,
+   "caption": {
+    "text": "lv3v4-b36",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4435,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b36",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b36",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b37",
+   "template": "hero-reveal",
+   "durationFrames": 319,
+   "animationDurationFrames": 319,
+   "caption": {
+    "text": "lv3v4-b37",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4436,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b37",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b37",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b38",
+   "template": "hero-reveal",
+   "durationFrames": 241,
+   "animationDurationFrames": 241,
+   "caption": {
+    "text": "lv3v4-b38",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4437,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b38",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b38",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b39",
+   "template": "hero-reveal",
+   "durationFrames": 180,
+   "animationDurationFrames": 180,
+   "caption": {
+    "text": "lv3v4-b39",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4438,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b39",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b39",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b40",
+   "template": "hero-reveal",
+   "durationFrames": 156,
+   "animationDurationFrames": 156,
+   "caption": {
+    "text": "lv3v4-b40",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4439,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b40",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b40",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b41",
+   "template": "hero-reveal",
+   "durationFrames": 224,
+   "animationDurationFrames": 224,
+   "caption": {
+    "text": "lv3v4-b41",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4440,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b41",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b41",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b42",
+   "template": "hero-reveal",
+   "durationFrames": 237,
+   "animationDurationFrames": 237,
+   "caption": {
+    "text": "lv3v4-b42",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4441,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b42",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b42",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b43",
+   "template": "hero-reveal",
+   "durationFrames": 167,
+   "animationDurationFrames": 167,
+   "caption": {
+    "text": "lv3v4-b43",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4442,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b43",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b43",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b44",
+   "template": "hero-reveal",
+   "durationFrames": 330,
+   "animationDurationFrames": 330,
+   "caption": {
+    "text": "lv3v4-b44",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4443,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b44",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b44",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b45",
+   "template": "hero-reveal",
+   "durationFrames": 237,
+   "animationDurationFrames": 237,
+   "caption": {
+    "text": "lv3v4-b45",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4444,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b45",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b45",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b46",
+   "template": "hero-reveal",
+   "durationFrames": 332,
+   "animationDurationFrames": 332,
+   "caption": {
+    "text": "lv3v4-b46",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4445,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b46",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b46",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b47",
+   "template": "hero-reveal",
+   "durationFrames": 165,
+   "animationDurationFrames": 165,
+   "caption": {
+    "text": "lv3v4-b47",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4446,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b47",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b47",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b48",
+   "template": "hero-reveal",
+   "durationFrames": 182,
+   "animationDurationFrames": 182,
+   "caption": {
+    "text": "lv3v4-b48",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4447,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b48",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b48",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b49",
+   "template": "hero-reveal",
+   "durationFrames": 208,
+   "animationDurationFrames": 208,
+   "caption": {
+    "text": "lv3v4-b49",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4448,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b49",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b49",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b50",
+   "template": "hero-reveal",
+   "durationFrames": 369,
+   "animationDurationFrames": 369,
+   "caption": {
+    "text": "lv3v4-b50",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4449,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b50",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b50",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b51",
+   "template": "hero-reveal",
+   "durationFrames": 293,
+   "animationDurationFrames": 293,
+   "caption": {
+    "text": "lv3v4-b51",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4450,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b51",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b51",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b52",
+   "template": "hero-reveal",
+   "durationFrames": 158,
+   "animationDurationFrames": 158,
+   "caption": {
+    "text": "lv3v4-b52",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4451,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b52",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b52",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b53",
+   "template": "hero-reveal",
+   "durationFrames": 297,
+   "animationDurationFrames": 297,
+   "caption": {
+    "text": "lv3v4-b53",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4452,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b53",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b53",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b54",
+   "template": "hero-reveal",
+   "durationFrames": 219,
+   "animationDurationFrames": 219,
+   "caption": {
+    "text": "lv3v4-b54",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4453,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b54",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b54",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b55",
+   "template": "hero-reveal",
+   "durationFrames": 528,
+   "animationDurationFrames": 528,
+   "caption": {
+    "text": "lv3v4-b55",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4454,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b55",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b55",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b56",
+   "template": "hero-reveal",
+   "durationFrames": 410,
+   "animationDurationFrames": 410,
+   "caption": {
+    "text": "lv3v4-b56",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4455,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b56",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b56",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b57",
+   "template": "hero-reveal",
+   "durationFrames": 147,
+   "animationDurationFrames": 147,
+   "caption": {
+    "text": "lv3v4-b57",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4456,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b57",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b57",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b58",
+   "template": "hero-reveal",
+   "durationFrames": 189,
+   "animationDurationFrames": 189,
+   "caption": {
+    "text": "lv3v4-b58",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4457,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b58",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b58",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b59",
+   "template": "hero-reveal",
+   "durationFrames": 243,
+   "animationDurationFrames": 243,
+   "caption": {
+    "text": "lv3v4-b59",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4458,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b59",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b59",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b60",
+   "template": "hero-reveal",
+   "durationFrames": 243,
+   "animationDurationFrames": 243,
+   "caption": {
+    "text": "lv3v4-b60",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4459,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b60",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b60",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b61",
+   "template": "hero-reveal",
+   "durationFrames": 263,
+   "animationDurationFrames": 263,
+   "caption": {
+    "text": "lv3v4-b61",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4460,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b61",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b61",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b62",
+   "template": "hero-reveal",
+   "durationFrames": 474,
+   "animationDurationFrames": 474,
+   "caption": {
+    "text": "lv3v4-b62",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4461,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b62",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b62",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b63",
+   "template": "hero-reveal",
+   "durationFrames": 289,
+   "animationDurationFrames": 289,
+   "caption": {
+    "text": "lv3v4-b63",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4462,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b63",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b63",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b64",
+   "template": "hero-reveal",
+   "durationFrames": 406,
+   "animationDurationFrames": 406,
+   "caption": {
+    "text": "lv3v4-b64",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4463,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b64",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b64",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b65",
+   "template": "hero-reveal",
+   "durationFrames": 310,
+   "animationDurationFrames": 310,
+   "caption": {
+    "text": "lv3v4-b65",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4464,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b65",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b65",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b66",
+   "template": "hero-reveal",
+   "durationFrames": 191,
+   "animationDurationFrames": 191,
+   "caption": {
+    "text": "lv3v4-b66",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4465,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b66",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b66",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b67",
+   "template": "hero-reveal",
+   "durationFrames": 350,
+   "animationDurationFrames": 350,
+   "caption": {
+    "text": "lv3v4-b67",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4466,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b67",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b67",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  },
+  {
+   "id": "lv3v4-b68",
+   "template": "hero-reveal",
+   "durationFrames": 200,
+   "animationDurationFrames": 200,
+   "caption": {
+    "text": "lv3v4-b68",
+    "preset": "body"
+   },
+   "camera": {
+    "preset": "static",
+    "boundaryMode": "backdrop"
+   },
+   "motion": {
+    "preset": "still"
+   },
+   "seed": 4467,
+   "transitionFrames": 0,
+   "environmentDim": 0,
+   "config": {
+    "primary": {
+     "asset": "g-b68",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0
+    }
+   },
+   "narrationCue": {
+    "beatId": "b68",
+    "phraseIndex": 0,
+    "edge": "start"
+   },
+   "sounds": []
+  }
+ ]
+}

@@ -286,7 +286,7 @@ class Ejecta:
         cs = np.stack([np.bincount(idx, wgt * col[:, k], Hh * Wh).reshape(Hh, Wh) for k in range(3)], -1).astype(np.float32)
         den = cv2.GaussianBlur(den, (0, 0), .9); cs = cv2.GaussianBlur(cs, (0, 0), .9)
         alpha = 1 - np.exp(-den * 0.9); colr = cs / np.maximum(den, 1e-6)[..., None]
-        hot = cv2.GaussianBlur(cs * (heat.max() > 0), (0, 0), 5) * .25           # glow of hot fragments
+        hot = cv2.GaussianBlur(cs * (heat.size > 0 and heat.max() > 0), (0, 0), 5) * .25           # glow of hot fragments
         alpha = cv2.resize(alpha, (W, H)); colr = cv2.resize(colr, (W, H)); hot = cv2.resize(hot, (W, H))
         return img * (1 - alpha[..., None]) + colr * alpha[..., None] + hot * .5
 

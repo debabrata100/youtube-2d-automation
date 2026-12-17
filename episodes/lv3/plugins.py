@@ -768,13 +768,23 @@ def black(t, d): return np.zeros((H, W, 3), np.uint8)
 # ------------------------------------------------------------------ overlay: the size bar along the bottom
 SIZES = [('30 CM', 0.3, 'REAL'), ('60 M', 60, 'WHAT IF'), ('2 KM', 2e3, 'THEN'), ('~6 KM', 6e3, 'REAL'), ('~260 KM', 2.6e5, 'REAL'), ('6,800 KM', 6.8e6, 'THEORY')]
 _ROCK_T = None
+# Line numbers the rock counter follows. v2 values by default; a spec can override them with a top-level "rocks" entry.
+ROCKS = dict(on='L1+0.5', off='E51+0.8', steps=[7, 14, 23, 33, 41, 48], q3='L22', run6='L47',
+             togo=[('E22', 'L23-0.1', '4 TO GO · EACH ONE BIGGER'), ('E39', 'L40', '2 TO GO')])
+
+
+def setup(F):
+    global _ROCK_T
+    if F.S.get('rocks'): ROCKS.update(F.S['rocks']); _ROCK_T = None
 
 
 def _rock_times():
     global _ROCK_T
     if _ROCK_T is None:
-        _ROCK_T = dict(on=A.at('L1+0.5'), off=A.at('E51+0.8'), title=(A.at('title-0.2'), A.at('L7-0.3')),
-                       steps=[A.at(f'L{i}') for i in (7, 14, 23, 33, 41, 48)], q3=A.at('L22'), run6=A.at('L47'))
+        R = ROCKS
+        _ROCK_T = dict(on=A.at(R['on']), off=A.at(R['off']), title=(A.at('title-0.2'), A.at(f"L{R['steps'][0]}-0.3")),
+                       steps=[A.at(f'L{i}') for i in R['steps']], q3=A.at(R['q3']), run6=A.at(R['run6']),
+                       togo=[(A.at(a), A.at(b), n) for a, b, n in R['togo']])
     return _ROCK_T
 
 
@@ -785,7 +795,7 @@ def size_bar(img, t):
     cur = sum(1 for s in T['steps'] if t >= s) - 1
     if t < T['steps'][0]: cur = 0
     pulse, togo = 0.0, ''
-    for e, l_, n_ in ((A.at('E22'), A.at('L23-0.1'), '4 TO GO · EACH ONE BIGGER'), (A.at('E39'), A.at('L40'), '2 TO GO')):
+    for e, l_, n_ in T['togo']:
         if e <= t < l_: pulse = ramp(t, e, e + .3) * (1 - ramp(t, l_ - .25, l_)); togo = n_
     def fn(c):
         x0, x1, y = 610, 1310, 64
@@ -814,3 +824,10 @@ def size_bar(img, t):
 # ------------------------------------------------------------------ v2 shots (16 Dec 2026): loaded into this namespace
 exec(open(os.path.join(HERE, 'v2.py')).read())
 exec(open(os.path.join(HERE, 'v2b.py')).read())
+exec(open(os.path.join(HERE, 'v3open.py')).read())
+exec(open(os.path.join(HERE, 'v3dino.py')).read())
+if os.path.exists(os.path.join(HERE, 'v3new.py')): exec(open(os.path.join(HERE, 'v3new.py')).read())
+if os.path.exists(os.path.join(HERE, 'v3fabric.py')): exec(open(os.path.join(HERE, 'v3fabric.py')).read())
+if os.path.exists(os.path.join(HERE, 'v3tide.py')): exec(open(os.path.join(HERE, 'v3tide.py')).read())
+if os.path.exists(os.path.join(HERE, 'v3theia.py')): exec(open(os.path.join(HERE, 'v3theia.py')).read())
+if os.path.exists(os.path.join(HERE, 'v3q3d.py')): exec(open(os.path.join(HERE, 'v3q3d.py')).read())

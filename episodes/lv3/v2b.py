@@ -755,10 +755,35 @@ def moon_no_basin():
     return np.ascontiguousarray(tex * (1 - k) + cv2.GaussianBlur(tex, (0, 0), 30) * 1.15 * k, np.float32)
 
 
+@functools.lru_cache(1)
+def lola_bump():
+    """LOLA heights as a bump map (texture-sized) for low-sun relief."""
+    return np.ascontiguousarray(cv2.resize(lola(), (4096, 2048), interpolation=cv2.INTER_AREA) / 900.0, np.float32)
+
+
+@functools.lru_cache(1)
+def lola_grey_tex():
+    g = np.full((2048, 4096, 3), .62, np.float32); return g
+
+
 def basin_lola(t, d, ce6=False, wedge=False, profile=True, date_at=4.5):
-    """NASA's LRO height map in false colour: the far side's basin shows as a huge deep bowl; its real profile."""
-    cx, cy, R = 760, 560, 430; lon0, lat0 = lerp(-178, -170, eio(t / d)), -30
-    img = M.render(W, H, cx, cy, R, lon0, lat0, (0, 0, 1), gain=1.0, earthshine=0, bg=stars(), tex=lola_colour_tex(), soil=False)
+    """NASA's LRO height map: v3.4 moves the camera. Shot 1: a low sun rakes the real relief while the globe turns and
+    the camera dives toward the basin; the false colour fades in. Shot 2 (Chang'e-6): close on the landing site, the
+    terminator sweeping across. Shot 3 (wedge): pull back to the whole globe."""
+    u = eio(t / d)
+    if not ce6 and not wedge:
+        cx, cy, R = lerp(860, 700, u), lerp(560, 600, u), lerp(400, 560, u); lon0, lat0 = lerp(-150, -172, u), lerp(-10, -34, u)
+        sun = (lerp(-.95, -.55, u), .2, lerp(.25, .8, u)); kc = ramp(t, 3.5, 5.5)
+    elif ce6:
+        cx, cy, R = lerp(700, 620, u), lerp(600, 640, u), lerp(560, 720, u); lon0, lat0 = lerp(-172, -160, u), lerp(-34, -44, u)
+        sun = (lerp(-.9, .3, u), .25, lerp(.35, .9, u)); kc = .8
+    else:
+        cx, cy, R = lerp(620, 760, u), lerp(640, 560, u), lerp(720, 430, u); lon0, lat0 = lerp(-160, -170, u), lerp(-44, -30, u)
+        sun = (-.3, .2, .93); kc = 1.0
+    sun = tuple(np.array(sun) / np.linalg.norm(sun))
+    grey = M.render(W, H, cx, cy, R, lon0, lat0, sun, gain=1.05, earthshine=0, bg=stars(), tex=lola_grey_tex(), soil=False, bump=lola_bump())
+    colr = M.render(W, H, cx, cy, R, lon0, lat0, sun, gain=1.15, earthshine=0, bg=stars(), tex=lola_colour_tex(), soil=False, bump=lola_bump())
+    img = cv2.addWeighted(grey, 1 - kc, colr, kc, 0)
     a = ramp(t, .4, .9)
     def fn(c):
         small_circle(c, SPA[0], SPA[1], 41.2, cx, cy, R, lon0, lat0, a=.9 * a, col=W1, lw=3, dash=[14, 9], prog=eo((t - .4) / 1.0))
@@ -789,7 +814,7 @@ def basin_lola(t, d, ce6=False, wedge=False, profile=True, date_at=4.5):
     return draw(img, fn)
 
 
-def pull_to_earth(t, d):
+def pull_to_earth(t, d, q='TO BREAK A WORLD?', sub='SOMETHING FAR BIGGER'):
     """'What would it take to break a world? Something far bigger.' The Moon shrinks; the young Earth fills the frame."""
     u = eio(t / d)
     img = sky_f(7, .5)
@@ -801,6 +826,6 @@ def pull_to_earth(t, d):
     u8 = f2u(f)
     u8 = M.render(W, H, lerp(960, 420, u), 560, lerp(380, 90, u), 0, 0, M.sun_phase(30, 5), gain=1.2, bg=u8)
     def fn(c):
-        txt(c, 'TO BREAK A WORLD?', W / 2, 140, 60, G1, ramp(t, .3, .7), font=BEBAS)
-        txt(c, 'SOMETHING FAR BIGGER', W / 2, 200, 34, W1, ramp(t, d * .45, d * .45 + .4), font=BEBAS)
+        txt(c, q, W / 2, 140, 60, G1, ramp(t, .3, .7), font=BEBAS)
+        txt(c, sub, W / 2, 200, 34, W1, ramp(t, d * .45, d * .45 + .4), font=BEBAS)
     return draw(u8, fn)

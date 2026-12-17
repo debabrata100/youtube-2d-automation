@@ -216,6 +216,8 @@ def cut_take(meta_path, lines, pre=0.04, post=0.12):
         le = last_letter(k, e)
         nxt = st[spans[i + 1][0]] if i + 1 < len(spans) else total
         g = gap(st[le] + .03, nxt + .25)                               # silence after the last word, before the next line
+        if g is None: g = gap(st[le] - .8, nxt + .25)                   # the alignment can drift late (up to ~0.5 s in a long
+                                                                        # take): look back; the line break is the longest pause
         if g is None: g = (en[le], en[le])                              # run-on: fall back to the alignment
         cuts.append(g)
     out, cofs = [], []
@@ -226,7 +228,9 @@ def cut_take(meta_path, lines, pre=0.04, post=0.12):
             start = cuts[i - 1][1]
         a = max(0, start - pre, cuts[i - 1][0] + .02 if i else 0)       # never reach back into the previous line
         b = min(cuts[i][0] + post, cuts[i][1] - .02)                     # a short natural tail, never into the next line
-        cofs.append([round(st[j] - a, 3) for j in range(k, e + 1)])
+        on = max(start, a)                                              # the line's real first sound in the audio
+        shift = (st[k] - a) - (on - a + pre) if st[k] - on > .1 else 0.0  # alignment running late: re-anchor the line to it
+        cofs.append([round(max(0.0, st[j] - a - shift), 3) for j in range(k, e + 1)])
         c = raw[int(a * r):int(b * r)].copy()
         nf = min(len(c), int(.015 * r)); c[:nf] *= np.linspace(0, 1, nf); c[len(c) - nf:] *= np.linspace(1, 0, nf)
         out.append(np.interp(np.arange(0, len(c), r / VR), np.arange(len(c)), c).astype(np.float32))

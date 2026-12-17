@@ -18,10 +18,11 @@ import {z} from 'zod';
 /** USD per image, from OpenAI's published per-image prices (checked 2026-11-16). Used for estimates and the cap. */
 export const PRICE: Record<string, Record<string, Record<string, number>>> = {
   'gpt-image-1.5': {low: {'1024x1024': .009, '1536x1024': .013, '1024x1536': .013}, medium: {'1024x1024': .034, '1536x1024': .05, '1024x1536': .05}, high: {'1024x1024': .133, '1536x1024': .2, '1024x1536': .2}},
+  'gpt-image-2': {low: {'1024x1024': .006, '1536x1024': .005, '1024x1536': .005}, medium: {'1024x1024': .053, '1536x1024': .041, '1024x1536': .041}, high: {'1024x1024': .211, '1536x1024': .165, '1024x1536': .165}},  // OpenAI per-image prices, checked 2026-12-16
   'gpt-image-1-mini': {low: {'1024x1024': .005, '1536x1024': .006, '1024x1536': .006}, medium: {'1024x1024': .011, '1536x1024': .015, '1024x1536': .015}, high: {'1024x1024': .036, '1536x1024': .052, '1024x1536': .052}},
 };
 const specSchema = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/), model: z.enum(['gpt-image-1.5', 'gpt-image-1-mini']).default('gpt-image-1.5'),
+  id: z.string().regex(/^[a-z0-9-]+$/), model: z.enum(['gpt-image-2', 'gpt-image-1.5', 'gpt-image-1-mini']).default('gpt-image-1.5'),
   size: z.enum(['1024x1024', '1536x1024', '1024x1536']).default('1536x1024'), quality: z.enum(['low', 'medium', 'high']).default('medium'),
   subject: z.string().min(1), variants: z.array(z.object({id: z.string().regex(/^[a-z0-9-]+$/), prompt: z.string().min(10).max(2400)}).strict()).min(1).max(8),
   overlay: z.unknown().optional(),

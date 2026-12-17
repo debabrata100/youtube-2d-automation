@@ -197,17 +197,17 @@ def webb(t, d):
 
 def yr4_plot(t, d, mode='cloud', t_shrink=0.0):
     """Illustration: Earth, the Moon's orbit, where the Moon will be on 22 Dec 2032, and YR4's possible positions."""
-    img = sky_f(5, .45)
+    img = sky_f(5, .45) + (_nebula() if '_nebula' in globals() else 0)
     ex, ey = 560, 640; orb = 520
-    img = globe(img, earth_tex(), ex, ey, 70, lon0=120, lat0=10, sun=(-.6, .35, .7), atm=(.35, .55, 1.0), atm_k=.8, amb=.03)
+    img = globe(img, earth_tex(), ex, ey, 115, lon0=120, lat0=10, sun=(-.6, .35, .7), atm=(.35, .55, 1.0), atm_k=.8, amb=.03)
     mx, my = ex + orb * math.cos(math.radians(-24)), ey + orb * math.sin(math.radians(-24))
     img = f2u(img)
     def fn(c):
         c.set_source_rgba(.6, .75, 1, .35); c.set_line_width(2); c.set_dash([10, 10]); c.new_path(); c.arc(ex, ey, orb, 0, 2 * math.pi); c.stroke(); c.set_dash([])
-        txt(c, 'EARTH', ex, ey + 118, 28, I1, .95); txt(c, "THE MOON'S ORBIT", ex - 330, ey - 420, 24, I1, .75)
+        txt(c, 'EARTH', ex, ey + 160, 28, I1, .95); txt(c, "THE MOON'S ORBIT", ex - 330, ey - 420, 24, I1, .75)
     img = draw(img, fn)
-    img = M.render(W, H, mx, my, 40, 0, 0, M.sun_phase(70, 10), bg=img, gain=1.4, earthshine=.1)
-    rng = np.random.default_rng(5); N = 1100
+    img = M.render(W, H, mx, my, 62, 0, 0, M.sun_phase(70, 10), bg=img, gain=1.4, earthshine=.1)
+    rng = np.random.default_rng(5); N = 1600
     along = rng.normal(0, 1, N); across = rng.normal(0, 1, N)
     dirv = np.array([-0.42, -0.91]); perp = np.array([0.91, -0.42])
     s = 1.0 if mode == 'cloud' else max(0.0, 1 - eo((t - t_shrink) / 2.2))
@@ -218,7 +218,7 @@ def yr4_plot(t, d, mode='cloud', t_shrink=0.0):
     else:
         pts = miss[None] + (along[:, None] * dirv[None] * 300 + across[:, None] * perp[None] * 70) * s + (np.array([mx, my]) - miss)[None] * s
     ov = img.copy()
-    for (x, y) in pts: cv2.circle(ov, (int(x), int(y)), 2, (70, 90, 255), -1, cv2.LINE_AA)
+    for (x, y) in pts: cv2.circle(ov, (int(x), int(y)), 3, (70, 90, 255), -1, cv2.LINE_AA)
     img = cv2.addWeighted(ov, .85, img, .15, 0)
     if mode == 'miss' and s < 0.05:
         cv2.circle(img, (int(miss[0]), int(miss[1])), 7, (90, 110, 255), -1, cv2.LINE_AA); img = add_glow(img, miss[0], miss[1], 6, (255, 120, 90), .6)
@@ -234,9 +234,9 @@ def yr4_plot(t, d, mode='cloud', t_shrink=0.0):
             if a > 0:
                 c.set_source_rgba(.55, 1, .6, .8 * a); c.set_line_width(2); c.new_path(); c.move_to(mx, my); c.line_to(*miss); c.stroke()
                 txt(c, '21,200 KM', (mx + miss[0]) / 2 + 80, (my + miss[1]) / 2, 22, (.55, 1, .6), a, align='l')
-        txt(c, 'MOON', mx, my + 70, 24, W1, .9)
+        txt(c, 'MOON', mx, my + 95, 24, W1, .9)
     img = draw(img, fn2)
-    return kenburns(img, t, d, 1.0, 1.06, mx, my)
+    return kenburns(img, t, d, 1.0, 1.14, mx, my)
 
 
 # ------------------------------------------------------------------ size comparisons, rebuilt as lit scenes
