@@ -1,0 +1,9 @@
+*.so
+__pycache__/
+frames/
+frames_old/
+out/
+*.npy
+*.npz
+*.wav
+*.mp4
