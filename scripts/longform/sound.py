@@ -244,19 +244,25 @@ class SoundCtx:
         self.load, self.place, self.fade = load, place, fade
 
 
-def build(spec_path, meta_path, out_wav, out_timing):
+def build(spec_path, meta_path, out_wav, out_timing, dub=None):
+    """dub (scripts/longform/dub.py): {T, total, voice} = a fixed published timeline (music, effects, marks follow it)
+    and a ready voice track at sr (e.g. another language placed line by line); the take is then not cut here."""
     S = json.load(open(spec_path)); C = S['sound']; lines = S['lines']
     sr = C.get('sr', SR)
-    # 1. voice: per-line clips with the planned pauses
-    clips, cofs = cut_take(meta_path, lines)
-    t = C.get('lead', 0.4); T = []
-    for i, (ln, c) in enumerate(zip(lines, clips)):
-        d = len(c) / VR; T.append(dict(i=i, sec=ln['section'], mark=ln.get('mark'), start=round(t, 3), end=round(t + d, 3), cofs=cofs[i])); t += d + ln.get('pause', 0.0)
-    total = t; N = int(total * sr)
-    voice = np.zeros(N, np.float32)
-    for c, x in zip(clips, T):
-        up = np.interp(np.arange(0, len(c), VR / sr), np.arange(len(c)), c).astype(np.float32)
-        i = int(x['start'] * sr); voice[i:i + len(up)] += up[:N - i]
+    if dub is None:
+        # 1. voice: per-line clips with the planned pauses
+        clips, cofs = cut_take(meta_path, lines)
+        t = C.get('lead', 0.4); T = []
+        for i, (ln, c) in enumerate(zip(lines, clips)):
+            d = len(c) / VR; T.append(dict(i=i, sec=ln['section'], mark=ln.get('mark'), start=round(t, 3), end=round(t + d, 3), cofs=cofs[i])); t += d + ln.get('pause', 0.0)
+        total = t; N = int(total * sr)
+        voice = np.zeros(N, np.float32)
+        for c, x in zip(clips, T):
+            up = np.interp(np.arange(0, len(c), VR / sr), np.arange(len(c)), c).astype(np.float32)
+            i = int(x['start'] * sr); voice[i:i + len(up)] += up[:N - i]
+    else:
+        T = [dict(x) for x in dub['T']]; total = dub['total']; N = int(total * sr)
+        voice = np.zeros(N, np.float32); vv = dub['voice'][:N]; voice[:len(vv)] = vv
     if C.get('voice_fx'): voice = voice_fx(voice, sr, C['voice_fx'])
     voice = voice / np.abs(voice).max() * C.get('voice_peak', .5)
     v = np.stack([voice, voice], 1)

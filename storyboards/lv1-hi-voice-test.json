@@ -1,0 +1,1350 @@
+{
+  "schemaVersion": "2.1",
+  "projectId": "lv1-galactic-centre",
+  "title": "What If Earth Moved to the Center of the Milky Way?",
+  "themeId": "photo-night",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "styleId": "cinematic-illustrated",
+  "background": "#000000",
+  "accent": "@text.accent",
+  "assets": [],
+  "backdrop": {
+    "group": "backdrop"
+  },
+  "narrationTiming": {
+    "minimumSceneFrames": 30,
+    "maximumDeviationSeconds": 0.3
+  },
+  "audio": {
+    "music": "cues",
+    "musicGainDb": -8.0,
+    "duckRatio": 3.0,
+    "targetLufs": -14,
+    "crossfadeSeconds": 1.5,
+    "musicCues": [
+      {
+        "source": "assets/music/6-space-event-horizon.mp3",
+        "scene": "lv1-b1",
+        "offsetSeconds": 4.5,
+        "loop": false
+      }
+    ],
+    "musicDropouts": [],
+    "dropoutFloorDb": -24,
+    "musicEndFadeSeconds": 0.2
+  },
+  "groups": [
+    {
+      "id": "backdrop",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-backdrop",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b1",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b1",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b2",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b2",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b3",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b3",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b4",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b4",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b5",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b5",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b6",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b6",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b7",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b7",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b8",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b8",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b9",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b9",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b10",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b10",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b11",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b11",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b12",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b12",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b13",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b13",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b14",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b14",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b15",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b15",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b16",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b16",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b17",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b17",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b18",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b18",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b19",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b19",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b20",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b20",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b21",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b21",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b22",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b22",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b23",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b23",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b24",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b24",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b25",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b25",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b26",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b26",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b27",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b27",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b28",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b28",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b29",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b29",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b30",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b30",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b31",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b31",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b32",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b32",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b33",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b33",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b34",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b34",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b35",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b35",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b36",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b36",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b37",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b37",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b38",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b38",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b39",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b39",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b40",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b40",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b41",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b41",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b42",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b42",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b43",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b43",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "g-b44",
+      "width": 1920,
+      "height": 1080,
+      "layers": [
+        {
+          "id": "hold-b44",
+          "kit": {
+            "type": "prop",
+            "item": "bigword",
+            "x": 0.5,
+            "y": 0.5,
+            "size": 0.01,
+            "text": ".",
+            "color": "#000000"
+          },
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "annotations": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "lv1-b1",
+      "template": "hero-reveal",
+      "durationFrames": 149,
+      "animationDurationFrames": 149,
+      "caption": {
+        "text": "lv1-b1",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 8000,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b1",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b1",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "lv1-b3",
+      "template": "hero-reveal",
+      "durationFrames": 238,
+      "animationDurationFrames": 238,
+      "caption": {
+        "text": "lv1-b3",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 8002,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b3",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b3",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "lv1-b33",
+      "template": "hero-reveal",
+      "durationFrames": 268,
+      "animationDurationFrames": 268,
+      "caption": {
+        "text": "lv1-b33",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 8032,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b33",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b33",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    },
+    {
+      "id": "lv1-b35",
+      "template": "hero-reveal",
+      "durationFrames": 239,
+      "animationDurationFrames": 239,
+      "caption": {
+        "text": "lv1-b35",
+        "preset": "body"
+      },
+      "camera": {
+        "preset": "static",
+        "boundaryMode": "backdrop"
+      },
+      "motion": {
+        "preset": "still"
+      },
+      "seed": 8034,
+      "transitionFrames": 0,
+      "environmentDim": 0,
+      "config": {
+        "primary": {
+          "asset": "g-b35",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 1.0
+        }
+      },
+      "narrationCue": {
+        "beatId": "b35",
+        "phraseIndex": 0,
+        "edge": "start"
+      },
+      "sounds": []
+    }
+  ]
+}
