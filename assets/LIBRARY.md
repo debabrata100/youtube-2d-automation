@@ -32,6 +32,7 @@ To render long video 1 on the Mac, point the scripts at this folder:
 | eso1825g.mp4 | S2 orbit animation | https://www.eso.org/public/videos/eso1825g/ | ESO/L. Calçada/spaceengine.org, CC BY 4.0 (**music muted**) | LV1 3:32 |
 | eso1825d.mp4 | Real GRAVITY time-lapse of S2 | https://www.eso.org/public/videos/eso1825d/ | ESO/GRAVITY Collaboration, CC BY 4.0 (**music muted**) | LV1 3:36 |
 | eso2208-eht-mwa.tif | First image of Sgr A* | https://www.eso.org/public/images/eso2208-eht-mwa/ | EHT Collaboration, CC BY 4.0 (ESO release eso2208) | LV1 3:12, 3:24 |
+| nasa/svs-4851/starmap_2020_16k_gal.exr (8K log copy `starmap_8k_log8.png`; renderer sky `jobs/v34-bh/sky8k.skf2`) | Deep Star Maps 2020, galactic coordinates, 16K (Gaia DR2 + Hipparcos/Tycho) | https://svs.gsfc.nasa.gov/4851 | NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC | LV2 v3.4 black hole sky (kerr.c) |
 | weic2209a.tif | Webb's first deep field | https://esawebb.org/images/weic2209a/ | NASA, ESA, CSA, STScI | LV1 4:16 |
 | potw1045a.tif | VLT laser aimed at the galactic centre | https://www.eso.org/public/images/potw1045a/ | ESO/Yuri Beletsky, CC BY 4.0 | LV1 4:17 |
 | binoculars-blue-hour_pexels-9127873.mp4 | Person with binoculars at blue hour | https://www.pexels.com/video/9127873/ | Pexels | LV1 1:05 |
