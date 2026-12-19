@@ -1,5 +1,8 @@
 """Thumbnail D for long video 2: two clocks. Yours is frozen at one second; Earth's hands are a blur of 10,000 years.
-One hand-drawn arrow points at the strange one (yours). Writes 1280x720 JPEG.  python3 episodes/lv2/thumb_d.py out.jpg"""
+One hand-drawn arrow points at the strange one (yours). Writes 1280x720 JPEG.
+  python3 episodes/lv2/thumb_d.py out.jpg [--lang hi]
+--lang hi: the Hindi thumbnail for the Hindi audio track (Teko, a condensed Devanagari face that matches Bebas Neue;
+FONTS/Teko[wght].ttf, OFL, from github.com/google/fonts). Needs Pillow with raqm for Devanagari shaping."""
 import sys, os, math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -31,7 +34,7 @@ def clock(layer, cx, col, hands, blur=False):
     cv2.circle(layer, (cx, YC), 16, col, -1, cv2.LINE_AA)
 
 
-def main(out):
+def main(out, lang='en'):
     rng = np.random.default_rng(9); yy, xx = np.mgrid[:H, :W].astype(np.float32)
     img = np.zeros((H, W, 3), np.float32); img[:] = (16, 10, 6)
     for x0, c in ((480, (60, 34, 14)), (1440, (14, 40, 70))):
@@ -48,10 +51,19 @@ def main(out):
     img = np.clip(img + glow(rims, 40, 1.0) * (~face)[..., None] + glow(rims, 140, .5), 0, 255).astype(np.uint8)
 
     pil = Image.fromarray(img[..., ::-1]); dr = ImageDraw.Draw(pil)
-    big = ImageFont.truetype(str(FONTS / 'BebasNeue-Regular.ttf'), 190); small = ImageFont.truetype(str(FONTS / 'BebasNeue-Regular.ttf'), 70)
-    for x, l1, l2, c in ((480, '1 SECOND', 'YOU', (150, 214, 255)), (1440, '10,000 YEARS', 'EARTH', (255, 196, 90))):
-        dr.text((x, 940), l1, font=big, fill=c, anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0))
-        dr.text((x, 120), l2, font=small, fill=(235, 235, 240), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0))
+    if lang == 'hi':
+        def teko(size, wght):
+            f = ImageFont.truetype(str(FONTS / 'Teko[wght].ttf'), size, layout_engine=ImageFont.Layout.RAQM); f.set_variation_by_axes([wght]); return f
+        big, small = teko(184, 600), teko(92, 560)
+        labels = ((480, '1 सेकंड', 'आप', (150, 214, 255)), (1440, '10,000 साल', 'पृथ्वी', (255, 196, 90)))
+        y1, y2 = 918, 118
+    else:
+        big = ImageFont.truetype(str(FONTS / 'BebasNeue-Regular.ttf'), 190); small = ImageFont.truetype(str(FONTS / 'BebasNeue-Regular.ttf'), 70)
+        labels = ((480, '1 SECOND', 'YOU', (150, 214, 255)), (1440, '10,000 YEARS', 'EARTH', (255, 196, 90)))
+        y1, y2 = 940, 120
+    for x, l1, l2, c in labels:
+        dr.text((x, y1), l1, font=big, fill=c, anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0))
+        dr.text((x, y2), l2, font=small, fill=(235, 235, 240), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0))
     pts = [(1010 - 250 * s, 70 + 190 * s ** 1.4 - 70 * math.sin(math.pi * s)) for s in np.linspace(0, 1, 30)]     # the arrow: at your clock
     for w, c in ((26, (0, 0, 0)), (13, (255, 255, 255))):
         dr.line(pts, fill=c, width=w, joint='curve')
@@ -63,4 +75,4 @@ def main(out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'thumb-d.jpg')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'thumb-d.jpg', sys.argv[sys.argv.index('--lang') + 1] if '--lang' in sys.argv else 'en')

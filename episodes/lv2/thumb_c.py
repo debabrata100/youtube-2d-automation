@@ -1,6 +1,9 @@
 """Thumbnail C for long video 2: a beam of light racing into a clock face down a curved spacetime funnel, with two bold
-lines of text and a hand-drawn arrow. Writes 1280x720 JPEG.  python3 episodes/lv2/thumb_c.py out.jpg"""
-import sys, math, numpy as np, cv2
+lines of text and a hand-drawn arrow. Writes 1280x720 JPEG.
+  python3 episodes/lv2/thumb_c.py out.jpg [--lang hi]
+--lang hi: the Hindi thumbnail for the Hindi audio track, in Martel Heavy (a Devanagari serif close to the English
+one; assets/fonts/Martel-Heavy.ttf, OFL, from github.com/google/fonts). Needs Pillow with raqm."""
+import os, sys, math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1920, 1080; CX, CY, R = 1520, 650, 280
@@ -13,7 +16,10 @@ def glow(img, sig, k):
     return cv2.resize(sm, (W, H)) * k
 
 
-def main(out):
+HI1, HI2, HY1, HY2 = 180, 190, -20, 175          # Hindi sizes and baselines (Martel sits low in its box)
+
+
+def main(out, lang='en'):
     yy, xx = np.mgrid[:H, :W].astype(np.float32)
     img = np.zeros((H, W, 3), np.float32)
     img += np.exp(-((xx - CX) ** 2 + (yy - CY) ** 2) / (2 * 700 ** 2))[..., None] * np.array([26, 12, 4], np.float32)   # faint blue haze
@@ -67,15 +73,20 @@ def main(out):
 
     # text and arrow
     pil = Image.fromarray(img[..., ::-1]); dr = ImageDraw.Draw(pil)
-    f1 = ImageFont.truetype(SERIF, 150); f2 = ImageFont.truetype(SERIF, 158)
+    if lang == 'hi':
+        HI = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'fonts', 'Martel-Heavy.ttf')
+        f1 = ImageFont.truetype(HI, HI1, layout_engine=ImageFont.Layout.RAQM); f2 = ImageFont.truetype(HI, HI2, layout_engine=ImageFont.Layout.RAQM)
+        L = (('एक कदम =', f1, HY1, (255, 255, 255)), ('10,000 साल', f2, HY2, (255, 196, 70)))
+    else:
+        f1 = ImageFont.truetype(SERIF, 150); f2 = ImageFont.truetype(SERIF, 158)
+        L = (('ONE STEP =', f1, 50, (255, 255, 255)), ('10,000 YEARS', f2, 210, (255, 196, 70)))
     sh = Image.new('L', (W, H), 0); ds = ImageDraw.Draw(sh)
-    for (txt, f, y) in (('ONE STEP =', f1, 50), ('10,000 YEARS', f2, 210)):
+    for (txt, f, y, _) in L:
         ds.text((70, y), txt, font=f, fill=255, stroke_width=14, stroke_fill=255)
     sh = sh.filter(ImageFilter.GaussianBlur(10))
     pil.paste(Image.new('RGB', (W, H), (0, 0, 0)), mask=sh.point(lambda v: int(v * .85)))
     dr = ImageDraw.Draw(pil)
-    dr.text((70, 50), 'ONE STEP =', font=f1, fill=(255, 255, 255))
-    dr.text((70, 210), '10,000 YEARS', font=f2, fill=(255, 196, 70))
+    for (txt, f, y, col) in L: dr.text((70, y), txt, font=f, fill=col)
     pts = [(1110 + 300 * s, 120 + 210 * s ** 1.6 - 40 * math.sin(math.pi * s)) for s in np.linspace(0, 1, 30)]
     for w, c in ((22, (0, 0, 0)), (11, (255, 255, 255))):
         dr.line(pts, fill=c, width=w, joint='curve')
@@ -87,4 +98,4 @@ def main(out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'thumb-c.jpg')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'thumb-c.jpg', sys.argv[sys.argv.index('--lang') + 1] if '--lang' in sys.argv else 'en')
