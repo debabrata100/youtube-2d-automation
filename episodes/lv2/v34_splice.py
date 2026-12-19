@@ -1,5 +1,5 @@
 """Video 34 v3.4: splice the new pieces into v3.3, picture only, keeping v3.3's audio exactly.
-usage: python3 v34_splice.py chunk K   (K = 0,1,2: encodes output frames in thirds)   |   python3 v34_splice.py join"""
+usage: python3 v34_splice.py chunk K   (K = 0..7: encodes output frames in eighths, each well under 3 minutes)   |   python3 v34_splice.py join"""
 import os, sys, subprocess
 HOME = os.path.expanduser('~'); SSD = f'{HOME}/mnt/Gahanarka-SSD'; J = f'{SSD}/jobs/v34-bh'
 V33 = f'{SSD}/gahanarka-upload/34-time-dilation-long/one-second-here-10000-years-on-earth-v3.3.mp4'
@@ -19,7 +19,10 @@ def pieces():
     return out          # (out_first, out_last, source, source_first)
 
 
-def chunk(k, n=3):
+N_CHUNKS = 8
+
+
+def chunk(k, n=N_CHUNKS):
     lo = TOTAL * k // n; hi = TOTAL * (k + 1) // n - 1
     ins, fl = [], []
     for (a, b, src, s0) in pieces():
@@ -37,7 +40,7 @@ def chunk(k, n=3):
 
 
 def join():
-    open(f'{J}/v34_list.txt', 'w').write(''.join(f"file '{J}/v34_chunk{k}.mp4'\n" for k in range(3)))
+    open(f'{J}/v34_list.txt', 'w').write(''.join(f"file '{J}/v34_chunk{k}.mp4'\n" for k in range(N_CHUNKS)))
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{J}/v34_list.txt', '-i', V33, '-map', '0:v', '-map', '1:a',
                     '-c', 'copy', '-movflags', '+faststart', OUT], check=True)
     print('wrote', OUT)
