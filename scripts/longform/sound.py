@@ -220,6 +220,13 @@ def cut_take(meta_path, lines, pre=0.04, post=0.12):
                                                                         # take): look back; the line break is the longest pause
         if g is None: g = (en[le], en[le])                              # run-on: fall back to the alignment
         cuts.append(g)
+    # A long take's alignment can drift by a whole phrase (seen in the video 34 Hindi take, lines 32-46: up to 3 s),
+    # and then every cut lands inside a sentence. CUT_OVERRIDES names a JSON file {line index: [speech end, next
+    # speech start]} of cuts checked by hand against the take's real pauses (scripts/longform/resegment.py).
+    ov = os.environ.get('CUT_OVERRIDES')
+    if ov:
+        for key, v in json.load(open(ov)).items(): cuts[int(key)] = (float(v[0]), float(v[1]))
+    if os.environ.get('CUT_DEBUG'): json.dump([list(map(float, g)) for g in cuts], open(os.environ['CUT_DEBUG'], 'w'))
     out, cofs = [], []
     for i, (k, e) in enumerate(spans):
         if i == 0:
