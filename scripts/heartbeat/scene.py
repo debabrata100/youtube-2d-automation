@@ -212,6 +212,7 @@ def frame(t):
     if elev < 89.99:                                           # the lower corners show the sky behind you: fade them out
         ramp = np.clip((np.arange(H, dtype=np.float32) - 1440 * S) / (160 * S), 0, 1)[:, None, None]
         img = img * (1 - ramp)
+    img = img * (1 + 1.3 * (1 - ease((t - 6.0) / 3.0)))          # brighter opening sky, back to normal by 9 s
     base = HV.tone(img)
     rsky = math.radians(cone_deg(f)) / (math.radians(half) / 960) if elev >= 89.99 else None
     ov = overlay(t, (zen[0] / S, zen[1] / S), rsky).astype(np.float32) / 255; al = ov[..., 3:4]
