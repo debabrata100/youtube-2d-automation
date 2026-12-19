@@ -1,0 +1,24 @@
+{
+  "note": "18 Dec 2026: Hindi narrator test for LV1's Hindi audio track (lines 3 + 7 of the Hindi script). Gahanarka R1 on Eleven v4 reading Hindi vs three new Hindi narrators from one Voice Design request (3 previews). Listened blind after voice EQ and loudness match. The chosen voice reads the full LV1 Hindi take (2,952 characters, separate approval).",
+  "text": "और ठीक बीच में, सूरज से चालीस लाख गुना भारी एक ब्लैक होल, जो कभी भड़कना बंद नहीं करता। क्या हम बचेंगे?",
+  "variants": [
+    {
+      "label": "r1-v4-hi",
+      "voice": "q80kpsDmnu4IR4Zm7jWZ",
+      "model": "eleven_v4",
+      "voiceSettings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75
+      },
+      "timestamps": true
+    }
+  ],
+  "designs": [
+    {
+      "label": "hindi-a",
+      "model": "eleven_ttv_v3",
+      "seed": 1801,
+      "description": "Deep, warm Indian male narrator in his late thirties with a resonant baritone, speaking natural, clear, neutral Hindi as heard on Indian science documentaries, with English science words said the way Indians say them. Confident, calm storyteller with quiet wonder, unhurried, speaking to one listener. Crisp articulation that stays clear on a phone speaker. Clean studio recording, close microphone, no reverb, no music."
+    }
+  ]
+}

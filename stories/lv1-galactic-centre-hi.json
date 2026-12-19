@@ -1,0 +1,639 @@
+{
+  "schemaVersion": "1.0",
+  "id": "lv1-galactic-centre-hi",
+  "title": "What If Earth Moved to the Center of the Milky Way? (Hindi audio track)",
+  "topic": "Hindi audio track for LV1 (line-for-line translation of script v2.1).",
+  "language": "en-US",
+  "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+  "durationSeconds": 300.0,
+  "padToSeconds": 299.7,
+  "storyboard": "storyboards/lv1-galactic-centre.json",
+  "beats": [
+    {
+      "id": "b1",
+      "sceneId": "lv1-b1",
+      "intent": "hook",
+      "narration": "अगर पृथ्वी हमारी गैलेक्सी के बीचों-बीच होती, तो रात कभी नहीं आती।",
+      "phrases": [
+        "अगर पृथ्वी हमारी गैलेक्सी के बीचों-बीच होती,",
+        "तो रात कभी नहीं आती।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 0.0
+    },
+    {
+      "id": "b2",
+      "sceneId": "lv1-b2",
+      "intent": "payoff",
+      "narration": "आसमान में दस लाख गुना तक ज़्यादा तारे भरे होते।",
+      "phrases": [
+        "आसमान में दस लाख गुना तक ज़्यादा तारे भरे होते।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 4.95
+    },
+    {
+      "id": "b3",
+      "sceneId": "lv1-b3",
+      "intent": "payoff",
+      "narration": "और ठीक बीच में, सूरज से चालीस लाख गुना भारी एक ब्लैक होल, जो कभी भड़कना बंद नहीं करता।",
+      "phrases": [
+        "और ठीक बीच में, सूरज से चालीस लाख गुना भारी एक ब्लैक होल,",
+        "जो कभी भड़कना बंद नहीं करता।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 9.33
+    },
+    {
+      "id": "b4",
+      "sceneId": "lv1-b4",
+      "intent": "payoff",
+      "narration": "अभी हम गैलेक्सी के शांत बाहरी इलाके में रहते हैं, उस सब से सत्ताईस हज़ार लाइट-ईयर दूर।",
+      "phrases": [
+        "अभी हम गैलेक्सी के शांत बाहरी इलाके में रहते हैं,",
+        "उस सब से सत्ताईस हज़ार लाइट-ईयर दूर।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 17.26
+    },
+    {
+      "id": "b5",
+      "sceneId": "lv1-b5",
+      "intent": "payoff",
+      "narration": "तो चलिए, पृथ्वी को एक-एक कदम अंदर ले चलें, और तीन सवालों के जवाब ढूँढें।",
+      "phrases": [
+        "तो चलिए, पृथ्वी को एक-एक कदम अंदर ले चलें,",
+        "और तीन सवालों के जवाब ढूँढें।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 24.38
+    },
+    {
+      "id": "b6",
+      "sceneId": "lv1-b6",
+      "intent": "payoff",
+      "narration": "क्या रात तब भी अँधेरी होगी?",
+      "phrases": [
+        "क्या रात तब भी अँधेरी होगी?"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 30.46
+    },
+    {
+      "id": "b7",
+      "sceneId": "lv1-b7",
+      "intent": "payoff",
+      "narration": "क्या हम बचेंगे?",
+      "phrases": [
+        "क्या हम बचेंगे?"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 32.43
+    },
+    {
+      "id": "b8",
+      "sceneId": "lv1-b8",
+      "intent": "payoff",
+      "narration": "और क्या ब्लैक होल हमें निगल जाएगा?",
+      "phrases": [
+        "और क्या ब्लैक होल हमें निगल जाएगा?"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 33.68
+    },
+    {
+      "id": "b9",
+      "sceneId": "lv1-b9",
+      "intent": "payoff",
+      "narration": "जवाब आपकी सोच से बिल्कुल अलग हैं।",
+      "phrases": [
+        "जवाब आपकी सोच से बिल्कुल अलग हैं।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 36.83
+    },
+    {
+      "id": "b10",
+      "sceneId": "lv1-b10",
+      "intent": "payoff",
+      "narration": "पहला कदम: पाँच हज़ार लाइट-ईयर अंदर, अगली स्पाइरल आर्म।",
+      "phrases": [
+        "पहला कदम: पाँच हज़ार लाइट-ईयर अंदर, अगली स्पाइरल आर्म।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 45.03
+    },
+    {
+      "id": "b11",
+      "sceneId": "lv1-b11",
+      "intent": "payoff",
+      "narration": "यहीं तारे जन्म लेते हैं।",
+      "phrases": [
+        "यहीं तारे जन्म लेते हैं।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 50.76
+    },
+    {
+      "id": "b12",
+      "sceneId": "lv1-b12",
+      "intent": "payoff",
+      "narration": "लैगून नेबुला के पास से गुज़रिए, और सौ लाइट-ईयर चौड़ा एक चमकता बादल पूरे आसमान पर छा जाता है।",
+      "phrases": [
+        "लैगून नेबुला के पास से गुज़रिए,",
+        "और सौ लाइट-ईयर चौड़ा एक चमकता बादल पूरे आसमान पर छा जाता है।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 53.01
+    },
+    {
+      "id": "b13",
+      "sceneId": "lv1-b13",
+      "intent": "payoff",
+      "narration": "हमारी रात अब भी अँधेरी है।",
+      "phrases": [
+        "हमारी रात अब भी अँधेरी है।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 63.46
+    },
+    {
+      "id": "b14",
+      "sceneId": "lv1-b14",
+      "intent": "payoff",
+      "narration": "लेकिन यहाँ के पड़ोसी विशाल, जवान तारे हैं, और विशाल तारे फटते हैं।",
+      "phrases": [
+        "लेकिन यहाँ के पड़ोसी विशाल, जवान तारे हैं,",
+        "और विशाल तारे फटते हैं।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 65.43
+    },
+    {
+      "id": "b15",
+      "sceneId": "lv1-b15",
+      "intent": "payoff",
+      "narration": "करीब साठ लाइट-ईयर के अंदर एक सुपरनोवा हमारी ओज़ोन लेयर बुरी तरह बिगाड़ सकता है।",
+      "phrases": [
+        "करीब साठ लाइट-ईयर के अंदर एक सुपरनोवा हमारी ओज़ोन लेयर बुरी तरह बिगाड़ सकता है।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 71.43
+    },
+    {
+      "id": "b16",
+      "sceneId": "lv1-b16",
+      "intent": "payoff",
+      "narration": "बाहरी इलाके में ऐसा कम होता है। यहाँ, तारों की ये नर्सरी आने वाले धमाकों से भरी हैं।",
+      "phrases": [
+        "बाहरी इलाके में ऐसा कम होता है। यहाँ,",
+        "तारों की ये नर्सरी आने वाले धमाकों से भरी हैं।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 77.69
+    },
+    {
+      "id": "b17",
+      "sceneId": "lv1-b17",
+      "intent": "payoff",
+      "narration": "दूसरा कदम: आधा रास्ता। तेरह हज़ार लाइट-ईयर बाकी।",
+      "phrases": [
+        "दूसरा कदम: आधा रास्ता। तेरह हज़ार लाइट-ईयर बाकी।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 86.83
+    },
+    {
+      "id": "b18",
+      "sceneId": "lv1-b18",
+      "intent": "payoff",
+      "narration": "रात का आसमान भरने लगता है। तो यहाँ ख़तरा ज़रूर होगा?",
+      "phrases": [
+        "रात का आसमान भरने लगता है। तो यहाँ ख़तरा ज़रूर होगा?"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 92.06
+    },
+    {
+      "id": "b19",
+      "sceneId": "lv1-b19",
+      "intent": "payoff",
+      "narration": "खगोलविद भी यही सोचते थे। उन्होंने गैलेक्सी में एक सुरक्षित घेरा बनाया, और हमें ठीक उसमें रखा।",
+      "phrases": [
+        "खगोलविद भी यही सोचते थे।",
+        "उन्होंने गैलेक्सी में एक सुरक्षित घेरा बनाया,",
+        "और हमें ठीक उसमें रखा।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 97.27
+    },
+    {
+      "id": "b20",
+      "sceneId": "lv1-b20",
+      "intent": "payoff",
+      "narration": "फिर दो हज़ार इक्कीस में, एक टीम ने गैलेक्सी के सारे सुपरनोवा और गामा-रे बर्स्ट का इतिहास रीप्ले किया।",
+      "phrases": [
+        "फिर दो हज़ार इक्कीस में,",
+        "एक टीम ने गैलेक्सी के सारे सुपरनोवा और गामा-रे बर्स्ट का इतिहास रीप्ले किया।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 104.44
+    },
+    {
+      "id": "b21",
+      "sceneId": "lv1-b21",
+      "intent": "payoff",
+      "narration": "पिछले पचास करोड़ सालों में सबसे सुरक्षित इलाका यहाँ बाहर नहीं था। वो और अंदर था, और हम उसके बाहरी किनारे पर हैं।",
+      "phrases": [
+        "पिछले पचास करोड़ सालों में सबसे सुरक्षित इलाका यहाँ बाहर नहीं था।",
+        "वो और अंदर था, और हम उसके बाहरी किनारे पर हैं।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 113.52
+    },
+    {
+      "id": "b22",
+      "sceneId": "lv1-b22",
+      "intent": "payoff",
+      "narration": "और बाहर, गैलेक्सी के किनारों पर दो से पाँच बार जानलेवा गामा-रे बर्स्ट पड़े।",
+      "phrases": [
+        "और बाहर,",
+        "गैलेक्सी के किनारों पर दो से पाँच बार जानलेवा गामा-रे बर्स्ट पड़े।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 123.02
+    },
+    {
+      "id": "b23",
+      "sceneId": "lv1-b23",
+      "intent": "payoff",
+      "narration": "आधे रास्ते पर, पृथ्वी शायद घर से भी ज़्यादा सुरक्षित हो।",
+      "phrases": [
+        "आधे रास्ते पर, पृथ्वी शायद घर से भी ज़्यादा सुरक्षित हो।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 130.17
+    },
+    {
+      "id": "b24",
+      "sceneId": "lv1-b24",
+      "intent": "payoff",
+      "narration": "तीसरा कदम: बल्ज, केंद्र के चारों ओर पुराने तारों का एक विशाल झुंड।",
+      "phrases": [
+        "तीसरा कदम: बल्ज,",
+        "केंद्र के चारों ओर पुराने तारों का एक विशाल झुंड।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 136.98
+    },
+    {
+      "id": "b25",
+      "sceneId": "lv1-b25",
+      "intent": "payoff",
+      "narration": "घर से हम इसे देख भी नहीं पाते। धूल इसकी लगभग सारी रोशनी रोक लेती है।",
+      "phrases": [
+        "घर से हम इसे देख भी नहीं पाते।",
+        "धूल इसकी लगभग सारी रोशनी रोक लेती है।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 143.04
+    },
+    {
+      "id": "b26",
+      "sceneId": "lv1-b26",
+      "intent": "payoff",
+      "narration": "सिर्फ़ इन्फ्रारेड टेलीस्कोप इसके पार देखते हैं, और उन्हें लाखों तारे दिखते हैं।",
+      "phrases": [
+        "सिर्फ़ इन्फ्रारेड टेलीस्कोप इसके पार देखते हैं,",
+        "और उन्हें लाखों तारे दिखते हैं।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 148.74
+    },
+    {
+      "id": "b27",
+      "sceneId": "lv1-b27",
+      "intent": "payoff",
+      "narration": "वो धूल न हो, तो घर से भी ये केंद्र पूरे चाँद से ज़्यादा चमकता।",
+      "phrases": [
+        "वो धूल न हो,",
+        "तो घर से भी ये केंद्र पूरे चाँद से ज़्यादा चमकता।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 154.15
+    },
+    {
+      "id": "b28",
+      "sceneId": "lv1-b28",
+      "intent": "payoff",
+      "narration": "इसके अंदर, अँधेरी रात होती ही नहीं। पहला सवाल: जवाब मिला।",
+      "phrases": [
+        "इसके अंदर, अँधेरी रात होती ही नहीं। पहला सवाल: जवाब मिला।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 162.08
+    },
+    {
+      "id": "b29",
+      "sceneId": "lv1-b29",
+      "intent": "payoff",
+      "narration": "लेकिन भीड़ नया ख़तरा लाती है। तारे एक-दूसरे के बहुत पास से गुज़रते हैं, और ऐसा एक गुज़रना किसी ग्रह को उसकी कक्षा से खींच सकता है।",
+      "phrases": [
+        "लेकिन भीड़ नया ख़तरा लाती है।",
+        "तारे एक-दूसरे के बहुत पास से गुज़रते हैं,",
+        "और ऐसा एक गुज़रना किसी ग्रह को उसकी कक्षा से खींच सकता है।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 167.67
+    },
+    {
+      "id": "b30",
+      "sceneId": "lv1-b30",
+      "intent": "payoff",
+      "narration": "आख़िरी कदम: ठीक केंद्र।",
+      "phrases": [
+        "आख़िरी कदम: ठीक केंद्र।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 178.8
+    },
+    {
+      "id": "b31",
+      "sceneId": "lv1-b31",
+      "intent": "payoff",
+      "narration": "एक करोड़ तारे, सिर्फ़ छह लाइट-ईयर चौड़ी एक गेंद में।",
+      "phrases": [
+        "एक करोड़ तारे, सिर्फ़ छह लाइट-ईयर चौड़ी एक गेंद में।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 181.71
+    },
+    {
+      "id": "b32",
+      "sceneId": "lv1-b32",
+      "intent": "payoff",
+      "narration": "हमारा सबसे नज़दीकी तारा चार लाइट-ईयर दूर है। यहाँ, सबसे नज़दीकी तारा रोशनी के एक हफ़्ते से भी कम दूर होता।",
+      "phrases": [
+        "हमारा सबसे नज़दीकी तारा चार लाइट-ईयर दूर है। यहाँ,",
+        "सबसे नज़दीकी तारा रोशनी के एक हफ़्ते से भी कम दूर होता।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 186.67
+    },
+    {
+      "id": "b33",
+      "sceneId": "lv1-b33",
+      "intent": "payoff",
+      "narration": "और बीच में: सैजिटेरियस ए-स्टार, सूरज से तैंतालीस लाख गुना भारी एक ब्लैक होल।",
+      "phrases": [
+        "और बीच में: सैजिटेरियस ए-स्टार,",
+        "सूरज से तैंतालीस लाख गुना भारी एक ब्लैक होल।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 193.86
+    },
+    {
+      "id": "b34",
+      "sceneId": "lv1-b34",
+      "intent": "payoff",
+      "narration": "क्या ये हमें निगल जाएगा?",
+      "phrases": [
+        "क्या ये हमें निगल जाएगा?"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 202.79
+    },
+    {
+      "id": "b35",
+      "sceneId": "lv1-b35",
+      "intent": "payoff",
+      "narration": "नहीं। तीन लाइट-ईयर दूर से भी, ये पृथ्वी को हमारे अपने सूरज से हज़ारों गुना कमज़ोर खींचता।",
+      "phrases": [
+        "नहीं। तीन लाइट-ईयर दूर से भी,",
+        "ये पृथ्वी को हमारे अपने सूरज से हज़ारों गुना कमज़ोर खींचता।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 205.53
+    },
+    {
+      "id": "b36",
+      "sceneId": "lv1-b36",
+      "intent": "payoff",
+      "narration": "एस-टू नाम का तारा हर सोलह साल में इसके पास से सात हज़ार छह सौ किलोमीटर प्रति सेकंड से गुज़रता है, यानी दो सेकंड से कम में पृथ्वी पार, और फिर भी बच जाता है।",
+      "phrases": [
+        "एस-टू नाम का तारा हर सोलह साल में इसके पास से सात हज़ार छह सौ किलोमीटर प्रति सेकंड से गुज़रता है,",
+        "यानी दो सेकंड से कम में पृथ्वी पार, और फिर भी बच जाता है।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 213.51
+    },
+    {
+      "id": "b37",
+      "sceneId": "lv1-b37",
+      "intent": "payoff",
+      "narration": "असली ख़तरा इसका गुस्सा है। वेब टेलीस्कोप इसे हर दिन पाँच-छह बार भड़कते देखता है।",
+      "phrases": [
+        "असली ख़तरा इसका गुस्सा है।",
+        "वेब टेलीस्कोप इसे हर दिन पाँच-छह बार भड़कते देखता है।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 226.86
+    },
+    {
+      "id": "b38",
+      "sceneId": "lv1-b38",
+      "intent": "payoff",
+      "narration": "तीसरा सवाल: जवाब मिला।",
+      "phrases": [
+        "तीसरा सवाल: जवाब मिला।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 234.75
+    },
+    {
+      "id": "b39",
+      "sceneId": "lv1-b39",
+      "intent": "payoff",
+      "narration": "तो, क्या हम बचेंगे? शायद।",
+      "phrases": [
+        "तो, क्या हम बचेंगे? शायद।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 239.28
+    },
+    {
+      "id": "b40",
+      "sceneId": "lv1-b40",
+      "intent": "payoff",
+      "narration": "जानलेवा इलाका वहाँ नहीं है जहाँ हमने सोचा था। केंद्र में असली ख़तरा भीड़ है।",
+      "phrases": [
+        "जानलेवा इलाका वहाँ नहीं है जहाँ हमने सोचा था।",
+        "केंद्र में असली ख़तरा भीड़ है।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 242.34
+    },
+    {
+      "id": "b41",
+      "sceneId": "lv1-b41",
+      "intent": "payoff",
+      "narration": "लेकिन अंदर जाने की एक कीमत होगी: अँधेरा।",
+      "phrases": [
+        "लेकिन अंदर जाने की एक कीमत होगी: अँधेरा।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 248.97
+    },
+    {
+      "id": "b42",
+      "sceneId": "lv1-b42",
+      "intent": "payoff",
+      "narration": "हमारी रातें इतनी अँधेरी हैं कि हम अपनी गैलेक्सी के पार, एंड्रोमेडा और उससे आगे देख सकते हैं।",
+      "phrases": [
+        "हमारी रातें इतनी अँधेरी हैं कि हम अपनी गैलेक्सी के पार,",
+        "एंड्रोमेडा और उससे आगे देख सकते हैं।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 253.33
+    },
+    {
+      "id": "b43",
+      "sceneId": "lv1-b43",
+      "intent": "payoff",
+      "narration": "इसी अँधेरे की वजह से हमने ब्रह्मांड को खोजा।",
+      "phrases": [
+        "इसी अँधेरे की वजह से हमने ब्रह्मांड को खोजा।"
+      ],
+      "phraseSpeakers": [
+        "narrator"
+      ],
+      "startSeconds": 260.25
+    },
+    {
+      "id": "b44",
+      "sceneId": "lv1-b44",
+      "intent": "closing",
+      "narration": "हमें गैलेक्सी की सबसे चमकदार जगह नहीं मिली। हमें वो जगह मिली, जहाँ रात इतनी अँधेरी है कि हम हैरान होकर ऊपर देख सकें।",
+      "phrases": [
+        "हमें गैलेक्सी की सबसे चमकदार जगह नहीं मिली।",
+        "हमें वो जगह मिली,",
+        "जहाँ रात इतनी अँधेरी है कि हम हैरान होकर ऊपर देख सकें।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator",
+        "narrator"
+      ],
+      "startSeconds": 264.67
+    }
+  ]
+}

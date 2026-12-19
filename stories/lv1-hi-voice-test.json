@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "id": "lv1-hi-voice-test",
+  "title": "What If Earth Moved to the Center of the Milky Way? (Hindi audio track)",
+  "topic": "Hindi voice test: 4 real LV1 lines (reusable).",
+  "language": "en-US",
+  "targetAudience": "Curious adults 25-44, English-speaking, many in India",
+  "durationSeconds": 29.8,
+  "padToSeconds": 29.8,
+  "storyboard": "storyboards/lv1-hi-voice-test.json",
+  "beats": [
+    {
+      "id": "b1",
+      "sceneId": "lv1-b1",
+      "intent": "hook",
+      "narration": "अगर पृथ्वी हमारी गैलेक्सी के बीचों-बीच होती, तो रात कभी नहीं आती।",
+      "phrases": [
+        "अगर पृथ्वी हमारी गैलेक्सी के बीचों-बीच होती,",
+        "तो रात कभी नहीं आती।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ]
+    },
+    {
+      "id": "b3",
+      "sceneId": "lv1-b3",
+      "intent": "payoff",
+      "narration": "और ठीक बीच में, सूरज से चालीस लाख गुना भारी एक ब्लैक होल, जो कभी भड़कना बंद नहीं करता।",
+      "phrases": [
+        "और ठीक बीच में, सूरज से चालीस लाख गुना भारी एक ब्लैक होल,",
+        "जो कभी भड़कना बंद नहीं करता।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ]
+    },
+    {
+      "id": "b33",
+      "sceneId": "lv1-b33",
+      "intent": "payoff",
+      "narration": "और बीच में: सैजिटेरियस ए-स्टार, सूरज से तैंतालीस लाख गुना भारी एक ब्लैक होल।",
+      "phrases": [
+        "और बीच में: सैजिटेरियस ए-स्टार,",
+        "सूरज से तैंतालीस लाख गुना भारी एक ब्लैक होल।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ]
+    },
+    {
+      "id": "b35",
+      "sceneId": "lv1-b35",
+      "intent": "closing",
+      "narration": "नहीं। तीन लाइट-ईयर दूर से भी, ये पृथ्वी को हमारे अपने सूरज से हज़ारों गुना कमज़ोर खींचता।",
+      "phrases": [
+        "नहीं। तीन लाइट-ईयर दूर से भी,",
+        "ये पृथ्वी को हमारे अपने सूरज से हज़ारों गुना कमज़ोर खींचता।"
+      ],
+      "phraseSpeakers": [
+        "narrator",
+        "narrator"
+      ]
+    }
+  ]
+}
