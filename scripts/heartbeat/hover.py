@@ -77,7 +77,7 @@ def to_pixel(dirs, cam, W, H):
 
 
 _STARS = None
-def stars(n=14000, seed=7):
+def stars(n=26000, seed=7):
     """Illustrative star field: random directions, a bright band (the galaxy's disk seen from its centre: Earth lies in
     it), magnitudes and colour temperatures."""
     global _STARS
@@ -85,7 +85,7 @@ def stars(n=14000, seed=7):
         rng = np.random.default_rng(seed)
         v = rng.normal(size=(n, 3)); v /= np.linalg.norm(v, axis=1, keepdims=True)
         m = n // 2; v[:m, 0] *= 0.18; v[:m] /= np.linalg.norm(v[:m], axis=1, keepdims=True)   # half in a disk band (x ~ 0)
-        mag = rng.exponential(1.0, n); bright = np.exp(-mag * 1.25) * 2.2
+        bright = np.minimum(0.05 * (1 + rng.pareto(1.35, n)), 6.0)          # many faint stars, a few bright ones
         T = rng.choice([3500, 4500, 5500, 6500, 8000, 11000], n, p=[.3, .25, .18, .12, .1, .05]).astype(np.float32)
         _STARS = (v.astype(np.float32), bright.astype(np.float32), T)
     return _STARS
@@ -117,7 +117,9 @@ def render(f, W=1080, H=1920, elev=ELEV, half_v=HALF_V, tint=0.0, cy=None, cache
     lit = psi <= psimax
     order = np.argsort(psi_t); P = np.interp(psi, psi_t[order], phi_t[order])
     S = np.stack([np.sin(P) * np.cos(az), np.sin(P) * np.sin(az), np.cos(P)], -1)
-    band = np.exp(-(S[..., 0] / 0.20) ** 2) * 0.07 + 0.008
+    lane = 1 - 0.65 * np.exp(-(S[..., 0] / 0.035) ** 2)                 # a dark dust lane along the band
+    clump = 1 + 0.35 * np.sin(9 * np.arctan2(S[..., 1], S[..., 2])) * np.sin(23 * np.arctan2(S[..., 1], S[..., 2]) + 1.7)
+    band = np.exp(-(S[..., 0] / 0.20) ** 2) * 0.085 * lane * clump + 0.008
     img = np.zeros((H, W, 3), np.float32)
     img += (band * lit)[..., None] * np.array([0.55, 0.65, 0.8], np.float32)
     # --- stars: direct image (Phi = Theta) and wrap-around image (Phi = 2 pi - Theta, opposite azimuth)
@@ -142,7 +144,10 @@ def render(f, W=1080, H=1920, elev=ELEV, half_v=HALF_V, tint=0.0, cy=None, cache
         xi = np.round(x).astype(int); yi = np.round(y).astype(int)
         m = vis & (xi >= 0) & (xi < W) & (yi >= 0) & (yi < H)
         np.add.at(acc, (yi[m], xi[m]), col[m])
-    acc = cv2.GaussianBlur(acc, (0, 0), 0.8) * 2.0 + cv2.GaussianBlur(acc, (0, 0), 3.0) * 0.6
+    k = W / 1080.0                                          # splat sizes scale with the output size
+    bright = np.where(acc.max(-1, keepdims=True) > 1.2, acc, 0)
+    acc = cv2.GaussianBlur(acc, (0, 0), 0.75 * k) * 2.2 + cv2.GaussianBlur(acc, (0, 0), 2.2 * k) * 0.35 \
+        + cv2.GaussianBlur(bright, (0, 0), 7 * k) * 0.9                    # a soft glow round the bright ones only
     img += acc
     # blue shift brightens the incoming light; shown on a log scale so it never just clips
     img *= 1 + 0.35 * math.log10(f) ** 1.2 if f > 1 else 1

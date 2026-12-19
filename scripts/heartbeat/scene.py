@@ -9,7 +9,9 @@ import sys, os, math, numpy as np, cv2, cairocffi as cairo
 from scipy.interpolate import PchipInterpolator
 import hover as HV
 
-W, H, FPS = 1080, 1920, 30
+S = float(os.environ.get('S44_SCALE', '1'))          # 2 = 4K (2160x3840); layout is in 1080x1920 units
+LW, LH = 1080, 1920
+W, H, FPS = int(LW * S), int(LH * S), 30
 DUR = 30.0
 RS_KM = 12.7e6                                   # Sgr A* (4.3 million Suns): Schwarzschild radius
 FONT = 'Poppins'
@@ -74,7 +76,7 @@ def text(cr, s, x, y, size, rgb=(1, 1, 1), a=1.0, weight=cairo.FONT_WEIGHT_BOLD,
 def rich(cr, parts, y, size, a=1.0):
     """One centred line made of (text, rgb) parts."""
     cr.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(size)
-    ws = [cr.text_extents(p)[4] for p, _ in parts]; x = W / 2 - sum(ws) / 2
+    ws = [cr.text_extents(p)[4] for p, _ in parts]; x = LW / 2 - sum(ws) / 2
     for (p, rgb), w in zip(parts, ws):
         cr.move_to(x, y); cr.text_path(p); cr.set_source_rgba(0, 0, 0, .75 * a); cr.set_line_width(size * .14); cr.stroke_preserve()
         cr.set_source_rgba(*rgb, a); cr.fill(); x += w
@@ -95,31 +97,31 @@ YH, XY, XT = 1170, 230, 790           # hearts: y, x of YOU, x of THEM
 
 
 def overlay(t, zen, rsky=None):
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf); cr.scale(S, S)
     f = float(fac(t)); tb = float(tau(t))
     # --- the promise, on frame 0
     a0 = 1 - ease((t - 5.0) / .5)
     if a0 > 0:
-        text(cr, 'Near a black hole, can', W / 2, 215, 58, (1, 1, 1), a0)
-        text(cr, '1 of your heartbeats last', W / 2, 290, 58, (1, 1, 1), a0)
-        text(cr, 'THEIR WHOLE LIFE?', W / 2, 378, 72, BLUE, a0)
-        text(cr, 'SOUND ON', W / 2, 440, 32, GOLD, a0)
+        text(cr, 'Near a black hole, can', LW / 2, 215, 58, (1, 1, 1), a0)
+        text(cr, '1 of your heartbeats last', LW / 2, 290, 58, (1, 1, 1), a0)
+        text(cr, 'THEIR WHOLE LIFE?', LW / 2, 378, 72, BLUE, a0)
+        text(cr, 'HEADPHONES ON', LW / 2, 440, 32, GOLD, a0)
     # --- the black hole, labelled on the dark dome between the hearts
     ab = win(t, -1.0, 6.0, 0.01, 0.8)
     if ab > 0:
-        text(cr, 'BLACK HOLE', W / 2, YH - 10, 48, (1, 1, 1), ab)
-        text(cr, 'right below you', W / 2, YH + 38, 30, GREY, ab, cairo.FONT_WEIGHT_NORMAL)
+        text(cr, 'BLACK HOLE', LW / 2, YH - 10, 48, (1, 1, 1), ab)
+        text(cr, 'right below you', LW / 2, YH + 38, 30, GREY, ab, cairo.FONT_WEIGHT_NORMAL)
     # --- Earth: straight up
     ae = win(t, 4.8, 7.8, 0.5, 0.8)
-    if ae > 0 and 0 < zen[1] < H:
+    if ae > 0 and 0 < zen[1] < LH:
         x, y = zen; cr.set_source_rgba(*BLUE, .9 * ae); cr.set_line_width(3); cr.arc(x, y, 24, 0, 2 * math.pi); cr.stroke()
         text(cr, 'EARTH', x, y + 62, 30, BLUE, ae)
     al2 = ease((t - 10.0) / .6)
     if al2 > 0 and rsky: text(cr, 'EARTH IS IN HERE', zen[0], zen[1] - rsky - 26, 28, BLUE, al2 * .9)
     ask = win(t, 8.0, T_SILENT - .3)
     if ask > 0:
-        text(cr, 'The whole sky, squeezed into this circle', W / 2, 250, 40, (1, 1, 1), ask)
-        text(cr, 'The black hole fills the rest', W / 2, 305, 36, GREY, ask, cairo.FONT_WEIGHT_NORMAL)
+        text(cr, 'The whole sky, squeezed into this circle', LW / 2, 250, 40, (1, 1, 1), ask)
+        text(cr, 'The black hole fills the rest', LW / 2, 305, 36, GREY, ask, cairo.FONT_WEIGHT_NORMAL)
     # --- the two hearts, with beat counters
     for cx, lab, ph, rgb, fast, n in ((XY, 'YOU', t % 1.0, RED, False, math.floor(t) + 1),
                                       (XT, 'THEM, ON EARTH', tb % 1.0, BLUE, f > 12, math.floor(tb) + 1)):
@@ -138,7 +140,7 @@ def overlay(t, zen, rsky=None):
         rich(cr, [('THEIR BEATS PER YOURS  ', GREY), (fmt_f(f), BLUE)], 1425, 42, ar)
         rich(cr, [(fmt_height(float(height_km(t))), GOLD), ('  ABOVE THE EDGE', GREY)], 1478, 38, ar)
     am = win(t, 1.8, 5.0)
-    if am > 0: text(cr, 'NEUTRON-STAR GRAVITY', W / 2, 1372, 32, GOLD, am)
+    if am > 0: text(cr, 'NEUTRON-STAR GRAVITY', LW / 2, 1372, 32, GOLD, am)
     # --- the dive: a depth bar on the left (log of the height, 38 million km at the top, 2 nm at the bottom)
     ad = win(t, 0.0, DUR - 0.3, 0.01, 0.4)
     y0, y1 = 520, 1040
@@ -152,23 +154,23 @@ def overlay(t, zen, rsky=None):
     # --- silence: their heart has left your hearing; their count races in the middle
     asl = win(t, T_SILENT, T_P1 - .2)
     if asl > 0:
-        text(cr, 'Their heart is now beating', W / 2, 250, 50, (1, 1, 1), asl)
-        text(cr, 'too fast to hear', W / 2, 318, 50, GOLD, asl)
+        text(cr, 'Their heart is now beating', LW / 2, 250, 50, (1, 1, 1), asl)
+        text(cr, 'too fast to hear', LW / 2, 318, 50, GOLD, asl)
         rich(cr, [('THEIR BEATS  ', GREY), (fmt_count(math.floor(tb) + 1), BLUE)], 1440, 54, asl)
     # --- payoffs, above the tiny sky
     a1 = win(t, T_P1, T_P2 - .4)
     if a1 > 0:
-        text(cr, '1 heartbeat here =', W / 2, 270, 56, (1, 1, 1), a1)
-        text(cr, '17 HOURS on Earth', W / 2, 360, 80, GOLD, a1)
-        text(cr, 'You hover 3.4 metres above the edge', W / 2, 425, 34, GREY, a1, cairo.FONT_WEIGHT_NORMAL)
+        text(cr, '1 heartbeat here =', LW / 2, 270, 56, (1, 1, 1), a1)
+        text(cr, '17 HOURS on Earth', LW / 2, 360, 80, GOLD, a1)
+        text(cr, 'You hover 3.4 metres above the edge', LW / 2, 425, 34, GREY, a1, cairo.FONT_WEIGHT_NORMAL)
     a2 = win(t, T_P2, DUR - .25, .4, .5)
     if a2 > 0:
-        text(cr, 'Closer still: 1 heartbeat =', W / 2, 270, 52, (1, 1, 1), a2)
-        text(cr, 'THEIR WHOLE LIFE', W / 2, 362, 86, BLUE, a2)
-        text(cr, 'about 2 nanometres above the edge', W / 2, 427, 34, GREY, a2, cairo.FONT_WEIGHT_NORMAL)
+        text(cr, 'Closer still: 1 heartbeat =', LW / 2, 270, 52, (1, 1, 1), a2)
+        text(cr, 'THEIR WHOLE LIFE', LW / 2, 362, 86, BLUE, a2)
+        text(cr, 'about 2 nanometres above the edge', LW / 2, 427, 34, GREY, a2, cairo.FONT_WEIGHT_NORMAL)
     # --- honesty line (small; also in the description)
     text(cr, '4.3 million Suns · hovering, if you could · your time never sped up · colours illustrative',
-         W / 2, 1530, 21, GREY, .75, cairo.FONT_WEIGHT_NORMAL)
+         LW / 2, 1530, 21, GREY, .75, cairo.FONT_WEIGHT_NORMAL)
     a = np.frombuffer(surf.get_data(), np.uint8).reshape(H, W, 4)
     return a
 
@@ -201,18 +203,18 @@ def cam(t):
 
 def frame(t):
     elev, half, cy, tint = cam(t)
-    img, zen, f, pm = HV.render(float(fac(t)), W, H, elev, half, tint, cy)
+    img, zen, f, pm = HV.render(float(fac(t)), W, H, elev, half, tint, cy * S)
     # the shrinking sky gets a soft halo so the point never vanishes completely
     if False:
         halo = np.zeros((H, W), np.float32); cv2.circle(halo, (int(zen[0]), int(zen[1])), 3, 1.0, -1)
         halo = cv2.GaussianBlur(halo, (0, 0), 18) * 40 + cv2.GaussianBlur(halo, (0, 0), 4) * 6
         img += halo[..., None] * np.array([1.0, 0.85, 0.7], np.float32) * min(1, math.log10(f) / 3)
     if elev < 89.99:                                           # the lower corners show the sky behind you: fade them out
-        ramp = np.clip((np.arange(H, dtype=np.float32) - 1440) / 160, 0, 1)[:, None, None]
+        ramp = np.clip((np.arange(H, dtype=np.float32) - 1440 * S) / (160 * S), 0, 1)[:, None, None]
         img = img * (1 - ramp)
     base = HV.tone(img)
     rsky = math.radians(cone_deg(f)) / (math.radians(half) / 960) if elev >= 89.99 else None
-    ov = overlay(t, zen, rsky).astype(np.float32) / 255; al = ov[..., 3:4]
+    ov = overlay(t, (zen[0] / S, zen[1] / S), rsky).astype(np.float32) / 255; al = ov[..., 3:4]
     out = base.astype(np.float32) * (1 - al) + ov[..., :3] * 255     # cairo is premultiplied BGRA
     return np.clip(out, 0, 255).astype(np.uint8)
 

@@ -22,6 +22,12 @@ def heartbeat_cycle(n=SR):
         y[m] += amp * env * np.sin(ph)
         # a little body: second harmonic and a soft click
         y[m] += amp * 0.25 * env * np.sin(2 * ph) + amp * 0.08 * np.exp(-x / 0.006) * np.sin(2 * np.pi * 180 * x)
+        # the 'knock' a phone speaker can play: 110-450 Hz partials and a short band-limited noise burst
+        ek = (1 - np.exp(-x / 0.002)) * np.exp(-x / 0.035)
+        y[m] += amp * ek * (1.10 * np.sin(2 * np.pi * 118 * x) + 0.85 * np.sin(2 * np.pi * 176 * x + .7) + 0.55 * np.sin(2 * np.pi * 262 * x + 1.9))
+        nz = np.random.default_rng(int(t0 * 100) + 3).normal(size=m.sum())
+        Nz = np.fft.rfft(nz); fz = np.fft.rfftfreq(len(nz), 1 / SR); Nz[(fz < 120) | (fz > 480)] = 0
+        y[m] += amp * 0.9 * ek * np.fft.irfft(Nz, len(nz)) / (np.abs(np.fft.irfft(Nz, len(nz))).max() + 1e-9) * 1.3
     return y / np.abs(y).max()
 
 
