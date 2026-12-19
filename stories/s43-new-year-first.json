@@ -1,0 +1,127 @@
+{
+ "schemaVersion": "1.0",
+ "id": "s43-new-year-first",
+ "title": "Which Country Gets 2027 First?",
+ "topic": "Short 43 (publish 29/30 Dec 2026): midnight takes 26 hours to cross Earth; Kiritimati (UTC+14) first, Samoa vs American Samoa 24 h apart, Samoa skipped 30 Dec 2011, Baker/Howland (UTC-12) last. Facts: claude/short-43-new-year-plan.md.",
+ "language": "en-US",
+ "targetAudience": "Curious adults 25-44, global",
+ "durationSeconds": 43.666666666666664,
+ "storyboard": "storyboards/s43-new-year-first.json",
+ "beats": [
+  {
+   "id": "b1",
+   "sceneId": "s43-b1",
+   "intent": "hook",
+   "narration": "Twenty twenty-seven won't arrive everywhere at once. Midnight takes twenty-six hours to cross the Earth.",
+   "phrases": [
+    "Twenty twenty-seven won't arrive everywhere at once.",
+    "Midnight takes twenty-six hours to cross the Earth."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 0.0
+  },
+  {
+   "id": "b2",
+   "sceneId": "s43-b2",
+   "intent": "setup",
+   "narration": "Guess who gets it first. Japan? New Zealand?",
+   "phrases": [
+    "Guess who gets it first.",
+    "Japan?",
+    "New Zealand?"
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 7.8333
+  },
+  {
+   "id": "b3",
+   "sceneId": "s43-b3",
+   "intent": "payoff",
+   "narration": "Neither. A tiny Pacific island called Christmas Island beats New Zealand by an hour.",
+   "phrases": [
+    "Neither.",
+    "A tiny Pacific island called Christmas Island beats New Zealand by an hour."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 11.3333
+  },
+  {
+   "id": "b4",
+   "sceneId": "s43-b4",
+   "intent": "setup",
+   "narration": "But look at these two neighbours.",
+   "phrases": [
+    "But look at these two neighbours."
+   ],
+   "phraseSpeakers": [
+    "narrator"
+   ],
+   "startSeconds": 17.7333
+  },
+  {
+   "id": "b5",
+   "sceneId": "s43-b5",
+   "intent": "payoff",
+   "narration": "Samoa celebrates just one hour after it. American Samoa, seventy kilometres away, waits a whole day longer.",
+   "phrases": [
+    "Samoa celebrates just one hour after it.",
+    "American Samoa,",
+    "seventy kilometres away,",
+    "waits a whole day longer."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 20.4333
+  },
+  {
+   "id": "b6",
+   "sceneId": "s43-b6",
+   "intent": "explanation",
+   "narration": "In twenty eleven, Samoa jumped the date line. Friday, December thirtieth, never happened there.",
+   "phrases": [
+    "In twenty eleven,",
+    "Samoa jumped the date line.",
+    "Friday,",
+    "December thirtieth,",
+    "never happened there."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 28.5
+  },
+  {
+   "id": "b7",
+   "sceneId": "s43-b7",
+   "intent": "closing",
+   "narration": "And the last place to see twenty twenty-seven? Two islands where nobody lives.",
+   "phrases": [
+    "And the last place to see twenty twenty-seven?",
+    "Two islands where nobody lives."
+   ],
+   "phraseSpeakers": [
+    "narrator",
+    "narrator"
+   ],
+   "startSeconds": 35.7
+  }
+ ]
+}
