@@ -128,3 +128,16 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 - Geocorona QG78D1SI4EA Related video → AuvmWkVoy-o (was the old R1; saved).
 - Old R1 qGsA3lQ5rFA was already Private; removed from "Real Space, Explained" (saved).
 - Pinned comment posted and pinned on AuvmWkVoy-o: "Earth has been sending tiny bits of its air to the Moon for billions of years 🌍➡️🌕 Did you catch where the video loops? 👀"
+
+### 19 Dec 2026, 20:05 IST: Saturday weekly review (Studio, since published)
+| Video | ID | Age | Views | Stayed to watch | Avg % viewed (AVD) | Subs | Subs / 1,000 views | Likes |
+|---|---|---|---|---|---|---|---|---|
+| Short 27 "This Is How Small We Are (Part 1) 🌍" | jD6KTVqcBp8 | 7 d | 1.5K | 58.4% | 79% (0:25 of 0:31) | +3 | 2.0 | 23 |
+| Part 2 "A Trillion Stars Are Falling Toward Us" | l0fIiYDD2uM | 4 d | 1.8K | 46.3% | 86% (0:23 of 0:26) | 0 | 0 | 19 |
+| Part 3 "Every Star You See Is Ours. Except This" | k2sJ0v0SXRA | 3 d | 1.2K | 48.8% | 67% (0:20 of 0:30) | +2 | 1.7 | 5 |
+| Short 41 "Our Sun's Whole Life on Spacetime ☀️" | jyhdgOp3SS4 | 44 h | 2.4K | **66.2%** | 69% (0:37 of 0:52) | +2 | 0.8 | 42 |
+| Short 42 "Andromeda vs Our Sun, on Spacetime 🌌" | CfEdTIh3Wfk | 25 h | 3.6K | **62.8%** | ~90% (0:29 of 0:32; curve not ready) | +5 | 1.4 | 33 |
+| LV1 Short A "Our Nights Would Never Get Dark" | 6-Cog4Jnh_E | 34 min | 126 | — | — | 0 | — | — |
+
+Long video LV1 dLjO8tBr_7g (48 h): 30 views, 165 impressions, CTR 3.6% (4.9% from impressions on YouTube), AVD 1:21 (30%), 10 unique viewers. Retention curve (read from the chart; tiny sample): steep loss in the first ~10 s, about half still watching at 0:30, ~15% at the end. Traffic: direct 27%, suggested 20% (next to What If / big explainers), Related Shorts 20%, browse 17%.
+Read: the wordless 3D-cloth Shorts (41, 42) hold best (62–66% stayed, the checklist's 60% bar); the narrated galaxy-map Parts 2–3 lose half at the first frame (46–49%). Short 41 loses most viewers between ~4 and 9 s. Subs per 1,000 views are low everywhere (0–2). LV1: packaging test pool is small (165 impressions); retention loses the most in the first 10 s.
