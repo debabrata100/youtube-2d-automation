@@ -58,6 +58,12 @@ def labels(t):
     if a > 0: ops.append(lambda d, a=a: tracked(d, (W / 2, 930), 'SPINNING AT 99.9% OF THE MAXIMUM', oswald(32), AMBER, track=4, alpha=a))
     a = env(t, 304.0, 309.3)
     if a > 0: ops.append(lambda d, a=a: tracked(d, (W / 2, 930), 'YOUR ORBIT: AS TIGHT AS PHYSICS ALLOWS', oswald(32), AMBER, track=4, alpha=a))
+    a = env(t, 309.8, 315.7)
+    if a > 0:
+        def f(d, a=a):
+            tracked(d, (W / 2, 930), 'THE SIDE SPINNING TOWARD YOU SHINES BRIGHTER', oswald(32), AMBER, track=4, alpha=a)
+            tracked(d, (W / 2, 975), 'REAL EFFECT: DOPPLER BEAMING', oswald(24, 500), WHITE, track=4, alpha=0.85 * a)
+        ops.append(f)
     a = env(t, 316.0, 320.3, 0.3, 0.4)
     if a > 0:
         def f(d, a=a):
