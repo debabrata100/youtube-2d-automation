@@ -62,6 +62,10 @@ Judge a long video's click rate only after **500+ impressions**, and its retenti
 | S3 15 Seconds | survival countdown | 21 Nov | ~2 | | | ~250 | 41.6% stayed | | | | good hold, stalled reach |
 | S26 | Don't Mess With the Black Hole 🕳️ (The Crew ep 1, silent comedy, version B, 24 s loop cut) | [V5LFfW_sXiE](https://youtube.com/shorts/V5LFfW_sXiE) | Scheduled **Tue 1 Dec, 9:30 PM** (24 s cut re-uploaded by Debabrata 29 Nov 22:15, old O58c1AJ09W0 deleted; title, description, tags, Comedy, not for kids, AI use: No, schedule set by Claude; checks: no issues). Thumbnail: auto frame (cover A needs a manual upload) | ⏳ none yet (next Crew episode) | ⏳ none (no dialogue) | ⏳ after launch: debate + fact + subscribe ask (sheet 26) | **The Crew: Space Comedy** (new, public, oldest first) | `26-black-hole-short.md` |
 | S7 NASA Lost Voyager | real news + real people | 20 Nov | ~3 | | | 1,082 (+31/day) | not entered yet | | | | best performer so far |
+| Ep 3 Every Moon (v2) M9o6HqK5zSs | day-28 row | 22 Nov | 28 | 177 | 4.5% | 27 | 32% (AVD 3:33) | not read | 0 | — | **too early** (<500 impressions, <100 views). Reach never came: ~6 impressions a day; YouTube search brings 41% of its views, so it lives on a slow search trickle (20 Dec) |
+| Ep 4 Moon Gone ZbEeo3Xx0Iw | day-28 check (actually day 22) | 28 Nov | 22 | 230 | **0.0%** | 14 | 23% (AVD 2:18) | not read | 0 | — | **packaging failed**: 230 impressions, not one click; all 14 views came from direct links and browse. Retention too early to judge (20 Dec) |
+| S11 9yJUqWaao8I | day-7 row | — | — | — | — | 1 | 33% stayed (3 swipes) | — | 0 | — | **not public** (private; 1 view from the channel page): nothing to score (20 Dec) |
+| S12 0iKH5kqpgYY | day-7 row | — | — | — | — | 1 | 50% stayed (2 swipes) | — | 0 | — | **not public** (private; 1 view from the channel page): nothing to score (20 Dec) |
 
 **What the next uploads test** (fill their rows the same way):
 - **E7 Apophis:** myth-bust title people already search for + the people-centred script (named discoverers, Roy Tucker). Compare its avg % viewed and 30 s hold with Ep 3–5: if it holds better, the story rework is working.
