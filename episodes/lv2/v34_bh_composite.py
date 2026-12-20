@@ -81,7 +81,8 @@ def labels(t):
 
 def credit(d, t, pov):
     s = 'OUR RENDER · REAL LIGHT BENDING · SPINNING BLACK HOLE' if not pov else 'VIEW FROM YOUR CAPSULE · OUR RENDER · REAL LIGHT BENDING'
-    d.text((60, 72), s, font=oswald(22, 500), fill=GREY + (190,), anchor='ls')
+    # in the capsule view the YOU/EARTH clocks fill the top band, so the credit goes bottom-left
+    d.text((60, 72) if not pov else (60, H - 34), s, font=oswald(22, 500), fill=GREY + (190,), anchor='ls')
     if pov: d.text((W - 60, H - 34), 'ILLUSTRATION', font=oswald(20, 500), fill=GREY + (170,), anchor='rs')
 
 
@@ -98,7 +99,7 @@ def hud_from(orig):
     band = orig[:260].astype(np.float32) / 255
     lum = band.max(2)
     alpha = np.clip((lum - 0.10) / 0.25, 0, 1)
-    alpha[:, :560] *= 0          # drop v3.3's old credit line on the left
+    alpha[40:100, :600] *= 0     # drop only v3.3's old credit line (keeps the YOU clock's value, e.g. "11 MIN")
     return band, alpha
 
 
