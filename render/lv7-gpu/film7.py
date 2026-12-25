@@ -368,6 +368,34 @@ def render(a, b):
             except OSError: pass
 
 
+def shot_spans(a, b):
+    """(shot index, first frame, end frame) for every shot overlapping frames [a, b)."""
+    sp = {}
+    for f in range(max(0, a), min(b, len(FR))):
+        i = FR[f][1]; lo, hi = sp.get(i, (f, f)); sp[i] = (min(lo, f), max(hi, f + 1))
+    return sorted(((i, lo, hi) for i, (lo, hi) in sp.items()), key=lambda x: x[1])
+
+
+def render_shots(a, b):
+    """Workers share [a, b) one whole shot at a time (longest first): each shot starts from its own checkpoint,
+    so no worker re-runs the simulation through frames another worker renders."""
+    out = os.environ.get('OUT', os.path.join(JOB, 'frames')); os.makedirs(out, exist_ok=True)
+    for i, lo, hi in sorted(shot_spans(a, b), key=lambda x: x[1] - x[2]):
+        if all(os.path.exists(f'{out}/f{f:05d}.jpg') for f in range(lo, hi)): continue
+        try: fd = os.open(f'{out}/shot{i:02d}_{lo}_{hi}.claim', os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.close(fd)
+        except FileExistsError: continue
+        print(f'shot {i} {SHOTS[i]["name"]} frames {lo}-{hi - 1}', flush=True)
+        render(lo, hi)
+
+
+def split(n):
+    """Cut the film into n ranges of about equal length, each starting at a shot boundary."""
+    starts = [lo for _, lo, _ in shot_spans(0, len(FR))]; cuts = [0]
+    for k in range(1, n):
+        cuts.append(min(starts, key=lambda s: abs(s - len(FR) * k / n)))
+    cuts.append(len(FR)); return [(cuts[k], cuts[k + 1]) for k in range(n)]
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'plan':
@@ -379,3 +407,5 @@ if __name__ == '__main__':
         print('missing', miss); sys.exit(1 if miss else 0)
     elif cmd == '_slice': _slice(int(sys.argv[2]), int(sys.argv[3]))
     elif cmd == 'render': render(int(sys.argv[2]), int(sys.argv[3]))
+    elif cmd == 'render_shots': render_shots(int(sys.argv[2]), int(sys.argv[3]))
+    elif cmd == 'split': print('\n'.join(f'{x} {y}' for x, y in split(int(sys.argv[2]))))

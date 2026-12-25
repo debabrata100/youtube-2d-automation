@@ -3,7 +3,8 @@
 #   bash -c "git clone --depth 1 -b lv7-gpu-render https://github.com/debabrata100/youtube-2d-automation /k && bash /k/render/lv7-gpu/start.sh"
 # Environment:
 #   MODE=bench  (default) a short speed test, then the machine stops itself
-#   MODE=film   the whole 7:50 film in 4K, picture only (lv7-final-4k-picture.mp4), kept for download, then it stops itself
+#   MODE=film   the film in 4K, picture only, or one part of it with RANGE="first end" (python3 film7.py split N),
+#               encoded as lv7-4k-picture-<first>-<end>.mp4, kept for download, then it stops itself
 #   NW=3        render workers sharing the frames
 #   KEEP_H=6    hours to keep serving the finished film before stopping (film mode)
 # A small web page on port 8000 shows progress, takes the one upload it needs (lv7-media.zip: textures, plate, font),
@@ -49,9 +50,9 @@ NPROC=$(OMP_NUM_THREADS= nproc) OMP_NUM_THREADS=1 python3 film7.py ckpt > logs/c
 log "$(tail -1 logs/ck.log | sed 's/checkpoints \[.*\]/checkpoints done:/')"
 
 # workers share a frame range: each claims one frame at a time (lock files), so none sits idle
-render_shared() {     # $1 first frame, $2 end frame (exclusive), $3 workers, $4 log name
-  local a=$1 b=$2 n=$3 pids=()
-  for k in $(seq 1 "$n"); do python3 film7.py render "$a" "$b" >> "logs/$4_$k.log" 2>&1 & pids+=($!); done
+render_shared() {     # $1 first frame, $2 end frame (exclusive), $3 workers, $4 log name, $5 render | render_shots
+  local a=$1 b=$2 n=$3 pids=() how=${5:-render}
+  for k in $(seq 1 "$n"); do OMP_NUM_THREADS=2 python3 film7.py "$how" "$a" "$b" >> "logs/$4_$k.log" 2>&1 & pids+=($!); done
   wait "${pids[@]}"
 }
 count() { ls "$OUT" | grep -c '^f.*jpg$'; }
@@ -79,14 +80,20 @@ cv2.imwrite('$WD/out/bench_sheet.jpg', np.vstack([np.hstack(ims[i:i + 2]) for i 
   log "BENCH DONE"; [ -n "${NOSTOP:-}" ] || sleep 900; stop_machine
 fi
 
-# ---------------------------------------------------------------- the whole film
-N=$(python3 film7.py plan | awk '/^frames/ {print $2}'); log "film: $N frames, $NW workers"
-render_shared 0 "$N" "$NW" film &
+# ---------------------------------------------------------------- the film, or one range of it (RANGE="first end", split by: python3 film7.py split N)
+N=$(python3 film7.py plan | awk '/^frames/ {print $2}')
+set -- ${RANGE:-0 $N}; A=$1; B=$2; C=$((B - A))
+rm -f "$OUT"/*.claim "$OUT"/*.lock "$OUT"/*.tmp.jpg
+log "film frames $A-$((B - 1)) ($C of $N), $NW workers sharing whole shots"
+render_shared "$A" "$B" "$NW" film render_shots &
 RP=$!
-while kill -0 $RP 2> /dev/null; do sleep 60; log "frames $(count) / $N"; done
-[ "$(count)" -ge "$N" ] || { log "RENDER INCOMPLETE: $(count) / $N"; stop_machine; }
-log "encoding the 4K film"
-# picture only: the music (library tracks, never on a rented machine or in git) is added on the Mac afterwards
-ffmpeg -v error -y -framerate 30 -i "$OUT/f%05d.jpg" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p -movflags +faststart "$WD/out/lv7-final-4k-picture.mp4" 2> logs/enc.log || { log "ENCODE FAILED"; stop_machine; }
-log "FILM DONE: lv7-final-4k-picture.mp4 ($(du -h "$WD/out/lv7-final-4k-picture.mp4" | cut -f1)) is ready to download for ${KEEP_H} hours"
+cnt() { n=0; for f in $(seq -f "$OUT/f%05g.jpg" "$A" $((B - 1))); do [ -f "$f" ] && n=$((n + 1)); done; echo $n; }
+while kill -0 $RP 2> /dev/null; do sleep 60; log "frames $(ls "$OUT" | grep -c '^f.*jpg$') / $C"; done
+[ "$(cnt)" -ge "$C" ] || { log "RENDER INCOMPLETE: $(cnt) / $C"; stop_machine; }
+NAME="lv7-4k-picture-$(printf %05d "$A")-$(printf %05d "$B").mp4"
+log "encoding $NAME"
+# picture only, same settings on every machine so the chunks join without re-encoding; the music is added on the Mac
+ffmpeg -v error -y -framerate 30 -start_number "$A" -i "$OUT/f%05d.jpg" -frames:v "$C" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p \
+  -g 60 -movflags +faststart "$WD/out/$NAME" 2> logs/enc.log || { log "ENCODE FAILED"; stop_machine; }
+log "FILM DONE: $NAME ($(du -h "$WD/out/$NAME" | cut -f1)) is ready to download for ${KEEP_H} hours"
 sleep $((KEEP_H * 3600)); stop_machine

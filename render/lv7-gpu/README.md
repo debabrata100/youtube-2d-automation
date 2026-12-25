@@ -19,9 +19,15 @@ Same code as `jobs/lv7` on the Gahanarka SSD (M3 picture lock, 25 Dec 2026).
 2. Waits for `lv7-media.zip` to be uploaded on its port 8000 page.
 3. Rebuilds the simulation's start data from the same seed as the Mac (checked: identical to 6e-14) and the checkpoints for every shot.
 4. `MODE=bench`: times 30 frames of the second pass with one worker and 90 with `NW` workers, plus 60 frames of the crash, and reports seconds per frame. Then it stops itself after 15 minutes.
-   `MODE=film`: renders all 14,100 frames with `NW` workers sharing them, encodes `lv7-final-4k-picture.mp4`, serves it for 6 hours, then stops itself.
+   `MODE=film`: renders its `RANGE` (default: the whole film) with `NW` workers sharing it one whole shot at a time, so each shot starts from its own checkpoint. It encodes `lv7-4k-picture-<first>-<end>.mp4`, serves it for 6 hours (`KEEP_H`), then stops itself.
 
-## Adding the music on the Mac
+## Splitting the film across machines
+`python3 film7.py split 3` gives ranges that start at shot boundaries. For the 7:50 cut: `0 4920`, `4920 9690`, `9690 14100`. Start one machine per range with `RANGE="0 4920"` and so on.
+
+Speed test (25 Dec 2026, RTX 3090, 8 vCPU): 2.3–3.4 s per 4K frame with 3 workers. About 3.5–4.5 hours per third of the film.
+
+## Joining the chunks and adding the music on the Mac
+Download the chunks into one folder, then run (no re-encoding of the 4K picture; about a minute):
 ```
-ffmpeg -i lv7-final-4k-picture.mp4 -i /Volumes/Gahanarka-SSD/jobs/lv7/lv7_score_m3.m4a -map 0:v -map 1:a -c copy -shortest -movflags +faststart lv7-final-4k.mp4
+bash /Volumes/Gahanarka-SSD/jobs/lv7/lv7_join.sh ~/Downloads
 ```
