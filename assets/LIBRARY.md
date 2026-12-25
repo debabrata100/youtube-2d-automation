@@ -143,3 +143,27 @@ Our renders for LV2 (not in git; remake with `scripts/relativity`): bhA.mp4 / bh
 | illustrations/lv3-dino/lv3-dino-herd-ai-v1.png | AI illustration: titanosaur-like sauropods walking along a misty moonlit river, Early Cretaceous plants, empty upper-left sky (1536x1024) | Generated 16 Dec 2026, OpenAI gpt-image-2 (high), spec thumbnails/lv3-dino-ai-v1.json + config/illustration-style-photoreal.json; prompt in the .prompt.json beside it | Ours (paid generation, about $0.165). Label on screen "AI ILLUSTRATION"; answer YouTube's altered/synthetic content question at upload | LV3 v4 rock 4 (Tycho, 108 million years ago) |
 | illustrations/lv3-dino/lv3-dino-hunter-ai-v1.png | AI illustration: Acrocanthosaurus-like theropod among ferns at night, looking up to the upper left (1536x1024) | Same generation as above | Same as above | LV3 v4 rock 4: reaction to Tycho's flash |
 | illustrations/lv3-dino/lv3-dino-drinkers-ai-v1.png | AI illustration: Tenontosaurus-like plant-eaters drinking at a moonlit lake (1536x1024) | Same generation as above | Same as above | LV3 v4 rock 4 (spare / cutaway) |
+
+## Planet textures: `assets/textures/solar-system-scope/` (downloaded 20 Dec 2026, for LV6 Hanuman orrery scenes)
+Source: https://www.solarsystemscope.com/textures/ — **CC BY 4.0** (use, adapt and share, also commercially). Credit in the description: "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0; modified (mapped onto spheres, relit)".
+
+| File | What it shows | Used in |
+|---|---|---|
+| 2k_sun.jpg | Sun surface | LV6 |
+| 2k_mercury.jpg | Mercury | LV6 |
+| 2k_venus_surface.jpg, 2k_venus_atmosphere.jpg | Venus (surface; cloud tops) | LV6 |
+| 2k_earth_daymap.jpg | Earth day map | LV6 |
+| 2k_moon.jpg | Moon | LV6 |
+| 2k_mars.jpg | Mars | LV6 |
+| 2k_jupiter.jpg | Jupiter | LV6 |
+| 2k_saturn.jpg, 2k_saturn_ring_alpha.png | Saturn and its ring strip | LV6 |
+| 2k_uranus.jpg | Uranus | LV6 |
+| 2k_neptune.jpg | Neptune | LV6 |
+| 2k_stars.jpg, 2k_stars_milky_way.jpg | Star background (with/without Milky Way) | LV6 |
+
+## Long video 7 (Andromeda vs the Milky Way): `assets/footage/lv7/` (downloaded 22 Dec 2026)
+| File | What it shows | Source | Licence / on-screen credit | Used in |
+|---|---|---|---|---|
+| pexels-5170522-mountain-ridge-dusk-4k.mp4 | Snowy mountain ridge in silhouette, low in frame, warm dusk glow on the horizon, Milky Way time-lapse above (6 s, 3840×2160, 30 fps). We keep the ridge and glow and replace the sky with our simulation | https://www.pexels.com/video/a-time-lapse-video-of-milky-way-5170522/ | Pexels licence (free, no attribution required); credit "Dmitry Varennikov / Pexels" in the description | LV7 sky shots (cold open, your-sky stages, final sky) |
+| galaxies/eso1118a-ngc6744.jpg | NGC 6744, a near face-on spiral ESO calls a Milky Way look-alike (5312×4472). Stretched over our simulated Milky Way disc | https://www.eso.org/public/images/eso1118a/ | CC BY 4.0; credit "ESO" in the description | LV7 galaxy texture test (Milky Way) |
+| galaxies/heic0602a-m101.jpg | M101 Pinwheel Galaxy, face-on, Hubble's most detailed spiral photo (15852×12392). Stretched over our simulated Andromeda disc | https://esahubble.org/images/heic0602a/ | CC BY 4.0; credit "ESA & NASA" in the description | LV7 galaxy texture test (Andromeda) |

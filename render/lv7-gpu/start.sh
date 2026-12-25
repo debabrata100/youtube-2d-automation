@@ -45,7 +45,7 @@ mkdir -p "$OUT"
 log "simulation start data (same seed as the Mac)"
 ICONLY=1 OUTDIR=sim python3 run7.py $KS 42 $KT >> logs/ic.log 2>&1 || { log "IC FAILED"; tail -5 logs/ic.log >> out/status.txt; stop_machine; }
 log "simulation checkpoints for every shot"
-OMP_NUM_THREADS=1 NPROC=$(nproc) python3 film7.py ckpt > logs/ck.log 2>&1 || { log "CHECKPOINTS FAILED"; tail -5 logs/ck.log >> out/status.txt; stop_machine; }
+NPROC=$(OMP_NUM_THREADS= nproc) OMP_NUM_THREADS=1 python3 film7.py ckpt > logs/ck.log 2>&1 || { log "CHECKPOINTS FAILED"; tail -5 logs/ck.log >> out/status.txt; stop_machine; }
 log "$(tail -1 logs/ck.log | sed 's/checkpoints \[.*\]/checkpoints done:/')"
 
 # workers share a frame range: each claims one frame at a time (lock files), so none sits idle
